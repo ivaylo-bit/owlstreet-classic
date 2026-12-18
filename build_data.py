@@ -1,0 +1,670 @@
+#!/usr/bin/env python3
+"""Owlstreet prototype: fetch free market data into site/data.js.
+
+Sources (all free, no API key):
+  - Economic calendar from official sources only: central banks and national statistics agencies
+    (see calendar_sources.py for the list, the credit each one asks for, and the dates typed in by hand)
+  - ECB euro reference rates (daily history)
+  - CoinGecko public API (top coins + 1y daily prices)
+  - SEC EDGAR (company info, filings, XBRL financial facts, past and expected earnings dates)
+
+Run:  python3 build_data.py   (writes site/data.js next to index.html)
+"""
+import csv, email.utils, html, io, json, os, re, subprocess, sys, time, zipfile, datetime as dt
+import urllib.error, urllib.parse, urllib.request
+from zoneinfo import ZoneInfo
+
+import calendar_sources
+
+UA = "Owlstreet-prototype (research use)"
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "docs", "data.js")
+SOFIA = ZoneInfo("Europe/Sofia")
+
+
+def get(url, tries=4, data=None, ctype=None):
+    """GET, or POST when data is given (with ctype as its Content-Type)."""
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, "Accept-Encoding": "identity",
+                                                                  **({"Content-Type": ctype} if ctype else {})})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except Exception as e:
+            print("  retry", url, e, file=sys.stderr)
+            time.sleep(20 * (i + 1))
+    raise RuntimeError("failed " + url)
+
+
+# How the site names and describes where economic events come from. The sources, their credits and the
+# events themselves are in calendar_sources.py.
+CALENDAR_SRC = {"name": "official sources", "note": "Times and actual figures come from the central banks and "
+                "statistics agencies themselves. There are no forecasts, because official sources don't publish them."}
+
+
+def economic():
+    """Economic events from official sources. Reuses the last run's copy for any source that fails."""
+    path = os.path.join(CACHE, "economic.json")
+    old = json.load(open(path))["v"] if os.path.exists(path) else None
+    return calendar_sources.build(get, old)
+
+
+def ecb():
+    z = zipfile.ZipFile(io.BytesIO(get("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip")))
+    text = z.read(z.namelist()[0]).decode()
+    rd = list(csv.DictReader(io.StringIO(text)))
+    keep = [k.strip() for k in rd[0].keys() if k.strip() and k.strip() != "Date"]
+    cutoff = (dt.date.today() - dt.timedelta(days=3 * 365)).isoformat()
+    series = {k: [] for k in keep}
+    for r in rd:
+        d = r["Date"].strip()
+        if d < cutoff:
+            continue
+        for k in keep:
+            v = (r.get(k) or r.get(" " + k) or "").strip()
+            if v and v != "N/A":
+                series[k].append([d, float(v)])
+    return {k: sorted(v) for k, v in series.items() if len(v) > 100}
+
+
+def crypto():
+    top = json.loads(get("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=15&page=1&price_change_percentage=24h,7d&sparkline=true"))
+    coins = [{"id": c["id"], "sym": c["symbol"].upper(), "name": c["name"], "price": c["current_price"],
+              "cap": c["market_cap"], "vol": c["total_volume"], "ch24": c.get("price_change_percentage_24h"),
+              "ch7": c.get("price_change_percentage_7d_in_currency")} for c in top]
+    # The last 7 days, one price an hour (CoinGecko's sparkline), for the coins and the gold and silver tokens:
+    # the 1D and 1W trend lines on Owlstreet Classic's Market page.
+    hourly7 = {}
+    try:
+        time.sleep(8)
+        metals = json.loads(get("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=pax-gold,kinesis-silver&sparkline=true"))
+    except Exception as e:
+        print("  skip gold and silver day", e, file=sys.stderr)
+        metals = []
+    for c in top + metals:
+        hourly = [x for x in ((c.get("sparkline_in_7d") or {}).get("price") or []) if x]
+        if len(hourly) >= 25:
+            hourly7[c["id"]] = [float(f"{x:.6g}") for x in hourly[-169:]]
+    hist = {}
+    for cid in ["bitcoin", "ethereum", "solana", "pax-gold", "kinesis-silver"]:
+        time.sleep(8)
+        try:
+            d = json.loads(get(f"https://api.coingecko.com/api/v3/coins/{cid}/market_chart?vs_currency=usd&days=365&interval=daily"))
+        except Exception as e:
+            print("  skip", cid, e, file=sys.stderr)
+            continue
+        seen = {}
+        for ms, p in d["prices"]:
+            day = dt.datetime.fromtimestamp(ms / 1000, dt.timezone.utc).date().isoformat()
+            seen[day] = round(p, 4)
+        hist[cid] = sorted(seen.items())
+    # The last 24 hours, one price every 5 minutes (CoinGecko's 1-day chart), for the coins Owlstreet Classic lists
+    # (the first 8 that are not stablecoins or wrapped tokens) and the gold and silver tokens: the 1D trend line.
+    # When CoinGecko turns a call away, the rest keep their hourly line.
+    STABLE = {"USDT", "USDC", "USDS", "USDE", "DAI", "FDUSD", "PYUSD", "USD1", "BUIDL", "LEO", "WBTC", "STETH", "WSTETH",
+              "WEETH", "WBETH", "FIGR_HELOC", "BSC-USD", "USDT0", "SUSDE", "CBBTC"}
+    five, btc = {}, {}
+    for cid in [c["id"] for c in coins if c["sym"] not in STABLE][:8] + ["pax-gold", "kinesis-silver"]:
+        time.sleep(12)  # CoinGecko's free API turns away quicker calls
+        try:
+            d = json.loads(get(f"https://api.coingecko.com/api/v3/coins/{cid}/market_chart?vs_currency=usd&days=1", tries=2))
+        except Exception as e:
+            print("  skip 5-minute prices from", cid, e, file=sys.stderr)
+            break
+        prices = [p for _, p in d.get("prices") or [] if p]
+        if len(prices) >= 100:
+            five[cid] = [float(f"{p:.6g}") for p in prices]
+        if cid == "bitcoin":
+            btc["usd"] = {int(t // 1000): p for t, p in d.get("prices") or [] if p}
+    # Currencies every 5 minutes for the last 24 hours, worked out from CoinGecko's Bitcoin price in each currency at
+    # the same moment (BTC in USD / BTC in EUR = EUR/USD): the rates CoinGecko converts with, within about 0.1% of
+    # traded rates. The ECB publishes one reference rate a day. Owlstreet Classic draws them as the 1D trend line.
+    for cur in ([] if "usd" in btc else ["usd"]) + ["eur", "gbp", "jpy", "chf", "aud", "nzd", "cad"]:
+        time.sleep(12)
+        try:
+            d = json.loads(get(f"https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency={cur}&days=1", tries=2))
+        except Exception as e:
+            print("  skip 5-minute exchange rates from", cur, e, file=sys.stderr)
+            break
+        btc[cur] = {int(t // 1000): p for t, p in d.get("prices") or [] if p}
+    fx = {}
+    for pair in ["EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/USD", "NZD/USD", "USD/CAD", "EUR/GBP", "EUR/JPY", "EUR/CHF"]:
+        base, quote = pair.lower().split("/")
+        if base in btc and quote in btc:
+            ts = sorted(set(btc[base]) & set(btc[quote]))
+            if len(ts) >= 100:
+                fx[pair] = [float(f"{btc[quote][t] / btc[base][t]:.6g}") for t in ts]
+    return coins, hist, hourly7, five, fx
+
+
+# FRED (St. Louis Fed) public CSVs, no key. id: (name, group, unit, source). The source is named next to each
+# chart, as FRED asks for series marked "Copyrighted: Citation Required". Series marked "Copyrighted:
+# Pre-Approval Required" are left out: the S&P 500, Nasdaq and Dow Jones indexes need their owners' written
+# permission first (S&P Dow Jones Indices, Nasdaq). Checked on each series page on 18 Dec 2026.
+FRED = {
+    "NIKKEI225": ("Nikkei 225", "Indexes", "", "Nikkei"), "DTWEXBGS": ("US dollar index (broad)", "Indexes", "", "Federal Reserve"),
+    "VIXCLS": ("VIX (S&P 500 volatility)", "Volatility", "", "Cboe"), "GVZCLS": ("Gold volatility (GVZ)", "Volatility", "", "Cboe"),
+    "OVXCLS": ("Oil volatility (OVX)", "Volatility", "", "Cboe"),
+    "DCOILWTICO": ("WTI crude oil", "Energy", "$/barrel", "EIA"), "DCOILBRENTEU": ("Brent crude oil", "Energy", "$/barrel", "EIA"),
+    "DHHNGSP": ("Natural gas (Henry Hub)", "Energy", "$/MMBtu", "EIA"), "PURANUSDM": ("Uranium", "Energy", "$/lb, monthly", "IMF"),
+    "PCOPPUSDM": ("Copper", "Metals", "$/tonne, monthly", "IMF"), "PALUMUSDM": ("Aluminium", "Metals", "$/tonne, monthly", "IMF"),
+    "PNICKUSDM": ("Nickel", "Metals", "$/tonne, monthly", "IMF"), "PZINCUSDM": ("Zinc", "Metals", "$/tonne, monthly", "IMF"),
+    "PLEADUSDM": ("Lead", "Metals", "$/tonne, monthly", "IMF"), "PTINUSDM": ("Tin", "Metals", "$/tonne, monthly", "IMF"),
+    "PIORECRUSDM": ("Iron ore", "Metals", "$/tonne, monthly", "IMF"),
+    "PWHEAMTUSDM": ("Wheat", "Agriculture", "$/tonne, monthly", "IMF"), "PMAIZMTUSDM": ("Corn", "Agriculture", "$/tonne, monthly", "IMF"),
+    "PCOFFOTMUSDM": ("Coffee", "Agriculture", "cents/lb, monthly", "IMF"), "PSUGAISAUSDM": ("Sugar", "Agriculture", "cents/lb, monthly", "IMF"),
+    "PCOCOUSDM": ("Cocoa", "Agriculture", "$/tonne, monthly", "IMF"),
+    "DTB3": ("US 3-month bill yield", "Rates", "%", "Federal Reserve"), "DGS2": ("US 2-year yield", "Rates", "%", "Federal Reserve"),
+    "DGS10": ("US 10-year yield", "Rates", "%", "Federal Reserve"), "DGS30": ("US 30-year yield", "Rates", "%", "Federal Reserve"),
+    "T10Y2Y": ("US 10Y minus 2Y spread", "Rates", "%", "St. Louis Fed"),
+}
+
+
+def fred():
+    out = {}
+    for sid, (name, group, unit, src) in FRED.items():
+        try:
+            # FRED drops urllib connections; plain curl works.
+            text = subprocess.run(["curl", "-sf", "-m", "60", "--retry", "2", f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"],
+                                  capture_output=True, check=True, text=True).stdout
+        except Exception as e:
+            print("  skip", sid, e, file=sys.stderr)
+            continue
+        monthly = "monthly" in unit
+        cutoff = (dt.date.today() - dt.timedelta(days=(10 if monthly else 3) * 365)).isoformat()
+        rows = []
+        for line in text.splitlines()[1:]:
+            d, _, v = line.partition(",")
+            if d >= cutoff and v not in ("", "."):
+                rows.append([d, round(float(v), 4)])
+        if rows:
+            out[sid] = {"name": name, "group": group, "unit": unit, "src": src, "s": rows}
+    return out
+
+
+
+
+def after_split(rows):
+    """Per-share figures that can be compared with today's. After a stock split, new filings repeat older
+    figures adjusted for it. Anything filed before the latest split and not repeated since is left out,
+    because full year minus quarters would mix the two."""
+    split, last = "", {}
+    for v in sorted((v for v in rows if "start" in v), key=lambda v: v["filed"]):
+        old = last.get((v["start"], v["end"]))
+        if old and old["filed"] >= split and abs(v["val"] - old["val"]) > .05 \
+                and not (old["val"] and .7 < v["val"] / old["val"] < 1.43):
+            split = v["filed"]
+        last[v["start"], v["end"]] = v
+    return sorted((v for v in last.values() if v["filed"] >= split), key=lambda v: v["filed"])
+
+
+def periods(facts, tags, unit="USD"):
+    """Merge all tags: single quarters and fiscal years, keyed by period end date.
+    Fiscal Q4 is not filed on its own (it sits in the 10-K), so it is derived as
+    full year minus the three reported quarters."""
+    g = facts.get("facts", {}).get("us-gaap", {})
+    q, a = {}, {}
+    for tag in reversed(tags):  # earlier tags in the list win
+        rows = g.get(tag, {}).get("units", {}).get(unit, [])
+        for v in rows if unit == "USD" else after_split(rows):
+            if "start" not in v:
+                continue
+            days = (dt.date.fromisoformat(v["end"]) - dt.date.fromisoformat(v["start"])).days
+            if 80 <= days <= 100:
+                q[v["end"]] = v["val"]
+            elif 350 <= days <= 380:
+                a[v["end"]] = v["val"]
+    for end, total in a.items():
+        e = dt.date.fromisoformat(end)
+        if end in q:
+            continue
+        inside = [v for k, v in q.items() if e - dt.timedelta(days=360) < dt.date.fromisoformat(k) < e]
+        if len(inside) == 3:
+            q[end] = round(total - sum(inside), 4) if unit != "USD" else total - sum(inside)
+    return sorted(q.items())[-12:], sorted(a.items())[-6:]
+
+
+# Large US companies in the earnings calendar. ticker:SEC number:name. Two numbers mean the company
+# moved to a new SEC registration and its older reports sit under the second one.
+EARNINGS = """
+AAPL:320193:Apple|MSFT:789019:Microsoft|NVDA:1045810:NVIDIA|AMZN:1018724:Amazon|GOOGL:1652044:Alphabet (Google)
+META:1326801:Meta Platforms|TSLA:1318605:Tesla|AVGO:1730168:Broadcom|BRK-B:1067983:Berkshire Hathaway
+LLY:59478:Eli Lilly|JPM:19617:JPMorgan Chase|NFLX:1065280:Netflix|MA:1141391:Mastercard|V:1403161:Visa
+COST:909832:Costco|WMT:104169:Walmart|HD:354950:Home Depot|MU:723125:Micron|JNJ:200406:Johnson & Johnson
+BAC:70858:Bank of America|ORCL:1341439:Oracle|PG:80424:Procter & Gamble|AMAT:6951:Applied Materials|ABBV:1551152:AbbVie
+KO:21344:Coca-Cola|PLTR:1321655:Palantir|CSCO:858877:Cisco|PM:1413329:Philip Morris|UNH:731766:UnitedHealth
+IBM:51143:IBM|GE:40545:GE Aerospace|WFC:72971:Wells Fargo|CVX:93410:Chevron|ABT:1800:Abbott|AXP:4962:American Express
+LIN:1707925:Linde|MS:895421:Morgan Stanley|GS:886982:Goldman Sachs|MCD:63908:McDonald's|T:732717:AT&T|MRK:310158:Merck
+RTX:101829:RTX|ISRG:1035267:Intuitive Surgical|CRM:1108524:Salesforce|TXN:97476:Texas Instruments|UBER:1543151:Uber
+BKNG:1075531:Booking Holdings|VZ:732712:Verizon|CAT:18230:Caterpillar|PEP:77476:PepsiCo|LRCX:707549:Lam Research
+NOW:1373715:ServiceNow|ADI:6281:Analog Devices|DIS:1744489:Walt Disney|SPGI:64040:S&P Global|KLAC:319201:KLA
+BLK:2012383:BlackRock|BSX:885725:Boston Scientific|BA:12927:Boeing|SCHW:316709:Charles Schwab|C:831001:Citigroup
+PGR:80661:Progressive|DE:315189:Deere|TMO:97745:Thermo Fisher|AMGN:318154:Amgen|HON:773840:Honeywell|ADBE:796343:Adobe
+SYK:310764:Stryker|GEV:1996810:GE Vernova|NEE:753308:NextEra Energy|TJX:109198:TJX|ETN:1551182:Eaton|PFE:78003:Pfizer
+UNP:100885:Union Pacific|INTU:896878:Intuit|COF:927628:Capital One|QCOM:804328:Qualcomm|CMCSA:1166691:Comcast
+ACN:1467373:Accenture|LOW:60667:Lowe's|DHR:313616:Danaher|PANW:1327567:Palo Alto Networks|MDT:1613103:Medtronic
+CB:896159:Chubb|VRTX:875320:Vertex|TMUS:1283699:T-Mobile US|COP:1163165:ConocoPhillips|CRWD:1535527:CrowdStrike
+BX:1393818:Blackstone|LMT:936468:Lockheed Martin|ANET:1596532:Arista Networks|MSTR:1050446:Strategy|GILD:882095:Gilead
+APP:1751008:AppLovin|INTC:50863:Intel|SBUX:829224:Starbucks|MO:764180:Altria|BMY:14272:Bristol-Myers Squibb
+DASH:1792789:DoorDash|CVS:64803:CVS Health|MMM:66740:3M|NKE:320187:Nike|COIN:1679788:Coinbase|SNOW:1640147:Snowflake
+UPS:1090727:UPS|PYPL:1633917:PayPal|HOOD:1783879:Robinhood|GD:40533:General Dynamics|NOC:1133421:Northrop Grumman
+FDX:1048911:FedEx|MRVL:1835632:Marvell|CMG:1058090:Chipotle|MAR:1048286:Marriott|ABNB:1559720:Airbnb
+FCX:831259:Freeport-McMoRan|NEM:1164727:Newmont|USB:36104:U.S. Bancorp|PNC:713676:PNC Financial|RBLX:1315098:Roblox
+SHOP:1594805:Shopify|AMD:2488:AMD|GM:1467858:General Motors|F:37996:Ford|TGT:27419:Target|DELL:1571996:Dell
+SMCI:1375365:Super Micro Computer|LULU:1397187:Lululemon|DAL:27904:Delta Air Lines|UAL:100517:United Airlines
+CCL:815097:Carnival|RIVN:1874178:Rivian|GIS:40704:General Mills|KHC:1637459:Kraft Heinz|KR:56873:Kroger
+MRNA:1682852:Moderna|ROKU:1428439:Roku|EBAY:1065088:eBay|ZM:1585521:Zoom|DDOG:1561550:Datadog|NET:1477333:Cloudflare
+SOFI:1818874:SoFi|RDDT:1713445:Reddit|CVNA:1690820:Carvana|GME:1326380:GameStop|HPQ:47217:HP|CHTR:1091667:Charter
+HUM:49071:Humana|VLO:1035002:Valero|OXY:797468:Occidental|SLB:87347:SLB|LEN:920760:Lennar|DHI:882184:D.R. Horton
+DG:29534:Dollar General|BBY:764478:Best Buy|ULTA:1403568:Ulta Beauty|YUM:1041061:Yum! Brands
+STZ:16918:Constellation Brands|HSY:47111:Hershey|XOM:2115436+34088:ExxonMobil
+"""
+NY = ZoneInfo("America/New_York")
+
+
+def earnings_list():
+    """(ticker, [SEC numbers], name) for each company in EARNINGS."""
+    for row in EARNINGS.replace("\n", "|").strip("|").split("|"):
+        tk, ciks, name = row.split(":", 2)
+        yield tk, [f"{int(c):010d}" for c in ciks.split("+")], name
+
+
+# The figures on each company page, from the SEC's XBRL data one concept at a time (the whole-company file is
+# several megabytes for the biggest companies). Companies tag revenue differently: banks report net revenue,
+# others use one of three tags, some of which can hold only part of revenue. So the revenue tag is the one with
+# the biggest recent full year, except that a bank's net revenue wins when it files one.
+REV_TAGS = ["RevenuesNetOfInterestExpense", "RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet",
+            "RevenueFromContractWithCustomerIncludingAssessedTax", "RegulatedAndUnregulatedOperatingRevenue"]
+NI_TAGS = ["NetIncomeLoss", "ProfitLoss", "NetIncomeLossAvailableToCommonStockholdersBasic"]
+EPS_TAGS = ["EarningsPerShareDiluted", "IncomeLossFromContinuingOperationsPerDilutedShare"]
+CASH_TAGS = ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents", "CashAndDueFromBanks", "Cash"]
+
+
+def concept(ciks, tag, unit="USD"):
+    return [v for c in ciks for v in ((sec(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{c}/us-gaap/{tag}.json") or {})
+                                      .get("units", {}).get(unit, []))]
+
+
+def facts_of(tag, rows, unit="USD"):
+    return {"facts": {"us-gaap": {tag: {"units": {unit: rows}}}}}
+
+
+def recent_q(tag, rows, unit="USD", days=400):
+    """True when the tag has a quarter that ended in the last `days` days (some tags only hold year-to-date figures)."""
+    q = periods(facts_of(tag, rows, unit), [tag], unit)[0]
+    return bool(q) and q[-1][0] >= (dt.date.today() - dt.timedelta(days=days)).isoformat()
+
+
+def first_recent(ciks, tags, unit="USD", days=400):
+    """Quarters and years from the first tag with a quarter in the last `days` days. Tags tried before it fill older periods."""
+    got = []
+    for tag in tags:
+        got.append((tag, concept(ciks, tag, unit)))
+        if recent_q(tag, got[-1][1], unit, days):
+            got.insert(0, got.pop())  # periods() lets the first tag win
+            break
+    return periods({"facts": {"us-gaap": {t: {"units": {unit: r}} for t, r in got}}}, [t for t, _ in got], unit)
+
+
+PROFILE_AGE_H, PROFILES_PER_RUN = 12, 40
+
+
+def companies():
+    """Refreshes at most PROFILES_PER_RUN companies a run, oldest first, each when its copy is PROFILE_AGE_H hours old.
+    All 159 at once take about ten minutes, which with the other steps could pass the workflow's 20-minute limit."""
+    path = os.path.join(CACHE, "profiles.json")
+    prev = (json.load(open(path)).get("v") or {}) if os.path.exists(path) else {}
+    now = dt.datetime.now(SOFIA)
+    due = lambda tk: not prev.get(tk, {}).get("at") or now - dt.datetime.fromisoformat(prev[tk]["at"]) > dt.timedelta(hours=PROFILE_AGE_H)
+    todo = sorted((r for r in earnings_list() if due(r[0])), key=lambda r: prev.get(r[0], {}).get("at") or "")[:PROFILES_PER_RUN]
+    keep = {r[0] for r in earnings_list()}
+    out, failed = {tk: v for tk, v in prev.items() if tk in keep}, 0
+    soon = (dt.date.today() - dt.timedelta(days=400)).isoformat()
+    for tk, ciks, short in todo:
+        try:
+            sub = sec(f"https://data.sec.gov/submissions/CIK{ciks[0]}.json")
+            if not sub:
+                raise RuntimeError("no filing list")
+            # Revenue: the tag with the biggest latest full year among those with recent figures.
+            rev_rows = {t: concept(ciks, t) for t in REV_TAGS}
+            recent = {t: periods(facts_of(t, r), [t]) for t, r in rev_rows.items() if recent_q(t, r)}
+            if "RevenuesNetOfInterestExpense" in recent:
+                best = "RevenuesNetOfInterestExpense"
+            else:
+                best = max(recent, key=lambda t: (recent[t][1][-1][1] if recent[t][1] else 0, len(recent[t][0])), default=None)
+            order = ([best] if best else []) + [t for t in REV_TAGS if t != best]
+            rev = periods({"facts": {"us-gaap": {t: {"units": {"USD": rev_rows[t]}} for t in order}}}, order)
+            ni = first_recent(ciks, NI_TAGS)
+            eps = first_recent(ciks, EPS_TAGS, "USD/shares")
+            # A figure the company stopped filing in a form we can read would show as its latest: drop it.
+            rev, ni, eps = [x if x[0] and x[0][-1][0] >= soon else ([], []) for x in (rev, ni, eps)]
+            cash = None
+            for tag in CASH_TAGS:
+                rows = sorted((v["end"], v["val"]) for v in concept(ciks, tag) if "start" not in v)
+                if rows and rows[-1][0] >= soon:
+                    cash = rows[-1]
+                    break
+        except Exception as e:
+            print("  skip", tk, e, file=sys.stderr)
+            failed += 1
+            if failed > 10:
+                raise RuntimeError("too many SEC failures")
+            continue
+        # The 8 latest main filings, and the dates of up to 30 insider trade reports. Banks file thousands of
+        # bond prospectuses, which can push their reports out of the latest 1,000, so older pages are read too.
+        filings, ins = [], []
+        pages = [sub["filings"]["recent"]] + [f["name"] for f in sub["filings"].get("files", [])[:3]]
+        for rec in pages:
+            if isinstance(rec, str):
+                if len(filings) >= 4:
+                    break
+                rec = sec("https://data.sec.gov/submissions/" + rec) or {"form": []}
+            for i in range(len(rec["form"])):
+                f = rec["form"][i]
+                if f == "4" and len(ins) < 30:
+                    ins.append(rec["filingDate"][i])
+                elif f in ("10-K", "10-Q", "8-K", "DEF 14A", "S-1", "20-F", "6-K", "40-F") and len(filings) < 8:
+                    acc = rec["accessionNumber"][i].replace("-", "")
+                    filings.append({"form": f, "date": rec["filingDate"][i], "desc": rec["primaryDocDescription"][i],
+                                    "items": rec.get("items", [""] * 9999)[i],
+                                    "url": f"https://www.sec.gov/Archives/edgar/data/{int(ciks[0])}/{acc}/{rec['primaryDocument'][i]}"})
+        addr = sub.get("addresses", {}).get("business", {})
+        out[tk] = {
+            "name": sub["name"], "short": short, "cik": ciks[0], "sic": sub.get("sicDescription", ""),
+            "exchange": ", ".join(dict.fromkeys(x for x in sub.get("exchanges", []) or [] if x)), "fy_end": sub.get("fiscalYearEnd", "") or "",
+            "state": sub.get("stateOfIncorporation", ""),
+            "hq": ", ".join(x for x in [addr.get("city"), addr.get("stateOrCountryDescription")] if x),
+            "website": sub.get("website", ""),
+            "rev_q": rev[0], "rev_a": rev[1], "ni_q": ni[0], "ni_a": ni[1], "eps_q": eps[0], "cash": cash,
+            "rev_tag": best, "filings": filings, "ins": [len(ins), ins[-1], ins[0]] if ins else None,
+            "at": now.isoformat(timespec="minutes"),
+        }
+        print("  sec", tk, len(out[tk]["rev_q"]), "quarters", best, file=sys.stderr)
+    return out
+
+
+def sec(url):
+    """One SEC request. None if the page doesn't exist, so a missing figure doesn't wait for retries."""
+    time.sleep(0.12)  # SEC allows 10 requests a second
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "identity"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
+
+
+def report_history(subs):
+    """Earnings announcements, oldest first, plus results announced since the last 10-Q or 10-K.
+    Results are 8-K filings with item 2.02. Some companies use that item for other news too (Tesla's
+    delivery numbers), so take the last one before the quarter's 10-Q or 10-K that is at least
+    9 days after the quarter ended."""
+    day = dt.timedelta(days=1)
+    ends, results = {}, []
+    for sub in subs:
+        rec = sub["filings"]["recent"]
+        for i, form in enumerate(rec["form"]):
+            if form in ("10-Q", "10-K") and rec["reportDate"][i]:
+                end = rec["reportDate"][i]
+                ends[end] = min(ends.get(end, "9999"), rec["filingDate"][i])
+            elif form == "8-K" and "2.02" in rec["items"][i]:
+                t = dt.datetime.fromisoformat(rec["acceptanceDateTime"][i].replace("Z", "+00:00")).astimezone(NY)
+                hm = t.hour * 60 + t.minute
+                results.append({"date": t.date(), "when": "pre" if hm < 570 else "post" if hm >= 960 else "mid",
+                                "url": f"https://www.sec.gov/Archives/edgar/data/{int(sub['cik'])}/{rec['accessionNumber'][i].replace('-', '')}/{rec['primaryDocument'][i]}"})
+    out = []
+    for end, filed in sorted(ends.items())[-9:]:
+        end, filed = dt.date.fromisoformat(end), dt.date.fromisoformat(filed)
+        hits = [r for r in results if end + 9 * day <= r["date"] <= filed + day]
+        if hits:
+            out.append({"end": end, **max(hits, key=lambda r: r["date"])})
+    last_filed = dt.date.fromisoformat(max(ends.values()))
+    return out, sorted((r for r in results if r["date"] > last_filed + day), key=lambda r: r["date"])
+
+
+def next_report(hist):
+    """Expected next report: the same quarter a year ago, moved 52 weeks so the weekday matches.
+    Companies that end their quarters on a set weekday add a week every five or six years. Their report
+    dates move with it, so those get 53 weeks. Tested on 1,216 past reports (Dec 2024 to Dec 2026):
+    55% on the exact day, 97% within a week."""
+    def year_before(end):
+        return next((r["end"] for r in hist if abs((end - r["end"]).days - 364) <= 10), None)
+
+    last = hist[-1]["end"]
+    for r in hist:
+        if 70 <= (r["end"] - last).days + 364 <= 125:
+            move, same, prev = 364, year_before(last), year_before(r["end"])
+            if same and prev and (prev.month, prev.day) != (r["end"].month, r["end"].day) \
+                    and 5 <= (last - r["end"]).days - (same - prev).days <= 9:
+                move = 371
+            move, last4 = dt.timedelta(days=move), [x["when"] for x in hist[-4:]]
+            return {"end": r["end"] + move, "date": r["date"] + move, "when": max(set(last4), key=last4.count)}
+    return None
+
+
+def earnings():
+    """Per company: a year of past reports (oldest first) and the expected next one."""
+    out, failed, today = {}, 0, dt.datetime.now(NY).date()
+    since = today.replace(year=today.year - 1, day=1)
+    for tk, ciks, name in earnings_list():
+        try:
+            hist, fresh = report_history([sec(f"https://data.sec.gov/submissions/CIK{c}.json") for c in ciks])
+            nxt = next_report(hist)
+            if nxt:  # results already out, but the 10-Q isn't filed yet
+                done = [r for r in fresh if r["date"] >= nxt["end"] + dt.timedelta(days=9)]
+                if done:
+                    hist.append({**done[-1], "end": nxt["end"]})
+                    nxt = next_report(hist)
+                if nxt and (today - nxt["date"]).days > 21:  # the estimate was wrong, so show nothing
+                    nxt = None
+            # A few companies (Airbnb, General Dynamics) only file the second figure.
+            for tag in ("EarningsPerShareDiluted", "IncomeLossFromContinuingOperationsPerDilutedShare"):
+                rows = [v for c in ciks for v in ((sec(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{c}/us-gaap/{tag}.json") or {})
+                                                  .get("units", {}).get("USD/shares", []))]
+                eps = periods({"facts": {"us-gaap": {tag: {"units": {"USD/shares": rows}}}}}, [tag], "USD/shares")[0]
+                if eps and eps[-1][0] > (today - dt.timedelta(days=270)).isoformat():
+                    break
+        except Exception as e:
+            print("  skip", tk, e, file=sys.stderr)
+            failed += 1
+            if failed > 10:
+                raise RuntimeError("too many SEC failures")
+            continue
+
+        def eps_at(end):
+            near = [v for d, v in eps if abs((dt.date.fromisoformat(d) - end).days) <= 10]
+            return near[0] if near else None
+
+        def pack(r):
+            return {"end": r["end"].isoformat(), "date": r["date"].isoformat(), "when": r["when"], "eps": eps_at(r["end"]),
+                    "eps_ya": eps_at(r["end"] - dt.timedelta(days=364)), **({"url": r["url"]} if "url" in r else {})}
+        out[tk] = {"name": name, "past": [pack(r) for r in hist if r["date"] >= since], "next": nxt and pack(nxt)}
+    return out
+
+
+# IPOs from SEC EDGAR, no key. Registration statements (S-1, or F-1 for companies based abroad) whose text says
+# the company has applied, or will apply, to list on a stock exchange; the SEC declaring the registration
+# effective (EFFECT), after which the shares can be sold; and the final prospectus (424B4) filed once the price is
+# set. Companies that already file annual or quarterly reports are left out, as their offerings aren't IPOs.
+# EDGAR filings are public, and the full-text search is the SEC's own (efts.sec.gov).
+EFTS = "https://efts.sec.gov/LATEST/search-index?"
+IPO_DAYS = 180
+PERIODIC = {"10-K", "10-Q", "20-F", "40-F", "10-KT", "10-QT"}
+
+
+def ipos():
+    today = dt.date.today()
+    start = (today - dt.timedelta(days=IPO_DAYS)).isoformat()
+    ciks = {}
+    for frm in range(0, 3000, 100):
+        j = sec(EFTS + urllib.parse.urlencode({"q": '"applied to list" OR "apply to list" OR "approved for listing"',
+                                                "forms": "S-1,F-1", "startdt": start, "enddt": today.isoformat(), "from": frm}))
+        hits = j["hits"]["hits"]
+        for h in hits:
+            ciks.setdefault(h["_source"]["ciks"][0], 1)
+        if not hits or frm + 100 >= j["hits"]["total"]["value"]:
+            break
+    link = lambda cik, acc: f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-', '')}/{acc}-index.htm"
+    out = []
+    for cik in ciks:
+        sub = sec(f"https://data.sec.gov/submissions/CIK{cik}.json")
+        if not sub:
+            continue
+        r = sub["filings"]["recent"]
+        fs = sorted(zip(r["filingDate"], r["form"], r["accessionNumber"]))  # oldest first
+        # Commodity and crypto trusts (no industry code, or 6221) register shares the same way but aren't companies.
+        if (sub.get("sic") or "") in ("", "6221"):
+            continue
+        # The registration this IPO runs on: the first S-1 or F-1 after any earlier offering was priced or withdrawn.
+        base, closed = None, False
+        for f in fs:
+            if f[1] in ("S-1", "F-1") and (not base or closed):
+                base, closed = f, False
+            elif base and f[1] in ("424B4", "424B1", "RW"):
+                closed = True
+        if not base or any(f[1] in PERIODIC and f[0] < base[0] for f in fs):
+            continue
+        after = [f for f in fs if f[0] >= base[0]]
+        first = lambda forms: next((f for f in after if f[1] in forms), None)
+        amend = [f for f in after if f[1] in ("S-1/A", "F-1/A")]
+        effect, priced, rw = first({"EFFECT"}), first({"424B4", "424B1"}), first({"RW"})
+        if rw and not priced:
+            continue
+        last = max(f[0] for f in [base, *amend[-1:], *([effect] if effect else [])])
+        if (priced and priced[0] < start) or (not priced and last < start):
+            continue
+        addr = (sub.get("addresses") or {}).get("business") or {}
+        out.append({"cik": cik, "name": sub["name"], "tk": (sub.get("tickers") or [""])[0], "exch": (sub.get("exchanges") or [""])[0] or "",
+                    "ind": sub.get("sicDescription") or "", "spac": sub.get("sic") == "6770",
+                    "loc": ", ".join(x for x in [(addr.get("city") or "").title(), addr.get("stateOrCountryDescription") or addr.get("stateOrCountry") or ""] if x),
+                    "form": base[1], "filed": base[0], "filed_url": link(cik, base[2]),
+                    "amended": amend[-1][0] if amend else "",
+                    "effect": effect[0] if effect else "", "effect_url": link(cik, effect[2]) if effect else "",
+                    "priced": priced[0] if priced else "", "priced_url": link(cik, priced[2]) if priced else ""})
+    return sorted(out, key=lambda x: x["priced"] or x["effect"] or x["amended"] or x["filed"], reverse=True)
+
+
+# News: the latest headlines from central banks' and statistics agencies' own feeds. Only each headline, its time
+# and its link are kept, and the release stays on the source's site. Their reuse terms are in calendar_sources.py.
+# The Bank of England feed has speeches and transcripts as well as press releases. Not here: the Reserve Bank of
+# Australia and the BLS, whose feeds turn scripts away, and Eurostat, which has no feed of its releases.
+NEWS_FEEDS = [
+    ("fed", "bank", "https://www.federalreserve.gov/feeds/press_all.xml"),
+    ("fed", "bank", "https://www.federalreserve.gov/feeds/speeches.xml"),
+    ("ecb", "bank", "https://www.ecb.europa.eu/rss/press.html"),
+    ("boe", "bank", "https://www.bankofengland.co.uk/rss/news"),
+    ("boj", "bank", "https://www.boj.or.jp/en/rss/whatsnew.xml"),
+    ("boc", "bank", "https://www.bankofcanada.ca/content_type/press-releases/feed/"),
+    ("snb", "bank", "https://www.snb.ch/public/en/rss/pressrel"),
+    ("rbnz", "bank", "https://www.rbnz.govt.nz/feeds/news"),
+    ("bea", "stats", "https://apps.bea.gov/rss/rss.xml"),
+    ("census", "stats", "https://www.census.gov/economic-indicators/indicator.xml"),
+    ("ons", "stats", "https://www.ons.gov.uk/releasecalendar?rss"),
+]
+NEWS_DAYS = 30
+
+
+def feed_field(item, *names):
+    for n in names:
+        m = re.search(rf"<{n}\b[^>]*>(.*?)</{n}>", item, re.S)
+        if m and m.group(1).strip():
+            return re.sub(r"\s+", " ", html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", m.group(1)))).strip()
+    return ""
+
+
+def news():
+    since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=NEWS_DAYS)
+    out, seen, ok = [], set(), 0
+    for src, kind, url in NEWS_FEEDS:
+        try:
+            xml = get(url, tries=2).decode("utf-8", "replace")
+        except Exception as e:
+            print("  news skip", src, e, file=sys.stderr)
+            continue
+        ok += 1
+        for item in re.findall(r"<(?:item|entry)\b.*?</(?:item|entry)>", xml, re.S)[:80]:
+            title = re.sub(r"^\d{4}-\d\d-\d\d - ", "", feed_field(item, "title"))  # the SNB starts titles with the date
+            link = feed_field(item, "link") or (re.search(r'<link[^>]*href="([^"]+)"', item) or [None, ""])[1]
+            link = re.sub(r"^http://", "https://", link)  # the Bank of Japan's feed links over plain http
+            if not title or not link.startswith("https://") or link in seen or title.endswith(" time series"):
+                continue
+            stamp, day = feed_field(item, "pubDate", "dc:date", "published", "updated"), ""
+            try:
+                t = email.utils.parsedate_to_datetime(stamp)
+            except (TypeError, ValueError):
+                try:
+                    t = dt.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+                except ValueError:  # the Fed's feeds leave the date empty; it is in the link
+                    m = re.search(r"(20\d\d)(\d\d)(\d\d)", link)
+                    if not m:
+                        continue
+                    day = f"{m[1]}-{m[2]}-{m[3]}"
+                    t = dt.datetime.fromisoformat(day + "T12:00:00+00:00")
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=dt.timezone.utc)
+            if not day and (t.hour, t.minute) == (0, 0):  # midnight means the feed gives only the day
+                day = t.date().isoformat()
+            if t < since:
+                continue
+            seen.add(link)
+            out.append({"src": src, "kind": kind, "title": title[:300], "url": link,
+                        **({"day": day} if day else {"t": t.astimezone(dt.timezone.utc).isoformat(timespec="minutes")})})
+    if not ok:
+        raise RuntimeError("no news feed answered")
+    return sorted(out, key=lambda x: x.get("t") or x["day"] + "T23:59", reverse=True)
+
+
+CACHE = os.path.join(HERE, "cache")
+
+
+def section(name, fn, max_age_h=0):
+    """Run one fetch; on failure fall back to the last good copy in cache/.
+    With max_age_h, a good copy younger than that is used without fetching again."""
+    os.makedirs(CACHE, exist_ok=True)
+    path = os.path.join(CACHE, name + ".json")
+    print(name, file=sys.stderr)
+    if max_age_h and os.path.exists(path):
+        val = json.load(open(path))
+        if val["v"] and dt.datetime.now(SOFIA) - dt.datetime.fromisoformat(val["at"]) < dt.timedelta(hours=max_age_h):
+            return val
+    try:
+        val = {"at": dt.datetime.now(SOFIA).isoformat(timespec="minutes"), "v": fn()}
+        json.dump(val, open(path, "w"))
+    except Exception as e:
+        print("  FAILED", name, e, "- using cache", file=sys.stderr)
+        val = json.load(open(path)) if os.path.exists(path) else {"at": None, "v": None}
+    return val
+
+
+def main():
+    # Events from the earlier third-party calendar feed may still sit in a restored cache. Nothing reads
+    # that file any more, and it is removed so it can't come back.
+    if os.path.exists(os.path.join(CACHE, "calendar.json")):
+        os.remove(os.path.join(CACHE, "calendar.json"))
+    data = {"built": dt.datetime.now(SOFIA).isoformat(timespec="minutes"), "at": {},
+            "calendar_src": {**CALENDAR_SRC, "sources": calendar_sources.SOURCES}}
+    for name, fn, *age in [("economic", economic), ("fx", ecb), ("fred", fred), ("crypto", crypto), ("profiles", companies),
+                           ("earnings", earnings, 5), ("ipos", ipos, 6), ("news", news)]:
+        r = section(name, fn, *age)
+        data["at"][name] = r["at"]
+        if name == "crypto":
+            v = r["v"] or ([], {}, {}, {}, {})
+            data["coins"], data["coin_hist"] = v[0], v[1]
+            data["coin_7d"], data["coin_1d"] = (v[2] if len(v) > 2 else {}), (v[3] if len(v) > 3 else {})
+            data["fx_1d"] = v[4] if len(v) > 4 else {}
+        elif name == "profiles":  # company pages, kept as "companies" in data.js
+            data["companies"], data["at"]["companies"] = r["v"], r["at"]
+            del data["at"]["profiles"]
+        elif name == "economic":
+            data["calendar"], data["at"]["calendar"] = (r["v"] or {}).get("events", []), r["at"]
+        else:
+            data[name] = r["v"]
+    with open(OUT, "w") as f:
+        f.write("window.OWL=" + json.dumps(data, separators=(",", ":")) + ";\n")
+    print("wrote", OUT, os.path.getsize(OUT), "bytes", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

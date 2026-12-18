@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owlstreet Classic: economic calendar</title>
+<meta name="description" content="Owlstreet Classic: a plain, table-first economic calendar for forex traders, with official release dates from central banks and statistics agencies, bank holidays, headlines and market prices.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Owlstreet Classic: the classic forex calendar layout (one dense table) in Owlstreet's own look.
+   The colours come from the visitor's style (Settings, "Logo and colours"). */
+:root{color-scheme:dark;--bg:#0A0A0B;--panel:#141416;--line:#26272B;--ink:#ECEEF1;--mute:#8D929A;--amber:#C9CED6;--up:#2FBF71;--down:#F0524F;--hi:#F0524F;--md:#E0A030;--lo:#D8D06A;--chip:#1E1F23;--silver:linear-gradient(135deg,#F4F6F8 0%,#B9BFC8 45%,#DDE1E6 55%,#8A9099 100%);--on:#0A0A0B;--l1:#F4F6F8;--l2:#B9BFC8;--l3:#DDE1E6;--l4:#8A9099}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--amber);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.1;margin:0}
+.num{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.mute{color:var(--mute)}
+/* header, as on the main site */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px "Space Grotesk",sans-serif;color:var(--mute)}.brand:hover{text-decoration:none}
+.brand>svg{width:40px;height:40px;flex:none}
+.brand small{font:600 11px Inter,sans-serif;letter-spacing:.6px;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-left:2px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{padding:10px 14px;border-radius:8px;text-decoration:none;color:var(--mute);font-weight:500}
+nav a:hover{color:var(--ink);text-decoration:none}
+nav a[aria-current]{color:var(--ink);background:var(--chip)}
+.clock{text-align:right;font-size:12px;color:var(--mute);line-height:1.3;background:none;border:0;padding:0;cursor:pointer}.clock b{color:var(--ink);font-size:15px;font-weight:500}
+#gear{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--mute)}
+#gear:hover{color:var(--ink);border-color:var(--mute)}
+main{padding:24px 0 40px}
+/* cards and controls */
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.bhead{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
+.bhead h1{font-size:22px;margin-right:4px}
+.view{display:none}.view.on{display:block}
+.note{color:var(--mute);font-size:13px;margin:12px 2px 0}
+.tbtn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;white-space:nowrap;color:var(--mute);font-size:13px}
+.tbtn:hover{color:var(--ink);border-color:var(--mute)}
+.tbtn[aria-pressed=true]{background:var(--silver);color:var(--on);border-color:var(--amber);font-weight:600}
+.range{display:flex;align-items:center;gap:6px;font:500 15px "Space Grotesk",sans-serif}
+.range .tbtn{width:34px;padding:0;font-size:16px;line-height:1}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.tools{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+select,input[type=search]{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:var(--ink)}
+input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
+/* filter bar, always shown, in the main site's style: pill buttons, the chosen ones in the logo's gradient */
+.filt{display:flex;gap:12px 20px;align-items:flex-end;padding:12px 16px 14px;border-bottom:1px solid var(--line)}
+.fbody{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:flex-end;flex:1;animation:fin .2s ease-out}
+@keyframes fin{from{opacity:0;transform:translateY(-4px)}}
+.fbar{display:flex;align-items:center;gap:12px}
+.fsum{display:none;flex:1;min-width:0;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;cursor:pointer;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);padding-right:24px}
+.fsum::-webkit-scrollbar{display:none}
+.fsum>svg{flex:none;color:var(--mute);margin-right:2px}
+.fc{display:inline-flex;align-items:center;gap:6px;flex:none;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-size:12px;font-weight:500;color:var(--ink);white-space:nowrap}
+.fc.num{font-size:11px;font-weight:600}
+.fc .imp{width:12px;height:9px}.fc .imp::before{top:-2px;width:5px;height:2px}
+.fsep{flex:none;width:1px;height:16px;background:var(--line);margin:0 4px}
+.fsum:hover .fc{border-color:color-mix(in srgb,var(--amber) 45%,var(--line))}
+.ftog{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;border-radius:999px;min-height:32px;padding:4px 12px;font-size:13px;color:var(--mute);cursor:pointer;white-space:nowrap}
+.ftog{transition:color .15s,border-color .15s,box-shadow .15s}
+.ftog:hover{color:var(--ink);border-color:color-mix(in srgb,var(--amber) 60%,var(--line));box-shadow:0 0 12px color-mix(in srgb,var(--amber) 30%,transparent)}
+.ftog svg{transition:transform .2s}
+/* folded: one slim row with what the filters show and a button to open them */
+.filt.fold{padding:8px 16px;align-items:center}.filt.fold .fbody{display:none}.filt.fold .fbar{flex:1}.filt.fold .fsum{display:flex}.filt.fold .ftog svg{transform:rotate(180deg)}
+.qf{display:flex;flex-direction:column;gap:6px}.qf>span{font-size:12px;color:var(--mute)}
+.pill.sm button{min-height:32px;padding:4px 12px;font-size:13px;display:inline-flex;align-items:center;gap:7px}
+.pill button:hover{color:var(--ink);border-color:var(--mute)}
+.pill button .imp{width:14px;height:11px}.pill button .imp::before{top:-2px;width:6px;height:3px}
+.srch{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:0 12px;min-height:32px;color:var(--mute);background:var(--bg)}
+.srch:focus-within{border-color:var(--amber);color:var(--ink)}
+.srch input{border:0;background:none;padding:5px 0;outline:0;width:170px;font-size:13px;color:var(--ink)}
+.srch input::-webkit-search-cancel-button{cursor:pointer}
+.lnk{border:0;background:none;color:var(--amber);padding:0;cursor:pointer;font-size:13px}.lnk:hover{text-decoration:underline}
+/* the calendar table: a band for each day, then its events as rows */
+.cal{display:grid;padding-bottom:8px}
+.r{display:grid;grid-template-columns:70px 64px 58px minmax(0,1fr) 96px 96px 46px;align-items:center;min-height:48px;margin:0 8px;border-radius:10px}
+.r>div{padding:6px 8px}
+.r+.r{background:linear-gradient(var(--line),var(--line)) 8px 0/calc(100% - 16px) 1px no-repeat}
+.r.h{margin:0;border-radius:0;min-height:34px;padding:0 8px;box-shadow:none;border-bottom:1px solid var(--line);font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.6px}
+.r.h .c-act,.r.h .c-prev{font:inherit;color:inherit}
+.dband{display:flex;align-items:baseline;gap:10px;padding:18px 16px 6px}
+.dband b{font:600 16px "Space Grotesk",sans-serif}.dband span{color:var(--mute);font-size:13px}.dband em{margin-left:auto;font-style:normal;font-size:12px;color:var(--mute)}
+.r.ev{cursor:pointer}.r.ev:hover,.r.open{background:var(--chip)}
+.r.ev:hover+.r,.r.open+.r,.dx+.r{background-image:none}
+.r.nx{background:color-mix(in srgb,var(--amber) 10%,transparent);box-shadow:inset 3px 0 var(--amber)}
+.c-time{white-space:nowrap;font-size:13px;color:var(--mute)}
+.cc{display:inline-block;font:600 11px "JetBrains Mono",monospace;padding:2px 7px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.c-ev{line-height:1.3;min-width:0}.c-ev b{font-weight:500}.r.hi .c-ev b{font-weight:650}
+.c-ev small{display:block;margin-top:2px;color:var(--mute);font-size:12px}
+.r.past:not(.open) .c-ev b{color:color-mix(in srgb,var(--ink) 80%,var(--mute))}
+.nxb{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--silver);color:var(--on);font-size:11px;font-weight:600;white-space:nowrap;vertical-align:1px}
+.c-act,.c-prev{text-align:right;white-space:nowrap;font-size:13px}.c-act{color:var(--ink);font-weight:500}.c-prev{color:var(--mute)}
+.c-det{text-align:right}
+.det{width:32px;height:30px;border:0;border-radius:8px;background:transparent;cursor:pointer;padding:0;display:inline-grid;place-items:center;color:var(--mute)}
+.det:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.det svg{width:16px;height:16px;transition:transform .2s}.r.open .det svg{transform:rotate(180deg)}.r.open .det{color:var(--ink)}
+/* impact: a small folder in the impact's colour */
+.imp{display:inline-block;width:17px;height:13px;border-radius:2px;background:var(--mute);position:relative;vertical-align:middle;box-shadow:inset 0 -3px rgba(0,0,0,.18)}
+.imp::before{content:"";position:absolute;left:1px;top:-3px;width:7px;height:4px;border-radius:2px 2px 0 0;background:inherit}
+.imp.High{background:var(--hi)}.imp.Medium{background:var(--md)}.imp.Low{background:var(--lo)}.imp.Holiday{background:var(--mute)}
+.empty{padding:26px 14px;color:var(--mute);text-align:center}
+/* details under an event */
+.dx{margin:4px 8px 10px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--bg) 55%,var(--panel));padding:14px 16px 16px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px 28px}
+.dx h4{margin:0 0 8px;font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--mute)}
+.dx dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:5px 12px;font-size:13px}.dx dt{color:var(--mute)}.dx dd{margin:0}
+.dx table{border-collapse:collapse;width:100%;font-size:13px}.dx th,.dx td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}
+.dx th:first-child,.dx td:first-child{text-align:left}.dx th{color:var(--mute);font-weight:500;font-size:12px}
+.dx .cr{grid-column:1/-1;color:var(--mute);font-size:12px}
+.dx a{text-decoration:underline;text-underline-offset:3px}
+/* news: the latest central bank releases as cards, then every headline by day */
+.nfeat{padding:16px;border-bottom:1px solid var(--line)}
+.nfeat h2{font-size:15px;font-weight:500;color:var(--mute);margin:0 0 10px}
+.nfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nf{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:150px;transition:border-color .15s,transform .15s}
+.nf:hover{border-color:var(--amber);text-decoration:none;transform:translateY(-2px)}
+.nf b{font:500 17px/1.3 "Space Grotesk",sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nf .m{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.kind{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--mute)}
+.kind::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--kc,var(--mute))}
+.k-bank{--kc:var(--amber)}.k-stats{--kc:var(--up)}.k-co{--kc:var(--md)}
+.ccy{font:500 11px "JetBrains Mono",monospace;padding:1px 6px;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
+.nday{display:flex;align-items:baseline;gap:10px;padding:16px 16px 8px;font:500 15px "Space Grotesk",sans-serif;color:var(--ink)}
+.nday span{font:400 12px Inter,sans-serif;color:var(--mute)}
+.ni{display:grid;grid-template-columns:44px minmax(0,1fr) 18px;gap:14px;align-items:center;padding:10px 16px;border-top:1px solid var(--line);color:var(--ink)}
+.nday+.ni{border-top:0}
+.ni:hover{background:color-mix(in srgb,var(--chip) 70%,transparent);text-decoration:none}
+.av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--chip);border:1px solid var(--line);font:500 11px "JetBrains Mono",monospace;color:var(--ink);letter-spacing:-.3px;overflow:hidden}
+.av.sm{font-size:9.5px}
+.ni b{display:block;font-weight:500;font-size:14.5px;line-height:1.35}
+.ni .m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:4px;font-size:12px;color:var(--mute)}
+.ni .go{color:var(--mute);opacity:0;transition:opacity .15s}.ni:hover .go,.ni:focus-visible .go{opacity:1}
+.nmore{display:block;width:100%;padding:12px;border:0;border-top:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}.nmore:hover{color:var(--ink)}
+#v-news .srch input{width:200px}
+#nTabs button[aria-pressed=true] .mute{color:inherit;opacity:.65}
+/* market */
+.mk{width:100%;border-collapse:collapse}
+.mk th{background:var(--chip);font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.5px;text-align:right;padding:8px 10px;white-space:nowrap}.mk th:first-child{text-align:left;padding-left:16px}
+.mk td{padding:8px 10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap;font-size:13px}.mk td:first-child{text-align:left;white-space:normal;padding-left:16px}
+.mk tr.g td{background:color-mix(in srgb,var(--chip) 55%,transparent);font:500 14px "Space Grotesk",sans-serif;color:var(--ink);text-align:left;border-top:1px solid color-mix(in srgb,var(--mute) 45%,var(--line))}
+.mk tbody tr:not(.g):hover td{background:color-mix(in srgb,var(--chip) 70%,transparent)}
+.mk .nm b{display:block;font-weight:500;font-size:14px}.mk .nm span{font-size:12px;color:var(--mute)}
+.mk svg{display:block;margin-left:auto}
+.mk th.on{color:var(--at)}
+.trh{display:inline-flex;align-items:center;gap:8px}
+.seg{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.seg button{position:relative;isolation:isolate;border:1px solid transparent;background:transparent;color:var(--mute);font-family:inherit;font-size:10.5px;font-weight:600;line-height:1;letter-spacing:.3px;padding:4px 7px;border-radius:999px;cursor:pointer;transition:color .15s,border-color .15s,box-shadow .15s}
+.seg button[aria-pressed=true]{background:var(--silver);color:var(--on);border-color:var(--amber)}
+.seg button::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--silver);opacity:0;transition:opacity .15s;z-index:-1;pointer-events:none}
+.seg button:hover:not([aria-pressed=true]){color:var(--ink);border-color:color-mix(in srgb,var(--amber) 60%,var(--line));box-shadow:0 0 10px color-mix(in srgb,var(--amber) 30%,transparent)}
+.seg button:hover:not([aria-pressed=true])::before{opacity:.22}
+.seg button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
+.up{color:var(--up)}.down{color:var(--down)}
+.scroll{overflow-x:auto}
+footer{color:var(--mute);font-size:12px;padding:0 0 30px}footer p{margin:6px 0}footer a{color:var(--mute);text-decoration:underline}
+/* settings, as on the main site */
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:min(580px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
+.dh h2{font-size:22px}
+.dh button,.df button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer}
+.df{display:flex;justify-content:space-between;gap:10px;padding:16px 22px;border-top:1px solid var(--line)}
+.df .pri{background:var(--silver);color:var(--on);border-color:var(--amber);font-weight:600}
+.sg{padding:18px 22px;border-bottom:1px solid var(--line)}.sg:last-of-type{border-bottom:0}
+.sg h3{font-size:17px;margin-bottom:4px}.sg p{margin:0 0 12px;font-size:13px;color:var(--mute)}
+.sg select{width:100%;min-height:44px;font-size:15px}
+.sr{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:6px 0}
+.pill{display:inline-flex;gap:6px;flex-wrap:wrap}
+.pill button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;color:var(--mute)}
+.pill button[aria-pressed=true]{background:var(--silver);color:var(--on);border-color:var(--amber);font-weight:600}
+.tl{font-size:13px;color:var(--mute);margin:10px 0 6px}
+.tb,.ta{display:flex;flex-wrap:wrap;gap:6px}
+.tb button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.ta button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);cursor:pointer;padding:0;display:grid;place-items:center}
+.ta button svg{width:30px;height:30px}
+.tb button[aria-pressed=true],.ta button[aria-pressed=true]{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber)}
+/* phones: logo and settings on one row, the menu under them; the date moves to a bar above each day, and each event takes two lines */
+@media(max-width:760px){
+  .bar{gap:0 10px;min-height:0;padding-top:6px}
+  .brand{font-size:20px}.brand>svg{width:34px;height:34px}
+  .clock{order:2;margin-left:auto}#gear{order:2}
+  nav{order:3;flex:1 0 100%;margin:2px -10px 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  nav a{flex:none;padding:11px 10px;white-space:nowrap}nav a.main{margin-left:auto}
+  main{padding-top:14px}.wrap{padding:0 12px}
+  .bhead{padding:12px}
+  .r{grid-template-columns:48px 46px 24px minmax(0,1fr) 34px;grid-template-areas:"t c i e d" ". . . f f";margin:0 4px}
+  .r>div{padding:5px 4px}
+  .c-time{grid-area:t;font-size:12px}.c-cur{grid-area:c}.c-imp{grid-area:i}.c-ev{grid-area:e}.c-det{grid-area:d}
+  .c-act,.c-prev{grid-area:f;text-align:left;font-size:12px;padding-top:0!important}
+  .c-act{justify-self:start}.c-prev{justify-self:end}
+  .c-act:not(:empty)::before{content:"Actual ";color:var(--mute);font:400 12px Inter,sans-serif}.c-prev:not(:empty)::before{content:"Previous ";font-family:Inter,sans-serif}
+  .r.h{display:none}.dband{padding:16px 12px 6px}.dx{margin:4px 4px 10px}
+  .dx{padding:12px;grid-template-columns:1fr}
+  .tools{margin-left:0}
+  .ni{grid-template-columns:40px minmax(0,1fr);gap:12px;padding:10px 12px}.ni .go{display:none}.av{width:40px;height:40px}
+  .nfeat{padding:12px}.nfg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.nf{scroll-snap-align:start;min-height:140px}
+  .nday{padding:14px 12px 6px}#v-news .srch input{width:100%}
+  .filt{gap:10px;padding:12px;flex-direction:column;align-items:stretch}.fbar{justify-content:flex-end}.filt.fold{flex-direction:row;padding:8px 12px}.tools,.srch{width:100%}.srch input{width:100%}
+}
+@media(max-width:400px){nav a{padding:11px 7px;font-size:14px}.clock span{display:none}}
+/* A few accents in the logo's colour. --amber is the logo's main colour and --silver its gradient, both from the chosen style;
+   --at is that colour nudged toward the text colour, so text in it stays easy to read on light and dark styles. */
+:root{--at:color-mix(in srgb,var(--amber) 78%,var(--ink))}
+header{border-bottom:0}header::after{content:"";display:block;height:2px;background:var(--silver)}
+nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
+.brand small{border-color:color-mix(in srgb,var(--amber) 55%,var(--line));color:var(--at)}
+.box::before{content:"";display:block;height:2px;background:var(--silver)}
+.bhead h1,.dh h2{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dband.td b{color:var(--at)}
+.tbtn,.pill button{position:relative;isolation:isolate;transition:color .15s,border-color .15s,box-shadow .15s}
+.tbtn::before,.pill button::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--silver);opacity:0;transition:opacity .15s;z-index:-1;pointer-events:none}
+.tbtn:hover:not([aria-pressed=true]),.pill button:hover:not([aria-pressed=true]){color:var(--ink);border-color:color-mix(in srgb,var(--amber) 60%,var(--line));box-shadow:0 0 12px color-mix(in srgb,var(--amber) 30%,transparent)}
+.tbtn:hover:not([aria-pressed=true])::before,.pill button:hover:not([aria-pressed=true])::before{opacity:.22}
+.dx{border-color:color-mix(in srgb,var(--amber) 45%,var(--line))}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="owl" viewBox="0 0 1024 1024"><g transform="translate(-272.09 138.54) scale(1.71012)"><path d="M260.971 92.081 L262.401 97.420 L263.807 102.415 L265.190 107.077 L265.911 109.408 L266.653 111.739 L268.093 116.068 L268.904 118.400 L269.620 120.398 L271.115 124.394 L271.895 126.392 L272.698 128.390 L273.525 130.388 L274.376 132.386 L275.253 134.384 L276.005 136.049 L276.931 138.047 L277.885 140.045 L278.868 142.043 L279.710 143.708 L280.749 145.706 L281.638 147.371 L282.734 149.369 L283.673 151.034 L284.830 153.033 L286.022 155.031 L287.457 157.362 L287.900 158.030 L328.010 172.215 L328.290 172.342 L328.553 172.503 L328.794 172.695 L328.969 172.869 L329.162 173.110 L329.294 173.318 L329.429 173.595 L329.512 173.828 L329.582 174.128 L329.616 174.434 L329.611 174.742 L329.568 175.048 L329.489 175.345 L329.373 175.631 L329.255 175.848 L329.079 176.101 L328.917 176.287 L328.737 176.455 L326.980 177.849 L325.425 179.153 L324.073 180.348 L322.915 181.420 L321.620 182.676 L320.356 183.963 L319.124 185.281 L317.925 186.628 L316.616 188.179 L315.489 189.588 L314.396 191.023 L313.340 192.485 L312.194 194.160 L311.215 195.675 L310.273 197.214 L309.370 198.775 L308.611 200.159 L307.780 201.760 L306.988 203.381 L306.237 205.021 L305.526 206.679 L304.856 208.354 L304.304 209.833 L303.712 211.537 L303.228 213.039 L302.715 214.769 L302.245 216.510 L301.817 218.263 L301.432 220.025 L301.091 221.797 L300.828 223.353 L300.569 225.138 L300.354 226.929 L300.164 228.950 L300.042 230.749 L299.965 232.552 L299.931 234.355 L299.942 236.159 L299.998 237.962 L300.097 239.763 L300.241 241.562 L300.428 243.356 L300.660 245.145 L300.936 246.927 L301.255 248.703 L301.666 250.690 L302.077 252.447 L302.532 254.192 L303.029 255.926 L303.639 257.862 L304.225 259.568 L304.854 261.259 L305.523 262.934 L306.234 264.592 L306.985 266.232 L307.776 267.853 L308.607 269.454 L309.477 271.035 L310.385 272.593 L311.331 274.129 L312.315 275.641 L313.335 277.129 L314.392 278.591 L315.484 280.027 L316.899 281.783 L318.366 283.495 L319.885 285.161 L321.455 286.780 L323.074 288.350 L324.740 289.869 L326.452 291.337 L328.030 292.612 L329.643 293.844 L331.475 295.159 L333.346 296.417 L335.254 297.618 L337.199 298.760 L338.978 299.735 L340.986 300.762 L343.024 301.726 L345.091 302.627 L347.185 303.464 L349.303 304.237 L351.229 304.877 L353.389 305.525 L355.567 306.106 L357.763 306.621 L359.973 307.068 L362.196 307.446 L364.429 307.757 L366.446 307.977 L368.694 308.157 L370.721 308.260 L372.975 308.309 L375.230 308.288 L377.483 308.198 L379.508 308.058 L381.752 307.837 L383.765 307.580 L385.992 307.229 L388.208 306.809 L390.190 306.374 L392.159 305.884 L394.330 305.276 L396.482 304.601 L398.400 303.938 L400.299 303.223 L402.178 302.455 L404.239 301.541 L406.070 300.665 L407.875 299.739 L409.851 298.652 L411.407 297.739 L412.940 296.788 L414.449 295.800 L416.117 294.644 L417.572 293.578 L419.178 292.337 L420.749 291.052 L422.115 289.874 L423.120 288.969 L424.109 288.045 L424.919 287.261 L425.876 286.304 L426.815 285.330 L427.736 284.339 L428.638 283.331 L429.376 282.479 L430.101 281.615 L430.953 280.564 L431.648 279.676 L432.464 278.597 L433.260 277.503 L434.035 276.394 L434.790 275.272 L435.543 274.112 L435.821 273.783 L436.102 273.543 L436.415 273.346 L436.753 273.198 L437.110 273.101 L437.538 273.056 L437.907 273.076 L438.269 273.151 L438.616 273.278 L438.835 273.391 L439.092 273.561 L439.281 273.719 L439.453 273.895 L439.608 274.087 L439.773 274.347 L439.881 274.568 L439.985 274.858 L458.500 344.999 L477.015 274.858 L477.095 274.625 L477.227 274.347 L477.357 274.137 L477.506 273.941 L477.675 273.761 L477.908 273.561 L478.112 273.422 L478.384 273.278 L478.731 273.151 L479.154 273.069 L479.524 273.058 L479.891 273.101 L480.247 273.198 L480.586 273.346 L480.898 273.543 L481.179 273.783 L481.457 274.112 L482.206 275.266 L482.961 276.388 L483.736 277.497 L484.532 278.591 L485.211 279.491 L486.043 280.558 L486.895 281.609 L487.619 282.473 L488.506 283.495 L489.411 284.500 L490.180 285.325 L491.119 286.299 L492.076 287.256 L492.886 288.040 L493.874 288.964 L494.880 289.869 L496.246 291.047 L497.640 292.192 L499.062 293.302 L500.694 294.508 L502.358 295.669 L503.864 296.662 L505.394 297.618 L507.143 298.648 L509.118 299.735 L510.924 300.662 L512.754 301.538 L514.608 302.363 L516.694 303.220 L518.593 303.936 L520.725 304.670 L522.662 305.274 L524.834 305.882 L526.803 306.372 L528.785 306.808 L531.001 307.227 L533.228 307.579 L535.241 307.837 L537.485 308.058 L539.509 308.198 L541.537 308.282 L543.792 308.310 L546.046 308.268 L548.298 308.158 L550.322 307.999 L552.564 307.758 L554.797 307.447 L557.020 307.069 L559.230 306.622 L561.425 306.108 L563.604 305.527 L565.764 304.879 L567.903 304.165 L570.019 303.386 L572.110 302.543 L573.969 301.729 L576.007 300.765 L578.015 299.739 L579.795 298.763 L581.739 297.622 L583.648 296.422 L585.519 295.163 L587.351 293.848 L588.964 292.617 L590.543 291.341 L592.255 289.874 L593.921 288.355 L595.540 286.785 L597.110 285.166 L598.629 283.500 L600.097 281.788 L601.511 280.032 L602.604 278.597 L603.660 277.135 L604.681 275.647 L605.665 274.135 L606.611 272.600 L607.630 270.845 L608.495 269.262 L609.321 267.658 L610.108 266.035 L610.854 264.392 L611.560 262.732 L612.224 261.055 L612.848 259.362 L613.430 257.655 L613.969 255.934 L614.466 254.200 L614.921 252.454 L615.332 250.697 L615.701 248.932 L616.025 247.157 L616.339 245.152 L616.571 243.363 L616.759 241.569 L616.902 239.771 L617.002 237.970 L617.057 236.167 L617.069 234.363 L617.036 232.559 L616.945 230.532 L616.818 228.732 L616.647 226.937 L616.432 225.145 L616.173 223.360 L615.870 221.582 L615.569 220.032 L615.185 218.270 L614.757 216.517 L614.287 214.776 L613.774 213.046 L613.290 211.544 L612.698 209.840 L612.146 208.361 L611.477 206.686 L610.766 205.028 L610.111 203.592 L609.325 201.968 L608.499 200.365 L607.634 198.782 L606.731 197.220 L605.669 195.491 L604.685 193.979 L603.665 192.491 L602.608 191.029 L601.516 189.593 L600.389 188.185 L599.080 186.634 L597.881 185.286 L596.649 183.968 L595.385 182.681 L594.090 181.425 L592.765 180.201 L591.581 179.158 L590.026 177.853 L588.263 176.455 L588.083 176.286 L587.920 176.101 L587.745 175.848 L587.601 175.575 L587.492 175.286 L587.420 174.987 L587.389 174.742 L587.384 174.434 L587.418 174.128 L587.488 173.828 L587.596 173.539 L587.737 173.265 L587.912 173.011 L588.073 172.824 L588.299 172.615 L588.498 172.468 L588.764 172.314 L588.990 172.215 L629.100 158.030 L629.540 157.366 L630.975 155.035 L632.167 153.037 L633.324 151.039 L634.263 149.374 L635.360 147.376 L636.249 145.711 L637.287 143.713 L638.129 142.047 L639.113 140.049 L640.067 138.051 L640.994 136.053 L641.745 134.388 L642.622 132.390 L643.474 130.392 L644.301 128.394 L645.104 126.395 L645.884 124.397 L646.642 122.399 L647.499 120.068 L648.212 118.070 L649.019 115.739 L650.453 111.409 L651.192 109.078 L651.911 106.747 L653.289 102.085 L654.781 96.756 L655.763 93.093 L656.023 92.105 L656.100 91.760 L649.503 95.958 L637.627 103.575 L632.019 107.130 L628.720 109.190 L625.422 111.222 L622.453 113.021 L619.484 114.790 L616.183 116.716 L612.887 118.596 L609.588 120.428 L606.619 122.035 L603.320 123.770 L600.351 125.286 L597.379 126.760 L594.413 128.186 L591.771 129.419 L588.802 130.763 L585.836 132.062 L582.867 133.320 L579.898 134.537 L576.929 135.714 L573.960 136.854 L570.991 137.958 L568.352 138.913 L565.713 139.845 L562.744 140.867 L559.775 141.868 L554.167 143.709 L541.631 147.754 L538.662 148.732 L535.694 149.732 L532.725 150.760 L530.086 151.703 L527.447 152.681 L524.809 153.698 L521.840 154.897 L518.871 156.163 L516.232 157.352 L513.594 158.608 L510.955 159.938 L508.646 161.168 L506.337 162.465 L504.028 163.834 L502.378 164.860 L501.059 165.710 L499.409 166.812 L498.090 167.726 L496.440 168.911 L495.121 169.895 L493.471 171.170 L492.152 172.228 L490.832 173.321 L489.513 174.450 L488.193 175.617 L486.874 176.822 L485.554 178.068 L484.234 179.354 L482.915 180.683 L481.595 182.055 L479.946 183.833 L478.626 185.308 L477.306 186.830 L475.987 188.401 L474.667 190.023 L473.348 191.697 L472.028 193.423 L470.708 195.204 L469.389 197.041 L468.069 198.935 L466.749 200.888 L465.760 202.393 L464.440 204.452 L463.450 206.037 L462.131 208.207 L460.631 210.751 L460.493 210.955 L460.293 211.188 L460.065 211.394 L459.814 211.572 L459.599 211.691 L459.315 211.808 L459.079 211.877 L458.776 211.930 L458.531 211.945 L458.224 211.930 L457.921 211.877 L457.627 211.788 L457.401 211.691 L457.134 211.539 L456.887 211.355 L456.707 211.188 L456.507 210.954 L456.368 210.751 L454.873 208.214 L453.554 206.044 L452.564 204.459 L451.245 202.400 L450.255 200.896 L448.936 198.943 L447.616 197.049 L446.297 195.212 L444.978 193.431 L443.658 191.704 L442.339 190.030 L441.019 188.409 L439.700 186.837 L438.380 185.315 L437.061 183.840 L435.412 182.062 L434.092 180.690 L432.773 179.361 L431.453 178.075 L430.134 176.829 L428.814 175.624 L427.495 174.457 L426.175 173.327 L424.526 171.966 L423.206 170.916 L421.557 169.651 L420.237 168.676 L418.588 167.500 L417.268 166.593 L415.619 165.500 L414.299 164.656 L412.650 163.639 L410.341 162.279 L408.031 160.992 L405.722 159.771 L403.083 158.450 L400.443 157.203 L397.804 156.021 L395.165 154.899 L392.196 153.700 L389.556 152.682 L386.917 151.704 L384.278 150.760 L381.308 149.732 L378.339 148.732 L375.370 147.754 L362.834 143.710 L357.227 141.868 L354.258 140.868 L351.289 139.845 L348.650 138.914 L346.011 137.959 L343.040 136.854 L340.071 135.714 L337.102 134.537 L334.136 133.321 L331.167 132.063 L328.524 130.908 L325.559 129.570 L322.916 128.342 L319.951 126.920 L316.982 125.453 L314.013 123.942 L311.044 122.387 L308.075 120.790 L305.103 119.151 L302.134 117.473 L298.838 115.566 L295.539 113.615 L292.240 111.625 L288.941 109.600 L285.312 107.338 L279.704 103.786 L267.498 95.959 L260.900 91.760 Z M417.429 235.080 L417.409 236.160 L417.363 237.239 L417.290 238.316 L417.191 239.391 L417.065 240.464 L416.913 241.533 L416.735 242.598 L416.531 243.659 L416.301 244.714 L416.045 245.763 L415.763 246.805 L415.456 247.841 L415.124 248.868 L414.766 249.887 L414.384 250.897 L413.977 251.897 L413.545 252.887 L413.089 253.866 L412.610 254.834 L412.107 255.789 L411.580 256.732 L411.031 257.662 L410.458 258.578 L409.864 259.479 L409.248 260.366 L408.610 261.237 L407.950 262.093 L407.271 262.931 L406.570 263.753 L405.850 264.558 L405.110 265.345 L404.351 266.113 L403.574 266.862 L402.778 267.593 L401.965 268.303 L401.134 268.993 L400.287 269.663 L399.423 270.311 L398.544 270.939 L397.650 271.544 L396.741 272.127 L395.819 272.688 L394.882 273.226 L393.933 273.741 L392.971 274.233 L391.998 274.700 L391.013 275.144 L390.018 275.563 L389.013 275.958 L387.999 276.328 L386.975 276.673 L385.944 276.993 L384.905 277.287 L383.859 277.556 L382.807 277.799 L381.749 278.016 L380.686 278.208 L379.619 278.373 L378.548 278.511 L377.474 278.624 L376.398 278.710 L375.319 278.769 L374.240 278.803 L373.160 278.809 L372.080 278.789 L371.001 278.743 L369.924 278.670 L368.849 278.571 L367.776 278.445 L366.707 278.293 L365.642 278.115 L364.581 277.911 L363.526 277.681 L362.477 277.425 L361.435 277.143 L360.399 276.836 L359.372 276.504 L358.353 276.146 L357.343 275.764 L356.343 275.357 L355.353 274.925 L354.374 274.469 L353.406 273.990 L352.451 273.487 L351.508 272.960 L350.578 272.411 L349.662 271.838 L348.761 271.244 L347.874 270.628 L347.003 269.990 L346.147 269.330 L345.309 268.651 L344.487 267.950 L343.682 267.230 L342.895 266.490 L342.127 265.731 L341.378 264.954 L340.647 264.158 L339.937 263.345 L339.247 262.514 L338.577 261.667 L337.929 260.803 L337.301 259.924 L336.696 259.030 L336.113 258.121 L335.552 257.199 L335.014 256.262 L334.499 255.313 L334.007 254.351 L333.540 253.378 L333.096 252.393 L332.677 251.398 L332.282 250.393 L331.912 249.379 L331.567 248.355 L331.247 247.324 L330.953 246.285 L330.684 245.239 L330.441 244.187 L330.224 243.129 L330.032 242.066 L329.867 240.999 L329.729 239.928 L329.616 238.854 L329.530 237.778 L329.471 236.699 L329.437 235.620 L329.431 234.540 L329.451 233.460 L329.497 232.381 L329.570 231.304 L329.669 230.229 L329.795 229.156 L329.947 228.087 L330.125 227.022 L330.329 225.961 L330.559 224.906 L330.815 223.857 L331.097 222.815 L331.404 221.779 L331.736 220.752 L332.094 219.733 L332.476 218.723 L332.883 217.723 L333.315 216.733 L333.771 215.754 L334.250 214.786 L334.753 213.831 L335.280 212.888 L335.829 211.958 L336.402 211.042 L336.996 210.141 L337.612 209.254 L338.250 208.383 L338.910 207.527 L339.589 206.689 L340.290 205.867 L341.010 205.062 L341.750 204.275 L342.509 203.507 L343.286 202.758 L344.082 202.027 L344.895 201.317 L345.726 200.627 L346.573 199.957 L347.437 199.309 L348.316 198.681 L349.210 198.076 L350.119 197.493 L351.041 196.932 L351.978 196.394 L352.927 195.879 L353.889 195.387 L354.862 194.920 L355.847 194.476 L356.842 194.057 L357.847 193.662 L358.861 193.292 L359.885 192.947 L360.916 192.627 L361.955 192.333 L363.001 192.064 L364.053 191.821 L365.111 191.604 L366.174 191.412 L367.241 191.247 L368.312 191.109 L369.386 190.996 L370.462 190.910 L371.541 190.851 L372.620 190.817 L373.700 190.811 L374.780 190.831 L375.859 190.877 L376.936 190.950 L378.011 191.049 L379.084 191.175 L380.153 191.327 L381.218 191.505 L382.279 191.709 L383.334 191.939 L384.383 192.195 L385.425 192.477 L386.461 192.784 L387.488 193.116 L388.507 193.474 L389.517 193.856 L390.517 194.263 L391.507 194.695 L392.486 195.151 L393.454 195.630 L394.409 196.133 L395.352 196.660 L396.282 197.209 L397.198 197.782 L398.099 198.376 L398.986 198.992 L399.857 199.630 L400.713 200.290 L401.551 200.969 L402.373 201.670 L403.178 202.390 L403.965 203.130 L404.733 203.889 L405.482 204.666 L406.213 205.462 L406.923 206.275 L407.613 207.106 L408.283 207.953 L408.931 208.817 L409.559 209.696 L410.164 210.590 L410.747 211.499 L411.308 212.421 L411.846 213.358 L412.361 214.307 L412.853 215.269 L413.320 216.242 L413.764 217.227 L414.183 218.222 L414.578 219.227 L414.948 220.241 L415.293 221.265 L415.613 222.296 L415.907 223.335 L416.176 224.381 L416.419 225.433 L416.636 226.491 L416.828 227.554 L416.993 228.621 L417.131 229.692 L417.244 230.766 L417.330 231.842 L417.389 232.921 L417.423 234.000 Z M587.570 234.945 L587.553 236.025 L587.510 237.104 L587.441 238.181 L587.345 239.257 L587.222 240.330 L587.074 241.400 L586.899 242.465 L586.698 243.526 L586.471 244.582 L586.218 245.632 L585.940 246.675 L585.636 247.712 L585.307 248.740 L584.952 249.760 L584.573 250.771 L584.169 251.773 L583.740 252.764 L583.288 253.744 L582.811 254.713 L582.311 255.670 L581.787 256.615 L581.240 257.546 L580.671 258.464 L580.079 259.367 L579.466 260.256 L578.831 261.129 L578.174 261.986 L577.497 262.828 L576.799 263.652 L576.081 264.458 L575.344 265.247 L574.587 266.018 L573.812 266.770 L573.018 267.502 L572.207 268.215 L571.379 268.908 L570.534 269.580 L569.672 270.231 L568.795 270.861 L567.903 271.469 L566.996 272.056 L566.075 272.619 L565.140 273.160 L564.192 273.678 L563.232 274.172 L562.260 274.643 L561.277 275.090 L560.283 275.512 L559.279 275.910 L558.266 276.283 L557.244 276.631 L556.213 276.954 L555.175 277.252 L554.130 277.524 L553.079 277.770 L552.022 277.991 L550.959 278.185 L549.893 278.353 L548.822 278.495 L547.748 278.611 L546.672 278.701 L545.594 278.763 L544.515 278.800 L543.435 278.810 L542.355 278.793 L541.276 278.750 L540.199 278.681 L539.123 278.585 L538.050 278.462 L536.980 278.314 L535.915 278.139 L534.854 277.938 L533.798 277.711 L532.748 277.458 L531.705 277.180 L530.668 276.876 L529.640 276.547 L528.620 276.192 L527.609 275.813 L526.607 275.409 L525.616 274.980 L524.636 274.528 L523.667 274.051 L522.710 273.551 L521.765 273.027 L520.834 272.480 L519.916 271.911 L519.013 271.319 L518.124 270.706 L517.251 270.071 L516.394 269.414 L515.552 268.737 L514.728 268.039 L513.922 267.321 L513.133 266.584 L512.362 265.827 L511.610 265.052 L510.878 264.258 L510.165 263.447 L509.472 262.619 L508.800 261.774 L508.149 260.912 L507.519 260.035 L506.911 259.143 L506.324 258.236 L505.761 257.315 L505.220 256.380 L504.702 255.432 L504.208 254.472 L503.737 253.500 L503.290 252.517 L502.868 251.523 L502.470 250.519 L502.097 249.506 L501.749 248.484 L501.426 247.453 L501.128 246.415 L500.856 245.370 L500.610 244.319 L500.389 243.262 L500.195 242.199 L500.027 241.133 L499.885 240.062 L499.769 238.988 L499.679 237.912 L499.617 236.834 L499.580 235.755 L499.570 234.675 L499.587 233.595 L499.630 232.516 L499.699 231.439 L499.795 230.363 L499.918 229.290 L500.066 228.220 L500.241 227.155 L500.442 226.094 L500.669 225.038 L500.922 223.988 L501.200 222.945 L501.504 221.908 L501.833 220.880 L502.188 219.860 L502.567 218.849 L502.971 217.847 L503.400 216.856 L503.852 215.876 L504.329 214.907 L504.829 213.950 L505.353 213.005 L505.900 212.074 L506.469 211.156 L507.061 210.253 L507.674 209.364 L508.309 208.491 L508.966 207.634 L509.643 206.792 L510.341 205.968 L511.059 205.162 L511.796 204.373 L512.553 203.602 L513.328 202.850 L514.122 202.118 L514.933 201.405 L515.761 200.712 L516.606 200.040 L517.468 199.389 L518.345 198.759 L519.237 198.151 L520.144 197.564 L521.065 197.001 L522.000 196.460 L522.948 195.942 L523.908 195.448 L524.880 194.977 L525.863 194.530 L526.857 194.108 L527.861 193.710 L528.874 193.337 L529.896 192.989 L530.927 192.666 L531.965 192.368 L533.010 192.096 L534.061 191.850 L535.118 191.629 L536.181 191.435 L537.247 191.267 L538.318 191.125 L539.392 191.009 L540.468 190.919 L541.546 190.857 L542.625 190.820 L543.705 190.810 L544.785 190.827 L545.864 190.870 L546.941 190.939 L548.017 191.035 L549.090 191.158 L550.160 191.306 L551.225 191.481 L552.286 191.682 L553.342 191.909 L554.392 192.162 L555.435 192.440 L556.472 192.744 L557.500 193.073 L558.520 193.428 L559.531 193.807 L560.533 194.211 L561.524 194.640 L562.504 195.092 L563.473 195.569 L564.430 196.069 L565.375 196.593 L566.306 197.140 L567.224 197.709 L568.127 198.301 L569.016 198.914 L569.889 199.549 L570.746 200.206 L571.588 200.883 L572.412 201.581 L573.218 202.299 L574.007 203.036 L574.778 203.793 L575.530 204.568 L576.262 205.362 L576.975 206.173 L577.668 207.001 L578.340 207.846 L578.991 208.708 L579.621 209.585 L580.229 210.477 L580.816 211.384 L581.379 212.305 L581.920 213.240 L582.438 214.188 L582.932 215.148 L583.403 216.120 L583.850 217.103 L584.272 218.097 L584.670 219.101 L585.043 220.114 L585.391 221.136 L585.714 222.167 L586.012 223.205 L586.284 224.250 L586.530 225.301 L586.751 226.358 L586.945 227.421 L587.113 228.487 L587.255 229.558 L587.371 230.632 L587.461 231.708 L587.523 232.786 L587.560 233.865 Z" fill-rule="evenodd"/></g></symbol></svg>
+    <a class="brand" href="#calendar"><svg width="38" height="38" viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="lgH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--l1)"/><stop offset=".45" style="stop-color:var(--l2)"/><stop offset=".55" style="stop-color:var(--l3)"/><stop offset="1" style="stop-color:var(--l4)"/></linearGradient></defs><use href="#owl" fill="url(#lgH)"/></svg><span><b style="color:var(--ink)">Owl</b>street</span><small>Classic</small></a>
+    <nav aria-label="Pages"><a href="#calendar">Calendar</a><a href="#news">News</a><a href="#market">Market</a></nav>
+    <button class="clock num" id="clock" title="Time zone and clock (Settings)"></button>
+    <button id="gear" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- CALENDAR -->
+  <section class="view" id="v-calendar">
+    <div class="box">
+      <div class="bhead">
+        <h1>Calendar</h1>
+        <div class="range"><button class="tbtn" id="prev" aria-label="Earlier">‹</button><span id="rangeT"></span><button class="tbtn" id="next" aria-label="Later">›</button></div>
+        <div class="quick" id="quick"></div>
+        <div class="tools"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="fQ" placeholder="Payrolls, CPI, rate…" aria-label="Search events"></label></div>
+      </div>
+      <div class="filt" id="filt">
+        <div class="fbody" id="fBody">
+          <div class="qf"><span>Show</span><div class="pill sm" id="fImp" role="group" aria-label="Impact"></div></div>
+          <div class="qf"><span>Currencies</span><div class="pill sm" id="fCur" role="group" aria-label="Currencies"></div></div>
+        </div>
+        <div class="fbar"><span class="fsum" id="fSum" aria-live="polite"></span><button class="ftog" id="fTog" aria-expanded="true" aria-controls="fBody"><span>Hide filters</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
+      </div>
+      <div class="cal" id="cal"></div>
+    </div>
+    <p class="note" id="calNote"></p>
+  </section>
+
+  <!-- NEWS -->
+  <section class="view" id="v-news">
+    <div class="box">
+      <div class="bhead"><h1>News</h1><div class="pill sm" id="nTabs" role="group" aria-label="Show"></div>
+        <div class="tools"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="nQ" placeholder="Search headlines" aria-label="Search headlines"></label></div></div>
+      <div id="nFeat"></div>
+      <div id="nList"></div>
+    </div>
+    <p class="note">Headlines from the last 30 days, each linking to the release on its source's own site: central banks, statistics agencies, and the 8-K, 10-Q and 10-K filings of the companies on Owlstreet's earnings calendar (SEC EDGAR, public).</p>
+  </section>
+
+  <!-- MARKET -->
+  <section class="view" id="v-market">
+    <div class="box">
+      <div class="bhead"><h1>Market</h1><span class="note" style="margin:0" id="mkAt"></span></div>
+      <div class="scroll"><table class="mk" id="mk"></table></div>
+    </div>
+    <p class="note">Daily closing prices from free official and open sources, not live quotes: ECB reference rates for currencies, with their last price, 1 day change and 1D line from CoinGecko (every 5 minutes, worked out from its Bitcoin price in each currency; within about 0.1% of traded rates); FRED (Federal Reserve Bank of St. Louis) for oil, gas, metals, indexes and US Treasury yields; CoinGecko for crypto (updated about hourly). Yields change in percentage points. 1 day is the last price against the trading day before it (the last 24 hours for crypto); prices published monthly have none. Trend shows the period picked in its header (1D, 1W, 1M or 1Y) in the colour of that period's change, with a dotted line where the period started. Crypto, gold, silver and currencies (CoinGecko) have a price every 5 minutes for 1D; crypto, gold and silver have one every hour for 1W. The other sources publish one price a day, so their 1D line runs straight from the day before to the last price; prices published monthly have no 1D or 1W line.</p>
+  </section>
+</main>
+<footer class="wrap" id="foot"></footer>
+
+<dialog id="setDlg" aria-labelledby="setT">
+  <div class="dh"><h2 id="setT">Settings</h2><button id="setX">Close</button></div>
+  <div class="sg"><h3>Time</h3><p>All times on Owlstreet use this time zone.</p>
+    <select id="sTz" aria-label="Time zone"></select>
+    <div class="sr" style="margin-top:10px"><span>Clock</span><div class="pill" id="sClock"></div></div></div>
+  <div class="sg"><h3>Logo and colours <span class="mute" style="font:400 13px Inter,sans-serif" id="sCount"></span></h3><p>Pick a background, then a logo colour. Your choice is saved in this browser.</p>
+    <div id="sTheme"></div></div>
+  <div class="df"><button id="sReset">Reset to defaults</button><button class="pri" id="sDone">Done</button></div>
+</dialog>
+
+<script src="data.js"></script>
+<script>
+{
+// ---------- data and settings ----------
+const D = window.OWL || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Settings: the style, time zone and clock ('owlc.set'); the calendar filters and trend period are in 'owl.classic'.
+const ST = {imp:['High','Medium','Low','Holiday'], cur:[], q:'', fold:false, tr:'d'};  // fold: the filter bar is folded away (open by default); tr: the Market page's trend period
+try { const o = JSON.parse(localStorage.getItem('owl.classic') || '{}'); for (const k in ST) if (k in o) ST[k] = o[k]; ST.cur = ST.cur.filter(c => c !== '-'); if (!ST.imp.length) ST.imp = ['High']; } catch {}
+const save = () => { try { localStorage.setItem('owl.classic', JSON.stringify(ST)); } catch {} };
+const DEF = {theme:'silver-black', tz:'', h12:false};
+let S = {...DEF};
+try { Object.assign(S, JSON.parse(localStorage.getItem('owlc.set') || '{}')); } catch {}
+const saveS = () => { try { const o = JSON.parse(localStorage.getItem('owlc.set') || '{}'); localStorage.setItem('owlc.set', JSON.stringify({...o, theme:S.theme, tz:S.tz, h12:S.h12})); } catch {} };
+const BASES = [
+  ['black','Black','#0A0A0B','#141416','#26272B','#1E1F23','#ECEEF1','#8D929A'],
+  ['charcoal','Charcoal','#17181B','#202226','#33363C','#2A2D32','#EDEEF0','#9A9EA6'],
+  ['ink','Ink','#0F1623','#151D2C','#243046','#1C2638','#E8ECF2','#8C97AA'],
+  ['midnight','Midnight blue','#0B1430','#111D3F','#24335E','#1A284E','#EEF2FB','#93A0C2'],
+  ['forest','Forest','#07110C','#0E1B14','#1E3428','#15261D','#E6F2EC','#89A496'],
+  ['plum','Plum','#0E0A19','#171126','#2E2444','#221A36','#EEE9F8','#9A8FB4'],
+  ['wine','Wine','#110709','#1C0E11','#3A1E24','#2A1519','#F4E6E8','#A88C91'],
+  ['espresso','Espresso','#120D0A','#1C1511','#352A22','#281F19','#F3ECE6','#A69587'],
+  ['white','White','#F6F6F4','#FFFFFF','#E3E3DF','#EFEFEC','#0F1623','#5F6672'],
+  ['cream','Cream','#F5F0E6','#FFFCF5','#E6DDCB','#EFE7D6','#1E1A14','#6E6658'],
+];
+const ACCENTS = [
+  ['silver','Silver','#C9CED6',['#F4F6F8','#B9BFC8','#DDE1E6','#8A9099']],
+  ['platinum','Platinum','#E5E4E2',['#FFFFFF','#D9D8D6','#F2F1EF','#A9A8A5']],
+  ['pearl','Pearl','#EDE6F0',['#FFFFFF','#E2D6E8','#F7F0FA','#B8A9C2']],
+  ['white','White','#F2F4F8',['#FFFFFF','#E3E7EE','#FFFFFF','#C5CCD8']],
+  ['titanium','Titanium','#AEB8C4',['#E4EAF0','#93A0AE','#C8D1DB','#5F6B78']],
+  ['gunmetal','Gunmetal','#8A939E',['#C9D0D8','#6E7782','#A4ACB6','#3F4650']],
+  ['champagne','Champagne','#E9D7B0',['#FFF6E0','#D8C08E','#F3E4C3','#A88E5C']],
+  ['gold','Gold','#E2B84E',['#FFF1B8','#D9A93A','#F2D27A','#9C7420']],
+  ['brass','Brass','#C9A646',['#F3E19A','#B8932E','#DEC26A','#7A5F14']],
+  ['rosegold','Rose gold','#E8A598',['#FBE1D9','#D98C7E','#F3C0B3','#A8625A']],
+  ['copper','Copper','#D9844A',['#FFC79A','#C8692E','#E9A06A','#8C4518']],
+  ['bronze','Bronze','#B98A52',['#E9C894','#A87A43','#CFA36A','#6F4E26']],
+  ['lemon','Lemon','#F2E35B',['#FFF9C4','#EAD52C','#F7EB86','#B09A0A']],
+  ['amber','Amber','#F5A524',['#FFC860','#F5A524','#F5A524','#D98A0C']],
+  ['orange','Orange','#FF9A3C',['#FFD3A1','#FF8A1F','#FFB766','#C25A00']],
+  ['peach','Peach','#FFB38A',['#FFE2D1','#FF9F6E','#FFC8A8','#D9714A']],
+  ['sunset','Sunset','#FF8A5B',['#FFD29A','#FF7A59','#FFB07A','#D9486B']],
+  ['coral','Coral','#FF7F7F',['#FFD0CF','#FF6B6B','#FF9F9E','#C94545']],
+  ['ruby','Ruby','#F2555F',['#FFB3B8','#E23A47','#FF7C85','#9E1C28']],
+  ['crimson','Crimson','#D7263D',['#FF8A97','#C81D34','#EE5468','#7A0E1D']],
+  ['pink','Pink','#F472B6',['#FBCFE8','#EC4899','#F9A8D4','#9D174D']],
+  ['magenta','Magenta','#E046D8',['#F9C2F5','#D12FC8','#EA7BE3','#86137F']],
+  ['lavender','Lavender','#C8B6FF',['#F0EAFF','#B39DFF','#D9CCFF','#7D66D6']],
+  ['amethyst','Amethyst','#B794F6',['#E9D8FD','#9F7AEA','#D6BCFA','#6B46C1']],
+  ['violet','Violet','#8B5CF6',['#D4C4FF','#7C3AED','#A98BFA','#4C1D95']],
+  ['cobalt','Cobalt','#3B6FE0',['#A9C2FF','#2F5BD0','#6F95F0','#173A8F']],
+  ['sapphire','Sapphire','#5B8DEF',['#BFD3FF','#3B6FE0','#8FB1FA','#1E3F99']],
+  ['sky','Sky blue','#5EC8F2',['#D2F1FF','#3DB6EA','#8CDAF7','#1A86B8']],
+  ['ice','Ice blue','#9BE7FF',['#E8FBFF','#7FD8F5','#C2F0FF','#4BA3C7']],
+  ['aqua','Aqua','#2EE6D6',['#C5FFF9','#14D6C5','#7AF0E5','#0A9488']],
+  ['teal','Teal','#3CCBB0',['#B2F5EA','#2CB8A0','#7DE3D1','#127A6A']],
+  ['jade','Jade','#3FB68B',['#BDEBD8','#2FA07A','#7FD1B0','#17684D']],
+  ['emerald','Emerald','#34D399',['#A7F3D0','#10B981','#6EE7B7','#047857']],
+  ['mint','Mint','#9FF5C8',['#E5FFF1','#7DEBB2','#C1F9DC','#3FB37A']],
+  ['lime','Lime','#A3E635',['#E6FCB0','#84CC16','#C3F06B','#4D7C0F']],
+  ['olive','Olive','#A3A65A',['#E1E3A6','#8F9343','#C2C47A','#5A5C22']],
+  ['holo','Holographic','#C9B6FF',['#FFC3F0','#9EC9FF','#B8FFE1','#C9A8FF']],
+  ['aurora','Aurora','#5CE0B8',['#7CF7C9','#43B3F5','#9B7BFF','#36D6A8']],
+  ['fire','Fire','#FF6A3D',['#FFE066','#FF8A3D','#FF4D4D','#C2185B']],
+  ['ocean','Ocean','#3AA8E8',['#9AF0FF','#2C8FE0','#2CC7C7','#1B4F9E']],
+  ['rainbow','Rainbow','#FF7AB6',['#FF6B6B','#FFD93D','#6BCB77','#4D96FF']],
+  ['ink','Ink','#1B2433',['#3A4558','#0F1623','#2A3344','#0F1623']],
+  ['chrome','Black chrome','#3A3F47',['#8C939C','#2A2E34','#5D636B','#14171B']],
+];
+const lum = h => { const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4); return .2126*c[0]+.7152*c[1]+.0722*c[2]; };
+const contrast = (a,b) => { const x=lum(a), y=lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+const THEMES = [];
+for (const [bid,bn,bg,panel,line,chip,ink,mute] of BASES)
+  for (const [aid,an,acc,g] of ACCENTS)
+  { const light = lum(bg) > .5, a = light ? g[3] : acc, gg = light ? [g[1],g[3],g[1],g[3]] : g;
+    if (contrast(a,bg) >= (light ? 2.6 : 3.2))
+      THEMES.push([`${aid}-${bid}`, `${an} on ${bn.toLowerCase()}`, bg,panel,line,chip,ink,mute,a,gg, lum(a)>.35?'#0A0A0B':'#FFFFFF', bid, an]); }
+const OLD = {silver:'silver-black',gold:'gold-ink',amber:'amber-ink',midnight:'white-midnight',emerald:'emerald-ink',teal:'teal-ink',crimson:'ruby-wine',purple:'amethyst-plum',sunset:'sunset-espresso',ink:'ink-white'};
+function applyTheme(){
+  const id = OLD[S.theme] || S.theme;
+  const t = THEMES.find(t=>t[0]===id) || THEMES[0], r = document.documentElement.style;
+  const [,,bg,panel,line,chip,ink,mute,acc,g,on] = t;
+  Object.entries({'--bg':bg,'--panel':panel,'--line':line,'--chip':chip,'--ink':ink,'--mute':mute,'--amber':acc,'--on':on,'--l1':g[0],'--l2':g[1],'--l3':g[2],'--l4':g[3],
+    '--silver':`linear-gradient(135deg,${g[0]} 0%,${g[1]} 45%,${g[2]} 55%,${g[3]} 100%)`}).forEach(([k,v])=>r.setProperty(k,v));
+  r.colorScheme = lum(bg) > .5 ? 'light' : 'dark';
+}
+applyTheme();
+const okTz = z => { try { new Intl.DateTimeFormat('en', {timeZone:z}); return true; } catch { return false; } };
+// The visitor's own zone. Windows has one setting for several cities (for example "Helsinki, Kyiv, Riga, Sofia, Tallinn,
+// Vilnius") and browsers report the first of them, so the browser's languages pick the visitor's city among the
+// zones that keep the same time all year (a Bulgarian browser on that setting gets Sofia, not Kyiv).
+const DEV = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch { return 'UTC'; } })();
+const CC_TZ = {BG:'Europe/Sofia', FI:'Europe/Helsinki', UA:'Europe/Kyiv', LV:'Europe/Riga', EE:'Europe/Tallinn', LT:'Europe/Vilnius', RO:'Europe/Bucharest', GR:'Europe/Athens', CY:'Asia/Nicosia',
+  DE:'Europe/Berlin', AT:'Europe/Vienna', CH:'Europe/Zurich', IT:'Europe/Rome', NL:'Europe/Amsterdam', SE:'Europe/Stockholm', NO:'Europe/Oslo', DK:'Europe/Copenhagen', FR:'Europe/Paris', BE:'Europe/Brussels',
+  ES:'Europe/Madrid', LU:'Europe/Luxembourg', PL:'Europe/Warsaw', CZ:'Europe/Prague', SK:'Europe/Bratislava', HU:'Europe/Budapest', SI:'Europe/Ljubljana', HR:'Europe/Zagreb', RS:'Europe/Belgrade',
+  BA:'Europe/Sarajevo', MK:'Europe/Skopje', ME:'Europe/Podgorica', AL:'Europe/Tirane', MT:'Europe/Malta', PT:'Europe/Lisbon', IE:'Europe/Dublin', GB:'Europe/London'};
+const LANG_CC = {bg:'BG', fi:'FI', uk:'UA', lv:'LV', et:'EE', lt:'LT', ro:'RO', el:'GR', de:'DE', it:'IT', nl:'NL', sv:'SE', nb:'NO', nn:'NO', no:'NO', da:'DK', fr:'FR', es:'ES', lb:'LU', pl:'PL',
+  cs:'CZ', sk:'SK', hu:'HU', sl:'SI', hr:'HR', sr:'RS', bs:'BA', mk:'MK', sq:'AL', mt:'MT', pt:'PT', ga:'IE'};
+const offAt = (z, t) => { try { return new Intl.DateTimeFormat('en-US', {timeZone:z, timeZoneName:'longOffset'}).formatToParts(t).find(x => x.type === 'timeZoneName').value; } catch { return ''; } };
+const AUTO = (() => {
+  const y = new Date().getUTCFullYear(), when = [0, 2, 3, 5, 8, 9, 10].map(m => new Date(Date.UTC(y, m, 28, 12)));
+  for (const l of navigator.languages || [navigator.language]) {
+    const [lang, reg] = String(l).split('-'), z = CC_TZ[(reg || '').toUpperCase()] || CC_TZ[LANG_CC[lang.toLowerCase()]];
+    if (z && when.every(t => offAt(z, t) === offAt(DEV, t))) return z;
+  }
+  return DEV;
+})();
+// "Local time" is the visitor's own device zone; a saved zone that is the same place counts as local too.
+const canon = z => { try { return new Intl.DateTimeFormat('en', {timeZone:z}).resolvedOptions().timeZone; } catch { return z; } };
+const LOCAL = canon(AUTO), isLocal = z => !z || canon(z) === LOCAL;
+const pickTz = () => { if (S.tz && (!okTz(S.tz) || isLocal(S.tz))) S.tz = ''; return S.tz || AUTO; };
+let TZ = pickTz();
+const dayKey = d => new Intl.DateTimeFormat('en-CA', {timeZone:TZ}).format(d);          // YYYY-MM-DD in the chosen zone
+const kDate = k => new Date(k + 'T12:00:00Z');
+const kFmt = (k, o) => new Intl.DateTimeFormat('en-US', {timeZone:'UTC', ...o}).format(kDate(k));
+const addDays = (k, n) => new Date(Date.parse(k + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+const sunOf = k => addDays(k, -kDate(k).getUTCDay());                                     // weeks run Sunday to Saturday
+const tFmt = d => { const s = new Intl.DateTimeFormat('en-US', {timeZone:TZ, hour:'numeric', minute:'2-digit', hourCycle: S.h12 ? 'h12' : 'h23'}).format(d);
+  return S.h12 ? s.replace(' AM', 'am').replace(' PM', 'pm') : s; };
+const zName = z => z.replace(/_/g, ' ').split('/').pop();
+const zOff = z => { const p = new Intl.DateTimeFormat('en-US', {timeZone:z, timeZoneName:'shortOffset'}).formatToParts(new Date()).find(x => x.type === 'timeZoneName'); return p ? p.value.replace('GMT', 'UTC') : ''; };
+const ZONES = ['Pacific/Honolulu','America/Los_Angeles','America/Chicago','America/New_York','America/Toronto','America/Sao_Paulo','UTC','Europe/London','Europe/Berlin','Europe/Paris','Europe/Zurich','Europe/Sofia','Europe/Kyiv','Europe/Istanbul','Europe/Moscow','Asia/Dubai','Asia/Kolkata','Asia/Singapore','Asia/Hong_Kong','Asia/Shanghai','Asia/Tokyo','Australia/Sydney','Pacific/Auckland'];
+const SRC = D.calendar_src?.sources || {};
+const srcOf = e => SRC[e.src] || {short:'', name:'', url:''};
+const IMP = {High:'High impact', Medium:'Medium impact', Low:'Low impact', Holiday:'Bank holiday'};
+const EV = (D.calendar || []).map((e, i) => ({...e, id:'e' + i, d:new Date(e.t)})).sort((a, b) => a.d - b.d);
+const HOL = (D.holidays || []).map((h, i) => ({...h, id:'h' + i, impact:'Holiday', hol:true, title:h.title.replace(' (observed)', ''), obs:h.title.endsWith('(observed)')}));
+const CURS = [...new Set([...EV, ...HOL].map(e => e.cur))].filter(c => c && c !== 'All').sort();
+const pass = e => ST.imp.includes(e.impact) && (!ST.cur.length || ST.cur.includes(e.cur)) && (!ST.q || e.title.toLowerCase().includes(ST.q.toLowerCase()));
+const ago = iso => { if (!iso) return 'not yet'; const m = Math.round((Date.now() - Date.parse(iso)) / 6e4); return m < 60 ? `${Math.max(m, 1)} min ago` : m < 2880 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
+
+// ---------- calendar ----------
+// What's shown: one day, one week (Sunday to Saturday) or one month; the arrows step by that much.
+const today = () => dayKey(new Date());
+let V = {u:'week', k:sunOf(today())};
+const span = () => V.u === 'day' ? [V.k, V.k] : V.u === 'week' ? [V.k, addDays(V.k, 6)]
+  : [V.k, addDays(new Date(Date.UTC(+V.k.slice(0, 4), +V.k.slice(5, 7), 1)).toISOString().slice(0, 10), -1)];
+const step = n => { if (V.u === 'day') V.k = addDays(V.k, n); else if (V.u === 'week') V.k = addDays(V.k, 7 * n);
+  else { const d = new Date(Date.UTC(+V.k.slice(0, 4), +V.k.slice(5, 7) - 1 + n, 1)); V.k = d.toISOString().slice(0, 10); } calendar(); };
+const QUICK = [['Yesterday', () => ({u:'day', k:addDays(today(), -1)})], ['Today', () => ({u:'day', k:today()})], ['Tomorrow', () => ({u:'day', k:addDays(today(), 1)})],
+  ['This week', () => ({u:'week', k:sunOf(today())})], ['Next week', () => ({u:'week', k:addDays(sunOf(today()), 7)})], ['This month', () => ({u:'month', k:today().slice(0, 8) + '01'})]];
+const open = new Set();
+const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+function calendar() {
+  const [a, b] = span(), now = Date.now(), t0 = today();
+  $('rangeT').textContent = V.u === 'day' ? kFmt(a, {weekday:'short', month:'short', day:'numeric', year:'numeric'})
+    : V.u === 'week' ? `${kFmt(a, {month:'short', day:'numeric'})} – ${kFmt(b, {month:'short', day:'numeric', year:'numeric'})}`
+    : kFmt(a, {month:'long', year:'numeric'});
+  $('quick').innerHTML = QUICK.map(([l, f], i) => { const q = f(); return `<button class="tbtn" data-q="${i}" aria-pressed="${q.u === V.u && q.k === V.k}">${l}</button>`; }).join('');
+  const rows = [...EV.filter(pass).map(e => ({...e, k:dayKey(e.d)})), ...HOL.filter(pass).map(h => ({...h, k:h.d}))]
+    .filter(e => e.k >= a && e.k <= b)
+    .sort((x, y) => x.k.localeCompare(y.k) || (x.hol ? (y.hol ? x.cur.localeCompare(y.cur) : -1) : y.hol ? 1 : x.d - y.d));
+  // The next release still to come (and any at the same moment) is marked "up next".
+  const nx = EV.filter(pass).find(e => +e.d > now), nxT = nx ? +nx.d : null;
+  const n = {}, hd = {}; rows.forEach(e => e.hol ? hd[e.k] = 1 : n[e.k] = (n[e.k] || 0) + 1);
+  const cnt = k => [n[k] ? `${n[k]} ${n[k] === 1 ? 'event' : 'events'}` : '', hd[k] ? 'Bank holiday' : ''].filter(Boolean).join(' · ');
+  let html = '<div class="r h" role="row"><div>Time</div><div>Cur.</div><div>Impact</div><div>Event</div><div class="c-act">Actual</div><div class="c-prev">Previous</div><div></div></div>';
+  let lastK = '', lastT = '', nxShown = false;
+  for (const e of rows) {
+    const first = e.k !== lastK, tm = e.hol ? 'All day' : tFmt(e.d), showT = first || tm !== lastT, past = !e.hol && +e.d < now, isNx = !e.hol && +e.d === nxT;
+    if (first) html += `<div class="dband ${e.k === t0 ? 'td' : ''}" role="row"><b>${esc(kFmt(e.k, {weekday:'long'}))}</b><span>${esc(kFmt(e.k, {month:'long', day:'numeric'}))}${e.k === t0 ? ' · Today' : ''}</span><em>${cnt(e.k)}</em></div>`;
+    html += `<div class="r ev ${e.impact === 'High' ? 'hi' : ''} ${past ? 'past' : ''} ${isNx ? 'nx' : ''} ${open.has(e.id) ? 'open' : ''}" data-id="${e.id}" role="row">
+      <div class="c-time num">${showT ? esc(tm) : ''}</div><div class="c-cur"><span class="cc">${esc(e.cur)}</span></div>
+      <div class="c-imp"><span class="imp ${esc(e.impact)}" title="${IMP[e.impact]}" role="img" aria-label="${IMP[e.impact]}"></span></div>
+      <div class="c-ev"><b>${esc(e.title)}</b>${isNx && !nxShown ? `<span class="nxb" data-cd="${nxT}"></span>` : ''}${e.hol ? '<small>Bank holiday</small>' : e.per ? `<small>${esc(e.per)}</small>` : ''}</div>
+      <div class="c-act num">${past ? esc(e.act || '') : ''}</div><div class="c-prev num">${e.hol ? '' : esc(e.prev || '')}</div>
+      <div class="c-det"><button class="det" aria-expanded="${open.has(e.id)}" aria-label="Details: ${esc(e.title)}" title="Details">${ICON}</button></div></div>`;
+    if (open.has(e.id)) html += detail(e);
+    lastK = e.k; lastT = tm; nxShown ||= isNx;
+  }
+  if (!rows.length) html += `<div class="empty">No events match your filters ${V.u === 'day' ? 'on this day' : V.u === 'week' ? 'this week' : 'this month'}.${ST.q || ST.cur.length || ST.imp.length < 4 ? ' <button class="lnk" id="clr">Clear the filters</button>' : ''}</div>`;
+  $('cal').innerHTML = html;
+  $('calNote').innerHTML = `Times are ${esc(zName(TZ))} time (${esc(zOff(TZ))})${isLocal(TZ) ? ', your local time' : ''}. Release dates come from each central bank's and statistics agency's own published calendar, and Actual and Previous are the figures they published.
+    There is no Forecast column: official sources don't publish forecasts. Bank holidays are the days banks close in each currency's country.`;
+  tick();
+}
+// The details under an event: where it comes from, and its earlier releases from our calendar.
+function detail(e) {
+  const s = srcOf(e), url = e.url || s.url;
+  if (e.hol) return `<div class="dx"><div><h4>Bank holiday</h4><dl><dt>Date</dt><dd>${esc(kFmt(e.k, {weekday:'long', month:'long', day:'numeric', year:'numeric'}))}${e.obs ? ' (observed this day)' : ''}</dd>
+    <dt>Currency</dt><dd>${esc(e.cur)}: banks in its country are closed, so trading in it is usually thin.</dd><dt>Source</dt><dd>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(s.name || s.short)}</a>` : '–'}</dd></dl></div>
+    ${s.credit ? `<div class="cr">${esc(s.credit)}${s.lic ? ` <a href="${esc(s.lic)}" target="_blank" rel="noopener">Terms</a>` : ''}</div>` : ''}</div>`;
+  const same = EV.filter(x => x.title === e.title && x.cur === e.cur), now = Date.now();
+  const hist = same.filter(x => +x.d < now && (x.act || x.prev)).slice(-6).reverse(), nextR = same.find(x => +x.d > now && x.id !== e.id) || (+e.d > now ? e : null);
+  return `<div class="dx"><div><h4>About this release</h4><dl>
+      <dt>Released by</dt><dd>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(s.name || s.short)}</a>` : esc(s.name || '–')}</dd>
+      <dt>When</dt><dd>${esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'long', month:'long', day:'numeric', year:'numeric'}).format(e.d))}, ${esc(tFmt(e.d))}</dd>
+      ${e.per ? `<dt>Period</dt><dd>${esc(e.per)}</dd>` : ''}
+      <dt>Impact</dt><dd><span class="imp ${esc(e.impact)}"></span> ${IMP[e.impact]}: how much this release usually moves ${esc(e.cur)}</dd>
+      ${nextR && nextR !== e ? `<dt>Next release</dt><dd>${esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, month:'short', day:'numeric', year:'numeric'}).format(nextR.d))}, ${esc(tFmt(nextR.d))}</dd>` : ''}
+    </dl></div>
+    <div><h4>History</h4>${hist.length ? `<table><tr><th>Released</th><th>Period</th><th>Actual</th><th>Previous</th></tr>${hist.map(x => `<tr><td>${esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, month:'short', day:'numeric', year:'numeric'}).format(x.d))}</td><td>${esc(x.per || '–')}</td><td><b>${esc(x.act || '–')}</b></td><td>${esc(x.prev || '–')}</td></tr>`).join('')}</table>`
+      : '<p style="margin:0;color:var(--mute)">No earlier figures in our calendar yet.</p>'}</div>
+    ${s.credit ? `<div class="cr">${esc(s.credit)}${s.lic ? ` <a href="${esc(s.lic)}" target="_blank" rel="noopener">Terms</a>` : ''}</div>` : ''}</div>`;
+}
+const cd = ms => { if (ms <= 0) return 'now'; const m = Math.floor(ms / 6e4), h = Math.floor(m / 60), d = Math.floor(h / 24);
+  return d ? `in ${d}d ${h % 24}h` : h ? `in ${h}h ${m % 60}m` : `in ${m}m`; };
+function tick() {
+  $('clock').innerHTML = `<b>${esc(tFmt(new Date()))}</b><br><span>${esc(zName(TZ))} (${esc(zOff(TZ))})</span>`;
+  document.querySelectorAll('[data-cd]').forEach(x => { const ms = +x.dataset.cd - Date.now(); x.textContent = `Up next · ${cd(ms)}`; });
+  const nx = document.querySelector('.r.nx'); if (nx && +nx.querySelector('[data-cd]')?.dataset.cd < Date.now() && $('v-calendar').classList.contains('on')) calendar();
+}
+setInterval(tick, 20000);
+$('cal').addEventListener('click', e => {
+  if (e.target.closest('#clr')) { ST.q = ''; ST.cur = []; ST.imp = ['High','Medium','Low','Holiday']; save(); filters(); return calendar(); }
+  const r = e.target.closest('.r.ev'); if (!r || e.target.closest('a')) return;
+  open.has(r.dataset.id) ? open.delete(r.dataset.id) : open.add(r.dataset.id); calendar();
+  document.querySelector(`.r.ev[data-id="${r.dataset.id}"] .det`)?.focus({preventScroll:true});
+});
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+$('quick').onclick = e => { const b = e.target.closest('[data-q]'); if (b) { V = QUICK[+b.dataset.q][1](); calendar(); } };
+// The filter bar: impact buttons (at least one stays on) and currency buttons ("All", or any you pick), as on the main site.
+function filters() {
+  $('fImp').innerHTML = Object.keys(IMP).map(k => `<button data-i="${k}" aria-pressed="${ST.imp.includes(k)}"><span class="imp ${k}"></span>${k === 'Holiday' ? 'Bank holidays' : k}</button>`).join('');
+  $('fCur').innerHTML = `<button data-c="" aria-pressed="${!ST.cur.length}">All</button>` + CURS.map(c => `<button data-c="${esc(c)}" aria-pressed="${ST.cur.includes(c)}">${esc(c)}</button>`).join('');
+  if ($('fQ').value.trim() !== ST.q) $('fQ').value = ST.q;
+  // Folded or open, and when folded a one-line summary of what the filters show.
+  $('filt').classList.toggle('fold', !!ST.fold);
+  $('fTog').setAttribute('aria-expanded', !ST.fold);
+  $('fTog').firstChild.textContent = ST.fold ? 'Show filters' : 'Hide filters';
+  // Folded, the bar shows what the filters are set to as small chips; a click on them opens the filters.
+  const imp = ST.imp.length === 4 ? ['<span class="fc">All impacts</span>'] : Object.keys(IMP).filter(k => ST.imp.includes(k)).map(k => `<span class="fc"><span class="imp ${k}"></span>${k === 'Holiday' ? 'Bank holidays' : k}</span>`);
+  const cur = ST.cur.length ? ST.cur.map(c => `<span class="fc num">${esc(c)}</span>`) : ['<span class="fc">All currencies</span>'];
+  $('fSum').innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>${imp.join('')}<i class="fsep"></i>${cur.join('')}`;
+  $('fSum').setAttribute('aria-label', `Filters: ${ST.imp.length === 4 ? 'all impacts' : ST.imp.map(k => k === 'Holiday' ? 'bank holidays' : k).join(', ')}; ${ST.cur.length ? ST.cur.join(', ') : 'all currencies'}`);
+}
+$('fTog').onclick = () => { ST.fold = !ST.fold; save(); filters(); $('fTog').focus({preventScroll:true}); };
+$('fSum').onclick = () => { if (ST.fold) $('fTog').click(); };
+const fRedo = (id, sel) => { save(); filters(); calendar(); $(id).querySelector(sel)?.focus({preventScroll:true}); };
+$('fImp').onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = b.dataset.i;
+  ST.imp = ST.imp.includes(i) ? ST.imp.filter(x => x !== i) : [...ST.imp, i]; if (!ST.imp.length) ST.imp = [i]; fRedo('fImp', `[data-i="${i}"]`); };
+$('fCur').onclick = e => { const b = e.target.closest('button'); if (!b) return; const c = b.dataset.c;
+  ST.cur = !c ? [] : ST.cur.includes(c) ? ST.cur.filter(x => x !== c) : [...ST.cur.filter(x => x !== '-'), c]; if (ST.cur.length === CURS.length) ST.cur = [];
+  fRedo('fCur', `[data-c="${CSS.escape(c)}"]`); };
+$('fQ').oninput = () => { ST.q = $('fQ').value.trim(); save(); calendar(); };
+// Settings: the same time zone, clock and style choices as the main site's Settings.
+const dlg = $('setDlg');
+function drawSettings() {
+  $('sTz').innerHTML = `<option value="">Local · ${esc(zName(AUTO))} (${esc(zOff(AUTO))})</option>` + ZONES.filter(z => okTz(z) && !isLocal(z)).map(z => `<option value="${esc(z)}">${esc(zName(z))} (${esc(zOff(z))})</option>`).join('');
+  $('sTz').value = S.tz;
+  $('sClock').innerHTML = [[false, '24 hour'], [true, '12 hour']].map(([v, l]) => `<button data-v="${v}" aria-pressed="${S.h12 === v}">${l}</button>`).join('');
+  const cur = OLD[S.theme] || S.theme, ct = THEMES.find(t => t[0] === cur) || THEMES[0];
+  const owlSw = (id, g) => `<svg viewBox="0 0 1024 1024"><defs><linearGradient id="sw-${id}" x1="0" y1="0" x2="1" y2="1">${g.map((c, i) => `<stop offset="${[0, .45, .55, 1][i]}" stop-color="${c}"/>`).join('')}</linearGradient></defs><use href="#owl" fill="url(#sw-${id})"/></svg>`;
+  $('sTheme').innerHTML = `<div class="tl">Background</div><div class="tb">${BASES.map(([bid, bn, bg]) => `<button data-b="${bid}" aria-pressed="${ct[11] === bid}" title="${esc(bn)}" aria-label="${esc(bn)} background" style="background:${bg}"></button>`).join('')}</div>
+    <div class="tl">Logo colour</div><div class="ta">${THEMES.filter(t => t[11] === ct[11]).map(t => `<button data-t="${t[0]}" aria-pressed="${cur === t[0]}" title="${esc(t[12])}" aria-label="${esc(t[12])}" style="background:${t[2]}">${owlSw(t[0], t[9])}</button>`).join('')}</div>
+    <div class="mute" style="margin-top:8px;font-size:13px">Current: ${esc(ct[1])}</div>`;
+  $('sCount').textContent = `${THEMES.length} styles`;
+}
+function changed() { TZ = pickTz(); saveS(); applyTheme(); drawSettings(); route(); }
+const openSet = () => { drawSettings(); dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); };
+const closeDlg = () => dlg.close ? dlg.close() : dlg.removeAttribute('open');
+$('gear').onclick = openSet; $('clock').onclick = openSet;
+$('setX').onclick = closeDlg; $('sDone').onclick = closeDlg;
+dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
+$('sTz').onchange = e => { S.tz = e.target.value; changed(); };
+$('sClock').onclick = e => { const b = e.target.closest('button'); if (b) { S.h12 = b.dataset.v === 'true'; changed(); } };
+$('sTheme').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.t) S.theme = b.dataset.t;
+  else { const c = THEMES.find(t => t[0] === (OLD[S.theme] || S.theme)) || THEMES[0], acc = c[0].split('-')[0];
+    S.theme = (THEMES.find(t => t[0] === `${acc}-${b.dataset.b}`) || THEMES.find(t => t[11] === b.dataset.b))[0]; }
+  changed(); };
+$('sReset').onclick = () => { S = {...S, ...DEF}; changed(); };
+// A style picked in another tab shows here too.
+addEventListener('storage', e => { if (e.key === 'owlc.set') { try { S = {...DEF, ...JSON.parse(e.newValue || '{}')}; } catch {} applyTheme(); TZ = pickTz(); route(); } });
+
+// ---------- news ----------
+const ITEMS = {'2.02':'Earnings results','5.07':'Shareholder vote results','5.02':'Executive or board change','1.01':'Major agreement signed','7.01':'Investor update','8.01':'Company announcement','2.03':'New debt issued','5.03':'Bylaw changes','2.05':'Restructuring costs','1.02':'Agreement ended','3.02':'Share sale'};
+const filLabel = f => { const it = String(f.items || '').split(',').map(i => ITEMS[i.trim()]).filter(Boolean);
+  return f.form === '8-K' ? (it[0] || 'Company event') : f.form === '10-Q' ? 'Quarterly report' : f.form === '10-K' ? 'Annual report' : (f.desc || f.form); };
+const since30 = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+// Each source's currency, shown as a tag (the statistics agencies' country).
+const CCY = {fed:'USD', bea:'USD', census:'USD', bls:'USD', ecb:'EUR', boe:'GBP', ons:'GBP', boj:'JPY', boc:'CAD', snb:'CHF', rbnz:'NZD', rba:'AUD'};
+// Most feeds give a time ("t"), some only a day; filings have a day. The day is counted in the chosen time zone.
+const NEWS0 = [...(D.news || []).map(n => ({d:n.t ? new Date(n.t) : null, day0:n.day, title:n.title, url:n.url, chip:srcOf(n).short || n.src, who:srcOf(n).name || n.src, src:n.src, kind:n.kind, ccy:CCY[n.src] || ''})),
+  ...Object.entries(D.companies || {}).flatMap(([tk, c]) => (c.filings || []).filter(f => ['8-K','10-Q','10-K'].includes(f.form) && f.date >= since30)
+    .map(f => ({d:null, day0:f.date, title:`${c.short || c.name}: ${filLabel(f)}`, url:f.url, chip:tk, who:`SEC form ${f.form}`, src:tk, kind:'co', ccy:'USD'})))];
+let NEWS = [];
+const newsItems = () => NEWS = NEWS0.map(n => ({...n, day:n.d ? dayKey(n.d) : n.day0})).filter(n => n.day >= since30)
+  .sort((a, b) => b.day.localeCompare(a.day) || (b.d ? +b.d : 0) - (a.d ? +a.d : 0));
+const NTABS = {all:'All', bank:'Central banks', stats:'Statistics', co:'Companies'};
+const KIND = {bank:'Central bank', stats:'Statistics', co:'Company filing'};
+let nTab = 'all', nShow = 60;
+const nDay = (d, long) => { const t0 = today(); return d === t0 ? 'Today' : d === addDays(t0, -1) ? 'Yesterday' : kFmt(d, long ? {weekday:'long', month:'long', day:'numeric'} : {month:'short', day:'numeric'}); };
+const ARROW = '<svg class="go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+function news() {
+  newsItems();
+  const q = $('nQ').value.trim().toLowerCase();
+  const n0 = k => NEWS.filter(n => k === 'all' || n.kind === k).length;
+  $('nTabs').innerHTML = Object.entries(NTABS).map(([k, l]) => `<button data-t="${k}" aria-pressed="${nTab === k}">${l} <span class="mute">${n0(k)}</span></button>`).join('');
+  // The three newest central bank releases, as cards, when nothing is searched.
+  const feat = !q && (nTab === 'all' || nTab === 'bank') ? NEWS.filter(n => n.kind === 'bank').filter((n, i, a) => a.findIndex(x => x.src === n.src) === i).slice(0, 3) : [];
+  $('nFeat').innerHTML = feat.length ? `<div class="nfeat"><h2>Latest from central banks</h2><div class="nfg">${feat.map(n => `<a class="nf" href="${esc(n.url)}" target="_blank" rel="noopener">
+      <span class="kind k-bank">${esc(n.who)}</span><b>${esc(n.title)}</b><span class="m">${n.ccy ? `<span class="ccy">${esc(n.ccy)}</span>` : ''}${esc(nDay(n.day))}${n.d ? ', ' + esc(tFmt(n.d)) : ''}</span></a>`).join('')}</div></div>` : '';
+  const all = NEWS.filter(n => (nTab === 'all' || n.kind === nTab) && (!q || `${n.title} ${n.who} ${n.chip} ${n.ccy}`.toLowerCase().includes(q)));
+  const list = all.slice(0, nShow), per = {};
+  all.forEach(n => per[n.day] = (per[n.day] || 0) + 1);
+  let html = '', last = '';
+  for (const n of list) {
+    if (n.day !== last) html += `<div class="nday">${esc(nDay(n.day, true))}<span>${per[n.day]} ${per[n.day] === 1 ? 'headline' : 'headlines'}</span></div>`;
+    html += `<a class="ni" href="${esc(n.url)}" target="_blank" rel="noopener"><span class="av ${n.chip.length > 4 ? 'sm' : ''}" aria-hidden="true">${esc(n.chip)}</span>
+      <span><b>${esc(n.title)}</b><span class="m"><span class="kind k-${n.kind}">${KIND[n.kind] || ''}</span><span>${esc(n.who)}</span>${n.d ? `<span class="num">${esc(tFmt(n.d))}</span>` : ''}${n.ccy ? `<span class="ccy">${esc(n.ccy)}</span>` : ''}</span></span>${ARROW}</a>`;
+    last = n.day;
+  }
+  if (all.length > list.length) html += `<button class="nmore" id="nMore">Show more (${all.length - list.length} older)</button>`;
+  $('nList').innerHTML = html || `<div class="empty">${q ? 'No headline in the last 30 days matches.' : 'No headlines yet.'}</div>`;
+}
+$('nTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { nTab = b.dataset.t; nShow = 60; news(); $('nTabs').querySelector(`[data-t="${nTab}"]`)?.focus({preventScroll:true}); } };
+$('nQ').oninput = () => { nShow = 60; news(); };
+$('nList').addEventListener('click', e => { if (e.target.closest('#nMore')) { nShow += 60; news(); } });
+
+// ---------- market ----------
+// Daily prices: currencies from the ECB's reference rates (1 EUR = x), metals, energy, indexes and yields from FRED, coins from CoinGecko.
+// Currencies' last 24 hours, every 5 minutes, worked out from CoinGecko's Bitcoin price in each currency (fx_1d); the ECB's rate is daily.
+const FX1 = D.fx_1d || {};
+const FX = D.fx || {}, usdM = new Map((FX.USD || []).map(([d, v]) => [d, v]));
+const pairOf = (c, inv) => (FX[c] || []).map(([d, v]) => { const u = usdM.get(d); return u ? [d, inv ? u / v : v / u] : null; }).filter(Boolean);
+const FRED = Object.values(D.fred || {});
+const CH = D.coin_hist || {};  // gold and silver: tokens backed by one ounce each, as on the main site
+const MK = [
+  ['Forex', [['EUR/USD', FX.USD, 4], ['GBP/USD', pairOf('GBP', true), 4], ['USD/JPY', pairOf('JPY'), 2], ['USD/CHF', pairOf('CHF'), 4], ['AUD/USD', pairOf('AUD', true), 4], ['NZD/USD', pairOf('NZD', true), 4], ['USD/CAD', pairOf('CAD'), 4],
+    ['EUR/GBP', FX.GBP, 4], ['EUR/JPY', FX.JPY, 2], ['EUR/CHF', FX.CHF, 4]].map(([n, s, dp]) => ({n, s, dp, h1:FX1[n], at:D.at?.crypto, by:FX1[n] ? 'CoinGecko (last 24 h), ECB reference rate' : 'ECB reference rate'}))],
+  ['Energy', FRED.filter(v => v.group === 'Energy')],
+  ['Metals', [{n:'Gold (XAU/USD)', s:CH['pax-gold'], day:'pax-gold', by:'CoinGecko, PAX Gold token (1 oz of gold)'}, {n:'Silver (XAG/USD)', s:CH['kinesis-silver'], day:'kinesis-silver', by:'CoinGecko, Kinesis Silver token (1 oz of silver)'}, ...FRED.filter(v => v.group === 'Metals')]],
+  ['Indexes and volatility', FRED.filter(v => v.group === 'Indexes' || v.group === 'Volatility')],
+  ['US Treasury yields', FRED.filter(v => v.group === 'Rates')],
+].map(([g, xs]) => [g, xs.map(x => x.n ? x : {n:x.name, s:x.s, by:`${x.src ? x.src + ' via ' : ''}FRED`, unit:x.unit, rate:x.group === 'Rates', mo:String(x.unit || '').includes('monthly')})]);
+const pct = v => v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(2) + '%';
+const pts = v => v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(2);
+const cls = v => v > 0 ? 'up' : v < 0 ? 'down' : '';
+const num = (v, dp) => v.toLocaleString('en-US', dp != null ? {minimumFractionDigits:dp, maximumFractionDigits:dp} : {maximumFractionDigits: v >= 1000 ? 0 : v >= 10 ? 2 : 4});
+// Trend: the period picked in the Trend header (1D, 1W, 1M or 1Y), in the colour of that period's change (the matching
+// column), with a dotted line where the period started. Crypto, gold and silver have a price every 5 minutes for the
+// last 24 hours (coin_1d) and every hour for the last 7 days (coin_7d), both from CoinGecko; the ECB and FRED publish
+// one price a day, or a month.
+const H7 = D.coin_7d || {}, D1 = D.coin_1d || {};
+const TRS = [['d', '1D', '1 day'], ['w', '1W', '1 week'], ['m', '1M', '1 month'], ['y', '1Y', '1 year']];
+function line(v, r) {
+  if (!v || v.length < 2) return '–';
+  const w = 90, h = 24, lo = Math.min(...v), hi = Math.max(...v), sp = hi - lo || 1, Y = y => (h - 3 - (y - lo) / sp * (h - 6)).toFixed(1);
+  const c = r > 0 ? 'var(--up)' : r < 0 ? 'var(--down)' : 'var(--mute)', P = v.map((y, i) => `${(i / (v.length - 1) * w).toFixed(1)},${Y(y)}`), [x, y] = P.at(-1).split(',');
+  return `<svg width="${w + 3}" height="${h}" viewBox="0 0 ${w + 3} ${h}" aria-hidden="true"><line x1="0" x2="${w}" y1="${Y(v[0])}" y2="${Y(v[0])}" stroke="var(--mute)" stroke-opacity=".5" stroke-dasharray="2 3"/>`
+    + `<polyline points="${P.join(' ')}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="2.2" fill="${c}"/></svg>`;
+}
+// Changes are counted back from each market's latest price, so a monthly series compares month with month.
+// back: the price the change is counted from (the last one on or before `days` back); since: the prices from there on.
+const backAt = (s, days) => { const k = addDays(s.at(-1)[0], -days); for (let i = s.length - 1; i >= 0; i--) if (s[i][0] <= k) return i; return s[0][0] <= addDays(k, 3) ? 0 : -1; };  // a history that starts up to 3 days late still counts
+const back = (s, days) => { const i = backAt(s, days); return i < 0 ? null : s[i][1]; };
+const since = (s, days) => { const i = backAt(s, days); return i < 0 ? null : s.slice(i).map(x => x[1]); };
+const hc = v => v?.length > 1 ? (v.at(-1) / v[0] - 1) * 100 : null;
+function market() {
+  const T = TRS.some(t => t[0] === ST.tr) ? ST.tr : 'd';
+  let html = `<thead><tr><th>Market</th><th>Last</th>${TRS.map(([k, , n]) => `<th${k === T ? ' class="on"' : ''}>${n}</th>`).join('')}`
+    + `<th><span class="trh">Trend<span class="seg" role="group" aria-label="Trend period">${TRS.map(([k, a, n]) => `<button type="button" data-tr="${k}" aria-pressed="${k === T}" aria-label="${n} trend" title="${n}">${a}</button>`).join('')}</span></span></th><th>As of</th></tr></thead><tbody>`;
+  for (const [g, xs] of MK) {
+    const ok = xs.filter(x => x.s?.length > 1); if (!ok.length) continue;
+    html += `<tr class="g"><td colspan="8">${esc(g)}</td></tr>`;
+    for (const x of ok) {
+      // 1 day: the last price against the one before it, if that is at most 4 days earlier (a weekend in between is fine).
+      // Gold and silver count 1 day and 1 week from their hourly prices.
+      const s = x.s, l = s.at(-1), [pd, p] = s.at(-2), h1 = x.h1 || D1[x.day], hh = H7[x.day], hw = hh?.length > 150 ? hh : null;
+      const ch = days => { const b = back(s, days); return b == null ? null : x.rate ? l[1] - b : (l[1] / b - 1) * 100; };
+      const dv = h1 || hh?.slice(-25) || (x.mo || addDays(pd, 4) < l[0] ? null : [p, l[1]]);
+      const d = h1 || hh ? hc(dv) : dv ? (x.rate ? l[1] - p : (l[1] / p - 1) * 100) : null;
+      const wv = hw || (x.mo ? null : since(s, 7)), wk = hw ? hc(hw) : x.mo ? null : ch(7), m = ch(30), y = ch(365);
+      const [tv, tr] = {d:[dv, d], w:[wv, wk], m:[since(s, 30), m], y:[since(s, 365), y]}[T];
+      const f = v => x.rate ? pts(v) : pct(v);
+      html += `<tr><td class="nm"><b>${esc(x.n)}</b><span>${esc(x.by)}${x.unit && !x.rate ? ', ' + esc(x.unit) : ''}</span></td><td><b>${esc(num((h1 || hh)?.at(-1) ?? l[1], x.dp))}${x.rate ? '%' : ''}</b></td>
+        <td class="${cls(d)}">${f(d)}</td><td class="${cls(wk)}">${f(wk)}</td><td class="${cls(m)}">${f(m)}</td><td class="${cls(y)}">${f(y)}</td>
+        <td>${line(tv, tr)}</td><td style="color:var(--mute)">${h1 || hh ? esc(ago(x.at || D.at?.crypto)) : esc(kFmt(l[0], {month:'short', day:'numeric'}))}</td></tr>`;
+    }
+  }
+  const STABLE = /^(USDT|USDC|USDS|USDE|DAI|FDUSD|PYUSD|USD1|BUIDL|LEO|WBTC|STETH|WSTETH|WEETH|WBETH|FIGR_HELOC|BSC-USD|USDT0|SUSDE|CBBTC)$/;
+  const coins = (D.coins || []).filter(c => !STABLE.test(c.sym)).slice(0, 8);
+  if (coins.length) {
+    html += '<tr class="g"><td colspan="8">Crypto</td></tr>';
+    for (const c of coins) {
+      // 1 month and 1 year where the year's daily prices are kept (Bitcoin, Ether, Solana), ending with the latest price.
+      const hh = H7[c.id], hs = CH[c.id]?.length ? [...CH[c.id], [CH[c.id].at(-1)[0], c.price]] : null;
+      const cm = days => { const b = hs && back(hs, days); return b ? (c.price / b - 1) * 100 : null; }, m = cm(30), y = cm(365);
+      const [tv, tr] = {d:[D1[c.id] || hh?.slice(-25), c.ch24], w:[hh?.length > 150 ? hh : hs && since(hs, 7), c.ch7], m:[hs && since(hs, 30), m], y:[hs && since(hs, 365), y]}[T];
+      html += `<tr><td class="nm"><b>${esc(c.name)} (${esc(c.sym)})</b><span>CoinGecko, US dollars</span></td><td><b>$${esc(num(c.price))}</b></td><td class="${cls(c.ch24)}">${pct(c.ch24)}</td>
+      <td class="${cls(c.ch7)}">${pct(c.ch7)}</td><td class="${cls(m)}">${pct(m)}</td><td class="${cls(y)}">${pct(y)}</td><td>${line(tv, tr)}</td><td style="color:var(--mute)">${esc(ago(D.at?.crypto))}</td></tr>`;
+    }
+  }
+  $('mk').innerHTML = html + '</tbody>';
+  $('mkAt').textContent = `Updated ${ago(D.built || D.at?.fx)}`;
+}
+$('mk').addEventListener('click', e => { const b = e.target.closest('[data-tr]'); if (!b) return; ST.tr = b.dataset.tr; save(); market(); $('mk').querySelector(`[data-tr="${ST.tr}"]`)?.focus({preventScroll:true}); });
+
+// ---------- pages ----------
+function route() {
+  const v = ['calendar', 'news', 'market'].find(x => location.hash.slice(1).startsWith(x)) || 'calendar';
+  document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  document.querySelectorAll('nav a[href^="#"]').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  ({calendar, news, market})[v](); tick();
+  if (location.hash !== route.last) { route.last = location.hash; scrollTo(0, 0); }
+}
+addEventListener('hashchange', route);
+const used = [...new Set([...EV, ...HOL].map(e => e.src))].map(k => SRC[k]).filter(Boolean);
+$('foot').innerHTML = `<p>Owlstreet Classic is a plain, table-first economic calendar, with news and market prices. Data built ${esc(ago(D.built))}. No forecasts, no broker data: release dates and figures come from the official sources below.</p>
+  <p>Calendar sources: ${used.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.short)}</a>`).join(', ')}. Currencies: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a>. Prices: <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>, <a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a>. Company filings: <a href="https://www.sec.gov/" target="_blank" rel="noopener">SEC EDGAR</a>.</p>`;
+filters(); route();
+}
+</script>
+</body>
+</html>
