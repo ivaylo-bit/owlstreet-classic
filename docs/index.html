@@ -197,6 +197,7 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .spl{display:flex;flex-wrap:wrap;gap:6px}
 .spl span{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:3px 12px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--mute);white-space:nowrap}
 .spl b{color:var(--ink);font-weight:600}
+.cdn{font-variant-numeric:tabular-nums}
 .spl i{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--mute)}
 .spl .on{border-color:color-mix(in srgb,var(--up) 38%,var(--line));background:color-mix(in srgb,var(--up) 9%,transparent)}
 .spl .on i{background:var(--up);box-shadow:0 0 8px color-mix(in srgb,var(--up) 70%,transparent)}
@@ -250,7 +251,7 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 #tip h5 em{font:500 12px/1.2 Inter,sans-serif;color:var(--mute)}#tip h5 em.o{color:var(--up)}
 #tip .g{display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto;align-items:baseline;gap:6px 9px}
 #tip .g.two{grid-template-columns:auto 1fr;gap:5px 14px}
-#tip time{font:500 11.5px/1.35 "JetBrains Mono",monospace;color:var(--mute);white-space:nowrap}#tip .two time{color:var(--ink);text-align:right}
+#tip .g time{font:500 11.5px/1.35 "JetBrains Mono",monospace;color:var(--mute);white-space:nowrap}#tip .two time{color:var(--ink);text-align:right}
 #tip .g i{width:8px;height:8px;border-radius:50%;background:var(--c);align-self:center}
 #tip .g b{font-weight:600;font-size:12.5px}#tip .two span{color:var(--mute)}
 #tip .g .a{font-weight:600}
@@ -584,7 +585,7 @@ function detail(e) {
       : '<p style="margin:0;color:var(--mute)">No earlier figures in our calendar yet.</p>'}</div>
     ${s.credit ? `<div class="cr">${esc(s.credit)}${s.lic ? ` <a href="${esc(s.lic)}" target="_blank" rel="noopener">Terms</a>` : ''}</div>` : ''}</div>`;
 }
-const cd = ms => { if (ms <= 0) return 'now'; const m = Math.floor(ms / 6e4), h = Math.floor(m / 60), d = Math.floor(h / 24);
+const cd = ms => { if (ms <= 0) return 'now'; if (ms < 6e4) return `in ${Math.ceil(ms / 1000)}s`; const m = Math.floor(ms / 6e4), h = Math.floor(m / 60), d = Math.floor(h / 24);
   return d ? `in ${d}d ${h % 24}h` : h ? `in ${h}h ${m % 60}m` : `in ${m}m`; };
 // ---------- tooltips ----------
 // One tooltip in the site's style for everything that has one: the browser's own titles are taken over when the mouse
@@ -610,13 +611,13 @@ function tipEvents(t) {
   const now = Date.now(), day = t.dataset.day, ev = day ? EV.filter(e => dayKey(e.d) === day && pass(e)) : t.dataset.ids.split(' ').map(id => EV.find(e => e.id === id)).filter(Boolean);
   const hol = day ? [...new Set(HOL.filter(h => h.d === day && pass(h)).map(h => h.cur))].join(', ') : '', next = ev.find(e => +e.d > now);
   if (!ev.length && !hol) return '';
-  return `<h5>${tipDay(day || dayKey(ev[0].d))}${next ? `<em>${cd(next.d - now)}</em>` : ''}</h5><div class="g">${hol ? `<time>All day</time><i style="--c:${VAR.Holiday}"></i><span style="grid-column:3/-1">Bank holiday: ${esc(hol)}</span>` : ''}${ev.map(e =>
+  return `<h5>${tipDay(day || dayKey(ev[0].d))}${next ? `<em>${until('', +next.d, now)}</em>` : ''}</h5><div class="g">${hol ? `<time>All day</time><i style="--c:${VAR.Holiday}"></i><span style="grid-column:3/-1">Bank holiday: ${esc(hol)}</span>` : ''}${ev.map(e =>
     `<time>${esc(tFmt(e.d))}</time><i style="--c:${VAR[e.impact]}"></i><b>${esc(e.cur)}</b><span>${esc(e.title)}</span><span class="a">${+e.d < now ? esc(e.act || '') : ''}</span>`).join('')}</div>`;
 }
 // a session: its hours here and in its own city, and whether it is open
 function tipSession(t) {
   const [n, z] = SES[+t.style.getPropertyValue('--i')], s = +t.dataset.s, e = +t.dataset.e, now = Date.now();
-  const hrs = zone => [s, e].map(x => tFmt(new Date(x), zone)).join('–'), st = now < s ? ['', `opens ${cd(s - now)}`] : now < e ? ['o', `open, closes ${cd(e - now)}`] : ['', 'closed'];
+  const hrs = zone => [s, e].map(x => tFmt(new Date(x), zone)).join('–'), st = now < s ? ['', until('opens ', s, now)] : now < e ? ['o', until('open, closes ', e, now)] : ['', 'closed'];
   const rows = [...new Map([[canon(TZ), zName(TZ)], [canon(z), n]])];
   return `<h5>${esc(n)}<em class="${st[0]}">${st[1]}</em></h5><div class="g two"><span>Day</span><time>${tipDay(dayKey(new Date(s)))}</time>${rows.map(([zone, name]) => `<span>${esc(name)} time</span><time>${esc(hrs(zone))}</time>`).join('')}</div>`;
 }
@@ -672,8 +673,8 @@ function sessions() {
   });
   const on = R.filter(r => r.open), nx = R.filter(r => !r.open && r.next).sort((x, y) => x.next - y.next)[0];
   $('sesPer').textContent = $('rangeT').textContent;
-  $('sesNow').innerHTML = (on.length ? on.map(r => `<span class="on"><i></i><b>${esc(r.n)}</b>closes ${cd(r.open - now)}</span>`).join('') : '<span><i></i>All closed now</span>')
-    + (nx && on.length < 2 ? `<span><i></i><b>${esc(nx.n)}</b>opens ${cd(nx.next - now)}</span>` : '');
+  $('sesNow').innerHTML = (on.length ? on.map(r => `<span class="on"><i></i><b>${esc(r.n)}</b>${until('closes ', r.open, now)}</span>`).join('') : '<span><i></i>All closed now</span>')
+    + (nx && on.length < 2 ? `<span><i></i><b>${esc(nx.n)}</b>${until('opens ', nx.next, now)}</span>` : '');
   if (!ST.ses) { sessions.key = ''; return; }
 
   // the period's events and bank holidays
@@ -753,13 +754,22 @@ $('sess').onmouseover = e => { const m = e.target.closest('.sev[data-ids]'), b =
 $('sess').onmouseleave = () => $('sess').querySelectorAll('.hot').forEach(x => x.classList.remove('hot'));
 NARROW.onchange = sessions;
 $('sesTog').onclick = () => { ST.ses = !ST.ses; save(); sessions(); $('sesTog').focus({preventScroll:true}); };
+// A countdown: the second hand below keeps every one right, in seconds for the last minute.
+const until = (pre, t, now) => `<time class="cdn" data-until="${t}" data-pre="${pre}">${pre}${cd(t - now)}</time>`;
 function tick() {
   $('clock').innerHTML = `<b>${esc(tFmt(new Date()))}</b><br><span>${esc(zName(TZ))} (${esc(zOff(TZ))})</span>`;
-  document.querySelectorAll('[data-cd]').forEach(x => { const ms = +x.dataset.cd - Date.now(); x.textContent = `Up next · ${cd(ms)}`; });
+  countdowns();
   if ($('v-calendar').classList.contains('on')) sessions();
   const nx = document.querySelector('.r.nx'); if (nx && +nx.querySelector('[data-cd]')?.dataset.cd < Date.now() && $('v-calendar').classList.contains('on')) calendar();
 }
+function countdowns() {
+  const now = Date.now(), set = (x, t) => { if (x.textContent !== t) x.textContent = t; };
+  document.querySelectorAll('[data-cd]').forEach(x => set(x, `Up next · ${cd(x.dataset.cd - now)}`));
+  document.querySelectorAll('[data-until]').forEach(x => set(x, x.dataset.pre + cd(x.dataset.until - now)));
+}
 setInterval(tick, 20000);
+// Every second: move the countdowns, and redraw the moment a session opens or closes or a release is due.
+setInterval(() => { countdowns(); const now = Date.now(); if ($('v-calendar').classList.contains('on') && [...document.querySelectorAll('#sesNow [data-until],#cal [data-cd]')].some(x => (x.dataset.until || x.dataset.cd) <= now)) tick(); }, 1000);
 $('cal').addEventListener('click', e => {
   if (e.target.closest('#clr')) { ST.q = ''; ST.cur = []; ST.imp = ['High','Medium','Low','Holiday']; save(); filters(); return calendar(); }
   const r = e.target.closest('.r.ev'); if (!r || e.target.closest('a')) return;
