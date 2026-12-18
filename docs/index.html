@@ -183,7 +183,36 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .ta button svg{width:30px;height:30px}
 .tb button[aria-pressed=true],.ta button[aria-pressed=true]{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber)}
 /* phones: logo and settings on one row, the menu under them; the date moves to a bar above each day, and each event takes two lines */
+/* trading sessions: today in the visitor's zone, one track per city, the open ones in the logo's gradient */
+.sess{margin-bottom:14px}
+.sess .bhead h2{font-size:18px;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sess .bhead .note{margin:0;flex:1;min-width:0;color:var(--mute);font-size:13px}
+.sess .bhead .note b{color:var(--ink);font-weight:600}
+.sess.fold .sx{display:none}.sess.fold .bhead{border-bottom:0}
+.sess .ftog svg{transition:transform .15s}.sess.fold .ftog svg{transform:rotate(180deg)}
+.sx{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 14px;padding:12px 16px 16px}
+.slab,.strk{display:grid;grid-template-rows:20px repeat(3,36px);row-gap:8px}
+.slab>div{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.slab b{font:600 14px "Space Grotesk",sans-serif;color:var(--ink);display:flex;align-items:center;gap:7px}
+.slab b i{width:7px;height:7px;border-radius:50%;background:var(--line);flex:none}
+.slab .on b i{background:var(--up);box-shadow:0 0 8px color-mix(in srgb,var(--up) 60%,transparent)}
+.slab span em{font-style:normal}
+.slab span{font:500 11px "JetBrains Mono",monospace;color:var(--mute);margin-left:14px;white-space:nowrap}
+.slab .on span{color:var(--up)}
+.strk{position:relative}
+.sax{position:relative;font:500 11px "JetBrains Mono",monospace;color:var(--mute)}
+.sax span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}.sax span:first-child{transform:none}
+.stl{position:relative;border-radius:9px;border:1px solid var(--line);background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--line) 75%,transparent) 0 1px,transparent 1px calc(100% / 24)),color-mix(in srgb,var(--chip) 45%,transparent);overflow:hidden}
+.sbar{position:absolute;top:4px;bottom:4px;border-radius:7px;border:1px solid var(--line);background:var(--chip);color:var(--mute);font:500 11px "JetBrains Mono",monospace;display:flex;align-items:center;padding:0 9px;white-space:nowrap;overflow:hidden}
+.sbar .sm{display:none}
+.sbar.on{background:var(--silver);color:var(--on);border-color:var(--amber);font-weight:600;box-shadow:0 0 12px color-mix(in srgb,var(--amber) 30%,transparent)}
+.snow{position:absolute;top:22px;bottom:0;width:2px;margin-left:-1px;border-radius:2px;background:var(--amber);box-shadow:0 0 8px color-mix(in srgb,var(--amber) 60%,transparent);pointer-events:none}
+.snow::before{content:"";position:absolute;top:-4px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
 @media(max-width:760px){
+  .sx{grid-template-columns:92px minmax(0,1fr);gap:0 10px;padding:10px 12px 14px}
+  .sax span.o3{display:none}
+  .sbar{padding:0 6px;font-size:10px}.sbar .lg,.slab span em{display:none}.sbar .sm{display:inline}
+  .sess .bhead .note{order:3;flex-basis:100%}
   .bar{gap:0 10px;min-height:0;padding-top:6px}
   .brand{font-size:20px}.brand>svg{width:34px;height:34px}
   .clock{order:2;margin-left:auto}#gear{order:2}
@@ -236,6 +265,10 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
 <main class="wrap">
   <!-- CALENDAR -->
   <section class="view" id="v-calendar">
+    <div class="box sess" id="sess">
+      <div class="bhead"><h2>Trading sessions</h2><span class="note" id="sesNow"></span><button class="ftog" id="sesTog" type="button" aria-expanded="true" aria-controls="sesBody">Hide<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
+      <div class="sx" id="sesBody"></div>
+    </div>
     <div class="box">
       <div class="bhead">
         <h1>Calendar</h1>
@@ -295,7 +328,7 @@ const D = window.OWL || {};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Settings: the style, time zone and clock ('owlc.set'); the calendar filters and trend period are in 'owl.classic'.
-const ST = {imp:['High','Medium','Low','Holiday'], cur:[], q:'', fold:false, tr:'d'};  // fold: the filter bar is folded away (open by default); tr: the Market page's trend period
+const ST = {imp:['High','Medium','Low','Holiday'], cur:[], q:'', fold:false, tr:'d', ses:true};  // fold: the filter bar is folded away (open by default); tr: the Market page's trend period; ses: the sessions card is shown
 try { const o = JSON.parse(localStorage.getItem('owl.classic') || '{}'); for (const k in ST) if (k in o) ST[k] = o[k]; ST.cur = ST.cur.filter(c => c !== '-'); if (!ST.imp.length) ST.imp = ['High']; } catch {}
 const save = () => { try { localStorage.setItem('owl.classic', JSON.stringify(ST)); } catch {} };
 const DEF = {theme:'silver-black', tz:'', h12:false};
@@ -487,9 +520,49 @@ function detail(e) {
 }
 const cd = ms => { if (ms <= 0) return 'now'; const m = Math.floor(ms / 6e4), h = Math.floor(m / 60), d = Math.floor(h / 24);
   return d ? `in ${d}d ${h % 24}h` : h ? `in ${h}h ${m % 60}m` : `in ${m}m`; };
+// ---------- trading sessions ----------
+// Tokyo, London and New York in each city's own business hours (summer time follows each city's own rules), drawn over
+// today in the visitor's chosen zone. A session is open on its city's Monday to Friday, so weekends show closed.
+const SES = [['Tokyo', 'Asia/Tokyo', 9, 18], ['London', 'Europe/London', 8, 17], ['New York', 'America/New_York', 8, 17]];
+const ymdIn = (z, t) => new Intl.DateTimeFormat('en-CA', {timeZone:z}).format(t);
+const offMin = (z, t) => { const m = /GMT([+-])(\d\d):?(\d\d)?/.exec(offAt(z, new Date(t))); return m ? (m[1] === '-' ? -1 : 1) * (+m[2] * 60 + +(m[3] || 0)) : 0; };
+const atIn = (k, h, z) => { const g = Date.parse(k + 'T00:00:00Z') + h * 36e5; return g - offMin(z, g - offMin(z, g) * 6e4) * 6e4; };  // h o'clock on day k in zone z
+const tIn = (z, t) => { const s = new Intl.DateTimeFormat('en-US', {timeZone:z, hour:'numeric', minute:'2-digit', hourCycle: S.h12 ? 'h12' : 'h23'}).format(t);
+  return S.h12 ? s.replace(' AM', 'am').replace(' PM', 'pm') : s; };
+const hShort = t => tFmt(new Date(t)).replace(':00', '');  // 10am, or 10 on the 24-hour clock, for narrow screens
+function sessions() {
+  $('sess').classList.toggle('fold', !ST.ses);
+  $('sesTog').setAttribute('aria-expanded', !!ST.ses);
+  $('sesTog').firstChild.textContent = ST.ses ? 'Hide' : 'Show';
+  const now = Date.now(), k = ymdIn(TZ, now), d0 = atIn(k, 0, TZ), d1 = atIn(addDays(k, 1), 0, TZ), pos = t => ((t - d0) / (d1 - d0) * 100).toFixed(3) + '%';
+  const R = SES.map(([n, z, o, c]) => {
+    const r = {n, z, segs:[], open:null, next:null}, base = ymdIn(z, now);
+    for (let i = -1; i <= 7; i++) {  // the city's days around today: enough to find the next opening over a weekend
+      const lk = addDays(base, i), wd = new Date(lk + 'T12:00:00Z').getUTCDay();
+      if (wd === 0 || wd === 6) continue;
+      const a = atIn(lk, o, z), b = atIn(lk, c, z);
+      if (a <= now && now < b) r.open = b;
+      if (a > now && r.next == null) r.next = a;
+      if (b > d0 && a < d1) r.segs.push([a, b]);
+    }
+    return r;
+  });
+  const on = R.filter(r => r.open), nx = R.filter(r => !r.open && r.next).sort((a, b) => a.next - b.next)[0];
+  $('sesNow').innerHTML = (on.length ? `Open now: ${on.map(r => `<b>${esc(r.n)}</b>, closes ${cd(r.open - now)}`).join(' · ')}` : 'All three are closed')
+    + (nx ? `${on.length ? ' · ' : '. '}Next: <b>${esc(nx.n)}</b> opens ${cd(nx.next - now)}` : '');
+  if (!ST.ses) return;
+  const hours = [0, 3, 6, 9, 12, 15, 18, 21].map(h => `<span class="${h % 6 ? 'o3' : ''}" style="left:${pos(atIn(k, h, TZ))}">${S.h12 ? `${h % 12 || 12}${h < 12 ? 'am' : 'pm'}` : String(h).padStart(2, '0') + ':00'}</span>`).join('');
+  $('sesBody').innerHTML = `<div class="slab"><div></div>${R.map(r => `<div class="${r.open ? 'on' : ''}"><b><i></i>${esc(r.n)}</b><span>${esc(tIn(r.z, now))}<em> · ${r.open ? 'open' : 'closed'}</em></span></div>`).join('')}</div>`
+    + `<div class="strk" aria-hidden="true"><div class="sax">${hours}</div>${R.map(r => `<div class="stl">${r.segs.map(([a, b]) => {
+        const l = Math.max(a, d0), e = Math.min(b, d1), live = a <= now && now < b;
+        return `<div class="sbar${live ? ' on' : ''}" style="left:${pos(l)};width:calc(${pos(e)} - ${pos(l)})" title="${esc(r.n)} ${esc(tFmt(new Date(a)))} to ${esc(tFmt(new Date(b)))}"><span class="lg">${esc(tFmt(new Date(a)))}–${esc(tFmt(new Date(b)))}</span><span class="sm">${esc(hShort(a))}–${esc(hShort(b))}</span></div>`; }).join('')}</div>`).join('')}`
+    + `<div class="snow" style="left:${pos(now)}"></div></div>`;
+}
+$('sesTog').onclick = () => { ST.ses = !ST.ses; save(); sessions(); $('sesTog').focus({preventScroll:true}); };
 function tick() {
   $('clock').innerHTML = `<b>${esc(tFmt(new Date()))}</b><br><span>${esc(zName(TZ))} (${esc(zOff(TZ))})</span>`;
   document.querySelectorAll('[data-cd]').forEach(x => { const ms = +x.dataset.cd - Date.now(); x.textContent = `Up next · ${cd(ms)}`; });
+  if ($('v-calendar').classList.contains('on')) sessions();
   const nx = document.querySelector('.r.nx'); if (nx && +nx.querySelector('[data-cd]')?.dataset.cd < Date.now() && $('v-calendar').classList.contains('on')) calendar();
 }
 setInterval(tick, 20000);
