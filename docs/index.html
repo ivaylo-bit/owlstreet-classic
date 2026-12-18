@@ -223,7 +223,7 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 /* sessions: one band with no lines in it, each city at its own height */
 .sbar{position:absolute;top:calc(var(--i)*(var(--bh) + 3px));height:var(--bh);display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;background:var(--chip);color:var(--ink);font:500 11px/1 "JetBrains Mono",monospace;white-space:nowrap;overflow:hidden}
 .sbar::before{content:"";position:absolute;inset:0;background:var(--silver);opacity:.4}
-.sbar>*{position:relative}
+.sbar>*{position:relative;z-index:2}
 .sbar b{font:600 13.5px/1 "Space Grotesk",sans-serif}.week .sbar b{font-size:11px}
 .sbar.past{color:var(--mute)}.sbar.past::before{opacity:.16}
 .sbar.on{color:var(--on);box-shadow:0 0 14px color-mix(in srgb,var(--amber) 45%,transparent)}.sbar.on::before{opacity:1}
@@ -232,14 +232,29 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .dot{display:grid;place-items:center;width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 24%,transparent);font:700 11px/1 Inter,sans-serif;color:#0A0A0B;transition:box-shadow .15s}
 .dot.n{width:18px;height:18px}
 .sev.past .dot{background:color-mix(in srgb,var(--c) 62%,var(--panel));box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 14%,transparent)}
-.sev::after{content:"";position:absolute;left:50%;top:calc(50% + 12px);width:1px;height:calc(var(--ev)/2 - 12px + var(--ln));background:linear-gradient(var(--c),transparent);opacity:0;transition:opacity .15s;pointer-events:none}
-.day .sev::after{opacity:.55}.sev:hover::after,.sev.hot::after{opacity:1}
+.sln{position:absolute;top:calc(var(--ax) + var(--ev)/2 + 12px);width:1px;height:calc(var(--ev)/2 - 12px + var(--ln));background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 25%,transparent));opacity:0;transition:opacity .15s;pointer-events:none}
+.day .sln{opacity:.55}.sln.hot{opacity:1}
 .sev:hover .dot,.sev.hot .dot{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 38%,transparent),0 0 12px var(--c)}
 .month .sev{top:auto;bottom:5px;transform:translateX(-50%);display:flex;flex-direction:column-reverse;gap:3px;padding:3px 6px}
-.month .sev::after{display:none}.month .dot,.month .sev.past .dot{width:7px;height:7px;box-shadow:none}
+.month .dot,.month .sev.past .dot{width:7px;height:7px;box-shadow:none}
 .month .sev:hover .dot{box-shadow:0 0 8px var(--c)}
 .snow{position:absolute;top:calc(var(--ax) - 3px);height:calc(var(--ev) + var(--ln) + 3px);width:2px;margin-left:-1px;border-radius:2px;background:var(--amber);box-shadow:0 0 10px color-mix(in srgb,var(--amber) 70%,transparent);pointer-events:none;z-index:1}
 .snow::before{content:"";position:absolute;top:-3px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+/* the site's own tooltip, in place of the browser's plain box */
+#tip{position:fixed;inset:auto;margin:0;z-index:50;max-width:min(400px,calc(100vw - 16px));padding:11px 13px;border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));border-radius:12px;background:var(--panel);color:var(--ink);font-size:13px;line-height:1.35;box-shadow:0 12px 32px rgba(0,0,0,.38),0 0 16px color-mix(in srgb,var(--amber) 22%,transparent);pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s,transform .12s;overflow:visible}
+#tip.on{opacity:1;transform:none}#tip.sm{padding:7px 11px;font-size:12.5px}
+#tip:not(.sm)::before{content:"";position:absolute;left:12px;right:12px;top:-1px;height:2px;border-radius:2px;background:var(--silver)}
+#tip::after{content:"";position:absolute;left:calc(var(--x) - 5px);bottom:-6px;width:9px;height:9px;transform:rotate(45deg);background:var(--panel);border:solid color-mix(in srgb,var(--amber) 45%,var(--line));border-width:0 1px 1px 0}
+#tip.below::after{bottom:auto;top:-6px;border-width:1px 0 0 1px}
+#tip h5{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 8px;font:600 13.5px/1.2 "Space Grotesk",sans-serif;white-space:nowrap}
+#tip h5 em{font:500 12px/1.2 Inter,sans-serif;color:var(--mute)}#tip h5 em.o{color:var(--up)}
+#tip .g{display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto;align-items:baseline;gap:6px 9px}
+#tip .g.two{grid-template-columns:auto 1fr;gap:5px 14px}
+#tip time{font:500 11.5px/1.35 "JetBrains Mono",monospace;color:var(--mute);white-space:nowrap}#tip .two time{color:var(--ink);text-align:right}
+#tip .g i{width:8px;height:8px;border-radius:50%;background:var(--c);align-self:center}
+#tip .g b{font-weight:600;font-size:12.5px}#tip .two span{color:var(--mute)}
+#tip .g .a{font-weight:600}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
 /* the events in words: under each day of a week, or across the card for a day */
 .swk{display:grid;padding-top:10px}
 .swk>div{min-width:0;padding:0 3px;display:flex;flex-direction:column;gap:3px}
@@ -491,7 +506,7 @@ const kDate = k => new Date(k + 'T12:00:00Z');
 const kFmt = (k, o) => new Intl.DateTimeFormat('en-US', {timeZone:'UTC', ...o}).format(kDate(k));
 const addDays = (k, n) => new Date(Date.parse(k + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 const sunOf = k => addDays(k, -kDate(k).getUTCDay());                                     // weeks run Sunday to Saturday
-const tFmt = d => { const s = new Intl.DateTimeFormat('en-US', {timeZone:TZ, hour:'numeric', minute:'2-digit', hourCycle: S.h12 ? 'h12' : 'h23'}).format(d);
+const tFmt = (d, z = TZ) => { const s = new Intl.DateTimeFormat('en-US', {timeZone:z, hour:'numeric', minute:'2-digit', hourCycle: S.h12 ? 'h12' : 'h23'}).format(d);
   return S.h12 ? s.replace(' AM', 'am').replace(' PM', 'pm') : s; };
 const zName = z => z.replace(/_/g, ' ').split('/').pop();
 const zOff = z => { const p = new Intl.DateTimeFormat('en-US', {timeZone:z, timeZoneName:'shortOffset'}).formatToParts(new Date()).find(x => x.type === 'timeZoneName'); return p ? p.value.replace('GMT', 'UTC') : ''; };
@@ -571,6 +586,53 @@ function detail(e) {
 }
 const cd = ms => { if (ms <= 0) return 'now'; const m = Math.floor(ms / 6e4), h = Math.floor(m / 60), d = Math.floor(h / 24);
   return d ? `in ${d}d ${h % 24}h` : h ? `in ${h}h ${m % 60}m` : `in ${m}m`; };
+// ---------- tooltips ----------
+// One tooltip in the site's style for everything that has one: the browser's own titles are taken over when the mouse
+// reaches them, and the sessions card's dots and bars get a small table. It sits in the top layer, so it also shows over Settings.
+const TIP = document.body.appendChild(Object.assign(document.createElement('div'), {id:'tip'}));
+TIP.setAttribute('role', 'tooltip'); if (TIP.showPopover) TIP.popover = 'manual';
+let tipFor = null, tipWait = 0;
+function hideTip() { clearTimeout(tipWait); tipFor = null; TIP.classList.remove('on'); if (TIP.hidePopover && TIP.matches(':popover-open')) TIP.hidePopover(); else if (!TIP.hidePopover) TIP.style.display = 'none'; }
+function showTip(t, html, small) {
+  TIP.innerHTML = html; TIP.className = small ? 'sm' : ''; TIP.style.display = '';
+  TIP.style.left = TIP.style.top = '0';  // measure it away from the edges, where it would wrap
+  if (TIP.showPopover && !TIP.matches(':popover-open')) TIP.showPopover();
+  const r = t.getBoundingClientRect(), w = TIP.offsetWidth, h = TIP.offsetHeight, cx = r.left + r.width / 2, W = document.documentElement.clientWidth;
+  const left = Math.max(8, Math.min(cx - w / 2, W - w - 8)), below = r.top - h - 10 < 8;
+  TIP.classList.toggle('below', below);
+  TIP.style.left = left + 'px'; TIP.style.top = (below ? r.bottom + 10 : r.top - h - 10) + 'px';
+  TIP.style.setProperty('--x', Math.max(16, Math.min(cx - left, w - 16)) + 'px');
+  TIP.classList.add('on');
+}
+const tipDay = k => esc(kFmt(k, {weekday:'short', month:'short', day:'numeric'}));
+// a dot (or a month's stack): its releases, with the figures that are out
+function tipEvents(t) {
+  const now = Date.now(), day = t.dataset.day, ev = day ? EV.filter(e => dayKey(e.d) === day && pass(e)) : t.dataset.ids.split(' ').map(id => EV.find(e => e.id === id)).filter(Boolean);
+  const hol = day ? [...new Set(HOL.filter(h => h.d === day && pass(h)).map(h => h.cur))].join(', ') : '', next = ev.find(e => +e.d > now);
+  if (!ev.length && !hol) return '';
+  return `<h5>${tipDay(day || dayKey(ev[0].d))}${next ? `<em>${cd(next.d - now)}</em>` : ''}</h5><div class="g">${hol ? `<time>All day</time><i style="--c:${VAR.Holiday}"></i><span style="grid-column:3/-1">Bank holiday: ${esc(hol)}</span>` : ''}${ev.map(e =>
+    `<time>${esc(tFmt(e.d))}</time><i style="--c:${VAR[e.impact]}"></i><b>${esc(e.cur)}</b><span>${esc(e.title)}</span><span class="a">${+e.d < now ? esc(e.act || '') : ''}</span>`).join('')}</div>`;
+}
+// a session: its hours here and in its own city, and whether it is open
+function tipSession(t) {
+  const [n, z] = SES[+t.style.getPropertyValue('--i')], s = +t.dataset.s, e = +t.dataset.e, now = Date.now();
+  const hrs = zone => [s, e].map(x => tFmt(new Date(x), zone)).join('–'), st = now < s ? ['', `opens ${cd(s - now)}`] : now < e ? ['o', `open, closes ${cd(e - now)}`] : ['', 'closed'];
+  const rows = [...new Map([[canon(TZ), zName(TZ)], [canon(z), n]])];
+  return `<h5>${esc(n)}<em class="${st[0]}">${st[1]}</em></h5><div class="g two"><span>Day</span><time>${tipDay(dayKey(new Date(s)))}</time>${rows.map(([zone, name]) => `<span>${esc(name)} time</span><time>${esc(hrs(zone))}</time>`).join('')}</div>`;
+}
+document.addEventListener('pointerover', e => {
+  if (e.pointerType !== 'mouse') return;
+  const t = e.target.closest?.('[title],[data-tip],.sev,.sbar,.nw[data-ev]'); if (t === tipFor) return;
+  hideTip(); if (!t) return;
+  if (t.title) { if (!t.hasAttribute('aria-label') && !t.textContent.trim()) t.setAttribute('aria-label', t.title); t.dataset.tip = t.title; t.removeAttribute('title'); }
+  const c = t.matches('.nw') && t.querySelector('.t'), rich = t.matches('.sev') ? tipEvents(t) : t.matches('.sbar') ? tipSession(t) : '';
+  const html = rich || (c ? (c.scrollHeight > c.clientHeight + 1 ? esc(c.textContent) : '') : esc(t.dataset.tip || '').replace(/\n/g, '<br>'));
+  if (!html) return;
+  tipFor = t; tipWait = setTimeout(() => t.isConnected && showTip(t, html, !rich), rich ? 60 : 350);
+});
+document.documentElement.addEventListener('pointerleave', hideTip);
+for (const ev of ['pointerdown', 'scroll', 'keydown']) addEventListener(ev, hideTip, {capture:true, passive:true});
+
 // ---------- trading sessions ----------
 // Tokyo, London and New York in each city's own business hours (summer time follows each city's own rules), drawn over
 // the day, week or month the calendar is showing, in the visitor's chosen zone, with that period's events (through the
@@ -628,16 +690,18 @@ function sessions() {
 
   // the events lane: releases too close to tell apart share a dot with a count; a month stacks one dot for each, the biggest at the bottom
   const rank = e => RANK.indexOf(e.impact);
-  let marks = '';
+  let marks = '', lines = '';
   if (u === 'month') days.forEach((k, i) => {
     const g = list.filter(e => e.k === k), h = holOn(k); if (!g.length && !h) return;
     const dots = [...g].sort((x, y) => rank(x) - rank(y)).map(e => e.impact).concat(h ? ['Holiday'] : []).slice(0, 6);
-    marks += `<div class="sev${edge[i + 1] <= now ? ' past' : ''}" style="left:${mid(i)}" data-day="${k}" title="${esc([h && `Bank holiday: ${h}`, ...g.map(tip)].filter(Boolean).join('\n'))}">${dots.map(x => `<span class="dot" style="--c:${VAR[x]}"></span>`).join('')}</div>`;
+    marks += `<div class="sev${edge[i + 1] <= now ? ' past' : ''}" style="left:${mid(i)}" data-day="${k}">${dots.map(x => `<span class="dot" style="--c:${VAR[x]}"></span>`).join('')}</div>`;
   });
   else {
     const gap = (u === 'week' ? 3.2 : NARROW.matches ? 2 : .75) * 36e5, G = [];
     for (const e of list) { const g = G.at(-1); g && g[0].k === e.k && e.d - g[0].d < gap ? g.push(e) : G.push([e]); }
-    marks = G.map(g => `<div class="sev${+g.at(-1).d < now ? ' past' : ''}" style="left:clamp(12px,${pos(+g[0].d)},calc(100% - 12px));--c:${VAR[RANK[Math.min(...g.map(rank))]]}" data-ids="${g.map(e => e.id).join(' ')}" title="${esc(g.map(tip).join('\n'))}"><span class="dot${g.length > 1 ? ' n' : ''}">${g.length > 1 ? g.length : ''}</span></div>`).join('');
+    const where = g => `style="left:clamp(12px,${pos(+g[0].d)},calc(100% - 12px));--c:${VAR[RANK[Math.min(...g.map(rank))]]}" data-ids="${g.map(e => e.id).join(' ')}"`;
+    lines = G.map(g => `<div class="sln" ${where(g)}></div>`).join('');
+    marks = G.map(g => `<div class="sev${+g.at(-1).d < now ? ' past' : ''}" ${where(g)}><span class="dot${g.length > 1 ? ' n' : ''}">${g.length > 1 ? g.length : ''}</span></div>`).join('');
   }
 
   // the axis: hours for a day, dates for a week or a month (pressing a date opens that day)
@@ -649,11 +713,10 @@ function sessions() {
   const full = t => tFmt(new Date(t)), hrs = (f, s, e) => `${esc(f(s))}–${esc(f(e))}`, both = (s, e) => `<span class="lg">${hrs(full, s, e)}</span><span class="sm">${hrs(hShort, s, e)}</span>`;
   // the sessions: one band, each city a step lower, with its name on the bar (a month's are too small for names)
   const put = (s, e) => `left:${pos(Math.max(s, d0))};width:${(pct(Math.min(e, d1)) - pct(Math.max(s, d0))).toFixed(3)}%${s < d0 ? ';border-top-left-radius:0;border-bottom-left-radius:0' : ''}${e > d1 ? ';border-top-right-radius:0;border-bottom-right-radius:0' : ''}`;
-  const when = (s, e) => `${u === 'day' ? '' : new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(s) + ', '}${full(s)} to ${full(e)}`;
-  const line = R.map((r, i) => r.segs.map(([s, e]) => `<div class="sbar${s <= now && now < e ? ' on' : e <= now ? ' past' : ''}" style="--i:${i};${put(s, e)}" title="${esc(`${r.n}: ${when(s, e)}`)}">${u === 'month' ? '' : `<b>${esc(r.n)}</b>`}${u === 'day' ? both(s, e) : ''}</div>`).join('')).join('');
+  const line = R.map((r, i) => r.segs.map(([s, e]) => `<div class="sbar${s <= now && now < e ? ' on' : e <= now ? ' past' : ''}" style="--i:${i};${put(s, e)}" data-s="${s}" data-e="${e}">${u === 'month' ? '' : `<b>${esc(r.n)}</b>`}${u === 'day' ? both(s, e) : ''}</div>`).join('')).join('');
 
   // the events in words; a week has each day's under it
-  const item = e => `<button type="button" class="nw${cls(e)}" style="--c:${VAR[e.impact]}" data-ev="${e.id}" title="${esc(`${tip(e)} (${IMP[e.impact].toLowerCase()})`)}"><span class="l">${esc(tFmt(e.d))}<b>${esc(e.cur)}</b>${+e.d < now && e.act ? `<em>${esc(e.act)}</em>` : ''}</span><span class="t">${esc(e.title)}</span></button>`;
+  const item = e => `<button type="button" class="nw${cls(e)}" style="--c:${VAR[e.impact]}" data-ev="${e.id}" aria-label="${esc(`${tip(e)}${+e.d < now && e.act ? `, ${e.act}` : ''} (${IMP[e.impact].toLowerCase()})`)}"><span class="l">${esc(tFmt(e.d))}<b>${esc(e.cur)}</b>${+e.d < now && e.act ? `<em>${esc(e.act)}</em>` : ''}</span><span class="t">${esc(e.title)}</span></button>`;
   const holItem = h => `<div class="nw hol" style="--c:${VAR.Holiday}"><span class="l">All day</span><span class="t">Bank holiday: ${esc(h)}</span></div>`;
   const MAX = 4, words = u === 'week' && (list.length || hol.length);
   const week = !words ? '' : `<div class="swk" style="grid-template-columns:${wt.map(x => `minmax(0,${x}fr)`).join(' ')}">${days.map((k, i) => {
@@ -662,7 +725,7 @@ function sessions() {
 
   const key = u + a, old = $('sesBody').querySelector('.sscr'), sx = old && sessions.key === key ? old.scrollLeft : null, had = document.activeElement?.closest?.('#sess [data-ev]')?.dataset.ev;
   $('sesBody').className = 'sx ' + u;
-  $('sesBody').innerHTML = `<div class="sscr"><div class="strk"><div class="sbg" aria-hidden="true">${grid}</div><div class="sax" aria-hidden="true">${axis}</div><div class="sevt" aria-hidden="true">${marks}</div><div class="stl" aria-hidden="true">${line}</div>${week}`
+  $('sesBody').innerHTML = `<div class="sscr"><div class="strk"><div class="sbg" aria-hidden="true">${grid}</div>${lines}<div class="sax" aria-hidden="true">${axis}</div><div class="sevt" aria-hidden="true">${marks}</div><div class="stl" aria-hidden="true">${line}</div>${week}`
     + `${now >= d0 && now < d1 ? `<div class="snow" style="left:${pos(now)}"></div>` : ''}</div></div>`;
   // on a phone a week or a month scrolls sideways: start at now, then stay where the visitor left it
   const box = $('sesBody').querySelector('.sscr');
@@ -678,6 +741,7 @@ function sessions() {
   } else if (u === 'month') html += '<div class="none">One dot for each event. Press a day to open it.</div>';
   $('sesEv').innerHTML = html;
   if (had) $('sess').querySelector(`[data-ev="${had}"]`)?.focus({preventScroll:true});
+  if (tipFor && !tipFor.isConnected) hideTip();
 }
 $('sesLeg').innerHTML = ['High', 'Medium', 'Low'].map(x => `<span><i style="--c:${VAR[x]}"></i>${x}</span>`).join('');
 $('sess').addEventListener('click', e => { const d = e.target.closest('[data-day]'), b = e.target.closest('[data-ev]'), m = e.target.closest('.sev[data-ids]');
@@ -685,7 +749,7 @@ $('sess').addEventListener('click', e => { const d = e.target.closest('[data-day
 // Pointing at a marker lights up its events in the list, and the other way round.
 $('sess').onmouseover = e => { const m = e.target.closest('.sev[data-ids]'), b = e.target.closest('[data-ev]'), ids = m ? m.dataset.ids.split(' ') : b ? [b.dataset.ev] : [];
   $('sess').querySelectorAll('[data-ev]').forEach(x => x.classList.toggle('hot', !!m && ids.includes(x.dataset.ev)));
-  $('sess').querySelectorAll('.sev[data-ids]').forEach(x => x.classList.toggle('hot', !!b && x.dataset.ids.split(' ').includes(ids[0]))); };
+  $('sess').querySelectorAll('.sev[data-ids],.sln').forEach(x => x.classList.toggle('hot', !!ids.length && x.dataset.ids.split(' ').includes(ids[0]))); };
 $('sess').onmouseleave = () => $('sess').querySelectorAll('.hot').forEach(x => x.classList.remove('hot'));
 NARROW.onchange = sessions;
 $('sesTog').onclick = () => { ST.ses = !ST.ses; save(); sessions(); $('sesTog').focus({preventScroll:true}); };
