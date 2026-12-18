@@ -7,6 +7,7 @@ Sources (all free, no API key):
   - Bank holidays for the calendar's eight currencies from official lists and rules (holiday_sources.py)
   - ECB euro reference rates (daily history)
   - CoinGecko public API (top coins + 1y daily prices)
+  - News headlines from central banks, statistics agencies and governments (NEWS_FEEDS below)
   - SEC EDGAR (company info, filings, XBRL financial facts, past and expected earnings dates)
 
 Run:  python3 build_data.py   (writes site/data.js next to index.html)
@@ -548,22 +549,97 @@ def ipos():
     return sorted(out, key=lambda x: x["priced"] or x["effect"] or x["amended"] or x["filed"], reverse=True)
 
 
-# News: the latest headlines from central banks' and statistics agencies' own feeds. Only each headline, its time
-# and its link are kept, and the release stays on the source's site. Their reuse terms are in calendar_sources.py.
-# The Bank of England feed has speeches and transcripts as well as press releases. Not here: the Reserve Bank of
-# Australia and the BLS, whose feeds turn scripts away, and Eurostat, which has no feed of its releases.
+# News: the latest headlines from central banks, statistics agencies and governments, from their own feeds. Only each
+# headline, its time and its link are kept, and the text stays on the source's site. The reuse terms of the sources
+# the calendar has too are in calendar_sources.py, the others' are here.
+# Kinds: bank, stats, gov (what a government did or announced) and talk (somebody speaking).
+# Not here: the Reserve Bank of Australia and the BLS, whose feeds turn scripts away, and Eurostat, which has no feed
+# of its releases.
+US_WORK = "https://www.copyright.gov/title17/92chap1.html#105"  # works of the U.S. government have no copyright
+OGL = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+NEWS_SOURCES = {
+    "wh": {"short": "WH", "name": "White House", "url": "https://www.whitehouse.gov/news/",
+           "credit": "Source: The White House. Public domain.", "lic": "https://www.whitehouse.gov/copyright/"},
+    "ust": {"short": "UST", "name": "U.S. Treasury", "url": "https://home.treasury.gov/news/press-releases",
+            "credit": "Source: U.S. Department of the Treasury. Public domain.", "lic": US_WORK},
+    "ustr": {"short": "USTR", "name": "U.S. Trade Representative", "url": "https://ustr.gov/about-us/policy-offices/press-office",
+             "credit": "Source: Office of the U.S. Trade Representative. Public domain.", "lic": US_WORK},
+    "no10": {"short": "No 10", "name": "UK Prime Minister's Office", "lic": OGL,
+             "url": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street",
+             "credit": "Contains public sector information licensed under the Open Government Licence v3.0."},
+    "hmt": {"short": "HMT", "name": "HM Treasury", "url": "https://www.gov.uk/government/organisations/hm-treasury",
+            "credit": "Contains public sector information licensed under the Open Government Licence v3.0.", "lic": OGL},
+    "eu": {"short": "EU", "name": "European Commission", "url": "https://ec.europa.eu/commission/presscorner/home/en",
+           "credit": "Source: European Commission. © European Union, reuse authorised with the source acknowledged.",
+           "lic": "https://commission.europa.eu/legal-notice_en"},
+}
+# The White House's videos are how it publishes the president speaking; it hardly ever posts a transcript. Kept: the
+# ones named after him or the vice president where he speaks (press, remarks, leaders' meetings, signings), not clips.
+SPEAKS = re.compile(r"^(?:(?:The )?(?:Vice )?President\b.*\b(?:remarks|address(?:es)?|speech|speaks|press conference|news conference|"
+                    r"gaggles?|interview|(?:cabinet|bilateral|trilateral|multilateral) meeting|trilateral talks|plenary|signs|signing)\b|"
+                    r".*\bPress Secretary\b.*\bbrief)", re.I)
+EMOJI = re.compile("[\U0001F000-\U0001FAFF]")
+
+
+def wh_video(title, link, cats):
+    return "talk" if SPEAKS.match(title) and not EMOJI.search(title) else None
+
+
+def wh_text(title, link, cats):
+    """Orders, trade deals and statements, without messages for holidays, nominations and bills known only by number."""
+    return None if "Nominations" in cats or re.search(r"^Presidential Message on|First Lady|^Congressional Bill|\b(?:Day|Week|Month), 20\d\d$",
+                                                      title, re.I) else "gov"
+
+
+def gov_uk(title, link, cats):
+    if re.match(r"DAO \d|Government correspondence", title):  # letters to accounting officers
+        return None
+    return "talk" if "/government/speeches/" in link or re.search(r"\bspeech\b|statement to the House", title, re.I) else "gov"
+
+
+def no10(title, link, cats):  # only the prime minister speaking: the rest is mostly domestic policy
+    return "talk" if gov_uk(title, link, cats) == "talk" else None
+
+
+def eu(title, link, cats):
+    """The Commission president speaking, and the economy, trade, EU budget and sanctions."""
+    money = re.search(r"TRADEPOL|ECOMONAFF|BUDFINPROG", cats)
+    if "Eurobarometer" in title:  # opinion polls
+        return None
+    if re.search(r"/(?:speech|statement|read)_", link):
+        return "talk" if money or re.search(r"(?<!Vice-)\bPresident (?!of\b)", title) else None
+    return "gov" if "/ip_" in link and (money or "sanctions" in title.lower()) else None
+
+
+def bank(title, link, cats):
+    return "talk" if re.search(r"/speech|/press/(?:key|inter|press_conference)/|/koen_|interview-transcript", link) else "bank"
+
+
+WH = "https://www.whitehouse.gov/"
 NEWS_FEEDS = [
-    ("fed", "bank", "https://www.federalreserve.gov/feeds/press_all.xml"),
-    ("fed", "bank", "https://www.federalreserve.gov/feeds/speeches.xml"),
-    ("ecb", "bank", "https://www.ecb.europa.eu/rss/press.html"),
-    ("boe", "bank", "https://www.bankofengland.co.uk/rss/news"),
-    ("boj", "bank", "https://www.boj.or.jp/en/rss/whatsnew.xml"),
-    ("boc", "bank", "https://www.bankofcanada.ca/content_type/press-releases/feed/"),
-    ("snb", "bank", "https://www.snb.ch/public/en/rss/pressrel"),
-    ("rbnz", "bank", "https://www.rbnz.govt.nz/feeds/news"),
+    ("fed", bank, "https://www.federalreserve.gov/feeds/press_all.xml"),
+    ("fed", bank, "https://www.federalreserve.gov/feeds/speeches.xml"),
+    ("ecb", bank, "https://www.ecb.europa.eu/rss/press.html"),
+    ("boe", "talk", "https://www.bankofengland.co.uk/rss/speeches"),
+    ("boe", bank, "https://www.bankofengland.co.uk/rss/news"),
+    ("boj", bank, "https://www.boj.or.jp/en/rss/whatsnew.xml"),
+    ("boc", bank, "https://www.bankofcanada.ca/content_type/press-releases/feed/"),
+    ("boc", "talk", "https://www.bankofcanada.ca/content_type/speeches/feed/"),
+    ("snb", bank, "https://www.snb.ch/public/en/rss/pressrel"),
+    ("snb", "talk", "https://www.snb.ch/public/en/rss/speeches"),
+    ("rbnz", bank, "https://www.rbnz.govt.nz/feeds/news"),
     ("bea", "stats", "https://apps.bea.gov/rss/rss.xml"),
     ("census", "stats", "https://www.census.gov/economic-indicators/indicator.xml"),
     ("ons", "stats", "https://www.ons.gov.uk/releasecalendar?rss"),
+    *[("wh", wh_video, f"{WH}videos/feed/?paged={i}") for i in (1, 2, 3, 4)],  # 30 a page, about ten days each
+    ("wh", "talk", WH + "remarks/feed/"),
+    ("wh", wh_text, WH + "presidential-actions/feed/"),
+    ("wh", wh_text, WH + "briefings-statements/feed/"),
+    ("ust", None, "https://home.treasury.gov/news-data/press-releases/search/{year}.json"),
+    ("ustr", "gov", "https://ustr.gov/rss.xml"),
+    ("no10", no10, "https://www.gov.uk/government/organisations/prime-ministers-office-no-10.atom"),
+    ("hmt", gov_uk, "https://www.gov.uk/search/news-and-communications.atom?organisations[]=hm-treasury"),
+    ("eu", eu, "https://ec.europa.eu/commission/presscorner/api/rss?language=en&pagesize=100"),
 ]
 NEWS_DAYS = 30
 
@@ -576,23 +652,59 @@ def feed_field(item, *names):
     return ""
 
 
+def feed_items(url):
+    """The (title, link, time, topics) of everything in a feed."""
+    text = get(url.replace("{year}", str(dt.date.today().year)), tries=2).decode("utf-8", "replace")
+    if url.endswith(".json"):  # the U.S. Treasury has no feed, but the list its own page is built from
+        rows = json.loads(text)["items"]
+        if dt.date.today().month == 1:
+            rows += json.loads(get(url.replace("{year}", str(dt.date.today().year - 1)), tries=2))["items"]
+        return [(re.sub(r"\s+", " ", r["title"]).strip(), urllib.parse.urljoin(url, r["url"]), r["datetime"],
+                 f"{r.get('sectionSlug')} {(r.get('subcategory') or {}).get('slug')}") for r in rows]
+    return [(feed_field(i, "title"),
+             feed_field(i, "link") or (re.search(r'<link[^>]*href="([^"]+)"', i) or [None, ""])[1],
+             feed_field(i, "pubDate", "dc:date", "published", "updated"),
+             html.unescape(" ".join(re.findall(r"<category[^>]*>(.*?)</category>", i, re.S))))
+            for i in re.findall(r"<(?:item|entry)\b.*?</(?:item|entry)>", text, re.S)[:100]]
+
+
+def calm(title):
+    """A headline typed all in capitals, in ordinary ones."""
+    words = title.split()
+    if len(words) < 4 or sum(c.isupper() for c in title) < .8 * sum(c.isalpha() for c in title):
+        return re.sub(r"^READOUT: ", "Readout: ", title)
+    small = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with"}
+    keep = {"US", "U.S.", "USA", "UK", "EU", "UAE", "G7", "G20", "NATO", "AI", "FISA", "USMCA", "WTO", "IRS", "LNG"}
+    return " ".join(w if w.strip(",:;()") in keep else w.lower() if i and w.lower() in small
+                    else "-".join(x.capitalize() for x in w.split("-")) for i, w in enumerate(words))
+
+
 def news():
-    since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=NEWS_DAYS)
-    out, seen, ok = [], set(), 0
+    now = dt.datetime.now(dt.timezone.utc)
+    since = now - dt.timedelta(days=NEWS_DAYS)
+    out, seen, said, ok = [], set(), {}, 0
     for src, kind, url in NEWS_FEEDS:
+        if src == "wh":
+            time.sleep(3)  # it answers "too many requests" to pages asked for back to back
         try:
-            xml = get(url, tries=2).decode("utf-8", "replace")
+            items = feed_items(url)
         except Exception as e:
             print("  news skip", src, e, file=sys.stderr)
             continue
         ok += 1
-        for item in re.findall(r"<(?:item|entry)\b.*?</(?:item|entry)>", xml, re.S)[:80]:
-            title = re.sub(r"^\d{4}-\d\d-\d\d - ", "", feed_field(item, "title"))  # the SNB starts titles with the date
-            link = feed_field(item, "link") or (re.search(r'<link[^>]*href="([^"]+)"', item) or [None, ""])[1]
+        for title, link, stamp, cats in items:
+            title = re.sub(r"^\d{4}-\d\d-\d\d - |\s*\*$", "", title)  # the SNB starts titles with the date, the EU ends updated ones with *
             link = re.sub(r"^http://", "https://", link)  # the Bank of Japan's feed links over plain http
-            if not title or not link.startswith("https://") or link in seen or title.endswith(" time series"):
+            if not title or not link.startswith("https://") or link in seen or title.endswith(" time series") \
+                    or "-restricted/" in link:  # the SNB's page for journalists
                 continue
-            stamp, day = feed_field(item, "pubDate", "dc:date", "published", "updated"), ""
+            if src == "ust":
+                k = "talk" if re.search(r"remarks|testimon", cats) else "gov"
+            else:
+                k = kind(title, link, cats) if callable(kind) else kind
+            if not k:
+                continue
+            day = ""
             try:
                 t = email.utils.parsedate_to_datetime(stamp)
             except (TypeError, ValueError):
@@ -608,10 +720,12 @@ def news():
                 t = t.replace(tzinfo=dt.timezone.utc)
             if not day and (t.hour, t.minute) == (0, 0):  # midnight means the feed gives only the day
                 day = t.date().isoformat()
-            if t < since:
+            # The same headline again within two days is the same news posted twice.
+            if t < since or abs(t - said.get((src, title), since - dt.timedelta(days=9))) < dt.timedelta(days=2):
                 continue
             seen.add(link)
-            out.append({"src": src, "kind": kind, "title": title[:300], "url": link,
+            said[src, title] = t
+            out.append({"src": src, "kind": k, "title": calm(title)[:300], "url": link,
                         **({"day": day} if day else {"t": t.astimezone(dt.timezone.utc).isoformat(timespec="minutes")})})
     if not ok:
         raise RuntimeError("no news feed answered")
@@ -646,7 +760,7 @@ def main():
     if os.path.exists(os.path.join(CACHE, "calendar.json")):
         os.remove(os.path.join(CACHE, "calendar.json"))
     data = {"built": dt.datetime.now(SOFIA).isoformat(timespec="minutes"), "at": {},
-            "calendar_src": {**CALENDAR_SRC, "sources": {**calendar_sources.SOURCES, **holiday_sources.SOURCES}}}
+            "calendar_src": {**CALENDAR_SRC, "sources": {**calendar_sources.SOURCES, **holiday_sources.SOURCES, **NEWS_SOURCES}}}
     for name, fn, *age in [("economic", economic), ("fx", ecb), ("fred", fred), ("crypto", crypto),
                            ("holidays", lambda: holiday_sources.build(get), 12), ("profiles", companies),
                            ("earnings", earnings, 5), ("ipos", ipos, 6), ("news", news)]:

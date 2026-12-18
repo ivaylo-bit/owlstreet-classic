@@ -116,7 +116,7 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .dx th:first-child,.dx td:first-child{text-align:left}.dx th{color:var(--mute);font-weight:500;font-size:12px}
 .dx .cr{grid-column:1/-1;color:var(--mute);font-size:12px}
 .dx a{text-decoration:underline;text-underline-offset:3px}
-/* news: the latest central bank releases as cards, then every headline by day */
+/* news: the latest speech, government and central bank headlines as cards, then every headline by day */
 .nfeat{padding:16px;border-bottom:1px solid var(--line)}
 .nfeat h2{font-size:15px;font-weight:500;color:var(--mute);margin:0 0 10px}
 .nfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -126,7 +126,7 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .nf .m{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
 .kind{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--mute)}
 .kind::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--kc,var(--mute))}
-.k-bank{--kc:var(--amber)}.k-stats{--kc:var(--up)}.k-co{--kc:var(--md)}
+.k-bank{--kc:var(--amber)}.k-stats{--kc:var(--up)}.k-co{--kc:var(--md)}.k-talk{--kc:#A78BFA}.k-gov{--kc:#4FA3E8}
 .ccy{font:500 11px "JetBrains Mono",monospace;padding:1px 6px;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
 .nday{display:flex;align-items:baseline;gap:10px;padding:16px 16px 8px;font:500 15px "Space Grotesk",sans-serif;color:var(--ink)}
 .nday span{font:400 12px Inter,sans-serif;color:var(--mute)}
@@ -371,7 +371,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
       <div id="nFeat"></div>
       <div id="nList"></div>
     </div>
-    <p class="note">Headlines from the last 30 days, each linking to the release on its source's own site: central banks, statistics agencies, and the 8-K, 10-Q and 10-K filings of the companies on Owlstreet's earnings calendar (SEC EDGAR, public).</p>
+    <p class="note">Headlines from the last 30 days, each linking to its source's own site: speeches, governments (US, UK and EU), central banks, statistics agencies, and the 8-K, 10-Q and 10-K filings of the companies on Owlstreet's earnings calendar (SEC EDGAR, public).</p>
   </section>
 
   <!-- MARKET -->
@@ -395,7 +395,8 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
   <div class="df"><button id="sReset">Reset to defaults</button><button class="pri" id="sDone">Done</button></div>
 </dialog>
 
-<script src="data.js"></script>
+<!-- The page and its data are published together, so the page's own date keeps an older saved copy of the data from being used with it. -->
+<script>document.write('<script src="data.js?v=' + Date.parse(document.lastModified) + '"><\/script>')</script>
 <script>
 {
 // ---------- data and settings ----------
@@ -891,7 +892,7 @@ const filLabel = f => { const it = String(f.items || '').split(',').map(i => ITE
   return f.form === '8-K' ? (it[0] || 'Company event') : f.form === '10-Q' ? 'Quarterly report' : f.form === '10-K' ? 'Annual report' : (f.desc || f.form); };
 const since30 = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
 // Each source's currency, shown as a tag (the statistics agencies' country).
-const CCY = {fed:'USD', bea:'USD', census:'USD', bls:'USD', ecb:'EUR', boe:'GBP', ons:'GBP', boj:'JPY', boc:'CAD', snb:'CHF', rbnz:'NZD', rba:'AUD'};
+const CCY = {fed:'USD', bea:'USD', census:'USD', bls:'USD', wh:'USD', ust:'USD', ustr:'USD', ecb:'EUR', eu:'EUR', boe:'GBP', ons:'GBP', hmt:'GBP', no10:'GBP', boj:'JPY', boc:'CAD', snb:'CHF', rbnz:'NZD', rba:'AUD'};
 // Most feeds give a time ("t"), some only a day; filings have a day. The day is counted in the chosen time zone.
 const NEWS0 = [...(D.news || []).map(n => ({d:n.t ? new Date(n.t) : null, day0:n.day, title:n.title, url:n.url, chip:srcOf(n).short || n.src, who:srcOf(n).name || n.src, src:n.src, kind:n.kind, ccy:CCY[n.src] || ''})),
   ...Object.entries(D.companies || {}).flatMap(([tk, c]) => (c.filings || []).filter(f => ['8-K','10-Q','10-K'].includes(f.form) && f.date >= since30)
@@ -899,8 +900,9 @@ const NEWS0 = [...(D.news || []).map(n => ({d:n.t ? new Date(n.t) : null, day0:n
 let NEWS = [];
 const newsItems = () => NEWS = NEWS0.map(n => ({...n, day:n.d ? dayKey(n.d) : n.day0})).filter(n => n.day >= since30)
   .sort((a, b) => b.day.localeCompare(a.day) || (b.d ? +b.d : 0) - (a.d ? +a.d : 0));
-const NTABS = {all:'All', bank:'Central banks', stats:'Statistics', co:'Companies'};
-const KIND = {bank:'Central bank', stats:'Statistics', co:'Company filing'};
+const NTABS = {all:'All', talk:'Speeches', gov:'Governments', bank:'Central banks', stats:'Statistics', co:'Companies'};
+const KIND = {talk:'Speech', gov:'Government', bank:'Central bank', stats:'Statistics', co:'Company filing'};
+const NTOP = {all:'Latest', talk:'Latest speeches', gov:'Latest from governments', bank:'Latest from central banks'};
 let nTab = 'all', nShow = 60;
 const nDay = (d, long) => { const t0 = today(); return d === t0 ? 'Today' : d === addDays(t0, -1) ? 'Yesterday' : kFmt(d, long ? {weekday:'long', month:'long', day:'numeric'} : {month:'short', day:'numeric'}); };
 const ARROW = '<svg class="go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
@@ -909,10 +911,13 @@ function news() {
   const q = $('nQ').value.trim().toLowerCase();
   const n0 = k => NEWS.filter(n => k === 'all' || n.kind === k).length;
   $('nTabs').innerHTML = Object.entries(NTABS).map(([k, l]) => `<button data-t="${k}" aria-pressed="${nTab === k}">${l} <span class="mute">${n0(k)}</span></button>`).join('');
-  // The three newest central bank releases, as cards, when nothing is searched.
-  const feat = !q && (nTab === 'all' || nTab === 'bank') ? NEWS.filter(n => n.kind === 'bank').filter((n, i, a) => a.findIndex(x => x.src === n.src) === i).slice(0, 3) : [];
-  $('nFeat').innerHTML = feat.length ? `<div class="nfeat"><h2>Latest from central banks</h2><div class="nfg">${feat.map(n => `<a class="nf" href="${esc(n.url)}" target="_blank" rel="noopener">
-      <span class="kind k-bank">${esc(n.who)}</span><b>${esc(n.title)}</b><span class="m">${n.ccy ? `<span class="ccy">${esc(n.ccy)}</span>` : ''}${esc(nDay(n.day))}${n.d ? ', ' + esc(tFmt(n.d)) : ''}</span></a>`).join('')}</div></div>` : '';
+  // Three cards when nothing is searched: the president's newest speech, a government's and a central bank's news, or in
+  // one of those tabs the newest from three sources, the president still first among the speeches.
+  const pres = NEWS.find(n => n.src === 'wh' && n.kind === 'talk'), one = k => NEWS.find(n => n.kind === k);
+  const feat = q || !NTOP[nTab] ? [] : (nTab === 'all' ? [pres || one('talk'), one('gov'), one('bank')] : [nTab === 'talk' && pres, ...NEWS.filter(n => n.kind === nTab)])
+    .filter(Boolean).filter((n, i, a) => nTab === 'all' || a.findIndex(x => x.src === n.src) === i).slice(0, 3);
+  $('nFeat').innerHTML = feat.length ? `<div class="nfeat"><h2>${NTOP[nTab]}</h2><div class="nfg">${feat.map(n => `<a class="nf" href="${esc(n.url)}" target="_blank" rel="noopener">
+      <span class="kind k-${n.kind}">${esc(n.who)}</span><b>${esc(n.title)}</b><span class="m">${n.ccy ? `<span class="ccy">${esc(n.ccy)}</span>` : ''}${esc(nDay(n.day))}${n.d ? ', ' + esc(tFmt(n.d)) : ''}</span></a>`).join('')}</div></div>` : '';
   const all = NEWS.filter(n => (nTab === 'all' || n.kind === nTab) && (!q || `${n.title} ${n.who} ${n.chip} ${n.ccy}`.toLowerCase().includes(q)));
   const list = all.slice(0, nShow), per = {};
   all.forEach(n => per[n.day] = (per[n.day] || 0) + 1);
@@ -1026,9 +1031,10 @@ document.querySelector('.brand').onclick = e => {
   if (location.hash === '#calendar') calendar(); else location.hash = '#calendar';
   scrollTo(0, 0);
 };
-const used = [...new Set([...EV, ...HOL].map(e => e.src))].map(k => SRC[k]).filter(Boolean);
+const srcs = list => [...new Set(list.map(e => e.src))].map(k => SRC[k]).filter(Boolean), used = srcs([...EV, ...HOL]), from = srcs(D.news || []);
+const links = (list, name) => list.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.credit || s.name)}">${esc(s[name])}</a>`).join(', ');
 $('foot').innerHTML = `<p>Owlstreet is a plain, table-first economic calendar, with news and market prices. Data built ${esc(ago(D.built))}. No forecasts, no broker data: release dates and figures come from the official sources below.</p>
-  <p>Calendar sources: ${used.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.short)}</a>`).join(', ')}. Currencies: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a>. Prices: <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>, <a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a>. Company filings: <a href="https://www.sec.gov/" target="_blank" rel="noopener">SEC EDGAR</a>.</p>`;
+  <p>Calendar sources: ${links(used, 'short')}. News sources: ${links(from, 'name')}; UK government headlines are public sector information under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>. Currencies: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a>. Prices: <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>, <a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a>. Company filings: <a href="https://www.sec.gov/" target="_blank" rel="noopener">SEC EDGAR</a>.</p>`;
 // Browsers keep a copy of this page for ten minutes, so a visitor could still be looking at an old one after a change.
 // On opening it and on coming back to it, see if a newer one is live and load that, on the same dates.
 let freshAt = 0;
