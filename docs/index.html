@@ -335,7 +335,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
   <!-- CALENDAR -->
   <section class="view" id="v-calendar">
     <div class="box sess" id="sess">
-      <div class="shd"><div class="ti"><div class="tt"><h2>Trading sessions</h2><div class="seg" id="sesSet" role="group" aria-label="Sessions to show"><button type="button" data-k="fx">Forex</button><button type="button" data-k="nq">US stocks</button></div></div><div class="sub"><span id="sesPer"></span><span class="leg" id="sesLeg"></span></div></div><div class="spl" id="sesNow"></div><button class="ftog" id="sesTog" type="button" aria-expanded="true" aria-controls="sesBody">Hide<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
+      <div class="shd"><div class="ti"><div class="tt"><h2>Trading sessions</h2><div class="seg" id="sesSet" role="group" aria-label="Sessions to show"><button type="button" data-k="fx" title="The reports of every currency">Forex</button><button type="button" data-k="nq" title="US reports, and the ECB, Bank of Japan and Bank of England rate decisions">US stocks</button></div></div><div class="sub"><span id="sesPer"></span><span class="leg" id="sesLeg"></span></div></div><div class="spl" id="sesNow"></div><button class="ftog" id="sesTog" type="button" aria-expanded="true" aria-controls="sesBody">Hide<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
       <div class="sx" id="sesBody"></div>
       <div class="sevl" id="sesEv"></div>
     </div>
@@ -664,7 +664,9 @@ const SETS = {
     nqPart('Regular', 'Regular session', x => [9.5, 16 - x])]};
 // the forex day changes at 5pm in New York: it is open when the day it is trading for is one it works
 const fxOpen = t => { const z = 'America/New_York', k = ymdIn(z, t), d = t >= atIn(k, 17, z) ? addDays(k, 1) : k; return workday(d) && !FX_SHUT[d.slice(5)]; };
-const mine = e => !isNq() || e.cur === 'USD';  // US stocks go with the US events and bank holidays only
+// What belongs with US stocks: every US release and bank holiday, and the foreign news that moves them most, the rate
+// decisions of the three biggest central banks after the Fed (with the ECB's press conference). Forex has everything.
+const MOVERS = /^(ECB|BoJ|BoE) /, mine = e => !isNq() || e.cur === 'USD' || MOVERS.test(e.title);
 const isNq = () => ST.sk === 'nq', sesSet = () => SETS[ST.sk] || SETS.fx, shut = k => workday(k) && (isNq() ? NQ_SHUT[k] : FX_SHUT[k.slice(5)]);  // the holiday that closes the whole market on day k
 const ymdIn = (z, t) => new Intl.DateTimeFormat('en-CA', {timeZone:z}).format(t);
 const OFF = new Map();  // a month asks for the same few offsets again and again
@@ -780,9 +782,9 @@ function sessions() {
   const name = u === 'day' ? (a === t0 ? 'today' : 'on this day') : u === 'week' ? 'this week' : 'this month';
   let html = u === 'day' ? (hol.length ? holItem(holOn(a)) : '') + list.map(item).join('') : '';
   if (!list.length) {
-    const later = EV.find(e => +e.d >= Math.max(now, d1) && big(e) && pass(e)), what = (u === 'month' ? 'high-impact ' : '') + (isNq() ? 'US ' : '');
-    html += `<div class="none"><span>${all.length ? `The ${what}events ${name} are hidden by the calendar's filters.` : `${u !== 'day' || R.some(r => r.segs.length) ? '' : shut(a) ? `${isNq() ? 'The US stock market' : 'Forex'} is closed for ${shut(a)}. ` : `Weekend: ${isNq() ? 'the US stock market is' : 'all three sessions are'} closed. `}No ${what}news ${name}.`}${later ? ` Next: <b>${esc(later.title)}</b> (${esc(later.cur)}), ${esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(later.d))} at ${esc(tFmt(later.d))}.` : ''}</span></div>`;
-  } else if (u === 'month') html += `<div class="none">One dot for each high-impact ${isNq() ? 'US ' : ''}event or bank holiday. Press a day to see all its events.</div>`;
+    const later = EV.find(e => +e.d >= Math.max(now, d1) && big(e) && pass(e)), what = u === 'month' ? 'high-impact ' : '', whose = isNq() ? ' for US stocks' : '';
+    html += `<div class="none"><span>${all.length ? `The ${what}events${whose} ${name} are hidden by the calendar's filters.` : `${u !== 'day' || R.some(r => r.segs.length) ? '' : shut(a) ? `${isNq() ? 'The US stock market' : 'Forex'} is closed for ${shut(a)}. ` : `Weekend: ${isNq() ? 'the US stock market is' : 'all three sessions are'} closed. `}No ${what}news${whose} ${name}.`}${later ? ` Next: <b>${esc(later.title)}</b> (${esc(later.cur)}), ${esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(later.d))} at ${esc(tFmt(later.d))}.` : ''}</span></div>`;
+  } else if (u === 'month') html += `<div class="none">${isNq() ? 'One dot for each high-impact event for US stocks, or US bank holiday.' : 'One dot for each high-impact event or bank holiday.'} Press a day to see all its events.</div>`;
   $('sesEv').innerHTML = html;
   if (had) $('sess').querySelector(`[data-ev="${had}"]`)?.focus({preventScroll:true});
   if (tipFor && !tipFor.isConnected) hideTip();
