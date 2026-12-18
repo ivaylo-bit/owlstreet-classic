@@ -606,9 +606,9 @@ function showTip(t, html, small) {
   TIP.classList.add('on');
 }
 const tipDay = k => esc(kFmt(k, {weekday:'short', month:'short', day:'numeric'}));
-// a dot (or a month's stack): its releases, with the figures that are out
+// a dot (or a month's stack, high impact only): its releases, with the figures that are out
 function tipEvents(t) {
-  const now = Date.now(), day = t.dataset.day, ev = day ? EV.filter(e => dayKey(e.d) === day && pass(e)) : t.dataset.ids.split(' ').map(id => EV.find(e => e.id === id)).filter(Boolean);
+  const now = Date.now(), day = t.dataset.day, ev = day ? EV.filter(e => e.impact === 'High' && dayKey(e.d) === day && pass(e)) : t.dataset.ids.split(' ').map(id => EV.find(e => e.id === id)).filter(Boolean);
   const hol = day ? [...new Set(HOL.filter(h => h.d === day && pass(h)).map(h => h.cur))].join(', ') : '', next = ev.find(e => +e.d > now);
   if (!ev.length && !hol) return '';
   return `<h5>${tipDay(day || dayKey(ev[0].d))}${next ? `<em>${until('', +next.d, now)}</em>` : ''}</h5><div class="g">${hol ? `<time>All day</time><i style="--c:${VAR.Holiday}"></i><span style="grid-column:3/-1">Bank holiday: ${esc(hol)}</span>` : ''}${ev.map(e =>
@@ -673,12 +673,13 @@ function sessions() {
   });
   const on = R.filter(r => r.open), nx = R.filter(r => !r.open && r.next).sort((x, y) => x.next - y.next)[0];
   $('sesPer').textContent = $('rangeT').textContent;
+  $('sesLeg').innerHTML = (u === 'month' ? ['High', 'Holiday'] : ['High', 'Medium', 'Low']).map(x => `<span><i style="--c:${VAR[x]}"></i>${x === 'Holiday' ? 'Bank holiday' : x}</span>`).join('');
   $('sesNow').innerHTML = (on.length ? on.map(r => `<span class="on"><i></i><b>${esc(r.n)}</b>${until('closes ', r.open, now)}</span>`).join('') : '<span><i></i>All closed now</span>')
     + (nx && on.length < 2 ? `<span><i></i><b>${esc(nx.n)}</b>${until('opens ', nx.next, now)}</span>` : '');
   if (!ST.ses) { sessions.key = ''; return; }
 
-  // the period's events and bank holidays
-  const all = EV.filter(e => +e.d >= d0 && +e.d < d1), list = all.filter(pass).map(e => ({...e, k:dayKey(e.d)})), hol = HOL.filter(h => h.d >= a && h.d <= b && pass(h));
+  // the period's events and bank holidays; a month keeps to the high-impact ones
+  const big = e => u !== 'month' || e.impact === 'High', all = EV.filter(e => +e.d >= d0 && +e.d < d1 && big(e)), list = all.filter(pass).map(e => ({...e, k:dayKey(e.d)})), hol = HOL.filter(h => h.d >= a && h.d <= b && pass(h));
   const nxT = +(EV.find(e => +e.d > now && pass(e))?.d || 0);
   const holOn = k => [...new Set(hol.filter(h => h.d === k).map(h => h.cur))].join(', ');
   const cls = e => `${+e.d < now ? ' past' : ''}${+e.d === nxT ? ' nx' : ''}`, tip = e => `${tFmt(e.d)} ${e.cur} ${e.title}`;
@@ -689,12 +690,12 @@ function sessions() {
   const pct = t => { if (t >= d1) return 100; let i = 0; while (t >= edge[i + 1]) i++; return at[i] + (t - edge[i]) / (edge[i + 1] - edge[i]) * wt[i] / sum * 100; };
   const pos = t => pct(t).toFixed(3) + '%', mid = i => (at[i] + wt[i] / sum * 50).toFixed(3) + '%';
 
-  // the events lane: releases too close to tell apart share a dot with a count; a month stacks one dot for each, the biggest at the bottom
+  // the events lane: releases too close to tell apart share a dot with a count; a month stacks one dot for each, a bank holiday on top
   const rank = e => RANK.indexOf(e.impact);
   let marks = '', lines = '';
   if (u === 'month') days.forEach((k, i) => {
     const g = list.filter(e => e.k === k), h = holOn(k); if (!g.length && !h) return;
-    const dots = [...g].sort((x, y) => rank(x) - rank(y)).map(e => e.impact).concat(h ? ['Holiday'] : []).slice(0, 6);
+    const dots = g.slice(0, 5).map(e => e.impact).concat(h ? ['Holiday'] : []);
     marks += `<div class="sev${edge[i + 1] <= now ? ' past' : ''}" style="left:${mid(i)}" data-day="${k}">${dots.map(x => `<span class="dot" style="--c:${VAR[x]}"></span>`).join('')}</div>`;
   });
   else {
@@ -737,14 +738,13 @@ function sessions() {
   const name = u === 'day' ? (a === t0 ? 'today' : 'on this day') : u === 'week' ? 'this week' : 'this month';
   let html = u === 'day' ? (hol.length ? holItem(holOn(a)) : '') + list.map(item).join('') : '';
   if (!list.length) {
-    const later = EV.find(e => +e.d >= Math.max(now, d1) && pass(e));
-    html += `<div class="none"><span>${all.length ? `The events ${name} are hidden by the calendar's filters.` : `${u === 'day' && R.every(r => !r.segs.length) ? 'Weekend: all three sessions are closed. ' : ''}No news ${name}.`}${later ? ` Next: <b>${esc(later.title)}</b> (${esc(later.cur)}), ${esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(later.d))} at ${esc(tFmt(later.d))}.` : ''}</span></div>`;
-  } else if (u === 'month') html += '<div class="none">One dot for each event. Press a day to open it.</div>';
+    const later = EV.find(e => +e.d >= Math.max(now, d1) && big(e) && pass(e)), what = u === 'month' ? 'high-impact ' : '';
+    html += `<div class="none"><span>${all.length ? `The ${what}events ${name} are hidden by the calendar's filters.` : `${u === 'day' && R.every(r => !r.segs.length) ? 'Weekend: all three sessions are closed. ' : ''}No ${what}news ${name}.`}${later ? ` Next: <b>${esc(later.title)}</b> (${esc(later.cur)}), ${esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(later.d))} at ${esc(tFmt(later.d))}.` : ''}</span></div>`;
+  } else if (u === 'month') html += '<div class="none">One dot for each high-impact event or bank holiday. Press a day to see all its events.</div>';
   $('sesEv').innerHTML = html;
   if (had) $('sess').querySelector(`[data-ev="${had}"]`)?.focus({preventScroll:true});
   if (tipFor && !tipFor.isConnected) hideTip();
 }
-$('sesLeg').innerHTML = ['High', 'Medium', 'Low'].map(x => `<span><i style="--c:${VAR[x]}"></i>${x}</span>`).join('');
 $('sess').addEventListener('click', e => { const d = e.target.closest('[data-day]'), b = e.target.closest('[data-ev]'), m = e.target.closest('.sev[data-ids]');
   if (d) { V = {u:'day', k:d.dataset.day}; calendar(); } else if (b) showEvent(b.dataset.ev); else if (m) showEvent(m.dataset.ids.split(' ')[0]); });
 // Pointing at a marker lights up its events in the list, and the other way round.
