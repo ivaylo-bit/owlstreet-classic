@@ -45,8 +45,8 @@ main{padding:24px 0 40px}
 .note{color:var(--mute);font-size:13px;margin:12px 2px 0}
 .tbtn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;white-space:nowrap;color:var(--mute);font-size:13px}
 .tbtn:hover{color:var(--ink);border-color:var(--mute)}
-.tbtn[aria-pressed=true]{background:var(--silver);color:var(--on);border-color:var(--amber);font-weight:600}
-.range{display:flex;align-items:center;gap:6px;font:500 15px "Space Grotesk",sans-serif}
+.tbtn[aria-pressed=true]{background:var(--silver);color:var(--on);border-color:var(--amber);-webkit-text-stroke:.35px}  /* bold without getting wider, so its neighbours stay put */
+.range{display:flex;align-items:center;gap:6px;font:500 15px "Space Grotesk",sans-serif}#rangeT{min-width:168px;text-align:center}
 .range .tbtn{width:34px;padding:0;font-size:16px;line-height:1}
 .quick{display:flex;gap:6px;flex-wrap:wrap}
 .tools{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -175,7 +175,7 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .sr{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:6px 0}
 .pill{display:inline-flex;gap:6px;flex-wrap:wrap}
 .pill button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;color:var(--mute)}
-.pill button[aria-pressed=true]{background:var(--silver);color:var(--on);border-color:var(--amber);font-weight:600}
+.pill button[aria-pressed=true]{background:var(--silver);color:var(--on);border-color:var(--amber);-webkit-text-stroke:.35px}
 .tl{font-size:13px;color:var(--mute);margin:10px 0 6px}
 .tb,.ta{display:flex;flex-wrap:wrap;gap:6px}
 .tb button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
@@ -185,29 +185,35 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 /* phones: logo and settings on one row, the menu under them; the date moves to a bar above each day, and each event takes two lines */
 /* trading sessions: the calendar's day, week or month as one chart in the visitor's zone. A lane for the events (dots in their
    impact colour) over one band of sessions, each a step lower so none covers another; the open session is in the logo's
-   gradient. --ax, --ev and --ln are the row heights, --bh a session's, --n how many there are. */
-.sess{margin-bottom:14px}
+   gradient. --ax, --ev and --ln are the row heights, --bh a session's, --n how many there are.
+   The card is the same height (--T) in every view, so nothing under it moves; long lists of events scroll inside it. */
+.sess{--T:336px;margin-bottom:14px}
+.sfx{display:flex;flex-direction:column;height:var(--T)}
+/* the page stays long enough for the calendar's buttons to keep their place on the screen on a day with no events */
+#v-calendar{min-height:calc(100vh + 460px)}
+.swk,.sevl,.sscr{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mute) 45%,transparent) transparent}
 .sess .sm{display:none}
-.shd{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:14px 16px 10px}
-.shd .ti{display:grid;gap:4px;margin-right:auto}
+.shd{display:flex;align-items:center;gap:10px 14px;padding:14px 16px 10px}
+.shd .ti{flex:none;display:grid;gap:4px;margin-right:auto}
 .shd .tt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.shd .seg button{font-size:12px;padding:5px 11px}
 .shd h2{font-size:19px;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
 .shd .sub{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;font-size:13px;color:var(--mute)}
 .leg{display:flex;gap:12px;font-size:12px}.leg span{display:flex;align-items:center;gap:6px}
 .leg i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.spl{display:flex;flex-wrap:wrap;gap:6px}
-.spl span{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:3px 12px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.spl{display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none}.spl::-webkit-scrollbar{display:none}
+.spl span{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:3px 12px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--mute);white-space:nowrap}
 .spl b{color:var(--ink);font-weight:600}
 .cdn{font-variant-numeric:tabular-nums}
 .spl i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
 .spl .on{border-color:color-mix(in srgb,var(--up) 38%,var(--line));background:color-mix(in srgb,var(--up) 9%,transparent)}
 .spl .on i{background:var(--up);box-shadow:0 0 8px color-mix(in srgb,var(--up) 70%,transparent)}
 .sess .ftog svg{transition:transform .15s}.sess.fold .ftog svg{transform:rotate(180deg)}
-.sess.fold .sx,.sess.fold .sevl{display:none}
-.sx{--ax:28px;--ev:34px;--bh:25px;--ln:calc(var(--n,3)*(var(--bh) + 3px) + 8px);padding:0 16px 16px}
-.sx.week{--bh:17px}.sx.month{--ev:66px;--bh:6px}
-.strk{display:grid;grid-template-rows:var(--ax) var(--ev) var(--ln) auto}
-.sscr{min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.sess.fold .sfx{display:none}
+.sx{flex:none;--ax:28px;--ev:46px;--bh:34px;--ln:calc(var(--n,3)*(var(--bh) + 3px) + 8px);padding:0 16px 16px}
+.sx.week{--ev:34px;--bh:17px}.sx.month{--ev:127px;--bh:7px}
+.sx.ag{flex:1;min-height:0}.ag .sscr,.ag .strk{height:100%}
+.strk{display:grid;grid-template-rows:var(--ax) var(--ev) var(--ln) minmax(0,auto)}.ag .strk{grid-template-rows:var(--ax) var(--ev) var(--ln) minmax(0,1fr);container-type:inline-size}
+.sscr{min-width:0;overflow-x:auto;overflow-y:hidden}
 .strk{position:relative;overflow:hidden;padding-bottom:2px}.week .strk{min-width:780px}.month .strk{min-width:760px}
 /* the chart's surface with its days (or, for a day, three-hour steps) */
 .sbg{position:absolute;inset:var(--ax) 0 auto;height:calc(var(--ev) + var(--ln));border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--chip) 38%,transparent);overflow:hidden}
@@ -240,7 +246,7 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .day .sln{opacity:.55}.sln.hot{opacity:1}
 .sev:hover .dot,.sev.hot .dot{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 38%,transparent),0 0 12px var(--c)}
 .month .sev{top:auto;bottom:5px;transform:translateX(-50%);display:flex;flex-direction:column-reverse;gap:3px;padding:3px 6px}
-.month .dot,.month .sev.past .dot{width:7px;height:7px;box-shadow:none}
+.month .dot,.month .sev.past .dot{width:9px;height:9px;box-shadow:none}
 .month .sev:hover .dot{box-shadow:0 0 8px var(--c)}
 .snow{position:absolute;top:calc(var(--ax) - 3px);height:calc(var(--ev) + var(--ln) + 3px);width:2px;margin-left:-1px;border-radius:2px;background:var(--amber);box-shadow:0 0 10px color-mix(in srgb,var(--amber) 70%,transparent);pointer-events:none;z-index:1}
 .snow::before{content:"";position:absolute;top:-3px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
@@ -260,8 +266,8 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 #tip .g .a{font-weight:600}
 @media(prefers-reduced-motion:reduce){#tip{transition:none}}
 /* the events in words: under each day of a week, or across the card for a day */
-.swk{display:grid;padding-top:10px}
-.swk>div{min-width:0;padding:0 3px;display:flex;flex-direction:column;gap:3px}
+.swk{margin-top:10px;overflow:hidden auto}.swg{display:grid;width:100cqw}  /* as wide as the chart even beside a scroll bar, so the days line up */
+.swg>div{min-width:0;padding:0 3px;display:flex;flex-direction:column;gap:3px}
 .swk .no{padding:8px 0;text-align:center;font-size:12px;color:color-mix(in srgb,var(--mute) 70%,transparent)}
 .nw{position:relative;display:block;width:100%;min-width:0;padding:6px 8px 7px 14px;border:0;border-radius:9px;background:transparent;color:var(--ink);font-size:12.5px;line-height:1.3;text-align:left;transition:background .15s,box-shadow .15s}
 .nw::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--c)}
@@ -271,17 +277,17 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .nw.past .t{color:var(--mute)}.nw.past::before{opacity:.6}
 .nw.hol .t{display:block}
 .nw.nx{background:color-mix(in srgb,var(--amber) 11%,transparent)}
-.nw.more{padding:6px;text-align:center;color:var(--mute);font-size:12px}.nw.more::before{display:none}
 button.nw{cursor:pointer}
 button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shadow:0 0 0 1px color-mix(in srgb,var(--amber) 45%,var(--line)),0 0 12px color-mix(in srgb,var(--amber) 25%,transparent)}
-.sevl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;padding:0 16px 16px}.sevl:empty{display:none}
+.sevl{flex:1;min-height:0;display:grid;align-content:start;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;padding:0 6px 14px 16px;overflow:hidden auto;scrollbar-gutter:stable}.sevl:empty{display:none}
 .sevl .nw{padding:10px 12px 11px 18px;background:color-mix(in srgb,var(--chip) 55%,transparent);font-size:13.5px}.sevl .nw::before{left:8px;top:11px;bottom:11px}
 .sevl .none{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;color:var(--mute);font-size:13px}.sevl .none b{color:var(--ink);font-weight:600}
+.sevl:has(>.none:only-child){align-content:center}.sevl .none:only-child{justify-content:center;text-align:center}
 @media(max-width:760px){
-  .shd{padding:12px;gap:8px}.shd .ti{flex:1 1 0;min-width:0}.spl{order:3;flex-basis:100%}
-  .sx{padding:0 12px 12px}.week .sscr,.month .sscr{padding-bottom:8px}
+  .sess{--T:372px}.shd{flex-wrap:wrap;padding:12px;gap:8px}.shd .ti{flex:1 1 0;min-width:0}.shd #sesPer{flex-basis:100%}.spl{order:3;flex-basis:100%}
+  .sx{--ev:34px;--bh:25px;padding:0 12px 12px}.sx.month{--ev:88px}.week .sscr,.month .sscr{padding-bottom:8px}
   .sax span.o3{display:none}.sess .lg{display:none}.sess .sm{display:inline}.lb{gap:6px}.sbar{font-size:10px}.sbar b{font-size:12px}.week .sbar b{font-size:10.5px}
-  .sevl{padding:0 12px 12px;grid-template-columns:1fr;gap:6px}
+  .sevl{padding:0 12px 12px;grid-template-columns:1fr;gap:6px;scrollbar-gutter:auto}
   .bar{gap:0 10px;min-height:0;padding-top:6px}
   .brand{font-size:20px}.brand>svg{width:34px;height:34px}
   .clock{order:2;margin-left:auto}#gear{order:2}
@@ -336,8 +342,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
   <section class="view" id="v-calendar">
     <div class="box sess" id="sess">
       <div class="shd"><div class="ti"><div class="tt"><h2>Trading sessions</h2><div class="seg" id="sesSet" role="group" aria-label="Sessions to show"><button type="button" data-k="fx">Forex</button><button type="button" data-k="nq">US stocks</button></div></div><div class="sub"><span id="sesPer"></span><span class="leg" id="sesLeg"></span></div></div><div class="spl" id="sesNow"></div><button class="ftog" id="sesTog" type="button" aria-expanded="true" aria-controls="sesBody">Hide<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
-      <div class="sx" id="sesBody"></div>
-      <div class="sevl" id="sesEv"></div>
+      <div class="sfx"><div class="sx" id="sesBody"></div><div class="sevl" id="sesEv"></div></div>
     </div>
     <div class="box">
       <div class="bhead">
@@ -757,32 +762,37 @@ function sessions() {
   const line = R.map((r, i) => r.segs.map(([s, e]) => `<div class="sbar${s <= now && now < e ? ' on' : e <= now ? ' past' : ''}${s < d0 ? ' cut' : ''}" style="--i:${i};${put(s, e)}" data-s="${s}" data-e="${e}">${u === 'month' ? '' : `<span class="lb${side(s, e) ? ' l' : ''}"><b>${esc(r.n)}</b>${u === 'day' ? both(s, e) : ''}</span>`}</div>`).join('')).join('')
     + (u === 'month' ? '' : days.map((k, i) => shut(k) ? `<div class="scl" style="left:${at[i].toFixed(3)}%;width:${(wt[i] / sum * 100).toFixed(3)}%"><b>${isNq() ? 'US stocks' : 'Forex'} closed</b>${esc(shut(k))}</div>` : '').join(''));
 
-  // the events in words; a week has each day's under it
-  const item = e => `<button type="button" class="nw${cls(e)}" style="--c:${VAR[e.impact]}" data-ev="${e.id}" aria-label="${esc(`${tip(e)}${+e.d < now && e.act ? `, ${e.act}` : ''} (${IMP[e.impact].toLowerCase()})`)}"><span class="l">${esc(tFmt(e.d))}<b>${esc(e.cur)}</b>${+e.d < now && e.act ? `<em>${esc(e.act)}</em>` : ''}</span><span class="t">${esc(e.title)}</span></button>`;
-  const holItem = h => `<div class="nw hol" style="--c:${VAR.Holiday}"><span class="l">All day</span><span class="t">Bank holiday: ${esc(h)}</span></div>`;
-  const MAX = 4, words = u === 'week' && (list.length || hol.length);
-  const week = !words ? '' : `<div class="swk" style="grid-template-columns:${wt.map(x => `minmax(0,${x}fr)`).join(' ')}">${days.map((k, i) => {
-    const g = list.filter(e => e.k === k), h = holOn(k), cut = g.length > MAX ? MAX - 1 : MAX;
-    return `<div>${h ? holItem(h) : ''}${g.slice(0, cut).map(item).join('')}${g.length > cut ? `<button type="button" class="nw more" data-day="${k}">+${g.length - cut} more</button>` : ''}${g.length || h || idle[i] ? '' : '<span class="no">No news</span>'}</div>`; }).join('')}</div>`;
+  // the events in words: a week has each day's under it, a month has its days written out
+  const onDay = k => `${kFmt(k, {weekday:'short', month:'short', day:'numeric'})}`;
+  const item = (e, at = tFmt(e.d)) => `<button type="button" class="nw${cls(e)}" style="--c:${VAR[e.impact]}" data-ev="${e.id}" aria-label="${esc(`${tip(e)}${+e.d < now && e.act ? `, ${e.act}` : ''} (${IMP[e.impact].toLowerCase()})`)}"><span class="l">${esc(at)}<b>${esc(e.cur)}</b>${+e.d < now && e.act ? `<em>${esc(e.act)}</em>` : ''}</span><span class="t">${esc(e.title)}</span></button>`;
+  const holItem = (h, at = 'All day', past) => `<div class="nw hol${past ? ' past' : ''}" style="--c:${VAR.Holiday}"><span class="l">${esc(at)}</span><span class="t">Bank holiday: ${esc(h)}</span></div>`;
+  const words = u === 'week' && (list.length || hol.length);
+  const week = !words ? '' : `<div class="swk"><div class="swg" style="grid-template-columns:${wt.map(x => `minmax(0,${x}fr)`).join(' ')}">${days.map((k, i) => {
+    const g = list.filter(e => e.k === k), h = holOn(k);
+    return `<div>${h ? holItem(h) : ''}${g.map(e => item(e)).join('')}${g.length || h || idle[i] ? '' : '<span class="no">No news</span>'}</div>`; }).join('')}</div></div>`;
 
-  const key = ST.sk + u + a, old = $('sesBody').querySelector('.sscr'), sx = old && sessions.key === key ? old.scrollLeft : null, had = document.activeElement?.closest?.('#sess [data-ev]')?.dataset.ev;
-  $('sesBody').className = 'sx ' + u; $('sesBody').style.setProperty('--n', R.length);
+  const key = ST.sk + u + a, same = sessions.key === key, old = $('sesBody').querySelector('.sscr'), sx = old && same ? old.scrollLeft : null, sy = same && $('sesBody').querySelector('.swk')?.scrollTop || 0, had = document.activeElement?.closest?.('#sess [data-ev]')?.dataset.ev;
+  $('sesBody').className = `sx ${u}${words ? ' ag' : ''}`; $('sesBody').style.setProperty('--n', R.length);
   $('sesBody').innerHTML = `<div class="sscr"><div class="strk"><div class="sbg" aria-hidden="true">${grid}</div>${lines}<div class="sax" aria-hidden="true">${axis}</div><div class="sevt" aria-hidden="true">${marks}</div><div class="stl" aria-hidden="true">${line}</div>${week}`
     + `${now >= d0 && now < d1 ? `<div class="snow" style="left:${pos(now)}"></div>` : ''}</div></div>`;
   fitBars();
   // on a phone a week or a month scrolls sideways: start at now, then stay where the visitor left it
   const box = $('sesBody').querySelector('.sscr');
   box.scrollLeft = sx ?? (now >= d0 && now < d1 ? pct(now) / 100 * box.scrollWidth - box.clientWidth / 2 : 0);
+  if (sy) $('sesBody').querySelector('.swk').scrollTop = sy;
   sessions.key = key;
 
-  // under the chart: a day's events, or what to know when there are none
+  // under the chart: a day's events, or a month's big ones, starting at the next one to come, or what to know when there are none
   const name = u === 'day' ? (a === t0 ? 'today' : 'on this day') : u === 'week' ? 'this week' : 'this month';
-  let html = u === 'day' ? (hol.length ? holItem(holOn(a)) : '') + list.map(item).join('') : '';
+  let html = u === 'day' ? (hol.length ? holItem(holOn(a)) : '') + list.map(e => item(e)).join('')
+    : u === 'month' ? days.map(k => (holOn(k) ? holItem(holOn(k), onDay(k), k < t0) : '') + list.filter(e => e.k === k).map(e => item(e, `${onDay(k)}, ${tFmt(e.d)}`)).join('')).join('') : '';
   if (!list.length) {
     const later = EV.find(e => +e.d >= Math.max(now, d1) && big(e) && pass(e)), what = u === 'month' ? 'high-impact ' : '';
     html += `<div class="none"><span>${all.length ? `The ${what}events ${name} are hidden by the calendar's filters.` : `${u !== 'day' || R.some(r => r.segs.length) ? '' : shut(a) ? `${isNq() ? 'The US stock market' : 'Forex'} is closed for ${shut(a)}. ` : `Weekend: ${isNq() ? 'the US stock market is' : 'all three sessions are'} closed. `}No ${what}news ${name}.`}${later ? ` Next: <b>${esc(later.title)}</b> (${esc(later.cur)}), ${esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(later.d))} at ${esc(tFmt(later.d))}.` : ''}</span></div>`;
-  } else if (u === 'month') html += '<div class="none">One dot for each high-impact event or bank holiday. Press a day to see all its events.</div>';
-  $('sesEv').innerHTML = html;
+  }
+  const box2 = $('sesEv'), top = box2.scrollTop, up = () => [...box2.children].find(x => x.matches('.nw:not(.past)'));
+  box2.innerHTML = html;
+  box2.scrollTop = same ? top : up() ? up().offsetTop - box2.offsetTop : 0;
   if (had) $('sess').querySelector(`[data-ev="${had}"]`)?.focus({preventScroll:true});
   if (tipFor && !tipFor.isConnected) hideTip();
 }
