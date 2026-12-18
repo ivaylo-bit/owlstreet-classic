@@ -1021,7 +1021,22 @@ addEventListener('hashchange', route);
 const used = [...new Set([...EV, ...HOL].map(e => e.src))].map(k => SRC[k]).filter(Boolean);
 $('foot').innerHTML = `<p>Owlstreet is a plain, table-first economic calendar, with news and market prices. Data built ${esc(ago(D.built))}. No forecasts, no broker data: release dates and figures come from the official sources below.</p>
   <p>Calendar sources: ${used.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.short)}</a>`).join(', ')}. Currencies: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a>. Prices: <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>, <a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a>. Company filings: <a href="https://www.sec.gov/" target="_blank" rel="noopener">SEC EDGAR</a>.</p>`;
-filters(); route();
+// Browsers keep a copy of this page for ten minutes, so a visitor could still be looking at an old one after a change.
+// On opening it and on coming back to it, see if a newer one is live and load that, on the same dates.
+let freshAt = 0;
+async function fresh() {
+  if (document.hidden || Date.now() - freshAt < 2e4) return;
+  freshAt = Date.now();
+  try {
+    const r = await fetch(location.pathname, {method:'HEAD', cache:'no-store'}), live = Date.parse(r.headers.get('last-modified') || '');
+    if (!r.ok || !(live > Date.parse(document.lastModified) + 1000) || sessionStorage.getItem('owlc.live') === String(live)) return;
+    sessionStorage.setItem('owlc.live', live);  // once for each version, whatever happens
+    sessionStorage.setItem('owlc.v', JSON.stringify(V)); location.reload();
+  } catch {}
+}
+try { const v = JSON.parse(sessionStorage.getItem('owlc.v')); sessionStorage.removeItem('owlc.v'); if (v && ['day', 'week', 'month'].includes(v.u) && /^\d{4}-\d\d-\d\d$/.test(v.k)) V = v; } catch {}
+filters(); route(); fresh();
+addEventListener('focus', fresh); document.addEventListener('visibilitychange', fresh);
 }
 </script>
 </body>
