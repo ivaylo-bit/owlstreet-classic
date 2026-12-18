@@ -645,7 +645,7 @@ for (const ev of ['pointerdown', 'scroll', 'keydown']) addEventListener(ev, hide
 // to Friday 5pm in New York, so also between New York's close and Tokyo's open, and stops for Christmas and New Year's Day
 // (https://www.cboe.com/about/hours/fx).
 // Nasdaq: its official hours, holidays and early closes, https://www.nasdaq.com/market-activity/stock-market-holiday-schedule
-// An early close moves the 4pm close to 1pm and the end of after-hours to 5pm. The overnight session started on Sunday
+// An early close moves the 4pm close to 1pm. After-hours (4pm to 8pm) is left out on purpose. The overnight session started on Sunday
 // 6 December 2026; it belongs to the date it ends on, so there is none on the evening before a holiday.
 // Once a year: add the next year's dates here.
 const NQ_SHUT = {
@@ -661,7 +661,7 @@ const nqPart = (n, full, hours) => ({n, full, z:'America/New_York', city:'New Yo
 const SETS = {
   fx: [fxCity('Tokyo', 'Asia/Tokyo', 9, 18), fxCity('London', 'Europe/London', 8, 17), fxCity('New York', 'America/New_York', 8, 17)],
   nq: [nqPart('Overnight', 'Overnight', (x, k) => k >= '2026-12-07' && [-3, 4]), nqPart('Pre-market', 'Pre-market', () => [4, 9.5]),
-    nqPart('Regular', 'Regular session', x => [9.5, 16 - x]), nqPart('After-hours', 'After-hours', x => [16 - x, 20 - x])]};
+    nqPart('Regular', 'Regular session', x => [9.5, 16 - x])]};
 // the forex day changes at 5pm in New York: it is open when the day it is trading for is one it works
 const fxOpen = t => { const z = 'America/New_York', k = ymdIn(z, t), d = t >= atIn(k, 17, z) ? addDays(k, 1) : k; return workday(d) && !FX_SHUT[d.slice(5)]; };
 const isNq = () => ST.sk === 'nq', sesSet = () => SETS[ST.sk] || SETS.fx, shut = k => workday(k) && (isNq() ? NQ_SHUT[k] : FX_SHUT[k.slice(5)]);  // the holiday that closes the whole market on day k
