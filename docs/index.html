@@ -335,7 +335,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
   <!-- CALENDAR -->
   <section class="view" id="v-calendar">
     <div class="box sess" id="sess">
-      <div class="shd"><div class="ti"><div class="tt"><h2>Trading sessions</h2><div class="seg" id="sesSet" role="group" aria-label="Sessions to show"><button type="button" data-k="fx">Forex</button><button type="button" data-k="nq">Nasdaq</button></div></div><div class="sub"><span id="sesPer"></span><span class="leg" id="sesLeg"></span></div></div><div class="spl" id="sesNow"></div><button class="ftog" id="sesTog" type="button" aria-expanded="true" aria-controls="sesBody">Hide<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
+      <div class="shd"><div class="ti"><div class="tt"><h2>Trading sessions</h2><div class="seg" id="sesSet" role="group" aria-label="Sessions to show"><button type="button" data-k="fx">Forex</button><button type="button" data-k="nq">US stocks</button></div></div><div class="sub"><span id="sesPer"></span><span class="leg" id="sesLeg"></span></div></div><div class="spl" id="sesNow"></div><button class="ftog" id="sesTog" type="button" aria-expanded="true" aria-controls="sesBody">Hide<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
       <div class="sx" id="sesBody"></div>
       <div class="sevl" id="sesEv"></div>
     </div>
@@ -398,7 +398,7 @@ const D = window.OWL || {};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Settings: the style, time zone and clock ('owlc.set'); the calendar filters and trend period are in 'owl.classic'.
-const ST = {imp:['High','Medium','Low','Holiday'], cur:[], q:'', fold:false, tr:'d', ses:true, sk:'fx'};  // fold: the filter bar is folded away (open by default); tr: the Market page's trend period; ses: the sessions card is shown; sk: whose sessions, forex or Nasdaq
+const ST = {imp:['High','Medium','Low','Holiday'], cur:[], q:'', fold:false, tr:'d', ses:true, sk:'fx'};  // fold: the filter bar is folded away (open by default); tr: the Market page's trend period; ses: the sessions card is shown; sk: which sessions, fx for forex or nq for US stocks
 try { const o = JSON.parse(localStorage.getItem('owl.classic') || '{}'); for (const k in ST) if (k in o) ST[k] = o[k]; ST.cur = ST.cur.filter(c => c !== '-'); if (!ST.imp.length) ST.imp = ['High']; } catch {}
 const save = () => { try { localStorage.setItem('owl.classic', JSON.stringify(ST)); } catch {} };
 const DEF = {theme:'silver-black', tz:'', h12:false};
@@ -638,13 +638,13 @@ document.documentElement.addEventListener('pointerleave', hideTip);
 for (const ev of ['pointerdown', 'scroll', 'keydown']) addEventListener(ev, hideTip, {capture:true, passive:true});
 
 // ---------- trading sessions ----------
-// Forex or Nasdaq sessions, whichever the visitor picked, drawn over the day, week or month the calendar is showing, in
+// Forex or US stock market sessions, whichever the visitor picked, drawn over the day, week or month the calendar is showing, in
 // the visitor's chosen zone, with that period's events (through the calendar's own filters) at their times. Each session
 // has its hours on a date in its own city (summer time follows that city's rules), or none when it is closed.
 // Forex: Tokyo, London and New York in each city's business hours, Monday to Friday. The market itself runs from Sunday 5pm
 // to Friday 5pm in New York, so also between New York's close and Tokyo's open, and stops for Christmas and New Year's Day
 // (https://www.cboe.com/about/hours/fx).
-// Nasdaq: its official hours, holidays and early closes, https://www.nasdaq.com/market-activity/stock-market-holiday-schedule
+// US stocks: the hours, holidays and early closes Nasdaq publishes, https://www.nasdaq.com/market-activity/stock-market-holiday-schedule
 // An early close moves the 4pm close to 1pm. After-hours (4pm to 8pm) is left out on purpose. The overnight session started on Sunday
 // 6 December 2026; it belongs to the date it ends on, so there is none on the evening before a holiday.
 // Once a year: add the next year's dates here.
@@ -755,7 +755,7 @@ function sessions() {
   const side = (s, e) => { if (u === 'day') return Math.max(s, d0) + Math.min(e, d1) > d0 + d1; const i = edge.findLastIndex(x => x <= Math.max(s, d0)); return (s + e) / 2 - edge[i] > 432e5; };
   const put = (s, e) => `left:${pos(Math.max(s, d0))};width:${(pct(Math.min(e, d1)) - pct(Math.max(s, d0))).toFixed(3)}%${s < d0 ? ';border-top-left-radius:0;border-bottom-left-radius:0' : ''}${e > d1 ? ';border-top-right-radius:0;border-bottom-right-radius:0' : ''}`;
   const line = R.map((r, i) => r.segs.map(([s, e]) => `<div class="sbar${s <= now && now < e ? ' on' : e <= now ? ' past' : ''}${s < d0 ? ' cut' : ''}" style="--i:${i};${put(s, e)}" data-s="${s}" data-e="${e}">${u === 'month' ? '' : `<span class="lb${side(s, e) ? ' l' : ''}"><b>${esc(r.n)}</b>${u === 'day' ? both(s, e) : ''}</span>`}</div>`).join('')).join('')
-    + (u === 'month' ? '' : days.map((k, i) => shut(k) ? `<div class="scl" style="left:${at[i].toFixed(3)}%;width:${(wt[i] / sum * 100).toFixed(3)}%"><b>${isNq() ? 'Nasdaq' : 'Forex'} closed</b>${esc(shut(k))}</div>` : '').join(''));
+    + (u === 'month' ? '' : days.map((k, i) => shut(k) ? `<div class="scl" style="left:${at[i].toFixed(3)}%;width:${(wt[i] / sum * 100).toFixed(3)}%"><b>${isNq() ? 'US stocks' : 'Forex'} closed</b>${esc(shut(k))}</div>` : '').join(''));
 
   // the events in words; a week has each day's under it
   const item = e => `<button type="button" class="nw${cls(e)}" style="--c:${VAR[e.impact]}" data-ev="${e.id}" aria-label="${esc(`${tip(e)}${+e.d < now && e.act ? `, ${e.act}` : ''} (${IMP[e.impact].toLowerCase()})`)}"><span class="l">${esc(tFmt(e.d))}<b>${esc(e.cur)}</b>${+e.d < now && e.act ? `<em>${esc(e.act)}</em>` : ''}</span><span class="t">${esc(e.title)}</span></button>`;
@@ -780,7 +780,7 @@ function sessions() {
   let html = u === 'day' ? (hol.length ? holItem(holOn(a)) : '') + list.map(item).join('') : '';
   if (!list.length) {
     const later = EV.find(e => +e.d >= Math.max(now, d1) && big(e) && pass(e)), what = u === 'month' ? 'high-impact ' : '';
-    html += `<div class="none"><span>${all.length ? `The ${what}events ${name} are hidden by the calendar's filters.` : `${u !== 'day' || R.some(r => r.segs.length) ? '' : shut(a) ? `${isNq() ? 'Nasdaq' : 'Forex'} is closed for ${shut(a)}. ` : `Weekend: ${isNq() ? 'Nasdaq is' : 'all three sessions are'} closed. `}No ${what}news ${name}.`}${later ? ` Next: <b>${esc(later.title)}</b> (${esc(later.cur)}), ${esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(later.d))} at ${esc(tFmt(later.d))}.` : ''}</span></div>`;
+    html += `<div class="none"><span>${all.length ? `The ${what}events ${name} are hidden by the calendar's filters.` : `${u !== 'day' || R.some(r => r.segs.length) ? '' : shut(a) ? `${isNq() ? 'The US stock market' : 'Forex'} is closed for ${shut(a)}. ` : `Weekend: ${isNq() ? 'the US stock market is' : 'all three sessions are'} closed. `}No ${what}news ${name}.`}${later ? ` Next: <b>${esc(later.title)}</b> (${esc(later.cur)}), ${esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(later.d))} at ${esc(tFmt(later.d))}.` : ''}</span></div>`;
   } else if (u === 'month') html += '<div class="none">One dot for each high-impact event or bank holiday. Press a day to see all its events.</div>';
   $('sesEv').innerHTML = html;
   if (had) $('sess').querySelector(`[data-ev="${had}"]`)?.focus({preventScroll:true});
