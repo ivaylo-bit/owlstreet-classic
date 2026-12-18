@@ -188,10 +188,10 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .sess .bhead h2{font-size:18px;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sess .bhead .note{margin:0;flex:1;min-width:0;color:var(--mute);font-size:13px}
 .sess .bhead .note b{color:var(--ink);font-weight:600}
-.sess.fold .sx{display:none}.sess.fold .bhead{border-bottom:0}
+.sess.fold .sx,.sess.fold .sevl{display:none}.sess.fold .bhead{border-bottom:0}
 .sess .ftog svg{transition:transform .15s}.sess.fold .ftog svg{transform:rotate(180deg)}
 .sx{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 14px;padding:12px 16px 16px}
-.slab,.strk{display:grid;grid-template-rows:20px repeat(3,36px);row-gap:8px}
+.slab,.strk{display:grid;grid-template-rows:20px 26px repeat(3,36px);row-gap:8px}
 .slab>div{display:flex;flex-direction:column;justify-content:center;min-width:0}
 .slab b{font:600 14px "Space Grotesk",sans-serif;color:var(--ink);display:flex;align-items:center;gap:7px}
 .slab b i{width:7px;height:7px;border-radius:50%;background:var(--line);flex:none}
@@ -207,12 +207,29 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .sbar .sm{display:none}
 .sbar.on{background:var(--silver);color:var(--on);border-color:var(--amber);font-weight:600;box-shadow:0 0 12px color-mix(in srgb,var(--amber) 30%,transparent)}
 .snow{position:absolute;top:22px;bottom:0;width:2px;margin-left:-1px;border-radius:2px;background:var(--amber);box-shadow:0 0 8px color-mix(in srgb,var(--amber) 60%,transparent);pointer-events:none}
+/* today's events: a marker at each release time, a faint line down through the sessions, and the list underneath */
+.sevt{position:relative;border-bottom:1px solid var(--line)}
+.sev{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:3px;padding:6px 3px;cursor:pointer;z-index:1;transition:filter .15s}
+.sev i{position:absolute;left:100%;margin-left:-1px;font:600 10px "JetBrains Mono",monospace;color:var(--ink);font-style:normal}
+.sev.past{opacity:.6}
+.sev:hover,.sev.hot{opacity:1;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--amber) 70%,transparent))}
+.sevn{position:absolute;top:54px;bottom:0;width:0;border-left:1px dashed var(--c);opacity:.45;pointer-events:none;z-index:1}
+.sevl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 16px 16px}
+.sevl .none{color:var(--mute);font-size:13px}.sevl .none b{color:var(--ink);font-weight:600}
+.sec{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:34px;padding:5px 12px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--chip) 45%,transparent);color:var(--ink);font-size:13px;text-align:left;transition:border-color .15s,box-shadow .15s}
+button.sec{cursor:pointer}
+.sec time,.sec em{font:500 11px "JetBrains Mono",monospace;color:var(--mute);white-space:nowrap}.sec em{color:var(--ink);font-weight:600}
+.sec .t{min-width:0;overflow-wrap:anywhere}
+.sec.past{color:var(--mute)}
+.sec.nx{border-color:color-mix(in srgb,var(--amber) 60%,var(--line))}
+button.sec:hover,button.sec:focus-visible,.sec.hot{border-color:color-mix(in srgb,var(--amber) 60%,var(--line));box-shadow:0 0 12px color-mix(in srgb,var(--amber) 30%,transparent);color:var(--ink)}
 .snow::before{content:"";position:absolute;top:-4px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
 @media(max-width:760px){
   .sx{grid-template-columns:92px minmax(0,1fr);gap:0 10px;padding:10px 12px 14px}
   .sax span.o3{display:none}
   .sbar{padding:0 6px;font-size:10px}.sbar .lg,.slab span em{display:none}.sbar .sm{display:inline}
   .sess .bhead .note{order:3;flex-basis:100%}
+  .sevl{padding:0 12px 14px;gap:6px}.sec{width:100%}
   .bar{gap:0 10px;min-height:0;padding-top:6px}
   .brand{font-size:20px}.brand>svg{width:34px;height:34px}
   .clock{order:2;margin-left:auto}#gear{order:2}
@@ -268,6 +285,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
     <div class="box sess" id="sess">
       <div class="bhead"><h2>Trading sessions</h2><span class="note" id="sesNow"></span><button class="ftog" id="sesTog" type="button" aria-expanded="true" aria-controls="sesBody">Hide<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
       <div class="sx" id="sesBody"></div>
+      <div class="sevl" id="sesEv"></div>
     </div>
     <div class="box">
       <div class="bhead">
@@ -530,6 +548,33 @@ const atIn = (k, h, z) => { const g = Date.parse(k + 'T00:00:00Z') + h * 36e5; r
 const tIn = (z, t) => { const s = new Intl.DateTimeFormat('en-US', {timeZone:z, hour:'numeric', minute:'2-digit', hourCycle: S.h12 ? 'h12' : 'h23'}).format(t);
   return S.h12 ? s.replace(' AM', 'am').replace(' PM', 'pm') : s; };
 const hShort = t => tFmt(new Date(t)).replace(':00', '');  // 10am, or 10 on the 24-hour clock, for narrow screens
+// Today's calendar events for the card, through the calendar's own filters. Releases too close to tell apart share a marker.
+const NARROW = matchMedia('(max-width:760px)'), RANK = ['High', 'Medium', 'Low'];
+const VAR = {High:'var(--hi)', Medium:'var(--md)', Low:'var(--lo)'};
+function dayEvents(k, now, pos) {
+  const ev = EV.filter(e => dayKey(e.d) === k), list = ev.filter(pass), hol = HOL.filter(h => h.d === k && pass(h)), gap = (NARROW.matches ? 100 : 45) * 6e4;
+  const nx = list.find(e => +e.d > now), G = [];
+  for (const e of list) { const g = G.at(-1); g && e.d - g[0].d < gap ? g.push(e) : G.push([e]); }
+  const marks = G.map(g => {
+    const top = RANK.find(r => g.some(e => e.impact === r)), x = pos(+g[0].d), tip = g.map(e => `${tFmt(e.d)} ${e.cur} ${e.title}`).join('\n');
+    return `<div class="sev${+g.at(-1).d < now ? ' past' : ''}" style="left:clamp(12px,${x},calc(100% - 12px))" data-ids="${g.map(e => e.id).join(' ')}" title="${esc(tip)}"><span class="imp ${top}"></span>${g.length > 1 ? `<i>${g.length}</i>` : ''}</div><div class="sevn" style="left:${x};--c:${VAR[top]}"></div>`; });
+  const chips = list.map(e => { const past = +e.d < now;
+    return `<button type="button" class="sec${past ? ' past' : ''}${nx && +e.d === +nx.d ? ' nx' : ''}" data-ev="${e.id}" title="Show in the calendar"><time>${esc(tFmt(e.d))}</time><span class="imp ${esc(e.impact)}" role="img" aria-label="${IMP[e.impact]}"></span><span class="cc">${esc(e.cur)}</span><span class="t">${esc(e.title)}</span>${past && e.act ? `<em>${esc(e.act)}</em>` : ''}</button>`; });
+  if (hol.length) chips.unshift(`<span class="sec"><time>All day</time><span class="imp Holiday"></span><span class="t">Bank holiday: ${esc([...new Set(hol.map(h => h.cur))].join(', '))}</span></span>`);
+  const later = EV.find(e => +e.d > now && dayKey(e.d) > k && pass(e));
+  if (!list.length) chips.push(`<span class="none">${ev.length ? "Today's events are hidden by the calendar's filters." : 'No releases today.'}${later ? ` Next: <b>${esc(later.title)}</b> (${esc(later.cur)}), ${esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(later.d))} at ${esc(tFmt(later.d))}.` : ''}</span>`);
+  return {marks:marks.join(''), chips:chips.join(''), n:list.length};
+}
+// Opens an event in the calendar below, moving the calendar to today if it is showing other dates.
+function showEvent(id) {
+  const e = EV.find(x => x.id === id); if (!e) return;
+  const k = dayKey(e.d), [a, b] = span();
+  if (k < a || k > b) V = {u:'day', k};
+  open.add(id); calendar();
+  const r = document.querySelector(`.r.ev[data-id="${id}"]`); if (!r) return;
+  r.scrollIntoView({block:'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+  r.querySelector('.det')?.focus({preventScroll:true});
+}
 function sessions() {
   $('sess').classList.toggle('fold', !ST.ses);
   $('sesTog').setAttribute('aria-expanded', !!ST.ses);
@@ -551,13 +596,27 @@ function sessions() {
   $('sesNow').innerHTML = (on.length ? `Open now: ${on.map(r => `<b>${esc(r.n)}</b>, closes ${cd(r.open - now)}`).join(' · ')}` : 'All three are closed')
     + (nx ? `${on.length ? ' · ' : '. '}Next: <b>${esc(nx.n)}</b> opens ${cd(nx.next - now)}` : '');
   if (!ST.ses) return;
+  const E = dayEvents(k, now, pos), had = document.activeElement?.closest?.('#sesEv [data-ev]')?.dataset.ev;
   const hours = [0, 3, 6, 9, 12, 15, 18, 21].map(h => `<span class="${h % 6 ? 'o3' : ''}" style="left:${pos(atIn(k, h, TZ))}">${S.h12 ? `${h % 12 || 12}${h < 12 ? 'am' : 'pm'}` : String(h).padStart(2, '0') + ':00'}</span>`).join('');
-  $('sesBody').innerHTML = `<div class="slab"><div></div>${R.map(r => `<div class="${r.open ? 'on' : ''}"><b><i></i>${esc(r.n)}</b><span>${esc(tIn(r.z, now))}<em> · ${r.open ? 'open' : 'closed'}</em></span></div>`).join('')}</div>`
-    + `<div class="strk" aria-hidden="true"><div class="sax">${hours}</div>${R.map(r => `<div class="stl">${r.segs.map(([a, b]) => {
+  $('sesBody').innerHTML = `<div class="slab"><div></div><div><b><i style="visibility:hidden"></i>Events</b></div>${R.map(r => `<div class="${r.open ? 'on' : ''}"><b><i></i>${esc(r.n)}</b><span>${esc(tIn(r.z, now))}<em> · ${r.open ? 'open' : 'closed'}</em></span></div>`).join('')}</div>`
+    + `<div class="strk" aria-hidden="true"><div class="sax">${hours}</div><div class="sevt"></div>${R.map(r => `<div class="stl">${r.segs.map(([a, b]) => {
         const l = Math.max(a, d0), e = Math.min(b, d1), live = a <= now && now < b;
         return `<div class="sbar${live ? ' on' : ''}" style="left:${pos(l)};width:calc(${pos(e)} - ${pos(l)})" title="${esc(r.n)} ${esc(tFmt(new Date(a)))} to ${esc(tFmt(new Date(b)))}"><span class="lg">${esc(tFmt(new Date(a)))}–${esc(tFmt(new Date(b)))}</span><span class="sm">${esc(hShort(a))}–${esc(hShort(b))}</span></div>`; }).join('')}</div>`).join('')}`
     + `<div class="snow" style="left:${pos(now)}"></div></div>`;
+  // the markers sit in their own row; their lines hang from the whole track so they cross the sessions
+  const trk = $('sesBody').querySelector('.strk'), row = trk.querySelector('.sevt');
+  row.innerHTML = E.marks; row.querySelectorAll('.sevn').forEach(x => trk.append(x));
+  $('sesEv').innerHTML = E.chips;
+  if (had) $('sesEv').querySelector(`[data-ev="${had}"]`)?.focus({preventScroll:true});
 }
+$('sesEv').onclick = e => { const b = e.target.closest('[data-ev]'); if (b) showEvent(b.dataset.ev); };
+$('sesBody').onclick = e => { const m = e.target.closest('.sev'); if (m) showEvent(m.dataset.ids.split(' ')[0]); };
+// Pointing at a marker lights up its events in the list, and the other way round.
+$('sess').onmouseover = e => { const m = e.target.closest('.sev'), b = e.target.closest('[data-ev]'), ids = m ? m.dataset.ids.split(' ') : b ? [b.dataset.ev] : [];
+  $('sess').querySelectorAll('[data-ev]').forEach(x => x.classList.toggle('hot', !!m && ids.includes(x.dataset.ev)));
+  $('sess').querySelectorAll('.sev').forEach(x => x.classList.toggle('hot', !!b && x.dataset.ids.split(' ').includes(ids[0]))); };
+$('sess').onmouseleave = () => $('sess').querySelectorAll('.hot').forEach(x => x.classList.remove('hot'));
+NARROW.onchange = sessions;
 $('sesTog').onclick = () => { ST.ses = !ST.ses; save(); sessions(); $('sesTog').focus({preventScroll:true}); };
 function tick() {
   $('clock').innerHTML = `<b>${esc(tFmt(new Date()))}</b><br><span>${esc(zName(TZ))} (${esc(zOff(TZ))})</span>`;
