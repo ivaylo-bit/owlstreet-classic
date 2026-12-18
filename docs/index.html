@@ -184,13 +184,16 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .tb button[aria-pressed=true],.ta button[aria-pressed=true]{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber)}
 /* phones: logo and settings on one row, the menu under them; the date moves to a bar above each day, and each event takes two lines */
 /* trading sessions: the calendar's day, week or month as one chart in the visitor's zone. A lane for the events (dots in their
-   impact colour) and a lane per city; the open session is in the logo's gradient. --ax, --ev and --ln are the row heights. */
-.sess{margin-bottom:14px;--ax:28px;--ev:36px;--ln:38px}
+   impact colour) over one line of sessions, where two overlap the shared hours are brighter; the open session is in the logo's
+   gradient. --ax, --ev and --ln are the row heights. */
+.sess{margin-bottom:14px}
 .sess .sm{display:none}
 .shd{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:14px 16px 10px}
 .shd .ti{display:grid;gap:4px;margin-right:auto}
 .shd h2{font-size:19px;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
-.shd .per{font-size:13px;color:var(--mute)}
+.shd .sub{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;font-size:13px;color:var(--mute)}
+.leg{display:flex;gap:12px;font-size:12px}.leg span{display:flex;align-items:center;gap:6px}
+.leg i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .spl{display:flex;flex-wrap:wrap;gap:6px}
 .spl span{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:3px 12px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--mute);white-space:nowrap}
 .spl b{color:var(--ink);font-weight:600}
@@ -199,26 +202,17 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .spl .on i{background:var(--up);box-shadow:0 0 8px color-mix(in srgb,var(--up) 70%,transparent)}
 .sess .ftog svg{transition:transform .15s}.sess.fold .ftog svg{transform:rotate(180deg)}
 .sess.fold .sx,.sess.fold .sevl{display:none}
-.sx{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 12px;padding:0 16px 16px}
-.sx.month{--ev:68px;--ln:34px}
-.slab,.strk{display:grid;grid-template-rows:var(--ax) var(--ev) repeat(3,var(--ln)) auto;align-content:start}
-.slab>div{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
-.slab b{font:600 14px/1 "Space Grotesk",sans-serif;color:var(--ink)}
-.slab .on b::after{content:"";display:inline-block;width:7px;height:7px;margin-left:7px;border-radius:50%;background:var(--up);box-shadow:0 0 8px color-mix(in srgb,var(--up) 70%,transparent);vertical-align:1px}
-.slab em{font-style:normal}
-.slab span{font:500 11px/1 "JetBrains Mono",monospace;color:var(--mute);white-space:nowrap}
-.slab .leg{justify-content:flex-start;padding-top:16px;gap:9px}
-.leg span{display:flex;align-items:center;gap:8px;font:400 12px/1 Inter,sans-serif;color:var(--mute)}
-.leg i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.sx{--ax:28px;--ev:34px;--ln:50px;padding:0 16px 16px}
+.sx.week{--ln:40px}.sx.month{--ev:66px;--ln:32px}
+.strk{display:grid;grid-template-rows:var(--ax) var(--ev) var(--ln) auto}
 .sscr{min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
-.strk{position:relative;overflow:hidden;padding-bottom:2px}.week .strk{min-width:720px}.month .strk{min-width:720px}
+.strk{position:relative;overflow:hidden;padding-bottom:2px}.week .strk{min-width:780px}.month .strk{min-width:760px}
 /* the chart's surface with its days (or, for a day, three-hour steps) */
-.sbg{position:absolute;inset:var(--ax) 0 auto;height:calc(var(--ev) + 3*var(--ln));border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--chip) 38%,transparent);overflow:hidden}
+.sbg{position:absolute;inset:var(--ax) 0 auto;height:calc(var(--ev) + var(--ln));border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--chip) 38%,transparent);overflow:hidden}
 .sbg div{position:absolute;top:0;bottom:0;border-left:1px solid color-mix(in srgb,var(--line) 70%,transparent)}.sbg div:first-child{border-left:0}
 .sbg .we{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--line) 55%,transparent) 0 1px,transparent 1px 7px)}
 .sbg .td{background:linear-gradient(color-mix(in srgb,var(--amber) 15%,transparent),color-mix(in srgb,var(--amber) 4%,transparent))}
 .sax,.sevt,.stl{position:relative}
-.stl{border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
 .sax span{position:absolute;top:5px;transform:translateX(-50%);white-space:nowrap;font:500 11px/1 "JetBrains Mono",monospace;color:var(--mute)}
 .day .sax span:first-child{transform:none}
 .sax .sdy{top:2px;padding:4px 8px;border-radius:999px;cursor:pointer;transition:color .15s}
@@ -226,25 +220,33 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .sax .sdy:hover,.sax .sdy:hover b{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .sax .td,.sax .td b,.sax .td:hover,.sax .td:hover b{background:var(--silver);color:var(--on);font-weight:600}.sax .td b{background:none!important}
 .month .sax .sdy{top:1px;padding:4px 6px}.month .sax .we b{font-size:11px;font-weight:500}
-/* sessions */
-.sbar{position:absolute;top:11px;bottom:11px;border-radius:999px;background:var(--chip);color:var(--ink);font:500 11px/1 "JetBrains Mono",monospace;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
-.sbar::before{content:"";position:absolute;inset:0;background:var(--silver);opacity:.42}.sbar.past::before{opacity:.17}.sbar.on::before{display:none}
-.sbar span{position:relative}
-.day .sbar{top:7px;bottom:7px}.month .sbar{top:8px;bottom:8px;border-radius:4px}
-.sbar.past{color:var(--mute)}
-.sbar.on{background:var(--silver);color:var(--on);font-weight:600;box-shadow:0 0 14px color-mix(in srgb,var(--amber) 45%,transparent)}
+/* sessions: pills on one line, the hours two share on top of them, then the names */
+.sbar,.sov,.snm{position:absolute;top:0;bottom:12px;border-radius:999px}.month .sbar,.month .sov{bottom:10px}
+.sbar{background:var(--chip);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--amber) 40%,var(--line));overflow:hidden}
+.sbar::before{content:"";position:absolute;inset:0;background:var(--silver);opacity:.3}
+.sbar.past{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--amber) 20%,var(--line))}.sbar.past::before{opacity:.13}
+.sbar.on{box-shadow:0 0 16px color-mix(in srgb,var(--amber) 45%,transparent)}.sbar.on::before{opacity:1}
+.sov{background:color-mix(in srgb,var(--amber) 34%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--amber) 60%,transparent)}
+.sov.past{background:color-mix(in srgb,var(--amber) 17%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--amber) 28%,transparent)}
+.sov.on{background:color-mix(in srgb,var(--on) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--on) 26%,transparent)}
+/* small, they read as one band: the shared hours are only brighter, and a month's day is a single bar */
+.week .sbar{border-radius:8px}.week .sov{border-radius:0;box-shadow:none}
+.month .sbar{border-radius:4px;box-shadow:none}.month .sov{display:none}
+.snm{display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:none;white-space:nowrap;color:var(--ink);font:500 11px/1 "JetBrains Mono",monospace}
+.snm b{font:600 14px/1 "Space Grotesk",sans-serif}.week .snm b{font:600 10px/1 Inter,sans-serif;letter-spacing:.03em}
+.snm.past{color:var(--mute)}.snm.on{color:var(--on)}
 /* events: one dot, or a bigger one with a count where several are close together; a month stacks a dot for each */
 .sev{position:absolute;top:50%;transform:translate(-50%,-50%);padding:5px;cursor:pointer;z-index:2}
 .dot{display:grid;place-items:center;width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 24%,transparent);font:700 11px/1 Inter,sans-serif;color:#0A0A0B;transition:box-shadow .15s}
 .dot.n{width:18px;height:18px}
 .sev.past .dot{background:color-mix(in srgb,var(--c) 62%,var(--panel));box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 14%,transparent)}
-.sev::after{content:"";position:absolute;left:50%;top:calc(50% + 12px);width:1px;height:calc(var(--ev)/2 - 12px + 3*var(--ln));background:linear-gradient(var(--c),transparent);opacity:0;transition:opacity .15s;pointer-events:none}
+.sev::after{content:"";position:absolute;left:50%;top:calc(50% + 12px);width:1px;height:calc(var(--ev)/2 - 12px + var(--ln));background:linear-gradient(var(--c),transparent);opacity:0;transition:opacity .15s;pointer-events:none}
 .day .sev::after{opacity:.55}.sev:hover::after,.sev.hot::after{opacity:1}
 .sev:hover .dot,.sev.hot .dot{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 38%,transparent),0 0 12px var(--c)}
 .month .sev{top:auto;bottom:5px;transform:translateX(-50%);display:flex;flex-direction:column-reverse;gap:3px;padding:3px 6px}
 .month .sev::after{display:none}.month .dot,.month .sev.past .dot{width:7px;height:7px;box-shadow:none}
 .month .sev:hover .dot{box-shadow:0 0 8px var(--c)}
-.snow{position:absolute;top:calc(var(--ax) - 3px);height:calc(var(--ev) + 3*var(--ln) + 3px);width:2px;margin-left:-1px;border-radius:2px;background:var(--amber);box-shadow:0 0 10px color-mix(in srgb,var(--amber) 70%,transparent);pointer-events:none;z-index:1}
+.snow{position:absolute;top:calc(var(--ax) - 3px);height:calc(var(--ev) + var(--ln) + 3px);width:2px;margin-left:-1px;border-radius:2px;background:var(--amber);box-shadow:0 0 10px color-mix(in srgb,var(--amber) 70%,transparent);pointer-events:none;z-index:1}
 .snow::before{content:"";position:absolute;top:-3px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
 /* the events in words: under each day of a week, or across the card for a day */
 .swk{display:grid;padding-top:10px}
@@ -264,11 +266,10 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
 .sevl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;padding:0 16px 16px}.sevl:empty{display:none}
 .sevl .nw{padding:10px 12px 11px 18px;background:color-mix(in srgb,var(--chip) 55%,transparent);font-size:13.5px}.sevl .nw::before{left:8px;top:11px;bottom:11px}
 .sevl .none{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;color:var(--mute);font-size:13px}.sevl .none b{color:var(--ink);font-weight:600}
-.sevl .leg{display:flex;gap:14px}
 @media(max-width:760px){
-  .shd{padding:12px;gap:8px}.spl{order:3;flex-basis:100%}
-  .sx{grid-template-columns:84px minmax(0,1fr);gap:0 8px;padding:0 12px 12px}.sscr{padding-bottom:8px}
-  .sax span.o3,.slab span em{display:none}.sess .lg{display:none}.sess .sm{display:inline}.sbar{font-size:10px}
+  .shd{padding:12px;gap:8px}.shd .ti{flex:1 1 0;min-width:0}.spl{order:3;flex-basis:100%}
+  .sx{padding:0 12px 12px}.week .sscr,.month .sscr{padding-bottom:8px}
+  .sax span.o3{display:none}.sess .lg{display:none}.sess .sm{display:inline}.snm{flex-direction:column;gap:4px;font-size:10px}.snm b{font-size:12px}
   .sevl{padding:0 12px 12px;grid-template-columns:1fr;gap:6px}
   .bar{gap:0 10px;min-height:0;padding-top:6px}
   .brand{font-size:20px}.brand>svg{width:34px;height:34px}
@@ -323,7 +324,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
   <!-- CALENDAR -->
   <section class="view" id="v-calendar">
     <div class="box sess" id="sess">
-      <div class="shd"><div class="ti"><h2>Trading sessions</h2><span class="per" id="sesPer"></span></div><div class="spl" id="sesNow"></div><button class="ftog" id="sesTog" type="button" aria-expanded="true" aria-controls="sesBody">Hide<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
+      <div class="shd"><div class="ti"><h2>Trading sessions</h2><div class="sub"><span id="sesPer"></span><span class="leg" id="sesLeg"></span></div></div><div class="spl" id="sesNow"></div><button class="ftog" id="sesTog" type="button" aria-expanded="true" aria-controls="sesBody">Hide<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
       <div class="sx" id="sesBody"></div>
       <div class="sevl" id="sesEv"></div>
     </div>
@@ -582,14 +583,12 @@ const cd = ms => { if (ms <= 0) return 'now'; const m = Math.floor(ms / 6e4), h 
 // Tokyo, London and New York in each city's own business hours (summer time follows each city's own rules), drawn over
 // the day, week or month the calendar is showing, in the visitor's chosen zone, with that period's events (through the
 // calendar's own filters) at their times. A session is open on its city's Monday to Friday, so weekends show closed.
-const SES = [['Tokyo', 'Asia/Tokyo', 9, 18], ['London', 'Europe/London', 8, 17], ['New York', 'America/New_York', 8, 17]];
+const SES = [['Tokyo', 'Asia/Tokyo', 9, 18, 'TYO'], ['London', 'Europe/London', 8, 17, 'LDN'], ['New York', 'America/New_York', 8, 17, 'NYC']];
 const ymdIn = (z, t) => new Intl.DateTimeFormat('en-CA', {timeZone:z}).format(t);
 const OFF = new Map();  // a month asks for the same few offsets again and again
 const offMin = (z, t) => { const key = z + t; if (OFF.has(key)) return OFF.get(key); const m = /GMT([+-])(\d\d):?(\d\d)?/.exec(offAt(z, new Date(t))),
   v = m ? (m[1] === '-' ? -1 : 1) * (+m[2] * 60 + +(m[3] || 0)) : 0; OFF.set(key, v); return v; };
 const atIn = (k, h, z) => { const g = Date.parse(k + 'T00:00:00Z') + h * 36e5; return g - offMin(z, g - offMin(z, g) * 6e4) * 6e4; };  // h o'clock on day k in zone z
-const tIn = (z, t) => { const s = new Intl.DateTimeFormat('en-US', {timeZone:z, hour:'numeric', minute:'2-digit', hourCycle: S.h12 ? 'h12' : 'h23'}).format(t);
-  return S.h12 ? s.replace(' AM', 'am').replace(' PM', 'pm') : s; };
 const hShort = t => tFmt(new Date(t)).replace(':00', '');  // 10am, or 10 on the 24-hour clock, for narrow screens
 const NARROW = matchMedia('(max-width:760px)'), RANK = ['High', 'Medium', 'Low', 'Holiday'];
 const VAR = {High:'var(--hi)', Medium:'var(--md)', Low:'var(--lo)', Holiday:'var(--mute)'};
@@ -610,8 +609,8 @@ function sessions() {
   const now = Date.now(), u = V.u, [a, b] = span(), days = [], wday = k => new Date(k + 'T12:00:00Z').getUTCDay();
   for (let x = a; x <= b; x = addDays(x, 1)) days.push(x);
   const edge = [...days, addDays(b, 1)].map(x => atIn(x, 0, TZ)), d0 = edge[0], d1 = edge.at(-1);
-  const R = SES.map(([n, z, o, c]) => {
-    const r = {n, z, segs:[], open:null, next:null}, base = ymdIn(z, now);
+  const R = SES.map(([n, z, o, c, ab]) => {
+    const r = {n, z, ab, segs:[], open:null, next:null}, base = ymdIn(z, now);
     const each = (from, to, f) => { for (let x = from; x <= to; x = addDays(x, 1)) if (wday(x) % 6) f(atIn(x, o, z), atIn(x, c, z)); };
     each(addDays(base, -1), addDays(base, 7), (s, e) => { if (s <= now && now < e) r.open = e; if (s > now && r.next == null) r.next = s; });  // far enough to find the next opening over a weekend
     each(addDays(a, -1), addDays(b, 1), (s, e) => { if (e > d0 && s < d1) r.segs.push([s, e]); });
@@ -619,8 +618,8 @@ function sessions() {
   });
   const on = R.filter(r => r.open), nx = R.filter(r => !r.open && r.next).sort((x, y) => x.next - y.next)[0];
   $('sesPer').textContent = $('rangeT').textContent;
-  $('sesNow').innerHTML = (on.length ? on.map(r => `<span class="on"><i></i><b>${esc(r.n)}</b>open, closes ${cd(r.open - now)}</span>`).join('') : '<span><i></i>All closed now</span>')
-    + (nx ? `<span><i></i><b>${esc(nx.n)}</b>opens ${cd(nx.next - now)}</span>` : '');
+  $('sesNow').innerHTML = (on.length ? on.map(r => `<span class="on"><i></i><b>${esc(r.n)}</b>closes ${cd(r.open - now)}</span>`).join('') : '<span><i></i>All closed now</span>')
+    + (nx && on.length < 2 ? `<span><i></i><b>${esc(nx.n)}</b>opens ${cd(nx.next - now)}</span>` : '');
   if (!ST.ses) { sessions.key = ''; return; }
 
   // the period's events and bank holidays
@@ -644,7 +643,7 @@ function sessions() {
     marks += `<div class="sev${edge[i + 1] <= now ? ' past' : ''}" style="left:${mid(i)}" data-day="${k}" title="${esc([h && `Bank holiday: ${h}`, ...g.map(tip)].filter(Boolean).join('\n'))}">${dots.map(x => `<span class="dot" style="--c:${VAR[x]}"></span>`).join('')}</div>`;
   });
   else {
-    const gap = (u === 'week' ? 3.5 : NARROW.matches ? 2 : .75) * 36e5, G = [];
+    const gap = (u === 'week' ? 3.2 : NARROW.matches ? 2 : .75) * 36e5, G = [];
     for (const e of list) { const g = G.at(-1); g && g[0].k === e.k && e.d - g[0].d < gap ? g.push(e) : G.push([e]); }
     marks = G.map(g => `<div class="sev${+g.at(-1).d < now ? ' past' : ''}" style="left:clamp(12px,${pos(+g[0].d)},calc(100% - 12px));--c:${VAR[RANK[Math.min(...g.map(rank))]]}" data-ids="${g.map(e => e.id).join(' ')}" title="${esc(g.map(tip).join('\n'))}"><span class="dot${g.length > 1 ? ' n' : ''}">${g.length > 1 ? g.length : ''}</span></div>`).join('');
   }
@@ -656,16 +655,19 @@ function sessions() {
   const grid = u === 'day' ? H3.map(h => `<div style="left:${pos(atIn(a, h, TZ))}"></div>`).join('')
     : days.map((k, i) => `<div class="${k === t0 ? 'td' : idle[i] ? 'we' : ''}" style="left:${at[i].toFixed(3)}%;width:${(wt[i] / sum * 100).toFixed(3)}%"></div>`).join('');
   const full = t => tFmt(new Date(t)), hrs = (f, s, e) => `${esc(f(s))}–${esc(f(e))}`, both = (s, e) => `<span class="lg">${hrs(full, s, e)}</span><span class="sm">${hrs(hShort, s, e)}</span>`;
-  const track = r => `<div class="stl" aria-hidden="true">${r.segs.map(([s, e]) => {
-    const l = Math.max(s, d0), w = pct(Math.min(e, d1)) - pct(l), live = s <= now && now < e;
-    return `<div class="sbar${live ? ' on' : e <= now ? ' past' : ''}" style="left:${pos(l)};width:${w.toFixed(3)}%" title="${esc(r.n)} ${u === 'day' ? '' : esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(s)) + ', '}${esc(full(s))} to ${esc(full(e))}">${u === 'day' ? both(s, e) : ''}</div>`; }).join('')}</div>`;
-  // by the city: its own time for a day, its hours in the visitor's zone for a week or a month, where the bars have no room for them
-  const under = r => { const g = r.segs.find(x => x[1] > now) || r.segs.at(-1); return u === 'day' || !g ? `<span>${esc(tIn(r.z, now))}<em> there</em></span>` : both(...g); };
+  // the sessions on one line, in the order they open; where one opens before the last has closed, the shared hours are marked
+  const B = R.flatMap(r => r.segs.map(([s, e]) => ({r, s, e, st: s <= now && now < e ? ' on' : e <= now ? ' past' : ''}))).sort((x, y) => x.s - y.s);
+  const put = (s, e) => `left:${pos(Math.max(s, d0))};width:${(pct(Math.min(e, d1)) - pct(Math.max(s, d0))).toFixed(3)}%${s < d0 ? ';border-top-left-radius:0;border-bottom-left-radius:0' : ''}${e > d1 ? ';border-top-right-radius:0;border-bottom-right-radius:0' : ''}`;
+  const when = (s, e) => `${u === 'day' ? '' : new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(s) + ', '}${full(s)} to ${full(e)}`;
+  const line = B.map(x => `<div class="sbar${x.st}" style="${put(x.s, x.e)}" title="${esc(`${x.r.n}: ${when(x.s, x.e)}`)}"></div>`).join('')
+    + B.slice(1).map((y, i) => { const x = B[i], e = Math.min(x.e, y.e); return e > y.s && e > d0 && y.s < d1 ? `<div class="sov${x.st === ' on' || y.st === ' on' ? ' on' : e <= now ? ' past' : ''}" style="${put(y.s, e)}" title="${esc(`${x.r.n} and ${y.r.n} both open: ${when(y.s, e)}`)}"></div>` : ''; }).join('')
+    + (u === 'month' ? '' : B.map((x, i) => {  // each name sits in the hours its city has to itself
+      const s = Math.max(x.s, B[i - 1]?.e ?? 0, d0), e = Math.min(x.e, B[i + 1]?.s ?? Infinity, d1); if (e - s < 2 * 36e5) return '';
+      return `<div class="snm${x.st}" style="left:${pos(s)};width:${(pct(e) - pct(s)).toFixed(3)}%">${u === 'week' ? `<b>${x.r.ab}</b>` : `<b>${esc(x.r.n)}</b>${both(x.s, x.e)}`}</div>`; }).join(''));
 
   // the events in words; a week has each day's under it
   const item = e => `<button type="button" class="nw${cls(e)}" style="--c:${VAR[e.impact]}" data-ev="${e.id}" title="${esc(`${tip(e)} (${IMP[e.impact].toLowerCase()})`)}"><span class="l">${esc(tFmt(e.d))}<b>${esc(e.cur)}</b>${+e.d < now && e.act ? `<em>${esc(e.act)}</em>` : ''}</span><span class="t">${esc(e.title)}</span></button>`;
   const holItem = h => `<div class="nw hol" style="--c:${VAR.Holiday}"><span class="l">All day</span><span class="t">Bank holiday: ${esc(h)}</span></div>`;
-  const legend = `<div class="leg">${['High', 'Medium', 'Low'].map(x => `<span><i style="--c:${VAR[x]}"></i>${x}</span>`).join('')}</div>`;
   const MAX = 4, words = u === 'week' && (list.length || hol.length);
   const week = !words ? '' : `<div class="swk" style="grid-template-columns:${wt.map(x => `minmax(0,${x}fr)`).join(' ')}">${days.map((k, i) => {
     const g = list.filter(e => e.k === k), h = holOn(k), cut = g.length > MAX ? MAX - 1 : MAX;
@@ -673,8 +675,7 @@ function sessions() {
 
   const key = u + a, old = $('sesBody').querySelector('.sscr'), sx = old && sessions.key === key ? old.scrollLeft : null, had = document.activeElement?.closest?.('#sess [data-ev]')?.dataset.ev;
   $('sesBody').className = 'sx ' + u;
-  $('sesBody').innerHTML = `<div class="slab"><div></div><div><b>Events</b></div>${R.map(r => `<div class="${r.open ? 'on' : ''}"><b>${esc(r.n)}</b>${under(r)}</div>`).join('')}${words ? legend : ''}</div>`
-    + `<div class="sscr"><div class="strk"><div class="sbg" aria-hidden="true">${grid}</div><div class="sax" aria-hidden="true">${axis}</div><div class="sevt" aria-hidden="true">${marks}</div>${R.map(track).join('')}${week}`
+  $('sesBody').innerHTML = `<div class="sscr"><div class="strk"><div class="sbg" aria-hidden="true">${grid}</div><div class="sax" aria-hidden="true">${axis}</div><div class="sevt" aria-hidden="true">${marks}</div><div class="stl" aria-hidden="true">${line}</div>${week}`
     + `${now >= d0 && now < d1 ? `<div class="snow" style="left:${pos(now)}"></div>` : ''}</div></div>`;
   // on a phone a week or a month scrolls sideways: start at now, then stay where the visitor left it
   const box = $('sesBody').querySelector('.sscr');
@@ -687,10 +688,11 @@ function sessions() {
   if (!list.length) {
     const later = EV.find(e => +e.d >= Math.max(now, d1) && pass(e));
     html += `<div class="none"><span>${all.length ? `The events ${name} are hidden by the calendar's filters.` : `${u === 'day' && R.every(r => !r.segs.length) ? 'Weekend: all three sessions are closed. ' : ''}No news ${name}.`}${later ? ` Next: <b>${esc(later.title)}</b> (${esc(later.cur)}), ${esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(later.d))} at ${esc(tFmt(later.d))}.` : ''}</span></div>`;
-  } else if (u === 'month') html += `<div class="none">${legend}<span>One dot for each event. Press a day to open it.</span></div>`;
+  } else if (u === 'month') html += '<div class="none">One dot for each event. Press a day to open it.</div>';
   $('sesEv').innerHTML = html;
   if (had) $('sess').querySelector(`[data-ev="${had}"]`)?.focus({preventScroll:true});
 }
+$('sesLeg').innerHTML = ['High', 'Medium', 'Low'].map(x => `<span><i style="--c:${VAR[x]}"></i>${x}</span>`).join('');
 $('sess').addEventListener('click', e => { const d = e.target.closest('[data-day]'), b = e.target.closest('[data-ev]'), m = e.target.closest('.sev[data-ids]');
   if (d) { V = {u:'day', k:d.dataset.day}; calendar(); } else if (b) showEvent(b.dataset.ev); else if (m) showEvent(m.dataset.ids.split(' ')[0]); });
 // Pointing at a marker lights up its events in the list, and the other way round.
