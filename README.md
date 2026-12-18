@@ -1,4 +1,4 @@
-# Owlstreet Classic
+# Owlstreet
 
 A plain, table-first economic calendar with news and market prices, in Owlstreet's own look.
 Live at https://ivaylo-bit.github.io/owlstreet-classic/
