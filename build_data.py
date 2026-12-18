@@ -4,6 +4,7 @@
 Sources (all free, no API key):
   - Economic calendar from official sources only: central banks and national statistics agencies
     (see calendar_sources.py for the list, the credit each one asks for, and the dates typed in by hand)
+  - Bank holidays for the calendar's eight currencies from official lists and rules (holiday_sources.py)
   - ECB euro reference rates (daily history)
   - CoinGecko public API (top coins + 1y daily prices)
   - SEC EDGAR (company info, filings, XBRL financial facts, past and expected earnings dates)
@@ -15,6 +16,7 @@ import urllib.error, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
 import calendar_sources
+import holiday_sources
 
 UA = "Owlstreet-prototype (research use)"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -644,8 +646,9 @@ def main():
     if os.path.exists(os.path.join(CACHE, "calendar.json")):
         os.remove(os.path.join(CACHE, "calendar.json"))
     data = {"built": dt.datetime.now(SOFIA).isoformat(timespec="minutes"), "at": {},
-            "calendar_src": {**CALENDAR_SRC, "sources": calendar_sources.SOURCES}}
-    for name, fn, *age in [("economic", economic), ("fx", ecb), ("fred", fred), ("crypto", crypto), ("profiles", companies),
+            "calendar_src": {**CALENDAR_SRC, "sources": {**calendar_sources.SOURCES, **holiday_sources.SOURCES}}}
+    for name, fn, *age in [("economic", economic), ("fx", ecb), ("fred", fred), ("crypto", crypto),
+                           ("holidays", lambda: holiday_sources.build(get), 12), ("profiles", companies),
                            ("earnings", earnings, 5), ("ipos", ipos, 6), ("news", news)]:
         r = section(name, fn, *age)
         data["at"][name] = r["at"]
