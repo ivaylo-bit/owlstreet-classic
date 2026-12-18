@@ -184,8 +184,8 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .tb button[aria-pressed=true],.ta button[aria-pressed=true]{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber)}
 /* phones: logo and settings on one row, the menu under them; the date moves to a bar above each day, and each event takes two lines */
 /* trading sessions: the calendar's day, week or month as one chart in the visitor's zone. A lane for the events (dots in their
-   impact colour) over one line of sessions, where two overlap the shared hours are brighter; the open session is in the logo's
-   gradient. --ax, --ev and --ln are the row heights. */
+   impact colour) over one band of sessions, each city a step lower so none covers another; the open session is in the logo's
+   gradient. --ax, --ev and --ln are the row heights, --bh a session's. */
 .sess{margin-bottom:14px}
 .sess .sm{display:none}
 .shd{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:14px 16px 10px}
@@ -202,8 +202,8 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .spl .on i{background:var(--up);box-shadow:0 0 8px color-mix(in srgb,var(--up) 70%,transparent)}
 .sess .ftog svg{transition:transform .15s}.sess.fold .ftog svg{transform:rotate(180deg)}
 .sess.fold .sx,.sess.fold .sevl{display:none}
-.sx{--ax:28px;--ev:34px;--ln:50px;padding:0 16px 16px}
-.sx.week{--ln:40px}.sx.month{--ev:66px;--ln:32px}
+.sx{--ax:28px;--ev:34px;--bh:25px;--ln:calc(3*var(--bh) + 17px);padding:0 16px 16px}
+.sx.week{--bh:17px}.sx.month{--ev:66px;--bh:6px}
 .strk{display:grid;grid-template-rows:var(--ax) var(--ev) var(--ln) auto}
 .sscr{min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
 .strk{position:relative;overflow:hidden;padding-bottom:2px}.week .strk{min-width:780px}.month .strk{min-width:760px}
@@ -220,21 +220,13 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .sax .sdy:hover,.sax .sdy:hover b{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .sax .td,.sax .td b,.sax .td:hover,.sax .td:hover b{background:var(--silver);color:var(--on);font-weight:600}.sax .td b{background:none!important}
 .month .sax .sdy{top:1px;padding:4px 6px}.month .sax .we b{font-size:11px;font-weight:500}
-/* sessions: pills on one line, the hours two share on top of them, then the names */
-.sbar,.sov,.snm{position:absolute;top:0;bottom:12px;border-radius:999px}.month .sbar,.month .sov{bottom:10px}
-.sbar{background:var(--chip);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--amber) 40%,var(--line));overflow:hidden}
-.sbar::before{content:"";position:absolute;inset:0;background:var(--silver);opacity:.3}
-.sbar.past{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--amber) 20%,var(--line))}.sbar.past::before{opacity:.13}
-.sbar.on{box-shadow:0 0 16px color-mix(in srgb,var(--amber) 45%,transparent)}.sbar.on::before{opacity:1}
-.sov{background:color-mix(in srgb,var(--amber) 34%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--amber) 60%,transparent)}
-.sov.past{background:color-mix(in srgb,var(--amber) 17%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--amber) 28%,transparent)}
-.sov.on{background:color-mix(in srgb,var(--on) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--on) 26%,transparent)}
-/* small, they read as one band: the shared hours are only brighter, and a month's day is a single bar */
-.week .sbar{border-radius:8px}.week .sov{border-radius:0;box-shadow:none}
-.month .sbar{border-radius:4px;box-shadow:none}.month .sov{display:none}
-.snm{display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:none;white-space:nowrap;color:var(--ink);font:500 11px/1 "JetBrains Mono",monospace}
-.snm b{font:600 14px/1 "Space Grotesk",sans-serif}.week .snm b{font:600 10px/1 Inter,sans-serif;letter-spacing:.03em}
-.snm.past{color:var(--mute)}.snm.on{color:var(--on)}
+/* sessions: one band with no lines in it, each city at its own height */
+.sbar{position:absolute;top:calc(var(--i)*(var(--bh) + 3px));height:var(--bh);display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;background:var(--chip);color:var(--ink);font:500 11px/1 "JetBrains Mono",monospace;white-space:nowrap;overflow:hidden}
+.sbar::before{content:"";position:absolute;inset:0;background:var(--silver);opacity:.4}
+.sbar>*{position:relative}
+.sbar b{font:600 13.5px/1 "Space Grotesk",sans-serif}.week .sbar b{font-size:11px}
+.sbar.past{color:var(--mute)}.sbar.past::before{opacity:.16}
+.sbar.on{color:var(--on);box-shadow:0 0 14px color-mix(in srgb,var(--amber) 45%,transparent)}.sbar.on::before{opacity:1}
 /* events: one dot, or a bigger one with a count where several are close together; a month stacks a dot for each */
 .sev{position:absolute;top:50%;transform:translate(-50%,-50%);padding:5px;cursor:pointer;z-index:2}
 .dot{display:grid;place-items:center;width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 24%,transparent);font:700 11px/1 Inter,sans-serif;color:#0A0A0B;transition:box-shadow .15s}
@@ -269,7 +261,7 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
 @media(max-width:760px){
   .shd{padding:12px;gap:8px}.shd .ti{flex:1 1 0;min-width:0}.spl{order:3;flex-basis:100%}
   .sx{padding:0 12px 12px}.week .sscr,.month .sscr{padding-bottom:8px}
-  .sax span.o3{display:none}.sess .lg{display:none}.sess .sm{display:inline}.snm{flex-direction:column;gap:4px;font-size:10px}.snm b{font-size:12px}
+  .sax span.o3{display:none}.sess .lg{display:none}.sess .sm{display:inline}.sbar{gap:6px;font-size:10px}.sbar b{font-size:12px}.week .sbar b{font-size:10.5px}
   .sevl{padding:0 12px 12px;grid-template-columns:1fr;gap:6px}
   .bar{gap:0 10px;min-height:0;padding-top:6px}
   .brand{font-size:20px}.brand>svg{width:34px;height:34px}
@@ -583,7 +575,7 @@ const cd = ms => { if (ms <= 0) return 'now'; const m = Math.floor(ms / 6e4), h 
 // Tokyo, London and New York in each city's own business hours (summer time follows each city's own rules), drawn over
 // the day, week or month the calendar is showing, in the visitor's chosen zone, with that period's events (through the
 // calendar's own filters) at their times. A session is open on its city's Monday to Friday, so weekends show closed.
-const SES = [['Tokyo', 'Asia/Tokyo', 9, 18, 'TYO'], ['London', 'Europe/London', 8, 17, 'LDN'], ['New York', 'America/New_York', 8, 17, 'NYC']];
+const SES = [['Tokyo', 'Asia/Tokyo', 9, 18], ['London', 'Europe/London', 8, 17], ['New York', 'America/New_York', 8, 17]];
 const ymdIn = (z, t) => new Intl.DateTimeFormat('en-CA', {timeZone:z}).format(t);
 const OFF = new Map();  // a month asks for the same few offsets again and again
 const offMin = (z, t) => { const key = z + t; if (OFF.has(key)) return OFF.get(key); const m = /GMT([+-])(\d\d):?(\d\d)?/.exec(offAt(z, new Date(t))),
@@ -609,8 +601,8 @@ function sessions() {
   const now = Date.now(), u = V.u, [a, b] = span(), days = [], wday = k => new Date(k + 'T12:00:00Z').getUTCDay();
   for (let x = a; x <= b; x = addDays(x, 1)) days.push(x);
   const edge = [...days, addDays(b, 1)].map(x => atIn(x, 0, TZ)), d0 = edge[0], d1 = edge.at(-1);
-  const R = SES.map(([n, z, o, c, ab]) => {
-    const r = {n, z, ab, segs:[], open:null, next:null}, base = ymdIn(z, now);
+  const R = SES.map(([n, z, o, c]) => {
+    const r = {n, z, segs:[], open:null, next:null}, base = ymdIn(z, now);
     const each = (from, to, f) => { for (let x = from; x <= to; x = addDays(x, 1)) if (wday(x) % 6) f(atIn(x, o, z), atIn(x, c, z)); };
     each(addDays(base, -1), addDays(base, 7), (s, e) => { if (s <= now && now < e) r.open = e; if (s > now && r.next == null) r.next = s; });  // far enough to find the next opening over a weekend
     each(addDays(a, -1), addDays(b, 1), (s, e) => { if (e > d0 && s < d1) r.segs.push([s, e]); });
@@ -655,15 +647,10 @@ function sessions() {
   const grid = u === 'day' ? H3.map(h => `<div style="left:${pos(atIn(a, h, TZ))}"></div>`).join('')
     : days.map((k, i) => `<div class="${k === t0 ? 'td' : idle[i] ? 'we' : ''}" style="left:${at[i].toFixed(3)}%;width:${(wt[i] / sum * 100).toFixed(3)}%"></div>`).join('');
   const full = t => tFmt(new Date(t)), hrs = (f, s, e) => `${esc(f(s))}–${esc(f(e))}`, both = (s, e) => `<span class="lg">${hrs(full, s, e)}</span><span class="sm">${hrs(hShort, s, e)}</span>`;
-  // the sessions on one line, in the order they open; where one opens before the last has closed, the shared hours are marked
-  const B = R.flatMap(r => r.segs.map(([s, e]) => ({r, s, e, st: s <= now && now < e ? ' on' : e <= now ? ' past' : ''}))).sort((x, y) => x.s - y.s);
+  // the sessions: one band, each city a step lower, with its name on the bar (a month's are too small for names)
   const put = (s, e) => `left:${pos(Math.max(s, d0))};width:${(pct(Math.min(e, d1)) - pct(Math.max(s, d0))).toFixed(3)}%${s < d0 ? ';border-top-left-radius:0;border-bottom-left-radius:0' : ''}${e > d1 ? ';border-top-right-radius:0;border-bottom-right-radius:0' : ''}`;
   const when = (s, e) => `${u === 'day' ? '' : new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(s) + ', '}${full(s)} to ${full(e)}`;
-  const line = B.map(x => `<div class="sbar${x.st}" style="${put(x.s, x.e)}" title="${esc(`${x.r.n}: ${when(x.s, x.e)}`)}"></div>`).join('')
-    + B.slice(1).map((y, i) => { const x = B[i], e = Math.min(x.e, y.e); return e > y.s && e > d0 && y.s < d1 ? `<div class="sov${x.st === ' on' || y.st === ' on' ? ' on' : e <= now ? ' past' : ''}" style="${put(y.s, e)}" title="${esc(`${x.r.n} and ${y.r.n} both open: ${when(y.s, e)}`)}"></div>` : ''; }).join('')
-    + (u === 'month' ? '' : B.map((x, i) => {  // each name sits in the hours its city has to itself
-      const s = Math.max(x.s, B[i - 1]?.e ?? 0, d0), e = Math.min(x.e, B[i + 1]?.s ?? Infinity, d1); if (e - s < 2 * 36e5) return '';
-      return `<div class="snm${x.st}" style="left:${pos(s)};width:${(pct(e) - pct(s)).toFixed(3)}%">${u === 'week' ? `<b>${x.r.ab}</b>` : `<b>${esc(x.r.n)}</b>${both(x.s, x.e)}`}</div>`; }).join(''));
+  const line = R.map((r, i) => r.segs.map(([s, e]) => `<div class="sbar${s <= now && now < e ? ' on' : e <= now ? ' past' : ''}" style="--i:${i};${put(s, e)}" title="${esc(`${r.n}: ${when(s, e)}`)}">${u === 'month' ? '' : `<b>${esc(r.n)}</b>`}${u === 'day' ? both(s, e) : ''}</div>`).join('')).join('');
 
   // the events in words; a week has each day's under it
   const item = e => `<button type="button" class="nw${cls(e)}" style="--c:${VAR[e.impact]}" data-ev="${e.id}" title="${esc(`${tip(e)} (${IMP[e.impact].toLowerCase()})`)}"><span class="l">${esc(tFmt(e.d))}<b>${esc(e.cur)}</b>${+e.d < now && e.act ? `<em>${esc(e.act)}</em>` : ''}</span><span class="t">${esc(e.title)}</span></button>`;
