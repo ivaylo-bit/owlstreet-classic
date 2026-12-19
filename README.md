@@ -17,6 +17,6 @@ Live at https://ivaylo-bit.github.io/owlstreet-classic/
   `build_data.py`), and in `news/` the ones that came with a headline. Resizing those needs Pillow (`pip install pillow`).
 - Sources: central banks and statistics offices for the calendar; those and the US, UK and EU governments' own feeds
   for news (headlines that link to the source); SEC EDGAR for company filings and earnings (coming report dates are our own estimates), filings.xbrl.org for European yearly reports, the ECB and
-  FRED for daily prices, and CoinGecko (credited on the page) for crypto, gold, silver and the 5-minute
+  FRED for daily prices, the US Treasury for its yields, and CoinGecko (credited on the page) for crypto, gold, silver and the 5-minute
   currency lines. Charts are our own, drawn with `docs/lightweight-charts.js` (Apache 2.0). Shares and the stock indexes we have no prices for are TradingView's free widgets,
   with its logo and links kept on it. No forecasts and no broker data in the calendar. No API keys are used.

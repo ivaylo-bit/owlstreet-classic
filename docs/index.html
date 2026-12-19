@@ -539,12 +539,13 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
         <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-9m-6 0h6v6"/></svg>Market</h2><ul>
           <li>Daily closing prices from free official and open sources, not live quotes.</li>
           <li><b>Currencies:</b> ECB reference rates. Their last price, 1 day change and 1D line come from CoinGecko every 5 minutes, worked out from its Bitcoin price in each currency (within about 0.1% of traded rates).</li>
-          <li><b>Oil, gas, other metals, indexes and US Treasury yields:</b> FRED (Federal Reserve Bank of St. Louis). Yields change in percentage points.</li>
+          <li><b>Oil, gas, other metals and indexes:</b> FRED (Federal Reserve Bank of St. Louis).</li>
+          <li><b>US Treasury yields:</b> the US Treasury's own daily tables. They change in percentage points.</li>
           <li><b>Crypto, gold and silver:</b> CoinGecko, updated about hourly. Gold and silver are the prices of tokens that each stand for 1 oz of the metal (PAX Gold and Kinesis Silver).</li>
           <li><b>Stock indexes at the top:</b> live prices from FOREX.com and OANDA that follow each index, shown through TradingView.</li>
           <li><b>1 day:</b> the last price against the trading day before it, or the last 24 hours for crypto. Prices published monthly have none.</li>
           <li><b>Trend:</b> the period picked in its header, in the colour of that period's change, with a dotted line where it started. Crypto, gold, silver and currencies have a price every 5 minutes for 1D, and crypto, gold and silver one every hour for 1W. The other sources publish one price a day, so their 1D line runs straight from the day before to the last price. Prices published monthly have no 1D or 1W line.</li></ul>
-          <h3>Prices</h3><div class="src"><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a><a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a><a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a><a href="https://www.tradingview.com/markets/indices/" target="_blank" rel="noopener">TradingView</a></div></section>
+          <h3>Prices</h3><div class="src"><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a><a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener">US Treasury</a><a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a><a href="https://www.tradingview.com/markets/indices/" target="_blank" rel="noopener">TradingView</a></div></section>
         <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v3m0 8v4M17 5v4m0 6v4"/><rect x="4.5" y="7" width="5" height="8" rx="1"/><rect x="14.5" y="9" width="5" height="6" rx="1"/></svg>Charts and search</h2><ul>
           <li>Our charts are drawn with Lightweight Charts™, copyright © 2025 <a style="white-space:nowrap" href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView, Inc.</a> Share and stock index charts are TradingView's own.</li>
           <li>Company names in the search come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>.</li></ul></section>
@@ -1627,7 +1628,7 @@ const MK = [
   ['Metals', [{n:'Gold (XAU/USD)', s:CH['pax-gold'], day:'pax-gold', by:'CoinGecko, PAX Gold token (1 oz of gold)'}, {n:'Silver (XAG/USD)', s:CH['kinesis-silver'], day:'kinesis-silver', by:'CoinGecko, Kinesis Silver token (1 oz of silver)'}, ...FRED.filter(v => v.group === 'Metals')]],
   ['Indexes and volatility', FRED.filter(v => v.group === 'Indexes' || v.group === 'Volatility')],
   ['US Treasury yields', FRED.filter(v => v.group === 'Rates')],
-].map(([g, xs]) => [g, xs.map(x => x.n ? x : {n:x.name, s:x.s, by:`${x.src ? x.src + ' via ' : ''}FRED`, unit:x.unit, rate:x.group === 'Rates', mo:String(x.unit || '').includes('monthly')})]);
+].map(([g, xs]) => [g, xs.map(x => x.n ? x : {n:x.name, s:x.s, by:x.own ? x.src : `${x.src ? x.src + ' via ' : ''}FRED`, unit:x.unit, rate:x.group === 'Rates', mo:String(x.unit || '').includes('monthly')})]);
 const pct = v => v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(2) + '%';
 const pts = v => v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(2);
 const cls = v => v > 0 ? 'up' : v < 0 ? 'down' : '';

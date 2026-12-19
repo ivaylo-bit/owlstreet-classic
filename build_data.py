@@ -158,10 +158,32 @@ FRED = {
     "PWHEAMTUSDM": ("Wheat", "Agriculture", "$/tonne, monthly", "IMF"), "PMAIZMTUSDM": ("Corn", "Agriculture", "$/tonne, monthly", "IMF"),
     "PCOFFOTMUSDM": ("Coffee", "Agriculture", "cents/lb, monthly", "IMF"), "PSUGAISAUSDM": ("Sugar", "Agriculture", "cents/lb, monthly", "IMF"),
     "PCOCOUSDM": ("Cocoa", "Agriculture", "$/tonne, monthly", "IMF"),
-    "DTB3": ("US 3-month bill yield", "Rates", "%", "Federal Reserve"), "DGS2": ("US 2-year yield", "Rates", "%", "Federal Reserve"),
-    "DGS10": ("US 10-year yield", "Rates", "%", "Federal Reserve"), "DGS30": ("US 30-year yield", "Rates", "%", "Federal Reserve"),
-    "T10Y2Y": ("US 10Y minus 2Y spread", "Rates", "%", "St. Louis Fed"),
 }
+
+
+# US Treasury yields, from the Treasury's own daily tables (public, no key): the same figures as FRED's, a day earlier.
+YIELDS = {"DTB3": "US 3-month bill yield", "DGS2": "US 2-year yield", "DGS10": "US 10-year yield", "DGS30": "US 30-year yield",
+          "T10Y2Y": "US 10Y minus 2Y spread"}
+
+
+def yields():
+    path, today = os.path.join(CACHE, "yields.json"), dt.date.today()
+    old = (json.load(open(path)).get("v") or {}) if os.path.exists(path) else {}
+    have = {sid: dict(old[sid]["s"]) if sid in old else {} for sid in YIELDS}
+    first = today.year if have["DGS10"] and max(have["DGS10"]) >= f"{today.year}-01" else today.year - 1 if have["DGS10"] else today.year - 3
+    for y in range(first, today.year + 1):
+        for kind, cols in [("yield_curve", {"DGS2": "2 Yr", "DGS10": "10 Yr", "DGS30": "30 Yr"}), ("bill_rates", {"DTB3": "13 WEEKS BANK DISCOUNT"})]:
+            text = get(f"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{y}/all?type=daily_treasury_{kind}&field_tdr_date_value={y}&page&_format=csv").decode()
+            for r in csv.DictReader(io.StringIO(text)):
+                m, d, yy = r["Date"].split("/")
+                for sid, col in cols.items():
+                    if r.get(col):
+                        have[sid][f"{yy}-{m}-{d}"] = float(r[col])
+                if kind == "yield_curve" and r.get("2 Yr") and r.get("10 Yr"):
+                    have["T10Y2Y"][f"{yy}-{m}-{d}"] = round(float(r["10 Yr"]) - float(r["2 Yr"]), 2)
+    since = (today - dt.timedelta(days=3 * 365)).isoformat()
+    return {sid: {"name": name, "group": "Rates", "unit": "%", "src": "US Treasury", "own": 1, "s": sorted([d, v] for d, v in have[sid].items() if d >= since)}
+            for sid, name in YIELDS.items()}
 
 
 def fred():
@@ -1439,10 +1461,11 @@ def seed():
     d = json.loads(text[text.index("=") + 1:].rstrip().rstrip(";"))
     had = {"economic": {"events": d.get("calendar") or []}, "profiles": d.get("companies"),
            "crypto": [d.get(k) for k in ("coins", "coin_hist", "coin_7d", "coin_1d", "fx_1d")],
+           "yields": {k: v for k, v in (d.get("fred") or {}).items() if k in YIELDS},
            **{k: d.get(k) for k in ("fx", "fred", "holidays", "earnings", "ipos", "news")}}
     os.makedirs(CACHE, exist_ok=True)
     for name, v in had.items():
-        path, at = os.path.join(CACHE, name + ".json"), d["at"].get("companies" if name == "profiles" else name)
+        path, at = os.path.join(CACHE, name + ".json"), d["at"].get({"profiles": "companies", "yields": "fred"}.get(name, name))
         if v and at and not os.path.exists(path):
             json.dump({"at": at, "v": v}, open(path, "w"))
         elif v and name == "fred":  # series that an earlier run lost
@@ -1458,7 +1481,7 @@ def main():
         os.remove(os.path.join(CACHE, "calendar.json"))
     data = {"built": dt.datetime.now(SOFIA).isoformat(timespec="minutes"), "at": {},
             "calendar_src": {**CALENDAR_SRC, "sources": {**calendar_sources.SOURCES, **holiday_sources.SOURCES, **NEWS_SOURCES}}}
-    for name, fn, *age in [("economic", economic), ("fx", ecb), ("fred", fred), ("crypto", crypto),
+    for name, fn, *age in [("economic", economic), ("fx", ecb), ("fred", fred, 5), ("yields", yields, 5), ("crypto", crypto),
                            ("holidays", lambda: holiday_sources.build(get), 12), ("profiles", companies),
                            ("earnings", earnings, 5), ("ipos", ipos, 6), ("news", news)]:
         r = section(name, fn, *age)
@@ -1468,6 +1491,8 @@ def main():
             data["coins"], data["coin_hist"] = v[0], v[1]
             data["coin_7d"], data["coin_1d"] = (v[2] if len(v) > 2 else {}), (v[3] if len(v) > 3 else {})
             data["fx_1d"] = v[4] if len(v) > 4 else {}
+        elif name == "yields":  # shown with the other daily prices
+            data["fred"] = {**(data["fred"] or {}), **(r["v"] or {})}
         elif name == "profiles":  # company pages, kept as "companies" in data.js
             data["companies"], data["at"]["companies"] = r["v"], r["at"]
             del data["at"]["profiles"]
