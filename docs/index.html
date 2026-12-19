@@ -209,8 +209,9 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .spl b{color:var(--ink);font-weight:600}
 .cdn{font-variant-numeric:tabular-nums}
 .spl i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
-.spl .on{border-color:color-mix(in srgb,var(--up) 38%,var(--line));background:color-mix(in srgb,var(--up) 9%,transparent)}
-.spl .on i{background:var(--up);box-shadow:0 0 8px color-mix(in srgb,var(--up) 70%,transparent)}
+/* open: the dot glows in the theme's colour, or in green on the red themes, where red would look like closed */
+.spl .on{--o:var(--amber);border-color:color-mix(in srgb,var(--o) 38%,var(--line));background:color-mix(in srgb,var(--o) 9%,transparent)}.red .spl .on{--o:var(--up)}
+.spl .on i{background:var(--o);box-shadow:0 0 9px 1px color-mix(in srgb,var(--o) 80%,transparent)}
 .sess .ftog svg{transition:transform .15s}.sess.fold .ftog svg{transform:rotate(180deg)}
 .sess.fold .sfx{display:none}
 .sx{flex:none;--ax:28px;--ev:46px;--bh:34px;--ln:calc(var(--n,3)*(var(--bh) + 3px) + 8px);padding:0 16px 16px}
@@ -540,6 +541,7 @@ function applyTheme(){
   const [,,bg,panel,line,chip,ink,mute,acc,g,on] = t;
   Object.entries({'--bg':bg,'--panel':panel,'--line':line,'--chip':chip,'--ink':ink,'--mute':mute,'--amber':acc,'--on':on,'--l1':g[0],'--l2':g[1],'--l3':g[2],'--l4':g[3],
     '--silver':`linear-gradient(135deg,${g[0]} 0%,${g[1]} 45%,${g[2]} 55%,${g[3]} 100%)`}).forEach(([k,v])=>r.setProperty(k,v));
+  document.documentElement.classList.toggle('red', /^(ruby|crimson|coral)-/.test(t[0]));
   r.colorScheme = lum(bg) > .5 ? 'light' : 'dark';
   document.querySelector('meta[name=theme-color]').content = bg;  // the app's title bar
 }
