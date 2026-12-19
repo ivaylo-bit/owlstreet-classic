@@ -240,10 +240,9 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 /* sessions: one band with no lines in it, each at its own height; a name that doesn't fit its bar sits beside it */
 .sbar{position:absolute;top:calc(var(--i)*(var(--bh) + 3px));height:var(--bh);display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;background:var(--chip);color:var(--ink);font:500 11px/1 "JetBrains Mono",monospace;white-space:nowrap}
 .sbar::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--silver);opacity:.4}
-.lb{position:relative;z-index:2;display:flex;align-items:center;gap:8px}.sess .nh .lg,.sess .nh .sm,.sess .cut.out .lg,.sess .cut.out .sm{display:none}
-.out .lb{position:absolute;left:calc(100% + 7px);color:var(--mute)}.out .lb.l{left:auto;right:calc(100% + 7px)}.out.on .lb{color:var(--ink)}
+.lb{position:relative;z-index:2;display:flex;align-items:center;gap:8px}.sess .nh .lg,.sess .nh .sm{display:none}
 .scl{position:absolute;top:0;height:calc(100% - 8px);display:grid;place-content:center;gap:3px;text-align:center;font-size:12px;line-height:1.2;color:var(--mute)}.scl b{font-weight:600;color:var(--ink)}
-.sbar b{font:600 13.5px/1 "Space Grotesk",sans-serif}.week .sbar b{font-size:11px}
+.sbar b{font:600 var(--fs,13.5px)/1 "Space Grotesk",sans-serif}
 .sbar.past{color:var(--mute)}.sbar.past::before{opacity:.16}
 .sbar.on{color:var(--on);box-shadow:0 0 14px color-mix(in srgb,var(--amber) 45%,transparent)}.sbar.on::before{opacity:1}
 /* events: one dot, or a bigger one with a count where several are close together; a month stacks a dot for each */
@@ -299,8 +298,8 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
 }
 @media(max-width:760px){
   .sess{--T:372px}.shd{flex-wrap:wrap;padding:12px;gap:8px}.shd .ti{flex:1 1 0;min-width:0}.shd #sesPer{flex-basis:100%}.spl{order:3;flex-basis:100%}
-  .sx{--ev:34px;--bh:25px;padding:0 12px 12px}.sx.month{--ev:88px}.week .sscr,.month .sscr{padding-bottom:8px}
-  .sax span.o3{display:none}.sess .lg{display:none}.sess .sm{display:inline}.lb{gap:6px}.sbar{font-size:10px}.sbar b{font-size:12px}.week .sbar b{font-size:10.5px}
+  .sx{--ev:34px;--bh:25px;padding:0 12px 12px}.sx.month{--ev:88px}.week .strk{min-width:900px}.week.nq .strk{min-width:1100px}.week .sscr,.month .sscr{padding-bottom:8px}
+  .sax span.o3{display:none}.sess .lg{display:none}.sess .sm{display:inline}.lb{gap:6px}.sbar{font-size:10px}
   .sevl{padding:0 12px 12px;grid-template-columns:1fr;gap:6px}
   .bar{gap:0 10px;min-height:0;padding-top:6px}
   .clock{order:2;margin-left:auto}#gear,#get{order:2}
@@ -733,12 +732,12 @@ const NQ_SHUT = {
 const NQ_EARLY = ['2026-11-27', '2026-12-24', '2027-11-26'];
 const FX_SHUT = {'01-01':"New Year's Day", '12-25':'Christmas Day'};
 const workday = k => new Date(k + 'T12:00:00Z').getUTCDay() % 6 > 0;
-const fxCity = (n, z, o, c) => ({n, full:n, z, city:n, on: k => workday(k) && !FX_SHUT[k.slice(5)] && [o, c]});
-const nqPart = (n, full, hours) => ({n, full, z:'America/New_York', city:'New York', on: k => workday(k) && !NQ_SHUT[k] && hours(NQ_EARLY.includes(k) ? 3 : 0, k)});
+const fxCity = (n, abbr, z, o, c) => ({n, abbr, full:n, z, city:n, on: k => workday(k) && !FX_SHUT[k.slice(5)] && [o, c]});
+const nqPart = (n, abbr, full, hours) => ({n, abbr, full, z:'America/New_York', city:'New York', on: k => workday(k) && !NQ_SHUT[k] && hours(NQ_EARLY.includes(k) ? 3 : 0, k)});
 const SETS = {
-  fx: [fxCity('Tokyo', 'Asia/Tokyo', 9, 18), fxCity('London', 'Europe/London', 8, 17), fxCity('New York', 'America/New_York', 8, 17)],
-  nq: [nqPart('Overnight', 'Overnight', (x, k) => k >= '2026-12-07' && [-3, 4]), nqPart('Pre-market', 'Pre-market', () => [4, 9.5]),
-    nqPart('Regular', 'Regular session', x => [9.5, 16 - x])]};
+  fx: [fxCity('Tokyo', ['TYO'], 'Asia/Tokyo', 9, 18), fxCity('London', ['LDN'], 'Europe/London', 8, 17), fxCity('New York', ['NY'], 'America/New_York', 8, 17)],
+  nq: [nqPart('Overnight', ['Night'], 'Overnight', (x, k) => k >= '2026-12-07' && [-3, 4]), nqPart('Pre-market', ['Pre-mkt', 'Pre'], 'Pre-market', () => [4, 9.5]),
+    nqPart('Regular', ['Reg'], 'Regular session', x => [9.5, 16 - x])]};
 // the forex day changes at 5pm in New York: it is open when the day it is trading for is one it works
 const fxOpen = t => { const z = 'America/New_York', k = ymdIn(z, t), d = t >= atIn(k, 17, z) ? addDays(k, 1) : k; return workday(d) && !FX_SHUT[d.slice(5)]; };
 const isNq = () => ST.sk === 'nq', sesSet = () => SETS[ST.sk] || SETS.fx, shut = k => workday(k) && (isNq() ? NQ_SHUT[k] : FX_SHUT[k.slice(5)]);  // the holiday that closes the whole market on day k
@@ -766,12 +765,17 @@ function showEvent(id) {
   r.scrollIntoView({block:'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
   r.querySelector('.det')?.focus({preventScroll:true});
 }
-// A bar shows its name and hours, only its name, or has them beside it, whichever its width allows.
+// Every name sits inside its bar, all in one size. A name too long to be readable there gets a shorter form (Pre-mkt, Pre).
+// A bar cut off by the edge of the chart may be too narrow for any. The hours join the name where there is room.
+const textW = (g => t => (g.font = '600 100px "Space Grotesk"', g.measureText(t).width / 100))(document.createElement('canvas').getContext('2d'));
 function fitBars() {
-  for (const b of $('sesBody').querySelectorAll('.sbar')) {
-    const l = b.firstElementChild, w = b.clientWidth - 12; b.classList.remove('nh', 'out');
-    if (!l || w < -11 || l.offsetWidth <= w) continue;
-    b.classList.add('nh'); if (l.offsetWidth > w) b.classList.replace('nh', 'out');
+  const L = [...$('sesBody').querySelectorAll('.sbar b')].map(b => { const bar = b.closest('.sbar'); return {b, bar, w:bar.clientWidth - 6, N:b.dataset.n.split('|').map(t => [t, textW(t)])}; });
+  const whole = L.filter(x => !x.bar.classList.contains('cut')), max = V.u === 'day' ? NARROW.matches ? 12 : 13.5 : NARROW.matches ? 10.5 : 11;
+  const fs = Math.max(8.5, Math.min(max, ...(whole.length ? whole : L).map(x => x.w / (x.N.find(n => x.w / n[1] >= 9.2) || x.N.at(-1))[1])));
+  $('sesBody').style.setProperty('--fs', fs.toFixed(2) + 'px');
+  for (const x of L) {
+    x.b.textContent = x.N.find(n => n[1] * fs <= x.w + .5)?.[0] || '';
+    x.bar.classList.remove('nh'); if (x.b.parentNode.offsetWidth > x.w - 6) x.bar.classList.add('nh');
   }
 }
 function sessions() {
@@ -782,8 +786,8 @@ function sessions() {
   for (let x = a; x <= b; x = addDays(x, 1)) days.push(x);
   const edge = [...days, addDays(b, 1)].map(x => atIn(x, 0, TZ)), d0 = edge[0], d1 = edge.at(-1);
   for (const x of $('sesSet').children) x.setAttribute('aria-pressed', x.dataset.k === (isNq() ? 'nq' : 'fx'));
-  const R = sesSet().map(({n, full, z, on}) => {
-    const r = {n, full, segs:[], open:null, next:null}, base = ymdIn(z, now);
+  const R = sesSet().map(({n, abbr, full, z, on}) => {
+    const r = {n, abbr, full, segs:[], open:null, next:null}, base = ymdIn(z, now);
     const each = (from, to, f) => { for (let x = from; x <= to; x = addDays(x, 1)) { const h = on(x); if (h) f(atIn(x, h[0], z), atIn(x, h[1], z)); } };
     each(addDays(base, -1), addDays(base, 7), (s, e) => { if (s <= now && now < e) r.open = e; if (s > now && r.next == null) r.next = s; });  // far enough to find the next opening over a weekend
     each(addDays(a, -1), addDays(b, 1), (s, e) => { if (e > d0 && s < d1) r.segs.push([s, e]); });
@@ -832,11 +836,10 @@ function sessions() {
   const grid = u === 'day' ? H3.map(h => `<div style="left:${pos(atIn(a, h, TZ))}"></div>`).join('')
     : days.map((k, i) => `<div class="${k === t0 ? 'td' : idle[i] || shut(k) ? 'we' : ''}" style="left:${at[i].toFixed(3)}%;width:${(wt[i] / sum * 100).toFixed(3)}%"></div>`).join('');
   const full = t => tFmt(new Date(t)), hrs = (f, s, e) => `${esc(f(s))}–${esc(f(e))}`, both = (s, e) => `<span class="lg">${hrs(full, s, e)}</span><span class="sm">${hrs(hShort, s, e)}</span>`;
-  // the sessions: one band, each a step lower, with its name on the bar (a month's are too small for names). fitBars moves a
-  // name that is too long to whichever side has more of the bar's own day
-  const side = (s, e) => { if (u === 'day') return Math.max(s, d0) + Math.min(e, d1) > d0 + d1; const i = edge.findLastIndex(x => x <= Math.max(s, d0)); return (s + e) / 2 - edge[i] > 432e5; };
+  // the sessions: one band, each a step lower, with its name in the bar (a month's are too small for names). fitBars
+  // makes the names fit
   const put = (s, e) => `left:${pos(Math.max(s, d0))};width:${(pct(Math.min(e, d1)) - pct(Math.max(s, d0))).toFixed(3)}%${s < d0 ? ';border-top-left-radius:0;border-bottom-left-radius:0' : ''}${e > d1 ? ';border-top-right-radius:0;border-bottom-right-radius:0' : ''}`;
-  const line = R.map((r, i) => r.segs.map(([s, e]) => `<div class="sbar${s <= now && now < e ? ' on' : e <= now ? ' past' : ''}${s < d0 ? ' cut' : ''}" style="--i:${i};${put(s, e)}" data-s="${s}" data-e="${e}">${u === 'month' ? '' : `<span class="lb${side(s, e) ? ' l' : ''}"><b>${esc(r.n)}</b>${u === 'day' ? both(s, e) : ''}</span>`}</div>`).join('')).join('')
+  const line = R.map((r, i) => r.segs.map(([s, e]) => `<div class="sbar${s <= now && now < e ? ' on' : e <= now ? ' past' : ''}${s < d0 || e > d1 ? ' cut' : ''}" style="--i:${i};${put(s, e)}" data-s="${s}" data-e="${e}">${u === 'month' ? '' : `<span class="lb"><b data-n="${esc([r.n, ...r.abbr].join('|'))}">${esc(r.n)}</b>${u === 'day' ? both(s, e) : ''}</span>`}</div>`).join('')).join('')
     + (u === 'month' ? '' : days.map((k, i) => shut(k) ? `<div class="scl" style="left:${at[i].toFixed(3)}%;width:${(wt[i] / sum * 100).toFixed(3)}%"><b>Bank holiday</b>${esc(shut(k))}</div>` : '').join(''));
 
   // the events in words: a week has each day's under it, a month has its days written out
@@ -849,7 +852,7 @@ function sessions() {
     return `<div>${h ? holItem(h) : ''}${g.map(e => item(e)).join('')}${g.length || h || idle[i] ? '' : '<span class="no">No news</span>'}</div>`; }).join('')}</div></div>`;
 
   const key = ST.sk + u + a, same = sessions.key === key, old = $('sesBody').querySelector('.sscr'), sx = old && same ? old.scrollLeft : null, sy = same && $('sesBody').querySelector('.swk')?.scrollTop || 0, had = document.activeElement?.closest?.('#sess [data-ev]')?.dataset.ev;
-  $('sesBody').className = `sx ${u}${words ? ' ag' : ''}`; $('sesBody').style.setProperty('--n', R.length);
+  $('sesBody').className = `sx ${u} ${ST.sk}${words ? ' ag' : ''}`; $('sesBody').style.setProperty('--n', R.length);
   $('sesBody').innerHTML = `<div class="sscr"><div class="strk"><div class="sbg" aria-hidden="true">${grid}</div>${lines}<div class="sax" aria-hidden="true">${axis}</div><div class="sevt" aria-hidden="true">${marks}</div><div class="stl" aria-hidden="true">${line}</div>${week}`
     + `${now >= d0 && now < d1 ? `<div class="snow" style="left:${pos(now)}"></div>` : ''}</div></div>`;
   fitBars();
