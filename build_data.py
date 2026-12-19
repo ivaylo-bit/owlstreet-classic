@@ -142,7 +142,79 @@ def crypto():
             ts = sorted(set(btc[base]) & set(btc[quote]))
             if len(ts) >= 100:
                 fx[pair] = [float(f"{btc[quote][t] / btc[base][t]:.6g}") for t in ts]
+    MIN5.update(btc)  # for the currency cards
     return keep_coins(coins, hist, hourly7, five, fx)
+
+
+# ---------- currency cards (docs/fx.json) ----------
+# The strip under the calendar draws small candles of each pair for a day, a week and a month. They come from CoinGecko's
+# Bitcoin price in each currency at the same moment, as above: hourly for 30 days, and every 5 minutes for the last day.
+# Only prices from when the currency market is open are kept, so a weekend still shows Friday.
+MIN5 = {}  # crypto() leaves the 5-minute prices it read here: {currency: {time: price of a Bitcoin}}
+CARDS = ["eur", "gbp", "jpy", "chf", "aud", "nzd", "cad"]
+NEW_YORK = ZoneInfo("America/New_York")
+
+
+def fx_open(t):
+    """Was the currency market open in the moment before t? It is from Sunday to Friday, 17:00 in New York."""
+    d = dt.datetime.fromtimestamp(t - 1, NEW_YORK)
+    return not (d.weekday() == 5 or (d.weekday() == 4 and d.hour >= 17) or (d.weekday() == 6 and d.hour < 17))
+
+
+def fx_seed():
+    """Without a cache: the prices in the docs/fx.json that came with the site's files."""
+    path, out = os.path.join(HERE, "docs", "fx.json"), {"h": {}, "m": {}}
+    if os.path.exists(path):
+        d = json.load(open(path, encoding="utf-8"))
+        for k, step in (("h", 3600), ("m", 300)):
+            out[k] = {c.lower(): {t * step: x for t, x in zip(d[k]["t"], v) if x} for c, v in zip(d["cur"], d[k]["v"])}
+    return out
+
+
+def fx_points():
+    path, now = os.path.join(CACHE, "fxcards.json"), time.time()
+    old = (json.load(open(path))["v"] if os.path.exists(path) else None) or {"read": {}, **fx_seed()}
+    hours, mins = ({c: {int(t): v for t, v in old[k].get(c, {}).items()} for c in CARDS} for k in "hm")
+    read = dict(old["read"])
+    # The hourly prices are read in full once a day, and in between the 5-minute ones add the newest hours.
+    due = [c for c in CARDS if now - read.get(c, 0) > 20 * 3600]
+    usd = {}
+    for c in (["usd"] + due if due else []):
+        time.sleep(12)  # CoinGecko's free API turns away quicker calls
+        try:
+            d = json.loads(get(f"https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency={c}&days=30", tries=2))
+        except Exception as e:
+            print("  skip hourly exchange rates from", c, e, file=sys.stderr)
+            break
+        p = {int(t // 1000): v for t, v in d.get("prices") or [] if v and t % 3600000 < 1000}
+        if c == "usd":
+            usd = p
+        elif len(set(p) & set(usd)) >= 300:
+            hours[c].update({t: usd[t] / p[t] for t in p if t in usd})
+            read[c] = now
+    for c in CARDS:
+        for t in sorted(set(MIN5.get("usd", {})) & set(MIN5.get(c, {}))):
+            v, five, near = MIN5["usd"][t] / MIN5[c][t], round(t / 300) * 300, round(t / 3600) * 3600
+            mins[c][five] = v
+            if abs(t - near) <= 150:
+                hours[c].setdefault(near, v)
+        hours[c] = {t: float(f"{v:.6g}") for t, v in hours[c].items() if t > now - 33 * 86400 and fx_open(t)}
+        last = sorted(t for t in mins[c] if fx_open(t))[-289:]
+        mins[c] = {t: float(f"{mins[c][t]:.6g}") for t in last}
+    if any(len(h) < 100 for h in hours.values()):
+        raise RuntimeError("not enough exchange rates yet")
+    return {"h": hours, "m": mins, "read": read}
+
+
+def fx_file(r):
+    """docs/fx.json: the times, then each currency's price in dollars at each of them (null where there is none)."""
+    v, out = r["v"], {"at": r["at"], "cur": [c.upper() for c in CARDS]}
+    for k, step in (("h", 3600), ("m", 300)):
+        ts = sorted({int(t) for c in CARDS for t in v[k][c]})
+        by = [{int(t): x for t, x in v[k][c].items()} for c in CARDS]
+        out[k] = {"t": [t // step for t in ts], "v": [[b.get(t) for t in ts] for b in by]}
+    with open(os.path.join(HERE, "docs", "fx.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, separators=(",", ":"))
 
 
 def keep_coins(coins, hist, hourly7, five, fx):
@@ -1526,6 +1598,9 @@ def main():
     data["pics"] = list(PICS.values())
     with open(OUT, "w") as f:
         f.write("window.OWL=" + json.dumps(data, separators=(",", ":")) + ";\n")
+    cards = section("fxcards", fx_points)
+    if cards["v"]:  # loaded by the calendar page once it's up
+        fx_file(cards)
     names = section("stocks", stocks, 24 * 7)["v"]
     if names:  # a file of its own: the page only loads it when its search is used
         with open(os.path.join(HERE, "docs", "stocks.json"), "w", encoding="utf-8") as f:
