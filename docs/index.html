@@ -125,6 +125,7 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .dx .cr{grid-column:1/-1;color:var(--mute);font-size:12px}
 .dx a{text-decoration:underline;text-underline-offset:3px}
 .dx .cbtn{display:inline-grid;place-items:center;width:44px;height:36px;border:1px solid color-mix(in srgb,var(--amber) 40%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--amber) 9%,transparent);color:var(--at);text-decoration:none;transition:box-shadow .15s,border-color .15s}.dx .cbtn:hover,.dx .cbtn:focus-visible{border-color:var(--amber);box-shadow:0 0 14px color-mix(in srgb,var(--amber) 45%,transparent)}.dx dt:has(+dd .cbtn){align-self:center}
+.dx .rep{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;white-space:nowrap}.rep i{flex:none;display:grid;place-items:center;width:30px;height:28px;border:1px solid color-mix(in srgb,var(--amber) 40%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--amber) 9%,transparent);color:var(--at);transition:box-shadow .15s,border-color .15s}.rep:hover i,.rep:focus-visible i{border-color:var(--amber);box-shadow:0 0 12px color-mix(in srgb,var(--amber) 45%,transparent)}.dx dt:has(+dd .rep){align-self:center}
 /* news: the latest speech, government and central bank headlines as cards, then every headline by day */
 .nfeat{padding:16px;border-bottom:1px solid var(--line)}
 .nfeat h2{font-size:15px;font-weight:500;color:var(--mute);margin:0 0 10px}
@@ -323,6 +324,7 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
 }
 @media(max-width:400px){nav a{padding:11px 7px;font-size:14px}.clock span{display:none}}
 @media(max-width:345px){.bar{gap:0 6px}#gear,#get{width:40px}}
+@media(max-width:370px){.dx dl{grid-template-columns:80px 1fr}.dx th,.dx td{padding:4px 3px}.dx .rep{gap:5px}.rep i{width:24px;height:24px}.dx table{font-size:12px}}
 /* earnings: the calendar's table with its own columns */
 .r.er{grid-template-columns:84px minmax(0,1fr) 130px 150px 46px}.er .c-act,.er .c-prev{line-height:1.35}.er:not(.h) .c-prev{color:var(--ink)}.er small{font:400 12px Inter,sans-serif}.er .c-act small,.er .c-prev small{display:block;color:var(--mute)}.er small.up{color:var(--up)!important}.er small.down{color:var(--down)!important}
 /* market search, and the market it opens */
@@ -1056,15 +1058,17 @@ function earn() {
 // The details under a company: this report, and its last ones.
 // Three candles like the ones in our charts: one that fell, then two that rose.
 const CANDLES = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v3m0 8v3M12 8v3m0 7v3M19 2v3m0 8v3"/><rect x="2.7" y="8" width="4.6" height="8" rx=".8"/><rect x="9.7" y="11" width="4.6" height="7" rx=".8" fill="currentColor"/><rect x="16.7" y="5" width="4.6" height="8" rx=".8" fill="currentColor"/></svg>';
+// A report at the SEC: a document icon with its date beside it.
+const report = (url, text) => `<a class="rep" href="${esc(url)}" target="_blank" rel="noopener" title="Open the report at the SEC"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg></i>${text}</a>`;
 function eDetail(r, t0) {
   const nx = D.earnings[r.tk].next, hist = ERN.filter(x => x.tk === r.tk && x.done).reverse();
   return `<div class="dx"><div><h4>${esc(D.companies?.[r.tk]?.name || r.name)}</h4><dl>
       <dt>${r.done ? 'Reported' : 'Expected'}</dt><dd>${r.done ? '' : 'Around '}${eDate(r.date, {weekday:'long', month:'long', day:'numeric', year:'numeric'})}, ${WHEN[r.when][0]}</dd>
       <dt>Quarter to</dt><dd>${eDate(r.end)}</dd>
       ${r.done && nx ? `<dt>Next report</dt><dd>${nx.date < t0 ? 'Any day now' : 'Around ' + eDate(nx.date)} (our estimate)</dd>` : ''}
-      ${r.url ? `<dt>Source</dt><dd><a href="${esc(r.url)}" target="_blank" rel="noopener">The results at the SEC</a></dd>` : ''}
+      ${r.url ? `<dt>Source</dt><dd>${report(r.url, 'The results at the SEC')}</dd>` : ''}
       <dt>Share price</dt><dd><a class="cbtn" href="#market=${esc(r.tk.replace('-', '.'))}" title="See the chart" aria-label="See the chart of ${esc(D.companies?.[r.tk]?.name || r.name)}">${CANDLES}</a></dd></dl></div>
-    <div><h4>Last reports</h4><table><tr><th>Reported</th><th>Quarter to</th><th>EPS</th><th>Revenue</th></tr>${hist.map(x => `<tr><td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${eDate(x.date)}</a>` : eDate(x.date)}</td><td>${eDate(x.end, {month:'short', day:'numeric'})}</td><td><b>${usd(x.eps)}</b></td><td>${big(x.rev)}</td></tr>`).join('')}</table></div></div>`;
+    <div><h4>Last reports</h4><table><tr><th>Reported</th><th>Quarter to</th><th>EPS</th><th>Revenue</th></tr>${hist.map(x => `<tr><td>${x.url ? report(x.url, eDate(x.date)) : eDate(x.date)}</td><td>${eDate(x.end, {month:'short', day:'numeric'})}</td><td><b>${usd(x.eps)}</b></td><td>${big(x.rev)}</td></tr>`).join('')}</table></div></div>`;
 }
 $('eTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; EN.tab = b.dataset.t; EN.n = 60; earn(); $('eTabs').querySelector(`[data-t="${EN.tab}"]`)?.focus({preventScroll:true}); };
 $('eQ').oninput = () => { EN.q = $('eQ').value.trim(); EN.n = 60; if (location.hash.includes('=')) history.replaceState(null, '', route.last = '#earnings'); earn(); };
