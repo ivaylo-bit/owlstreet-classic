@@ -165,15 +165,21 @@ FRED = {
 
 
 def fred():
-    out = {}
+    """A series that can't be read keeps the copy of the last run."""
+    path = os.path.join(CACHE, "fred.json")
+    out, got, lost = ((json.load(open(path)).get("v") or {}) if os.path.exists(path) else {}), 0, 0
     for sid, (name, group, unit, src) in FRED.items():
+        if lost == 3:  # it turns this computer away: don't go on asking
+            break
         try:
             # FRED drops urllib connections; plain curl works.
             text = subprocess.run(["curl", "-sf", "-m", "60", "--retry", "2", f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"],
                                   capture_output=True, check=True, text=True).stdout
         except Exception as e:
             print("  skip", sid, e, file=sys.stderr)
+            lost += 1
             continue
+        lost = 0
         monthly = "monthly" in unit
         cutoff = (dt.date.today() - dt.timedelta(days=(10 if monthly else 3) * 365)).isoformat()
         rows = []
@@ -183,7 +189,10 @@ def fred():
                 rows.append([d, round(float(v), 4)])
         if rows:
             out[sid] = {"name": name, "group": group, "unit": unit, "src": src, "s": rows}
-    return out
+            got += 1
+    if not got:
+        raise RuntimeError("no series could be read")
+    return {sid: out[sid] for sid in FRED if sid in out}
 
 
 
@@ -1436,6 +1445,9 @@ def seed():
         path, at = os.path.join(CACHE, name + ".json"), d["at"].get("companies" if name == "profiles" else name)
         if v and at and not os.path.exists(path):
             json.dump({"at": at, "v": v}, open(path, "w"))
+        elif v and name == "fred":  # series that an earlier run lost
+            now = json.load(open(path))
+            json.dump({**now, "v": {**v, **(now["v"] or {})}}, open(path, "w"))
 
 
 def main():

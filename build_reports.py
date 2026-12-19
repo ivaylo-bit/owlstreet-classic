@@ -10,6 +10,7 @@ filings.xbrl.org is slow and run by a non-profit, so it is asked for two files a
 each has two years of figures.
 
 Run:  python3 build_reports.py            (reads what is new, then writes docs/reports.json)
+      python3 build_reports.py --sec      (only the companies at the SEC, which is quick; the others stay as they are)
       python3 build_reports.py --offline  (only from the cache)
 """
 import concurrent.futures, gzip, json, math, os, re, sys, threading, time
@@ -20,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "cache", "reports")
 OUT = os.path.join(HERE, "docs", "reports.json")
 SEC_UA, ESEF_UA, ESEF = "Owlstreet-prototype (research use)", "annual-report-reader/1.0", "https://filings.xbrl.org"
-OFFLINE = "--offline" in sys.argv
+OFFLINE, ONLY_SEC = "--offline" in sys.argv, "--sec" in sys.argv
 YEARS = 6
 D, TODAY = dt.date.fromisoformat, dt.date.today().isoformat()
 # Roughly what one unit of each currency is worth in dollars. Only used to put the largest companies first.
@@ -323,30 +324,44 @@ def company(line, idx):
         r = next((r for r in filings if abs((D(r[0]) - D(e)).days) <= 16), None)
         out.append([e, *(r[1:] if r else ["", 0, ""]), short(rev and rev / 1e6), short(ni and ni / 1e6), short(eps)])
     out += [[r[0], *r[1:], None, None, None] for r in filings if r[0] > ends[0] and all(abs((D(r[0]) - D(e)).days) > 300 for e in ends)]  # out, but without figures
-    out = sorted(out, key=lambda r: r[0])[-YEARS:]
-    dated = [r for r in out if r[1]]
-    nxt = coming(dated[-1][1], dated[-1][0]) if dated and (D(TODAY) - D(dated[-1][1])).days < 760 else None
-    lead = next((y for y in reversed(g["years"]) if y[1] or y[2]), None)
-    size = max(lead[1] or 0, 4 * abs(lead[2] or 0)) * RATES.get(g["cur"], 0) if lead else 0
-    return key, [name, site, country, g["cur"], g["kind"], int(number.isdigit()), out, nxt], size
+    return key, entry([name, site, country, g["cur"], g["kind"], int(number.isdigit()), sorted(out, key=lambda r: r[0])[-YEARS:], None]), ""
+
+
+def entry(v):
+    """A company's entry with the day its next report is expected."""
+    dated = [r for r in v[6] if r[1]]
+    return [*v[:7], coming(dated[-1][1], dated[-1][0]) if dated and (D(TODAY) - D(dated[-1][1])).days < 760 else None]
+
+
+def size(v):
+    lead = next((r for r in reversed(v[6]) if r[4] or r[5]), None)
+    return max(lead[4] or 0, 4 * abs(lead[5] or 0)) * RATES.get(v[3], 0) if lead else 0
 
 
 def main():
     lines = [l.strip() for l in open(os.path.join(HERE, "reports.txt"), encoding="utf8") if "|" in l and not l.startswith("#")]
-    idx = index()
+    at_sec = lambda l: l.rsplit("|", 1)[1].isdigit()
+    old = json.load(open(OUT, encoding="utf8"))["co"] if ONLY_SEC else {}
+    idx = {} if ONLY_SEC else index()
     if not OFFLINE:  # both sources side by side, the slow one with two files at a time
-        a, b = [l for l in lines if l.rsplit("|", 1)[1].isdigit()], [l for l in lines if not l.rsplit("|", 1)[1].isdigit()]
+        a, b = [l for l in lines if at_sec(l)], [l for l in lines if not at_sec(l) and not ONLY_SEC]
         with concurrent.futures.ThreadPoolExecutor(6) as x, concurrent.futures.ThreadPoolExecutor(2) as y:
             list(x.map(lambda l: from_sec(int(l.rsplit("|", 1)[1])), a)), list(y.map(lambda l: from_esef(l.rsplit("|", 1)[1], idx.get(l.rsplit("|", 1)[1], [])), b))
     got, no = {}, []
     for l in lines:
-        k, v, size = company(l, idx)
-        if v:
-            got[k] = (size, v)
+        k = l.split("|", 1)[0]
+        if ONLY_SEC and not at_sec(l):
+            v, why = (entry(old[k]), "") if k in old else (None, "not read yet")
         else:
-            no.append(f"{k} ({size})")
-    order = sorted(got, key=lambda k: -got[k][0])
-    json.dump({"built": TODAY, "co": {k: got[k][1] for k in order}}, open(OUT, "w", encoding="ascii"), separators=(",", ":"))
+            _, v, why = company(l, idx)
+            if not v and k in old:  # the SEC didn't answer
+                v = entry(old[k])
+        if v:
+            got[k] = v
+        else:
+            no.append(f"{k} ({why})")
+    order = sorted(got, key=lambda k: -size(got[k]))
+    json.dump({"built": TODAY, "co": {k: got[k] for k in order}}, open(OUT, "w", encoding="ascii"), separators=(",", ":"))
     print(len(order), "companies,", os.path.getsize(OUT) // 1024, "KB. Without:", ", ".join(no) or "none")
 
 
