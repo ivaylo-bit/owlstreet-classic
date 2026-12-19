@@ -12,7 +12,7 @@ Sources (all free, no API key):
 
 Run:  python3 build_data.py   (writes site/data.js next to index.html)
 """
-import csv, email.utils, html, io, json, os, re, subprocess, sys, time, zipfile, datetime as dt
+import csv, email.utils, hashlib, html, io, json, os, re, shutil, subprocess, sys, time, zipfile, datetime as dt
 import urllib.error, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
@@ -643,6 +643,152 @@ NEWS_FEEDS = [
 ]
 NEWS_DAYS = 30
 
+# Pictures for the headlines. The White House's videos and GOV.UK's speeches come with their own; most sources only have
+# their logo, so those get a photo of their building or of the speaker, in docs/pics/ (640 x 360, and 176 x 99 as -s).
+# All are public domain or free to use with credit, from Wikimedia Commons, cropped. The page lists them under
+# "Picture credits", which the Creative Commons licences ask for: who or what, by whom, licence, its text, the original.
+PICS = {
+    "fed": ("Federal Reserve", "Federal Reserve", "Public domain",
+        "",
+        "https://commons.wikimedia.org/wiki/File:Eccles_Building_(26088200676).jpg"),
+    "ust": ("U.S. Treasury", "MeanieHyaena", "CC BY 4.0",
+        "https://creativecommons.org/licenses/by/4.0",
+        "https://commons.wikimedia.org/wiki/File:Us-treasury-building.jpg"),
+    "ustr": ("U.S. Trade Representative", "APK", "CC BY 4.0",
+        "https://creativecommons.org/licenses/by/4.0",
+        "https://commons.wikimedia.org/wiki/File:Winder_Building_-_Washington,_D.C.jpg"),
+    "no10": ("10 Downing Street", "UK Government", "Open Government Licence v3.0",
+        "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3",
+        "https://commons.wikimedia.org/wiki/File:10_Downing_Street_Door_2020.jpg"),
+    "hmt": ("HM Treasury", "Carlos Delgado", "CC BY-SA 3.0",
+        "https://creativecommons.org/licenses/by-sa/3.0",
+        "https://commons.wikimedia.org/wiki/File:Government_Offices_Great_George_Street.jpg"),
+    "eu": ("European Commission", "Trougnouf (Benoit Brummer)", "CC BY 4.0",
+        "https://creativecommons.org/licenses/by/4.0",
+        "https://commons.wikimedia.org/wiki/File:Berlaymont_building_(DSCF7542-DSCF7548).jpg"),
+    "ecb": ("European Central Bank", "Dr. Thomas Liptak", "CC BY-SA 4.0",
+        "https://creativecommons.org/licenses/by-sa/4.0",
+        "https://commons.wikimedia.org/wiki/File:Frankfurt_am_Main,_Seat_of_the_European_Central_Bank_(Skytower_(ECB)).jpg"),
+    "boe": ("Bank of England", "David Iliff", "CC BY-SA 3.0",
+        "https://creativecommons.org/licenses/by-sa/3.0",
+        "https://commons.wikimedia.org/wiki/File:Bank_of_England_Building,_London,_UK_-_Diliff.jpg"),
+    "boj": ("Bank of Japan", "Syced", "CC0",
+        "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "https://commons.wikimedia.org/wiki/File:Bank_of_Japan_building_(14490).jpg"),
+    "boc": ("Bank of Canada", "Wladyslaw (Taxiarchos228)", "CC BY-SA 3.0",
+        "https://creativecommons.org/licenses/by-sa/3.0/",
+        "https://commons.wikimedia.org/wiki/File:Ottawa_-_ON_-_Bank_of_Canada.jpg"),
+    "snb": ("Swiss National Bank", "Conceptuel", "CC0",
+        "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "https://commons.wikimedia.org/wiki/File:Schweizerische_Nationalbank_Swiss_National_Bank_in_Bern_by_Robbie_Conceptuel.png"),
+    "rbnz": ("Reserve Bank of New Zealand", "Clilly4", "CC0",
+        "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "https://commons.wikimedia.org/wiki/File:Reserve_Bank_of_New_Zealand_building,_Wellington.jpg"),
+    "census": ("Census Bureau and BEA", "U.S. Census Bureau", "Public domain",
+        "",
+        "https://commons.wikimedia.org/wiki/File:Census_Bureau_headquarters,_Suitland,_Maryland,_2007.jpg"),
+    "ons": ("Office for National Statistics", "M J Roscoe", "CC BY-SA 2.0",
+        "https://creativecommons.org/licenses/by-sa/2.0",
+        "https://commons.wikimedia.org/wiki/File:Office_of_National_Statistics,_Newport_-_geograph.org.uk_-_5071471.jpg"),
+    "wh": ("White House", "Nishkid64", "Public domain",
+        "",
+        "https://commons.wikimedia.org/wiki/File:North_Fa%C3%A7ade_White_House.JPG"),
+    "bowman": ("Michelle Bowman", "Federal Reserve", "Public domain",
+        "",
+        "https://commons.wikimedia.org/wiki/File:Michelle_Bowman.jpg"),
+    "cook": ("Lisa Cook", "Federal Reserve", "Public domain",
+        "",
+        "https://commons.wikimedia.org/wiki/File:Lisa_D._Cook,_Federal_Reserve_Governor.jpg"),
+    "waller": ("Christopher Waller", "Federal Reserve", "Public domain",
+        "",
+        "https://commons.wikimedia.org/wiki/File:Christopher_J._Waller,_Federal_Reserve_Governor_2.jpg"),
+    "jefferson": ("Philip Jefferson", "Federal Reserve", "Public domain",
+        "",
+        "https://commons.wikimedia.org/wiki/File:Jefferson_Philip_BDM_June_16_22-091_8x10_(52247534443).jpg"),
+    "barr": ("Michael Barr", "Federal Reserve", "Public domain",
+        "",
+        "https://commons.wikimedia.org/wiki/File:Michael_S._Barr,_Federal_Reserve_Member.jpg"),
+    "warsh": ("Kevin Warsh", "Federal Reserve", "Public domain",
+        "",
+        "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Kevin_M._Warsh.jpg"),
+    "powell": ("Jerome Powell", "Federal Reserve", "Public domain",
+        "",
+        "https://commons.wikimedia.org/wiki/File:Jerome_H._Powell,_Federal_Reserve_Chair.jpg"),
+    "bessent": ("Scott Bessent", "U.S. Department of the Treasury", "Public domain",
+        "",
+        "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Treasury_Secretary_Scott_Bessent.jpg"),
+    "lagarde": ("Christine Lagarde", "European Parliament", "CC BY 2.0",
+        "https://creativecommons.org/licenses/by/2.0",
+        "https://commons.wikimedia.org/wiki/File:Christine_Lagarde,_2023.jpg"),
+    "leyen": ("Ursula von der Leyen", "European People's Party", "CC BY 2.0",
+        "https://creativecommons.org/licenses/by/2.0",
+        "https://commons.wikimedia.org/wiki/File:Ursula_von_der_Leyen_2024_v2.jpg"),
+}
+SPEAKERS = {"bowman": "fed", "cook": "fed", "waller": "fed", "jefferson": "fed", "barr": "fed", "warsh": "fed", "powell": "fed",
+            "bessent": "ust", "lagarde": "ecb", "leyen": "eu"}
+
+
+def stock_pic(n):
+    """The photo in docs/pics/ for a headline: the speaker if it names one of them, otherwise the source's building."""
+    for who, src in SPEAKERS.items():
+        if n["src"] == src and re.search(rf"^{who}, " if src == "fed" else rf"\b{who}\b", n["title"], re.I):
+            return who
+    return {"bea": "census"}.get(n["src"], n["src"])  # the BEA is in the Census Bureau's building
+
+
+def own_pic(n):
+    """The picture a headline's own page comes with, made small in cache/pics. Returns its name, or None."""
+    video = n["src"] == "wh" and "/videos/" in n["url"]
+    if not video and not (n["kind"] == "talk" and n["url"].startswith("https://www.gov.uk/")):
+        return None
+    name = hashlib.sha1(n["url"].encode()).hexdigest()[:12]
+    path = os.path.join(CACHE, "pics", name)
+    if os.path.exists(path + "-s.jpg"):
+        return name
+    try:
+        from PIL import Image, ImageOps
+        if video:
+            time.sleep(3)
+            m = re.search(r'property="og:image" content="([^"]+/uploads/[^"]+)"', get(n["url"], tries=2).decode("utf-8", "replace"))
+            url = m and "Social-Share" not in m[1] and html.unescape(m[1])
+        else:  # the speaker's portrait
+            page = json.loads(get(n["url"].replace("www.gov.uk/", "www.gov.uk/api/content/"), tries=2))
+            url = ((page.get("details") or {}).get("image") or {}).get("url")
+        if not url:
+            return None
+        pic = Image.open(io.BytesIO(get(url, tries=2))).convert("RGB")
+        if video:  # without the bottom fifth, where the stream has a banner with a phone number to text
+            pic = pic.crop((int(pic.width * .1), 0, int(pic.width * .9), int(pic.height * .8)))
+        pic = ImageOps.fit(pic, (640, 360), Image.LANCZOS, centering=(.5, .5 if video else .15))
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        pic.save(path + ".jpg", quality=78, optimize=True, progressive=True)
+        pic.resize((176, 99)).save(path + "-s.jpg", quality=80, optimize=True)
+        return name
+    except Exception as e:  # also when Pillow isn't installed
+        print("  no picture", n["url"], e, file=sys.stderr)
+        return None
+
+
+def place_pics(items):
+    """Put the headlines' own pictures into docs/pics/news, and take out the ones no longer used."""
+    folder = os.path.join(HERE, "docs", "pics", "news")
+    os.makedirs(folder, exist_ok=True)
+    used = set()
+    for n in items or []:
+        if n.get("img", "").startswith("news/"):
+            files = [n["img"][5:] + end for end in (".jpg", "-s.jpg")]
+            for f in files:
+                if os.path.exists(os.path.join(CACHE, "pics", f)):
+                    shutil.copyfile(os.path.join(CACHE, "pics", f), os.path.join(folder, f))
+            if all(os.path.exists(os.path.join(folder, f)) for f in files):
+                used.update(files)
+                continue
+            del n["img"]
+        n.setdefault("img", stock_pic(n))
+    for f in os.listdir(folder):
+        if f not in used:
+            os.remove(os.path.join(folder, f))
+
 
 def feed_field(item, *names):
     for n in names:
@@ -729,6 +875,9 @@ def news():
                         **({"day": day} if day else {"t": t.astimezone(dt.timezone.utc).isoformat(timespec="minutes")})})
     if not ok:
         raise RuntimeError("no news feed answered")
+    for n in out:
+        own = own_pic(n)
+        n["img"] = "news/" + own if own else stock_pic(n)
     return sorted(out, key=lambda x: x.get("t") or x["day"] + "T23:59", reverse=True)
 
 
@@ -778,6 +927,8 @@ def main():
             data["calendar"], data["at"]["calendar"] = (r["v"] or {}).get("events", []), r["at"]
         else:
             data[name] = r["v"]
+    place_pics(data["news"])
+    data["pics"] = list(PICS.values())
     with open(OUT, "w") as f:
         f.write("window.OWL=" + json.dumps(data, separators=(",", ":")) + ";\n")
     print("wrote", OUT, os.path.getsize(OUT), "bytes", file=sys.stderr)

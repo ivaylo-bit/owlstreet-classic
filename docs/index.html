@@ -120,9 +120,10 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .nfeat{padding:16px;border-bottom:1px solid var(--line)}
 .nfeat h2{font-size:15px;font-weight:500;color:var(--mute);margin:0 0 10px}
 .nfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.nf{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:150px;transition:border-color .15s,transform .15s}
+.nf{display:flex;flex-direction:column;gap:10px;padding:0 16px 14px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:150px;transition:border-color .15s,transform .15s}
 .nf:hover{border-color:var(--amber);text-decoration:none;transform:translateY(-2px)}
 .nf b{font:500 17px/1.3 "Space Grotesk",sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nf>img{display:block;width:calc(100% + 32px);height:auto;aspect-ratio:2/1;object-fit:cover;margin:0 -16px 4px;max-width:none;background:var(--chip)}.nf>.kind:first-child{margin-top:14px}
 .nf .m{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
 .kind{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--mute)}
 .kind::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--kc,var(--mute))}
@@ -130,11 +131,12 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .ccy{font:500 11px "JetBrains Mono",monospace;padding:1px 6px;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
 .nday{display:flex;align-items:baseline;gap:10px;padding:16px 16px 8px;font:500 15px "Space Grotesk",sans-serif;color:var(--ink)}
 .nday span{font:400 12px Inter,sans-serif;color:var(--mute)}
-.ni{display:grid;grid-template-columns:44px minmax(0,1fr) 18px;gap:14px;align-items:center;padding:10px 16px;border-top:1px solid var(--line);color:var(--ink)}
+.ni{display:grid;grid-template-columns:80px minmax(0,1fr) 18px;gap:14px;align-items:center;padding:10px 16px;border-top:1px solid var(--line);color:var(--ink)}
 .nday+.ni{border-top:0}
 .ni:hover{background:color-mix(in srgb,var(--chip) 70%,transparent);text-decoration:none}
-.av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--chip);border:1px solid var(--line);font:500 11px "JetBrains Mono",monospace;color:var(--ink);letter-spacing:-.3px;overflow:hidden}
-.av.sm{font-size:9.5px}
+.av{position:relative;width:80px;height:45px;border-radius:10px;display:grid;place-items:center;background:var(--chip);border:1px solid var(--line);font:500 11px "JetBrains Mono",monospace;color:var(--ink);letter-spacing:-.3px;overflow:hidden}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}  /* over the source's short name, which shows if the picture doesn't load */
+.cred{margin-top:8px}.cred summary{cursor:pointer;width:max-content}.cred summary:hover{color:var(--ink)}
 .ni b{display:block;font-weight:500;font-size:14.5px;line-height:1.35}
 .ni .m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:4px;font-size:12px;color:var(--mute)}
 .ni .go{color:var(--mute);opacity:0;transition:opacity .15s}.ni:hover .go,.ni:focus-visible .go{opacity:1}
@@ -304,7 +306,7 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
   .r.h{display:none}.dband{padding:16px 12px 6px}.dx{margin:4px 4px 10px}
   .dx{padding:12px;grid-template-columns:1fr}
   .tools{margin-left:0}
-  .ni{grid-template-columns:40px minmax(0,1fr);gap:12px;padding:10px 12px}.ni .go{display:none}.av{width:40px;height:40px}
+  .ni{grid-template-columns:72px minmax(0,1fr);gap:12px;padding:10px 12px}.ni .go{display:none}.av{width:72px;height:48px}
   .nfeat{padding:12px}.nfg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.nf{scroll-snap-align:start;min-height:140px}
   .nday{padding:14px 12px 6px}#v-news .srch input{width:100%}
   .filt{gap:10px;padding:12px;flex-direction:column;align-items:stretch}.fbar{justify-content:flex-end}.filt.fold{flex-direction:row;padding:8px 12px}.tools,.srch{width:100%}.srch input{width:100%}
@@ -372,6 +374,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
       <div id="nList"></div>
     </div>
     <p class="note">Headlines from the last 30 days, each linking to its source's own site: speeches, governments (US, UK and EU), central banks, statistics agencies, and the 8-K, 10-Q and 10-K filings of the companies on Owlstreet's earnings calendar (SEC EDGAR, public).</p>
+    <details class="note cred" id="nCred"></details>
   </section>
 
   <!-- MARKET -->
@@ -894,7 +897,7 @@ const since30 = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
 // Each source's currency, shown as a tag (the statistics agencies' country).
 const CCY = {fed:'USD', bea:'USD', census:'USD', bls:'USD', wh:'USD', ust:'USD', ustr:'USD', ecb:'EUR', eu:'EUR', boe:'GBP', ons:'GBP', hmt:'GBP', no10:'GBP', boj:'JPY', boc:'CAD', snb:'CHF', rbnz:'NZD', rba:'AUD'};
 // Most feeds give a time ("t"), some only a day; filings have a day. The day is counted in the chosen time zone.
-const NEWS0 = [...(D.news || []).map(n => ({d:n.t ? new Date(n.t) : null, day0:n.day, title:n.title, url:n.url, chip:srcOf(n).short || n.src, who:srcOf(n).name || n.src, src:n.src, kind:n.kind, ccy:CCY[n.src] || ''})),
+const NEWS0 = [...(D.news || []).map(n => ({d:n.t ? new Date(n.t) : null, day0:n.day, title:n.title, url:n.url, img:n.img, chip:srcOf(n).short || n.src, who:srcOf(n).name || n.src, src:n.src, kind:n.kind, ccy:CCY[n.src] || ''})),
   ...Object.entries(D.companies || {}).flatMap(([tk, c]) => (c.filings || []).filter(f => ['8-K','10-Q','10-K'].includes(f.form) && f.date >= since30)
     .map(f => ({d:null, day0:f.date, title:`${c.short || c.name}: ${filLabel(f)}`, url:f.url, chip:tk, who:`SEC form ${f.form}`, src:tk, kind:'co', ccy:'USD'})))];
 let NEWS = [];
@@ -916,7 +919,7 @@ function news() {
   const pres = NEWS.find(n => n.src === 'wh' && n.kind === 'talk'), one = k => NEWS.find(n => n.kind === k);
   const feat = q || !NTOP[nTab] ? [] : (nTab === 'all' ? [pres || one('talk'), one('gov'), one('bank')] : [nTab === 'talk' && pres, ...NEWS.filter(n => n.kind === nTab)])
     .filter(Boolean).filter((n, i, a) => nTab === 'all' || a.findIndex(x => x.src === n.src) === i).slice(0, 3);
-  $('nFeat').innerHTML = feat.length ? `<div class="nfeat"><h2>${NTOP[nTab]}</h2><div class="nfg">${feat.map(n => `<a class="nf" href="${esc(n.url)}" target="_blank" rel="noopener">
+  $('nFeat').innerHTML = feat.length ? `<div class="nfeat"><h2>${NTOP[nTab]}</h2><div class="nfg">${feat.map(n => `<a class="nf" href="${esc(n.url)}" target="_blank" rel="noopener">${n.img ? `<img src="pics/${esc(n.img)}.jpg" width="640" height="360" alt="" onerror="this.remove()">` : ''}
       <span class="kind k-${n.kind}">${esc(n.who)}</span><b>${esc(n.title)}</b><span class="m">${n.ccy ? `<span class="ccy">${esc(n.ccy)}</span>` : ''}${esc(nDay(n.day))}${n.d ? ', ' + esc(tFmt(n.d)) : ''}</span></a>`).join('')}</div></div>` : '';
   const all = NEWS.filter(n => (nTab === 'all' || n.kind === nTab) && (!q || `${n.title} ${n.who} ${n.chip} ${n.ccy}`.toLowerCase().includes(q)));
   const list = all.slice(0, nShow), per = {};
@@ -924,7 +927,7 @@ function news() {
   let html = '', last = '';
   for (const n of list) {
     if (n.day !== last) html += `<div class="nday">${esc(nDay(n.day, true))}<span>${per[n.day]} ${per[n.day] === 1 ? 'headline' : 'headlines'}</span></div>`;
-    html += `<a class="ni" href="${esc(n.url)}" target="_blank" rel="noopener"><span class="av ${n.chip.length > 4 ? 'sm' : ''}" aria-hidden="true">${esc(n.chip)}</span>
+    html += `<a class="ni" href="${esc(n.url)}" target="_blank" rel="noopener"><span class="av" aria-hidden="true">${esc(n.chip)}${n.img ? `<img src="pics/${esc(n.img)}-s.jpg" width="176" height="99" alt="" loading="lazy" onerror="this.remove()">` : ''}</span>
       <span><b>${esc(n.title)}</b><span class="m"><span class="kind k-${n.kind}">${KIND[n.kind] || ''}</span><span>${esc(n.who)}</span>${n.d ? `<span class="num">${esc(tFmt(n.d))}</span>` : ''}${n.ccy ? `<span class="ccy">${esc(n.ccy)}</span>` : ''}</span></span>${ARROW}</a>`;
     last = n.day;
   }
@@ -1035,6 +1038,8 @@ const srcs = list => [...new Set(list.map(e => e.src))].map(k => SRC[k]).filter(
 const links = (list, name) => list.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.credit || s.name)}">${esc(s[name])}</a>`).join(', ');
 $('foot').innerHTML = `<p>Owlstreet is a plain, table-first economic calendar, with news and market prices. Data built ${esc(ago(D.built))}. No forecasts, no broker data: release dates and figures come from the official sources below.</p>
   <p>Calendar sources: ${links(used, 'short')}. News sources: ${links(from, 'name')}; UK government headlines are public sector information under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>. Currencies: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a>. Prices: <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>, <a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a>. Company filings: <a href="https://www.sec.gov/" target="_blank" rel="noopener">SEC EDGAR</a>.</p>`;
+$('nCred').innerHTML = `<summary>Picture credits</summary>Pictures of the president are from the White House's own videos, and UK ministers' portraits from GOV.UK (Open Government Licence v3.0). The others are cropped from Wikimedia Commons: ${(D.pics || [])
+  .map(([what, by, lic, url, page]) => `<a href="${esc(page)}" target="_blank" rel="noopener">${esc(what)}</a> by ${esc(by)} (${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(lic)}</a>` : esc(lic.toLowerCase())})`).join(', ')}.`;
 // Browsers keep a copy of this page for ten minutes, so a visitor could still be looking at an old one after a change.
 // On opening it and on coming back to it, see if a newer one is live and load that, on the same dates.
 let freshAt = 0;
