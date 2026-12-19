@@ -6,8 +6,10 @@
 <title>Owlstreet: economic calendar</title>
 <meta name="description" content="Owlstreet: a plain, table-first economic calendar for forex traders, with official release dates from central banks and statistics agencies, bank holidays, headlines and market prices.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="app/apple-180.png">
+<meta name="theme-color" content="#0A0A0B"><meta name="apple-mobile-web-app-title" content="Owlstreet">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" crossorigin>
 <style>
 /* Owlstreet: the classic forex calendar layout (one dense table) in Owlstreet's own look.
    The colours come from the visitor's style (Settings, "Logo and colours"). */
@@ -34,8 +36,8 @@ nav a{padding:10px 14px;border-radius:8px;text-decoration:none;color:var(--mute)
 nav a:hover{color:var(--ink);text-decoration:none}
 nav a[aria-current]{color:var(--ink);background:var(--chip)}
 .clock{text-align:right;font-size:12px;color:var(--mute);line-height:1.3;background:none;border:0;padding:0;cursor:pointer}.clock b{color:var(--ink);font-size:15px;font-weight:500}
-#gear{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--mute)}
-#gear:hover{color:var(--ink);border-color:var(--mute)}
+#gear,#get{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--mute)}
+#gear:hover,#get:hover{color:var(--ink);border-color:var(--mute)}
 main{padding:24px 0 40px}
 /* cards and controls */
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -292,7 +294,7 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
   .sevl{padding:0 12px 12px;grid-template-columns:1fr;gap:6px;scrollbar-gutter:auto}
   .bar{gap:0 10px;min-height:0;padding-top:6px}
   .brand{font-size:20px}.brand>svg{width:34px;height:34px}
-  .clock{order:2;margin-left:auto}#gear{order:2}
+  .clock{order:2;margin-left:auto}#gear,#get{order:2}
   nav{order:3;flex:1 0 100%;margin:2px -10px 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   nav a{flex:none;padding:11px 10px;white-space:nowrap}nav a.main{margin-left:auto}
   main{padding-top:14px}.wrap{padding:0 12px}
@@ -312,6 +314,15 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
   .filt{gap:10px;padding:12px;flex-direction:column;align-items:stretch}.fbar{justify-content:flex-end}.filt.fold{flex-direction:row;padding:8px 12px}.tools,.srch{width:100%}.srch input{width:100%}
 }
 @media(max-width:400px){nav a{padding:11px 7px;font-size:14px}.clock span{display:none}}
+/* the app: the line shown without a connection, and the install steps */
+#off{padding:6px 18px;text-align:center;font-size:13px;background:var(--chip);color:var(--ink);border-top:1px solid var(--line)}
+.sr.al{flex-wrap:wrap}#appB p{font-size:14px;color:var(--ink)}#appB ol{margin:0;padding-left:22px}#appB li{padding:5px 0;font-size:15px}#appB li::marker{color:var(--amber);font-weight:600}#appB svg{width:18px;height:18px;vertical-align:-3px}#appB .mute{margin:12px 0 0;font-size:13px;color:var(--mute)}
+/* stock indexes on the Market page: TradingView's list in the site's colours */
+.ixh{display:flex;align-items:baseline;gap:12px;padding:14px 16px 0}.ixh h2{font-size:17px}
+.ix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;padding:10px 16px 14px;border-bottom:1px solid var(--line);--tv-widget-font-family:Inter,system-ui,sans-serif;--tv-widget-background-color:transparent;--tv-widget-text-color:var(--ink);--tv-widget-price-text-color:var(--ink);--tv-widget-positive-color:var(--up);--tv-widget-negative-color:var(--down);--tv-widget-accent-color:var(--amber)}
+.ixc h3{font:600 13px/1.4 Inter,sans-serif}.ixc p{margin:0 0 6px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ix tv-tickers{display:block;height:284px}  /* room for four rows and TradingView's own link under them */
+@media(max-width:1180px){.ix tv-tickers{zoom:.86}}
+@media(max-width:760px){.ix{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:88%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 12px}.ixc{scroll-snap-align:start;scroll-margin-left:12px}.ixh{padding:12px 12px 0}}
 /* A few accents in the logo's colour. --amber is the logo's main colour and --silver its gradient, both from the chosen style;
    --at is that colour nudged toward the text colour, so text in it stays easy to read on light and dark styles. */
 :root{--at:color-mix(in srgb,var(--amber) 78%,var(--ink))}
@@ -335,8 +346,10 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
     <a class="brand" href="#calendar" title="Home"><svg width="38" height="38" viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="lgH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--l1)"/><stop offset=".45" style="stop-color:var(--l2)"/><stop offset=".55" style="stop-color:var(--l3)"/><stop offset="1" style="stop-color:var(--l4)"/></linearGradient></defs><use href="#owl" fill="url(#lgH)"/></svg><span><b style="color:var(--ink)">Owl</b>street</span></a>
     <nav aria-label="Pages"><a href="#calendar">Calendar</a><a href="#news">News</a><a href="#market">Market</a></nav>
     <button class="clock num" id="clock" title="Time zone and clock (Settings)"></button>
+    <button id="get" aria-label="Get the app" title="Get the app" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg></button>
     <button id="gear" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </div>
+  <div id="off" role="status" hidden></div>
 </header>
 
 <main class="wrap">
@@ -381,9 +394,11 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
   <section class="view" id="v-market">
     <div class="box">
       <div class="bhead"><h1>Market</h1><span class="note" style="margin:0" id="mkAt"></span></div>
+      <div class="ixh"><h2>Stock indexes</h2><span class="note" style="margin:0">Live, from <a href="https://www.tradingview.com/markets/indices/" target="_blank" rel="noopener nofollow">TradingView</a></span></div>
+      <div class="ix" id="ix"></div>
       <div class="scroll"><table class="mk" id="mk"></table></div>
     </div>
-    <p class="note">Daily closing prices from free official and open sources, not live quotes: ECB reference rates for currencies, with their last price, 1 day change and 1D line from CoinGecko (every 5 minutes, worked out from its Bitcoin price in each currency; within about 0.1% of traded rates); FRED (Federal Reserve Bank of St. Louis) for oil, gas, metals, indexes and US Treasury yields; CoinGecko for crypto (updated about hourly). Yields change in percentage points. 1 day is the last price against the trading day before it (the last 24 hours for crypto); prices published monthly have none. Trend shows the period picked in its header (1D, 1W, 1M or 1Y) in the colour of that period's change, with a dotted line where the period started. Crypto, gold, silver and currencies (CoinGecko) have a price every 5 minutes for 1D; crypto, gold and silver have one every hour for 1W. The other sources publish one price a day, so their 1D line runs straight from the day before to the last price; prices published monthly have no 1D or 1W line.</p>
+    <p class="note">Daily closing prices from free official and open sources, not live quotes: ECB reference rates for currencies, with their last price, 1 day change and 1D line from CoinGecko (every 5 minutes, worked out from its Bitcoin price in each currency; within about 0.1% of traded rates); FRED (Federal Reserve Bank of St. Louis) for oil, gas, metals, indexes and US Treasury yields; CoinGecko for crypto (updated about hourly). The stock indexes are live prices from FOREX.com and OANDA that follow each index, shown through TradingView. Yields change in percentage points. 1 day is the last price against the trading day before it (the last 24 hours for crypto); prices published monthly have none. Trend shows the period picked in its header (1D, 1W, 1M or 1Y) in the colour of that period's change, with a dotted line where the period started. Crypto, gold, silver and currencies (CoinGecko) have a price every 5 minutes for 1D; crypto, gold and silver have one every hour for 1W. The other sources publish one price a day, so their 1D line runs straight from the day before to the last price; prices published monthly have no 1D or 1W line.</p>
   </section>
 </main>
 <footer class="wrap" id="foot"></footer>
@@ -393,9 +408,18 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
   <div class="sg"><h3>Time</h3><p>All times on Owlstreet use this time zone.</p>
     <select id="sTz" aria-label="Time zone"></select>
     <div class="sr" style="margin-top:10px"><span>Clock</span><div class="pill" id="sClock"></div></div></div>
+  <div class="sg"><h3>App and alerts</h3>
+    <div class="sr" id="sAppR"><span>Owlstreet as an app on this device</span><button class="tbtn" id="sApp">Install</button></div>
+    <div class="sr al"><span>Alert before high-impact events</span><div class="pill sm" id="sAl"></div></div>
+    <p id="sAlT" role="status" style="margin:6px 0 0"></p></div>
   <div class="sg"><h3>Logo and colours <span class="mute" style="font:400 13px Inter,sans-serif" id="sCount"></span></h3><p>Pick a background, then a logo colour. Your choice is saved in this browser.</p>
     <div id="sTheme"></div></div>
   <div class="df"><button id="sReset">Reset to defaults</button><button class="pri" id="sDone">Done</button></div>
+</dialog>
+
+<dialog id="appDlg" aria-labelledby="appT">
+  <div class="dh"><h2 id="appT">Get the app</h2><button id="appX">Close</button></div>
+  <div class="sg" id="appB"></div>
 </dialog>
 
 <!-- The page and its data are published together, so the page's own date keeps an older saved copy of the data from being used with it. -->
@@ -410,10 +434,10 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const ST = {imp:['High','Medium','Low','Holiday'], cur:[], q:'', fold:false, tr:'d', ses:true, sk:'fx'};  // fold: the filter bar is folded away (open by default); tr: the Market page's trend period; ses: the sessions card is shown; sk: which sessions, fx for forex or nq for US stocks
 try { const o = JSON.parse(localStorage.getItem('owl.classic') || '{}'); for (const k in ST) if (k in o) ST[k] = o[k]; ST.cur = ST.cur.filter(c => c !== '-'); if (!ST.imp.length) ST.imp = ['High']; } catch {}
 const save = () => { try { localStorage.setItem('owl.classic', JSON.stringify(ST)); } catch {} };
-const DEF = {theme:'silver-black', tz:'', h12:false};
+const DEF = {theme:'silver-black', tz:'', h12:false, al:0};  // al: alert this many minutes before a high-impact event, 0 for off
 let S = {...DEF};
 try { Object.assign(S, JSON.parse(localStorage.getItem('owlc.set') || '{}')); } catch {}
-const saveS = () => { try { const o = JSON.parse(localStorage.getItem('owlc.set') || '{}'); localStorage.setItem('owlc.set', JSON.stringify({...o, theme:S.theme, tz:S.tz, h12:S.h12})); } catch {} };
+const saveS = () => { try { const o = JSON.parse(localStorage.getItem('owlc.set') || '{}'); localStorage.setItem('owlc.set', JSON.stringify({...o, theme:S.theme, tz:S.tz, h12:S.h12, al:S.al})); } catch {} };
 const BASES = [
   ['black','Black','#0A0A0B','#141416','#26272B','#1E1F23','#ECEEF1','#8D929A'],
   ['charcoal','Charcoal','#17181B','#202226','#33363C','#2A2D32','#EDEEF0','#9A9EA6'],
@@ -487,6 +511,7 @@ function applyTheme(){
   Object.entries({'--bg':bg,'--panel':panel,'--line':line,'--chip':chip,'--ink':ink,'--mute':mute,'--amber':acc,'--on':on,'--l1':g[0],'--l2':g[1],'--l3':g[2],'--l4':g[3],
     '--silver':`linear-gradient(135deg,${g[0]} 0%,${g[1]} 45%,${g[2]} 55%,${g[3]} 100%)`}).forEach(([k,v])=>r.setProperty(k,v));
   r.colorScheme = lum(bg) > .5 ? 'light' : 'dark';
+  document.querySelector('meta[name=theme-color]').content = bg;  // the app's title bar
 }
 applyTheme();
 const okTz = z => { try { new Intl.DateTimeFormat('en', {timeZone:z}); return true; } catch { return false; } };
@@ -871,6 +896,7 @@ function drawSettings() {
     <div class="tl">Logo colour</div><div class="ta">${THEMES.filter(t => t[11] === ct[11]).map(t => `<button data-t="${t[0]}" aria-pressed="${cur === t[0]}" title="${esc(t[12])}" aria-label="${esc(t[12])}" style="background:${t[2]}">${owlSw(t[0], t[9])}</button>`).join('')}</div>
     <div class="mute" style="margin-top:8px;font-size:13px">Current: ${esc(ct[1])}</div>`;
   $('sCount').textContent = `${THEMES.length} styles`;
+  drawApp();
 }
 function changed() { TZ = pickTz(); saveS(); applyTheme(); drawSettings(); route(); }
 const openSet = () => { drawSettings(); dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); };
@@ -938,6 +964,21 @@ $('nTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { nTa
 $('nQ').oninput = () => { nShow = 60; news(); };
 $('nList').addEventListener('click', e => { if (e.target.closest('#nMore')) { nShow += 60; news(); } });
 
+// ---------- stock indexes ----------
+// Their owners license the index values and no free source lets a public website show them, so these are TradingView's free
+// widget, with its logo and links kept on it as its terms ask. The widget refuses the official index feeds, so the prices
+// are FOREX.com's and OANDA's, which follow each index. It's loaded the first time the Market page is opened.
+const IX = [['United States', 'FOREXCOM:SPXUSD|S&P 500,FOREXCOM:NSXUSD|Nasdaq 100,FOREXCOM:DJI|Dow 30,FOREXCOM:US2000|Russell 2000'],
+  ['Europe', 'FOREXCOM:GER40|DAX,FOREXCOM:UKXGBP|FTSE 100,FOREXCOM:FRA40|CAC 40,FOREXCOM:EU50|Euro Stoxx 50'],
+  ['Asia and Pacific', 'OANDA:JP225USD|Nikkei 225,OANDA:HK33HKD|Hang Seng,FOREXCOM:CHN50|China A50,FOREXCOM:AUS200|ASX 200']];
+function indexes() {
+  if (indexes.on) return;
+  indexes.on = true;
+  $('ix').innerHTML = IX.map(([g, l]) => `<div class="ixc"><h3>${g}</h3><p>${esc(l.split(',').map(x => x.split('|')[1]).join(', '))}</p><tv-tickers symbols="${esc(l.split(',').map(x => x.split('|')[0]).join(','))}" direction="vertical" item-size="compact" hide-chart transparent></tv-tickers></div>`).join('');
+  const no = () => { if (!customElements.get('tv-tickers')) { $('ix').innerHTML = '<p class="mute">The live index prices come from TradingView and could not be loaded. Check your connection or ad blocker.</p>'; indexes.on = false; } };
+  const x = document.createElement('script'); x.type = 'module'; x.src = 'https://widgets.tradingview-widget.com/w/en/tv-tickers.js'; x.onerror = no; document.head.append(x); setTimeout(no, 15000);
+}
+
 // ---------- market ----------
 // Daily prices: currencies from the ECB's reference rates (1 EUR = x), metals, energy, indexes and yields from FRED, coins from CoinGecko.
 // Currencies' last 24 hours, every 5 minutes, worked out from CoinGecko's Bitcoin price in each currency (fx_1d); the ECB's rate is daily.
@@ -961,11 +1002,11 @@ const num = (v, dp) => v.toLocaleString('en-US', dp != null ? {minimumFractionDi
 // Trend: the period picked in the Trend header (1D, 1W, 1M or 1Y), in the colour of that period's change (the matching
 // column), with a dotted line where the period started. Crypto, gold and silver have a price every 5 minutes for the
 // last 24 hours (coin_1d) and every hour for the last 7 days (coin_7d), both from CoinGecko; the ECB and FRED publish
-// one price a day, or a month.
+// one price a day, or a month, so those have no 1D line.
 const H7 = D.coin_7d || {}, D1 = D.coin_1d || {};
 const TRS = [['d', '1D', '1 day'], ['w', '1W', '1 week'], ['m', '1M', '1 month'], ['y', '1Y', '1 year']];
 function line(v, r) {
-  if (!v || v.length < 2) return '–';
+  if (!v || v.length < 3) return '–';  // two prices would only make a straight line
   const w = 90, h = 24, lo = Math.min(...v), hi = Math.max(...v), sp = hi - lo || 1, Y = y => (h - 3 - (y - lo) / sp * (h - 6)).toFixed(1);
   const c = r > 0 ? 'var(--up)' : r < 0 ? 'var(--down)' : 'var(--mute)', P = v.map((y, i) => `${(i / (v.length - 1) * w).toFixed(1)},${Y(y)}`), [x, y] = P.at(-1).split(',');
   return `<svg width="${w + 3}" height="${h}" viewBox="0 0 ${w + 3} ${h}" aria-hidden="true"><line x1="0" x2="${w}" y1="${Y(v[0])}" y2="${Y(v[0])}" stroke="var(--mute)" stroke-opacity=".5" stroke-dasharray="2 3"/>`
@@ -978,6 +1019,7 @@ const back = (s, days) => { const i = backAt(s, days); return i < 0 ? null : s[i
 const since = (s, days) => { const i = backAt(s, days); return i < 0 ? null : s.slice(i).map(x => x[1]); };
 const hc = v => v?.length > 1 ? (v.at(-1) / v[0] - 1) * 100 : null;
 function market() {
+  indexes();
   const T = TRS.some(t => t[0] === ST.tr) ? ST.tr : 'd';
   let html = `<thead><tr><th>Market</th><th>Last</th>${TRS.map(([k, , n]) => `<th${k === T ? ' class="on"' : ''}>${n}</th>`).join('')}`
     + `<th><span class="trh">Trend<span class="seg" role="group" aria-label="Trend period">${TRS.map(([k, a, n]) => `<button type="button" data-tr="${k}" aria-pressed="${k === T}" aria-label="${n} trend" title="${n}">${a}</button>`).join('')}</span></span></th><th>As of</th></tr></thead><tbody>`;
@@ -1017,6 +1059,85 @@ function market() {
 }
 $('mk').addEventListener('click', e => { const b = e.target.closest('[data-tr]'); if (!b) return; ST.tr = b.dataset.tr; save(); market(); $('mk').querySelector(`[data-tr="${ST.tr}"]`)?.focus({preventScroll:true}); });
 
+// ---------- app and alerts ----------
+// The site installs as an app (manifest.webmanifest, sw.js). Chrome and Edge can ask to install it from a button; the
+// other browsers have it in a menu, so those get the steps. Alerts come from the page itself, so only while it's open.
+let ask = null;
+const SWR = 'serviceWorker' in navigator ? navigator.serviceWorker : null;
+const UA = navigator.userAgent, iOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), droid = /Android/.test(UA);
+const isApp = () => navigator.standalone === true || ['standalone', 'minimal-ui', 'window-controls-overlay'].some(m => matchMedia(`(display-mode:${m})`).matches);
+const SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H5v10h14V11h-1"/></svg>';
+function appSteps() {
+  const [steps, note] = iOS ? [[`Tap the Share button ${SHARE}. In newer versions of Safari it is in the ••• menu.`, 'Tap “Add to Home Screen”.', 'Leave “Open as Web App” on if you see it, then tap Add.'], 'Alerts on iPhone and iPad need the app: open it from the Home Screen, then turn them on in its Settings.']
+    : droid ? [['Open your browser’s menu.', 'Tap “Install app” or “Add to Home screen”.'], 'Opened this from inside another app, like Telegram or Instagram? Open it in Chrome first.']
+    : /Macintosh/.test(UA) && !/Chrome|Firefox/.test(UA) ? [['In the menu bar, press File.', 'Press “Add to Dock…”, then Add.'], '']
+    : /Chrome/.test(UA) ? [['Press the install icon at the right end of the address bar.', 'Press Install.'], 'No icon there? Owlstreet may already be installed: look for it in your apps.']
+    : [['Open this page in Chrome or Edge.', 'Press the “Get the app” button again.'], ''];
+  $('appB').innerHTML = `<p>Owlstreet gets its own icon and window, and opens without a connection.</p><ol>${steps.map(x => `<li>${x}</li>`).join('')}</ol>${note ? `<p class="mute">${note}</p>` : ''}`;
+  closeDlg(); $('appDlg').showModal();
+}
+async function install() {
+  if (!ask) return appSteps();
+  const p = ask; ask = null; p.prompt();
+  await p.userChoice.catch(() => {}); drawApp();
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; });
+addEventListener('appinstalled', () => { ask = null; drawApp.done = true; drawApp(); });
+$('get').onclick = $('sApp').onclick = install;
+$('appX').onclick = () => $('appDlg').close();
+$('appDlg').addEventListener('click', e => { if (e.target === $('appDlg')) $('appDlg').close(); });
+
+const canAlert = () => 'Notification' in window && !!SWR;
+const ahead = () => EV.filter(e => e.impact === 'High' && e.d > Date.now() && (!ST.cur.length || ST.cur.includes(e.cur)));
+function drawApp(msg) {
+  const inApp = isApp() || drawApp.done;
+  $('get').hidden = inApp; $('sAppR').hidden = inApp;
+  if (S.al && (!canAlert() || Notification.permission !== 'granted')) { S.al = 0; saveS(); }  // taken back in the browser
+  $('sAl').innerHTML = [[0, 'Off'], [5, '5 min'], [15, '15 min'], [30, '30 min']].map(([m, l]) => `<button type="button" data-m="${m}" aria-pressed="${S.al === m}">${l}</button>`).join('');
+  const n = ahead()[0], cur = ST.cur.length ? ST.cur.join(', ') : 'all currencies';
+  $('sAlT').textContent = typeof msg === 'string' ? msg
+    : S.al ? `On for ${cur}, as in the calendar's filter. ${n ? `Next: ${n.cur} ${n.title}, ${new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(n.d)}, ${tFmt(n.d)}. ` : ''}Alerts only come while Owlstreet is open${iOS || droid ? ' on the screen' : ', also in the background'}.`
+    : `A pop-up from this device for ${cur}, as in the calendar's filter, while Owlstreet is open.`;
+}
+async function notify(title, body, tag) {
+  const o = {body, tag, icon:'app/icon-192.png', badge:'app/badge-96.png'};
+  try { await (await SWR.ready).showNotification(title, o); return true; } catch { return false; }
+}
+$('sAl').onclick = async e => {
+  const b = e.target.closest('[data-m]'); if (!b) return;
+  const m = +b.dataset.m;
+  if (m && !canAlert()) return drawApp(iOS && !isApp() ? 'On iPhone and iPad, alerts work in the app. Install it first, then turn them on there.' : 'This browser can\'t show alerts.');
+  if (m && await Notification.requestPermission() !== 'granted') return drawApp('Alerts are blocked for this site. Allow notifications for it in your browser\'s site settings, then pick a time again.');
+  const was = S.al; S.al = m; saveS(); drawApp();
+  $('sAl').querySelector(`[data-m="${m}"]`)?.focus({preventScroll:true});
+  if (m && !was) { const n = ahead()[0]; notify('Alerts are on', `${m} min before high-impact events.${n ? ` Next: ${n.cur} ${n.title}.` : ''}`, 'owl-on'); }
+  alerts();
+};
+// Events at the same moment share one alert. The moments already alerted are remembered, so other open tabs stay quiet.
+function alerts() {
+  if (!S.al || !canAlert() || Notification.permission !== 'granted') return;
+  const now = Date.now(), by = new Map();
+  for (const e of ahead()) if (e.d - now <= S.al * 6e4) by.set(+e.d, [...(by.get(+e.d) || []), e]);
+  if (!by.size) return;
+  let done = []; try { done = JSON.parse(localStorage.getItem('owlc.al') || '[]'); } catch {}
+  for (const [t, es] of by) {
+    if (done.includes(t)) continue;
+    done = [...done.slice(-20), t]; try { localStorage.setItem('owlc.al', JSON.stringify(done)); } catch {}
+    const at = `${tFmt(new Date(t))}, in ${Math.max(1, Math.round((t - now) / 6e4))} min`;
+    es.length === 1 ? notify(`${es[0].cur} ${es[0].title}`, `High impact, at ${at}`, 'owl-' + t) : notify(`${es.length} high-impact events at ${at}`, es.map(e => `${e.cur} ${e.title}`).join('\n'), 'owl-' + t);
+  }
+}
+setInterval(alerts, 15000);
+const online = () => { $('off').hidden = navigator.onLine; $('off').textContent = `You're offline. Showing what was saved ${ago(D.built)}.`; };
+addEventListener('online', () => { online(); route(); }); addEventListener('offline', online);
+if (SWR) {
+  const first = !SWR.controller;
+  SWR.register('sw.js').catch(() => {});
+  SWR.addEventListener('message', e => { if (e.data === 'calendar') location.hash = '#calendar'; });
+  // On the first visit the data was loaded before the app part was ready to keep it, so hand it over now.
+  if (first) SWR.addEventListener('controllerchange', () => { for (const x of document.querySelectorAll('script[src^="data.js"],link[rel=stylesheet]')) fetch(x.src || x.href).catch(() => {}); }, {once:true});
+}
+
 // ---------- pages ----------
 function route() {
   const v = ['calendar', 'news', 'market'].find(x => location.hash.slice(1).startsWith(x)) || 'calendar';
@@ -1054,7 +1175,7 @@ async function fresh() {
   } catch {}
 }
 try { const v = JSON.parse(sessionStorage.getItem('owlc.v')); sessionStorage.removeItem('owlc.v'); if (v && ['day', 'week', 'month'].includes(v.u) && /^\d{4}-\d\d-\d\d$/.test(v.k)) V = v; } catch {}
-filters(); route(); fresh();
+filters(); route(); drawApp(); online(); alerts(); fresh();
 addEventListener('focus', fresh); document.addEventListener('visibilitychange', fresh);
 }
 </script>
