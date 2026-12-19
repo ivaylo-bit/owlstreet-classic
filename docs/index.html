@@ -314,6 +314,17 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
   .filt{gap:10px;padding:12px;flex-direction:column;align-items:stretch}.fbar{justify-content:flex-end}.filt.fold{flex-direction:row;padding:8px 12px}.tools,.srch{width:100%}.srch input{width:100%}
 }
 @media(max-width:400px){nav a{padding:11px 7px;font-size:14px}.clock span{display:none}}
+/* earnings: the calendar's table with its own columns */
+.r.er{grid-template-columns:84px minmax(0,1fr) 130px 150px 46px}.er .c-act,.er .c-prev{line-height:1.35}.er:not(.h) .c-prev{color:var(--ink)}.er small{font:400 12px Inter,sans-serif}.er .c-act small,.er .c-prev small{display:block;color:var(--mute)}.er small.up{color:var(--up)!important}.er small.down{color:var(--down)!important}
+/* market search, and the market it opens */
+.find{position:relative;margin-left:auto}.find .srch input{width:230px}
+#mRes{position:absolute;z-index:4;top:calc(100% + 6px);right:0;width:420px;max-height:min(420px,60vh);overflow-y:auto;margin:0;padding:6px;list-style:none;background:var(--panel);border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+#mRes li{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px;border-radius:9px;cursor:pointer;font-size:13px}#mRes li.no{display:block;cursor:default;color:var(--mute)}
+#mRes b{font-weight:600}#mRes b,#mRes span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mRes span{color:var(--mute)}#mRes em{font-style:normal;font-size:11px;color:var(--mute)}
+#mRes [aria-selected=true],#mRes [data-i]:hover{background:var(--chip)}
+#mOne{padding:14px 16px 12px;border-bottom:1px solid var(--line)}.oh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px}.oh h2{font-size:20px}.oh span{color:var(--mute);font-size:13px}.oh .tbtn{margin-left:auto}
+#mTv>.tradingview-widget-container{height:500px!important;display:flex;flex-direction:column}#mTv iframe{flex:1;min-height:0;height:auto!important}.tvc{padding-top:6px;font-size:12px}.tvc a{color:var(--mute)}#mInfo{margin:8px 0 0;font-size:13px;color:var(--mute)}#mInfo:empty{display:none}
+.mk tr.hit td{background:color-mix(in srgb,var(--amber) 18%,transparent)!important}
 /* the app: the line shown without a connection, and the install steps */
 #off{padding:6px 18px;text-align:center;font-size:13px;background:var(--chip);color:var(--ink);border-top:1px solid var(--line)}
 .sr.al{flex-wrap:wrap}#appB p{font-size:14px;color:var(--ink)}#appB ol{margin:0;padding-left:22px}#appB li{padding:5px 0;font-size:15px}#appB li::marker{color:var(--amber);font-weight:600}#appB svg{width:18px;height:18px;vertical-align:-3px}#appB .mute{margin:12px 0 0;font-size:13px;color:var(--mute)}
@@ -322,7 +333,9 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
 .ix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;padding:10px 16px 14px;border-bottom:1px solid var(--line);--tv-widget-font-family:Inter,system-ui,sans-serif;--tv-widget-background-color:transparent;--tv-widget-text-color:var(--ink);--tv-widget-price-text-color:var(--ink);--tv-widget-positive-color:var(--up);--tv-widget-negative-color:var(--down);--tv-widget-accent-color:var(--amber)}
 .ixc h3{font:600 13px/1.4 Inter,sans-serif}.ixc p{margin:0 0 6px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ix tv-tickers{display:block;height:284px}  /* room for four rows and TradingView's own link under them */
 @media(max-width:1180px){.ix tv-tickers{zoom:.86}}
-@media(max-width:760px){.ix{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:88%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 12px}.ixc{scroll-snap-align:start;scroll-margin-left:12px}.ixh{padding:12px 12px 0}}
+@media(max-width:760px){.r.er{grid-template-columns:66px minmax(0,1fr) auto 34px;grid-template-areas:"c e f d" "c e g d"}.er .c-act{grid-area:f;align-self:end;padding-bottom:0}.er .c-prev{grid-area:g;align-self:start;padding-top:2px!important}.er .c-act,.er .c-prev{text-align:right;justify-self:end}.er .c-act::before,.er .c-prev::before{content:none!important}.er .c-act small,.er .c-prev small{display:inline;margin-left:5px}
+  .find{margin:0}.find .srch input{width:100%}#mRes{left:0;right:0;width:auto}#mRes li{grid-template-columns:88px minmax(0,1fr) auto}#mOne{padding:12px}#mTv>.tradingview-widget-container{height:420px!important}
+  .ix{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:88%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 12px}.ixc{scroll-snap-align:start;scroll-margin-left:12px}.ixh{padding:12px 12px 0}}
 /* A few accents in the logo's colour. --amber is the logo's main colour and --silver its gradient, both from the chosen style;
    --at is that colour nudged toward the text colour, so text in it stays easy to read on light and dark styles. */
 :root{--at:color-mix(in srgb,var(--amber) 78%,var(--ink))}
@@ -344,7 +357,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
   <div class="wrap bar">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="owl" viewBox="0 0 1024 1024"><g transform="translate(-272.09 138.54) scale(1.71012)"><path d="M260.971 92.081 L262.401 97.420 L263.807 102.415 L265.190 107.077 L265.911 109.408 L266.653 111.739 L268.093 116.068 L268.904 118.400 L269.620 120.398 L271.115 124.394 L271.895 126.392 L272.698 128.390 L273.525 130.388 L274.376 132.386 L275.253 134.384 L276.005 136.049 L276.931 138.047 L277.885 140.045 L278.868 142.043 L279.710 143.708 L280.749 145.706 L281.638 147.371 L282.734 149.369 L283.673 151.034 L284.830 153.033 L286.022 155.031 L287.457 157.362 L287.900 158.030 L328.010 172.215 L328.290 172.342 L328.553 172.503 L328.794 172.695 L328.969 172.869 L329.162 173.110 L329.294 173.318 L329.429 173.595 L329.512 173.828 L329.582 174.128 L329.616 174.434 L329.611 174.742 L329.568 175.048 L329.489 175.345 L329.373 175.631 L329.255 175.848 L329.079 176.101 L328.917 176.287 L328.737 176.455 L326.980 177.849 L325.425 179.153 L324.073 180.348 L322.915 181.420 L321.620 182.676 L320.356 183.963 L319.124 185.281 L317.925 186.628 L316.616 188.179 L315.489 189.588 L314.396 191.023 L313.340 192.485 L312.194 194.160 L311.215 195.675 L310.273 197.214 L309.370 198.775 L308.611 200.159 L307.780 201.760 L306.988 203.381 L306.237 205.021 L305.526 206.679 L304.856 208.354 L304.304 209.833 L303.712 211.537 L303.228 213.039 L302.715 214.769 L302.245 216.510 L301.817 218.263 L301.432 220.025 L301.091 221.797 L300.828 223.353 L300.569 225.138 L300.354 226.929 L300.164 228.950 L300.042 230.749 L299.965 232.552 L299.931 234.355 L299.942 236.159 L299.998 237.962 L300.097 239.763 L300.241 241.562 L300.428 243.356 L300.660 245.145 L300.936 246.927 L301.255 248.703 L301.666 250.690 L302.077 252.447 L302.532 254.192 L303.029 255.926 L303.639 257.862 L304.225 259.568 L304.854 261.259 L305.523 262.934 L306.234 264.592 L306.985 266.232 L307.776 267.853 L308.607 269.454 L309.477 271.035 L310.385 272.593 L311.331 274.129 L312.315 275.641 L313.335 277.129 L314.392 278.591 L315.484 280.027 L316.899 281.783 L318.366 283.495 L319.885 285.161 L321.455 286.780 L323.074 288.350 L324.740 289.869 L326.452 291.337 L328.030 292.612 L329.643 293.844 L331.475 295.159 L333.346 296.417 L335.254 297.618 L337.199 298.760 L338.978 299.735 L340.986 300.762 L343.024 301.726 L345.091 302.627 L347.185 303.464 L349.303 304.237 L351.229 304.877 L353.389 305.525 L355.567 306.106 L357.763 306.621 L359.973 307.068 L362.196 307.446 L364.429 307.757 L366.446 307.977 L368.694 308.157 L370.721 308.260 L372.975 308.309 L375.230 308.288 L377.483 308.198 L379.508 308.058 L381.752 307.837 L383.765 307.580 L385.992 307.229 L388.208 306.809 L390.190 306.374 L392.159 305.884 L394.330 305.276 L396.482 304.601 L398.400 303.938 L400.299 303.223 L402.178 302.455 L404.239 301.541 L406.070 300.665 L407.875 299.739 L409.851 298.652 L411.407 297.739 L412.940 296.788 L414.449 295.800 L416.117 294.644 L417.572 293.578 L419.178 292.337 L420.749 291.052 L422.115 289.874 L423.120 288.969 L424.109 288.045 L424.919 287.261 L425.876 286.304 L426.815 285.330 L427.736 284.339 L428.638 283.331 L429.376 282.479 L430.101 281.615 L430.953 280.564 L431.648 279.676 L432.464 278.597 L433.260 277.503 L434.035 276.394 L434.790 275.272 L435.543 274.112 L435.821 273.783 L436.102 273.543 L436.415 273.346 L436.753 273.198 L437.110 273.101 L437.538 273.056 L437.907 273.076 L438.269 273.151 L438.616 273.278 L438.835 273.391 L439.092 273.561 L439.281 273.719 L439.453 273.895 L439.608 274.087 L439.773 274.347 L439.881 274.568 L439.985 274.858 L458.500 344.999 L477.015 274.858 L477.095 274.625 L477.227 274.347 L477.357 274.137 L477.506 273.941 L477.675 273.761 L477.908 273.561 L478.112 273.422 L478.384 273.278 L478.731 273.151 L479.154 273.069 L479.524 273.058 L479.891 273.101 L480.247 273.198 L480.586 273.346 L480.898 273.543 L481.179 273.783 L481.457 274.112 L482.206 275.266 L482.961 276.388 L483.736 277.497 L484.532 278.591 L485.211 279.491 L486.043 280.558 L486.895 281.609 L487.619 282.473 L488.506 283.495 L489.411 284.500 L490.180 285.325 L491.119 286.299 L492.076 287.256 L492.886 288.040 L493.874 288.964 L494.880 289.869 L496.246 291.047 L497.640 292.192 L499.062 293.302 L500.694 294.508 L502.358 295.669 L503.864 296.662 L505.394 297.618 L507.143 298.648 L509.118 299.735 L510.924 300.662 L512.754 301.538 L514.608 302.363 L516.694 303.220 L518.593 303.936 L520.725 304.670 L522.662 305.274 L524.834 305.882 L526.803 306.372 L528.785 306.808 L531.001 307.227 L533.228 307.579 L535.241 307.837 L537.485 308.058 L539.509 308.198 L541.537 308.282 L543.792 308.310 L546.046 308.268 L548.298 308.158 L550.322 307.999 L552.564 307.758 L554.797 307.447 L557.020 307.069 L559.230 306.622 L561.425 306.108 L563.604 305.527 L565.764 304.879 L567.903 304.165 L570.019 303.386 L572.110 302.543 L573.969 301.729 L576.007 300.765 L578.015 299.739 L579.795 298.763 L581.739 297.622 L583.648 296.422 L585.519 295.163 L587.351 293.848 L588.964 292.617 L590.543 291.341 L592.255 289.874 L593.921 288.355 L595.540 286.785 L597.110 285.166 L598.629 283.500 L600.097 281.788 L601.511 280.032 L602.604 278.597 L603.660 277.135 L604.681 275.647 L605.665 274.135 L606.611 272.600 L607.630 270.845 L608.495 269.262 L609.321 267.658 L610.108 266.035 L610.854 264.392 L611.560 262.732 L612.224 261.055 L612.848 259.362 L613.430 257.655 L613.969 255.934 L614.466 254.200 L614.921 252.454 L615.332 250.697 L615.701 248.932 L616.025 247.157 L616.339 245.152 L616.571 243.363 L616.759 241.569 L616.902 239.771 L617.002 237.970 L617.057 236.167 L617.069 234.363 L617.036 232.559 L616.945 230.532 L616.818 228.732 L616.647 226.937 L616.432 225.145 L616.173 223.360 L615.870 221.582 L615.569 220.032 L615.185 218.270 L614.757 216.517 L614.287 214.776 L613.774 213.046 L613.290 211.544 L612.698 209.840 L612.146 208.361 L611.477 206.686 L610.766 205.028 L610.111 203.592 L609.325 201.968 L608.499 200.365 L607.634 198.782 L606.731 197.220 L605.669 195.491 L604.685 193.979 L603.665 192.491 L602.608 191.029 L601.516 189.593 L600.389 188.185 L599.080 186.634 L597.881 185.286 L596.649 183.968 L595.385 182.681 L594.090 181.425 L592.765 180.201 L591.581 179.158 L590.026 177.853 L588.263 176.455 L588.083 176.286 L587.920 176.101 L587.745 175.848 L587.601 175.575 L587.492 175.286 L587.420 174.987 L587.389 174.742 L587.384 174.434 L587.418 174.128 L587.488 173.828 L587.596 173.539 L587.737 173.265 L587.912 173.011 L588.073 172.824 L588.299 172.615 L588.498 172.468 L588.764 172.314 L588.990 172.215 L629.100 158.030 L629.540 157.366 L630.975 155.035 L632.167 153.037 L633.324 151.039 L634.263 149.374 L635.360 147.376 L636.249 145.711 L637.287 143.713 L638.129 142.047 L639.113 140.049 L640.067 138.051 L640.994 136.053 L641.745 134.388 L642.622 132.390 L643.474 130.392 L644.301 128.394 L645.104 126.395 L645.884 124.397 L646.642 122.399 L647.499 120.068 L648.212 118.070 L649.019 115.739 L650.453 111.409 L651.192 109.078 L651.911 106.747 L653.289 102.085 L654.781 96.756 L655.763 93.093 L656.023 92.105 L656.100 91.760 L649.503 95.958 L637.627 103.575 L632.019 107.130 L628.720 109.190 L625.422 111.222 L622.453 113.021 L619.484 114.790 L616.183 116.716 L612.887 118.596 L609.588 120.428 L606.619 122.035 L603.320 123.770 L600.351 125.286 L597.379 126.760 L594.413 128.186 L591.771 129.419 L588.802 130.763 L585.836 132.062 L582.867 133.320 L579.898 134.537 L576.929 135.714 L573.960 136.854 L570.991 137.958 L568.352 138.913 L565.713 139.845 L562.744 140.867 L559.775 141.868 L554.167 143.709 L541.631 147.754 L538.662 148.732 L535.694 149.732 L532.725 150.760 L530.086 151.703 L527.447 152.681 L524.809 153.698 L521.840 154.897 L518.871 156.163 L516.232 157.352 L513.594 158.608 L510.955 159.938 L508.646 161.168 L506.337 162.465 L504.028 163.834 L502.378 164.860 L501.059 165.710 L499.409 166.812 L498.090 167.726 L496.440 168.911 L495.121 169.895 L493.471 171.170 L492.152 172.228 L490.832 173.321 L489.513 174.450 L488.193 175.617 L486.874 176.822 L485.554 178.068 L484.234 179.354 L482.915 180.683 L481.595 182.055 L479.946 183.833 L478.626 185.308 L477.306 186.830 L475.987 188.401 L474.667 190.023 L473.348 191.697 L472.028 193.423 L470.708 195.204 L469.389 197.041 L468.069 198.935 L466.749 200.888 L465.760 202.393 L464.440 204.452 L463.450 206.037 L462.131 208.207 L460.631 210.751 L460.493 210.955 L460.293 211.188 L460.065 211.394 L459.814 211.572 L459.599 211.691 L459.315 211.808 L459.079 211.877 L458.776 211.930 L458.531 211.945 L458.224 211.930 L457.921 211.877 L457.627 211.788 L457.401 211.691 L457.134 211.539 L456.887 211.355 L456.707 211.188 L456.507 210.954 L456.368 210.751 L454.873 208.214 L453.554 206.044 L452.564 204.459 L451.245 202.400 L450.255 200.896 L448.936 198.943 L447.616 197.049 L446.297 195.212 L444.978 193.431 L443.658 191.704 L442.339 190.030 L441.019 188.409 L439.700 186.837 L438.380 185.315 L437.061 183.840 L435.412 182.062 L434.092 180.690 L432.773 179.361 L431.453 178.075 L430.134 176.829 L428.814 175.624 L427.495 174.457 L426.175 173.327 L424.526 171.966 L423.206 170.916 L421.557 169.651 L420.237 168.676 L418.588 167.500 L417.268 166.593 L415.619 165.500 L414.299 164.656 L412.650 163.639 L410.341 162.279 L408.031 160.992 L405.722 159.771 L403.083 158.450 L400.443 157.203 L397.804 156.021 L395.165 154.899 L392.196 153.700 L389.556 152.682 L386.917 151.704 L384.278 150.760 L381.308 149.732 L378.339 148.732 L375.370 147.754 L362.834 143.710 L357.227 141.868 L354.258 140.868 L351.289 139.845 L348.650 138.914 L346.011 137.959 L343.040 136.854 L340.071 135.714 L337.102 134.537 L334.136 133.321 L331.167 132.063 L328.524 130.908 L325.559 129.570 L322.916 128.342 L319.951 126.920 L316.982 125.453 L314.013 123.942 L311.044 122.387 L308.075 120.790 L305.103 119.151 L302.134 117.473 L298.838 115.566 L295.539 113.615 L292.240 111.625 L288.941 109.600 L285.312 107.338 L279.704 103.786 L267.498 95.959 L260.900 91.760 Z M417.429 235.080 L417.409 236.160 L417.363 237.239 L417.290 238.316 L417.191 239.391 L417.065 240.464 L416.913 241.533 L416.735 242.598 L416.531 243.659 L416.301 244.714 L416.045 245.763 L415.763 246.805 L415.456 247.841 L415.124 248.868 L414.766 249.887 L414.384 250.897 L413.977 251.897 L413.545 252.887 L413.089 253.866 L412.610 254.834 L412.107 255.789 L411.580 256.732 L411.031 257.662 L410.458 258.578 L409.864 259.479 L409.248 260.366 L408.610 261.237 L407.950 262.093 L407.271 262.931 L406.570 263.753 L405.850 264.558 L405.110 265.345 L404.351 266.113 L403.574 266.862 L402.778 267.593 L401.965 268.303 L401.134 268.993 L400.287 269.663 L399.423 270.311 L398.544 270.939 L397.650 271.544 L396.741 272.127 L395.819 272.688 L394.882 273.226 L393.933 273.741 L392.971 274.233 L391.998 274.700 L391.013 275.144 L390.018 275.563 L389.013 275.958 L387.999 276.328 L386.975 276.673 L385.944 276.993 L384.905 277.287 L383.859 277.556 L382.807 277.799 L381.749 278.016 L380.686 278.208 L379.619 278.373 L378.548 278.511 L377.474 278.624 L376.398 278.710 L375.319 278.769 L374.240 278.803 L373.160 278.809 L372.080 278.789 L371.001 278.743 L369.924 278.670 L368.849 278.571 L367.776 278.445 L366.707 278.293 L365.642 278.115 L364.581 277.911 L363.526 277.681 L362.477 277.425 L361.435 277.143 L360.399 276.836 L359.372 276.504 L358.353 276.146 L357.343 275.764 L356.343 275.357 L355.353 274.925 L354.374 274.469 L353.406 273.990 L352.451 273.487 L351.508 272.960 L350.578 272.411 L349.662 271.838 L348.761 271.244 L347.874 270.628 L347.003 269.990 L346.147 269.330 L345.309 268.651 L344.487 267.950 L343.682 267.230 L342.895 266.490 L342.127 265.731 L341.378 264.954 L340.647 264.158 L339.937 263.345 L339.247 262.514 L338.577 261.667 L337.929 260.803 L337.301 259.924 L336.696 259.030 L336.113 258.121 L335.552 257.199 L335.014 256.262 L334.499 255.313 L334.007 254.351 L333.540 253.378 L333.096 252.393 L332.677 251.398 L332.282 250.393 L331.912 249.379 L331.567 248.355 L331.247 247.324 L330.953 246.285 L330.684 245.239 L330.441 244.187 L330.224 243.129 L330.032 242.066 L329.867 240.999 L329.729 239.928 L329.616 238.854 L329.530 237.778 L329.471 236.699 L329.437 235.620 L329.431 234.540 L329.451 233.460 L329.497 232.381 L329.570 231.304 L329.669 230.229 L329.795 229.156 L329.947 228.087 L330.125 227.022 L330.329 225.961 L330.559 224.906 L330.815 223.857 L331.097 222.815 L331.404 221.779 L331.736 220.752 L332.094 219.733 L332.476 218.723 L332.883 217.723 L333.315 216.733 L333.771 215.754 L334.250 214.786 L334.753 213.831 L335.280 212.888 L335.829 211.958 L336.402 211.042 L336.996 210.141 L337.612 209.254 L338.250 208.383 L338.910 207.527 L339.589 206.689 L340.290 205.867 L341.010 205.062 L341.750 204.275 L342.509 203.507 L343.286 202.758 L344.082 202.027 L344.895 201.317 L345.726 200.627 L346.573 199.957 L347.437 199.309 L348.316 198.681 L349.210 198.076 L350.119 197.493 L351.041 196.932 L351.978 196.394 L352.927 195.879 L353.889 195.387 L354.862 194.920 L355.847 194.476 L356.842 194.057 L357.847 193.662 L358.861 193.292 L359.885 192.947 L360.916 192.627 L361.955 192.333 L363.001 192.064 L364.053 191.821 L365.111 191.604 L366.174 191.412 L367.241 191.247 L368.312 191.109 L369.386 190.996 L370.462 190.910 L371.541 190.851 L372.620 190.817 L373.700 190.811 L374.780 190.831 L375.859 190.877 L376.936 190.950 L378.011 191.049 L379.084 191.175 L380.153 191.327 L381.218 191.505 L382.279 191.709 L383.334 191.939 L384.383 192.195 L385.425 192.477 L386.461 192.784 L387.488 193.116 L388.507 193.474 L389.517 193.856 L390.517 194.263 L391.507 194.695 L392.486 195.151 L393.454 195.630 L394.409 196.133 L395.352 196.660 L396.282 197.209 L397.198 197.782 L398.099 198.376 L398.986 198.992 L399.857 199.630 L400.713 200.290 L401.551 200.969 L402.373 201.670 L403.178 202.390 L403.965 203.130 L404.733 203.889 L405.482 204.666 L406.213 205.462 L406.923 206.275 L407.613 207.106 L408.283 207.953 L408.931 208.817 L409.559 209.696 L410.164 210.590 L410.747 211.499 L411.308 212.421 L411.846 213.358 L412.361 214.307 L412.853 215.269 L413.320 216.242 L413.764 217.227 L414.183 218.222 L414.578 219.227 L414.948 220.241 L415.293 221.265 L415.613 222.296 L415.907 223.335 L416.176 224.381 L416.419 225.433 L416.636 226.491 L416.828 227.554 L416.993 228.621 L417.131 229.692 L417.244 230.766 L417.330 231.842 L417.389 232.921 L417.423 234.000 Z M587.570 234.945 L587.553 236.025 L587.510 237.104 L587.441 238.181 L587.345 239.257 L587.222 240.330 L587.074 241.400 L586.899 242.465 L586.698 243.526 L586.471 244.582 L586.218 245.632 L585.940 246.675 L585.636 247.712 L585.307 248.740 L584.952 249.760 L584.573 250.771 L584.169 251.773 L583.740 252.764 L583.288 253.744 L582.811 254.713 L582.311 255.670 L581.787 256.615 L581.240 257.546 L580.671 258.464 L580.079 259.367 L579.466 260.256 L578.831 261.129 L578.174 261.986 L577.497 262.828 L576.799 263.652 L576.081 264.458 L575.344 265.247 L574.587 266.018 L573.812 266.770 L573.018 267.502 L572.207 268.215 L571.379 268.908 L570.534 269.580 L569.672 270.231 L568.795 270.861 L567.903 271.469 L566.996 272.056 L566.075 272.619 L565.140 273.160 L564.192 273.678 L563.232 274.172 L562.260 274.643 L561.277 275.090 L560.283 275.512 L559.279 275.910 L558.266 276.283 L557.244 276.631 L556.213 276.954 L555.175 277.252 L554.130 277.524 L553.079 277.770 L552.022 277.991 L550.959 278.185 L549.893 278.353 L548.822 278.495 L547.748 278.611 L546.672 278.701 L545.594 278.763 L544.515 278.800 L543.435 278.810 L542.355 278.793 L541.276 278.750 L540.199 278.681 L539.123 278.585 L538.050 278.462 L536.980 278.314 L535.915 278.139 L534.854 277.938 L533.798 277.711 L532.748 277.458 L531.705 277.180 L530.668 276.876 L529.640 276.547 L528.620 276.192 L527.609 275.813 L526.607 275.409 L525.616 274.980 L524.636 274.528 L523.667 274.051 L522.710 273.551 L521.765 273.027 L520.834 272.480 L519.916 271.911 L519.013 271.319 L518.124 270.706 L517.251 270.071 L516.394 269.414 L515.552 268.737 L514.728 268.039 L513.922 267.321 L513.133 266.584 L512.362 265.827 L511.610 265.052 L510.878 264.258 L510.165 263.447 L509.472 262.619 L508.800 261.774 L508.149 260.912 L507.519 260.035 L506.911 259.143 L506.324 258.236 L505.761 257.315 L505.220 256.380 L504.702 255.432 L504.208 254.472 L503.737 253.500 L503.290 252.517 L502.868 251.523 L502.470 250.519 L502.097 249.506 L501.749 248.484 L501.426 247.453 L501.128 246.415 L500.856 245.370 L500.610 244.319 L500.389 243.262 L500.195 242.199 L500.027 241.133 L499.885 240.062 L499.769 238.988 L499.679 237.912 L499.617 236.834 L499.580 235.755 L499.570 234.675 L499.587 233.595 L499.630 232.516 L499.699 231.439 L499.795 230.363 L499.918 229.290 L500.066 228.220 L500.241 227.155 L500.442 226.094 L500.669 225.038 L500.922 223.988 L501.200 222.945 L501.504 221.908 L501.833 220.880 L502.188 219.860 L502.567 218.849 L502.971 217.847 L503.400 216.856 L503.852 215.876 L504.329 214.907 L504.829 213.950 L505.353 213.005 L505.900 212.074 L506.469 211.156 L507.061 210.253 L507.674 209.364 L508.309 208.491 L508.966 207.634 L509.643 206.792 L510.341 205.968 L511.059 205.162 L511.796 204.373 L512.553 203.602 L513.328 202.850 L514.122 202.118 L514.933 201.405 L515.761 200.712 L516.606 200.040 L517.468 199.389 L518.345 198.759 L519.237 198.151 L520.144 197.564 L521.065 197.001 L522.000 196.460 L522.948 195.942 L523.908 195.448 L524.880 194.977 L525.863 194.530 L526.857 194.108 L527.861 193.710 L528.874 193.337 L529.896 192.989 L530.927 192.666 L531.965 192.368 L533.010 192.096 L534.061 191.850 L535.118 191.629 L536.181 191.435 L537.247 191.267 L538.318 191.125 L539.392 191.009 L540.468 190.919 L541.546 190.857 L542.625 190.820 L543.705 190.810 L544.785 190.827 L545.864 190.870 L546.941 190.939 L548.017 191.035 L549.090 191.158 L550.160 191.306 L551.225 191.481 L552.286 191.682 L553.342 191.909 L554.392 192.162 L555.435 192.440 L556.472 192.744 L557.500 193.073 L558.520 193.428 L559.531 193.807 L560.533 194.211 L561.524 194.640 L562.504 195.092 L563.473 195.569 L564.430 196.069 L565.375 196.593 L566.306 197.140 L567.224 197.709 L568.127 198.301 L569.016 198.914 L569.889 199.549 L570.746 200.206 L571.588 200.883 L572.412 201.581 L573.218 202.299 L574.007 203.036 L574.778 203.793 L575.530 204.568 L576.262 205.362 L576.975 206.173 L577.668 207.001 L578.340 207.846 L578.991 208.708 L579.621 209.585 L580.229 210.477 L580.816 211.384 L581.379 212.305 L581.920 213.240 L582.438 214.188 L582.932 215.148 L583.403 216.120 L583.850 217.103 L584.272 218.097 L584.670 219.101 L585.043 220.114 L585.391 221.136 L585.714 222.167 L586.012 223.205 L586.284 224.250 L586.530 225.301 L586.751 226.358 L586.945 227.421 L587.113 228.487 L587.255 229.558 L587.371 230.632 L587.461 231.708 L587.523 232.786 L587.560 233.865 Z" fill-rule="evenodd"/></g></symbol></svg>
     <a class="brand" href="#calendar" title="Home"><svg width="38" height="38" viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="lgH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--l1)"/><stop offset=".45" style="stop-color:var(--l2)"/><stop offset=".55" style="stop-color:var(--l3)"/><stop offset="1" style="stop-color:var(--l4)"/></linearGradient></defs><use href="#owl" fill="url(#lgH)"/></svg><span><b style="color:var(--ink)">Owl</b>street</span></a>
-    <nav aria-label="Pages"><a href="#calendar">Calendar</a><a href="#news">News</a><a href="#market">Market</a></nav>
+    <nav aria-label="Pages"><a href="#calendar">Calendar</a><a href="#earnings">Earnings</a><a href="#news">News</a><a href="#market">Market</a></nav>
     <button class="clock num" id="clock" title="Time zone and clock (Settings)"></button>
     <button id="get" aria-label="Get the app" title="Get the app" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg></button>
     <button id="gear" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -390,10 +403,22 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
     <details class="note cred" id="nCred"></details>
   </section>
 
+  <!-- EARNINGS -->
+  <section class="view" id="v-earnings">
+    <div class="box">
+      <div class="bhead"><h1>Earnings</h1><div class="pill sm" id="eTabs"></div>
+        <div class="tools"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="eQ" placeholder="Company or ticker" aria-label="Search companies" autocomplete="off"></label></div></div>
+      <div class="cal" id="eList" role="table" aria-label="Company earnings"></div>
+    </div>
+    <p class="note">Results of 159 large US companies, from their own SEC filings. EPS is profit per share (diluted). The percentages compare with the same quarter a year earlier. A dash means the figure isn't in a filing yet. The SEC doesn't publish coming dates, so expected dates are Owlstreet's estimates from last year's: in a test on past reports, 55% were right to the day and 97% within a week. Check with the company before relying on one. Dates are US dates, and there are no analyst forecasts.</p>
+  </section>
+
   <!-- MARKET -->
   <section class="view" id="v-market">
     <div class="box">
-      <div class="bhead"><h1>Market</h1><span class="note" style="margin:0" id="mkAt"></span></div>
+      <div class="bhead"><h1>Market</h1><span class="note" style="margin:0" id="mkAt"></span>
+        <div class="tools find"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="mQ" placeholder="Stock, pair, index, coin…" aria-label="Find a market" role="combobox" aria-expanded="false" aria-controls="mRes" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false"></label><ul id="mRes" role="listbox" aria-label="Markets found" hidden></ul></div></div>
+      <div id="mOne" hidden><div class="oh"><h2 id="mNm"></h2><span id="mSub"></span><button class="tbtn" id="mX">Close chart</button></div><div id="mTv"></div><p id="mInfo"></p></div>
       <div class="ixh"><h2>Stock indexes</h2><span class="note" style="margin:0">Live, from <a href="https://www.tradingview.com/markets/indices/" target="_blank" rel="noopener nofollow">TradingView</a></span></div>
       <div class="ix" id="ix"></div>
       <div class="scroll"><table class="mk" id="mk"></table></div>
@@ -964,6 +989,69 @@ $('nTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { nTa
 $('nQ').oninput = () => { nShow = 60; news(); };
 $('nList').addEventListener('click', e => { if (e.target.closest('#nMore')) { nShow += 60; news(); } });
 
+// ---------- earnings ----------
+// Company reports from SEC filings, with the same quarter a year earlier. The SEC doesn't publish coming report dates, so
+// those are build_data.py's estimates and are always shown as expected.
+const nyDay = () => new Intl.DateTimeFormat('en-CA', {timeZone:'America/New_York'}).format(new Date());
+const revAt = (tk, end, back = 0) => { const t = Date.parse(end) - back * 864e5, x = (D.companies?.[tk]?.rev_q || []).find(x => Math.abs(Date.parse(x[0]) - t) < 11 * 864e5); return x ? x[1] : null; };
+const WHEN = {pre:['before the US open', 0], mid:['during the US day', 1], post:['after the US close', 2]}, cap = s => s[0].toUpperCase() + s.slice(1);
+// The coming quarter's end is 52 weeks after last year's; for a company whose quarters end with a month, that's a day early.
+const qEnd = (c, end) => { const t = Date.parse(end), ya = c.past.find(x => Math.abs(Date.parse(x.end) - t + 364 * 864e5) < 11 * 864e5); if (!ya || new Date(Date.parse(ya.end) + 864e5).getUTCDate() !== 1) return end;
+  const d = new Date(ya.end); return new Date(Date.UTC(d.getUTCFullYear() + 1, d.getUTCMonth() + 1, 0)).toISOString().slice(0, 10); };
+const ERN = Object.entries(D.earnings || {}).flatMap(([tk, c]) => [...c.past.map(r => ({...r, done:true})), ...(c.next ? [{...c.next, end:qEnd(c, c.next.end)}] : [])]
+  .map(r => ({...r, tk, name:c.name, id:tk + r.end, rev:r.done ? revAt(tk, r.end) : null, rev_ya:revAt(tk, r.end, 364)})));
+const usd = v => v == null ? '–' : (v < 0 ? '−$' : '$') + Math.abs(v).toFixed(2);
+const big = v => { if (v == null) return '–'; const a = Math.abs(v), [d, u] = a >= 1e12 ? [1e12, 'T'] : a >= 1e9 ? [1e9, 'B'] : [1e6, 'M']; return `${v < 0 ? '−' : ''}$${(a / d).toFixed(a / d >= 100 ? 0 : a / d >= 10 ? 1 : 2)}${u}`; };
+// The change from a year ago. From zero or a loss a percentage says nothing, so that shows the old figure instead.
+const yoy = (v, ya, f) => v == null || ya == null ? '' : `<small class="${v > ya ? 'up' : v < ya ? 'down' : ''}">${ya > 0 ? (v >= ya ? '+' : '−') + Math.abs((v / ya - 1) * 100).toFixed(1) + '%' : `from ${f(ya)}`}</small>`;
+let EN = {tab:'up', q:'', n:60}; const eOpen = new Set();
+const eDate = (k, o = {month:'short', day:'numeric', year:'numeric'}) => esc(kFmt(k, o));
+function earn() {
+  // #earnings=TICKER opens the page on one company.
+  const lk = /^#earnings=([A-Z.-]{1,8})$/i.exec(location.hash)?.[1];
+  if (lk && earn.lk !== lk) { EN = {tab:'up', q:lk.toUpperCase(), n:60}; $('eQ').value = EN.q; }
+  earn.lk = lk;
+  const q = EN.q.toLowerCase(), hit = r => !q || r.tk.toLowerCase().startsWith(q) || `${r.name} ${D.companies?.[r.tk]?.name || ''}`.toLowerCase().includes(q);
+  const all = ERN.filter(hit), t0 = nyDay(), up = EN.tab === 'up';
+  $('eTabs').innerHTML = [['up', 'Upcoming'], ['done', 'Reported']].map(([k, l]) => `<button type="button" data-t="${k}" aria-pressed="${EN.tab === k}">${l} <span class="num">${all.filter(r => !!r.done === (k === 'done')).length}</span></button>`).join('');
+  const rows = all.filter(r => !r.done === up).map(r => ({...r, k:up && r.date < t0 ? '' : r.date}))
+    .sort((a, b) => (up ? a.k.localeCompare(b.k) : b.k.localeCompare(a.k)) || WHEN[a.when][1] - WHEN[b.when][1]);
+  const n = {}; rows.forEach(r => n[r.k] = (n[r.k] || 0) + 1);
+  let html = `<div class="r er h" role="row"><div>Ticker</div><div>Company</div><div class="c-act">${up ? 'EPS a year ago' : 'EPS'}</div><div class="c-prev">${up ? 'Revenue a year ago' : 'Revenue'}</div><div></div></div>`, last = null;
+  for (const r of rows.slice(0, EN.n)) {
+    if (r.k !== last) html += `<div class="dband ${r.k === t0 ? 'td' : ''}" role="row"><b>${r.k ? eDate(r.k, {weekday:'long'}) : 'Any day now'}</b><span>${r.k ? eDate(r.k, {month:'long', day:'numeric', ...(r.k.slice(0, 4) !== t0.slice(0, 4) ? {year:'numeric'} : {})}) + (r.k === t0 ? ' · Today' : '') : 'Expected earlier, no results in a filing yet'}</span><em>${n[r.k]} ${n[r.k] === 1 ? 'company' : 'companies'}</em></div>`;
+    last = r.k;
+    const op = eOpen.has(r.id);
+    html += `<div class="r er ev ${op ? 'open' : ''}" data-id="${esc(r.id)}" role="row"><div class="c-cur"><span class="cc">${esc(r.tk)}</span></div>
+      <div class="c-ev"><b>${esc(r.name)}</b><small>${up ? `Expected ${WHEN[r.when][0]}` : cap(WHEN[r.when][0])} · quarter to ${eDate(r.end, {month:'short', day:'numeric'})}</small></div>
+      <div class="c-act num">${up ? usd(r.eps_ya) : usd(r.eps) + yoy(r.eps, r.eps_ya, usd)}</div><div class="c-prev num">${up ? big(r.rev_ya) : big(r.rev) + yoy(r.rev, r.rev_ya, big)}</div>
+      <div class="c-det"><button class="det" aria-expanded="${op}" aria-label="Details: ${esc(r.name)}" title="Details">${ICON}</button></div></div>`;
+    if (op) html += eDetail(r, t0);
+  }
+  if (!rows.length) html += `<div class="empty">${!ERN.length ? 'The earnings data has not loaded.' : `No company on this list matches “${esc(EN.q)}”.`}</div>`;
+  if (rows.length > EN.n) html += `<div class="empty"><button class="lnk" id="eMore">Show more (${rows.length - EN.n} ${up ? 'later' : 'older'})</button></div>`;
+  $('eList').innerHTML = html;
+}
+// The details under a company: this report, and its last ones.
+function eDetail(r, t0) {
+  const nx = D.earnings[r.tk].next, hist = ERN.filter(x => x.tk === r.tk && x.done).reverse();
+  return `<div class="dx"><div><h4>${esc(D.companies?.[r.tk]?.name || r.name)}</h4><dl>
+      <dt>${r.done ? 'Reported' : 'Expected'}</dt><dd>${r.done ? '' : 'Around '}${eDate(r.date, {weekday:'long', month:'long', day:'numeric', year:'numeric'})}, ${WHEN[r.when][0]}</dd>
+      <dt>Quarter to</dt><dd>${eDate(r.end)}</dd>
+      ${r.done && nx ? `<dt>Next report</dt><dd>${nx.date < t0 ? 'Any day now' : 'Around ' + eDate(nx.date)} (our estimate)</dd>` : ''}
+      ${r.url ? `<dt>Source</dt><dd><a href="${esc(r.url)}" target="_blank" rel="noopener">The results at the SEC</a></dd>` : ''}
+      <dt>Share price</dt><dd><a href="#market=${esc(r.tk.replace('-', '.'))}">See the chart</a></dd></dl></div>
+    <div><h4>Last reports</h4><table><tr><th>Reported</th><th>Quarter to</th><th>EPS</th><th>Revenue</th></tr>${hist.map(x => `<tr><td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${eDate(x.date)}</a>` : eDate(x.date)}</td><td>${eDate(x.end, {month:'short', day:'numeric'})}</td><td><b>${usd(x.eps)}</b></td><td>${big(x.rev)}</td></tr>`).join('')}</table></div></div>`;
+}
+$('eTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; EN.tab = b.dataset.t; EN.n = 60; earn(); $('eTabs').querySelector(`[data-t="${EN.tab}"]`)?.focus({preventScroll:true}); };
+$('eQ').oninput = () => { EN.q = $('eQ').value.trim(); EN.n = 60; if (location.hash.includes('=')) history.replaceState(null, '', route.last = '#earnings'); earn(); };
+$('eList').addEventListener('click', e => {
+  if (e.target.closest('#eMore')) { EN.n += 60; return earn(); }
+  const r = e.target.closest('.r.ev'); if (!r || e.target.closest('a')) return;
+  eOpen.has(r.dataset.id) ? eOpen.delete(r.dataset.id) : eOpen.add(r.dataset.id); earn();
+  $('eList').querySelector(`.r.ev[data-id="${CSS.escape(r.dataset.id)}"] .det`)?.focus({preventScroll:true});
+});
+
 // ---------- stock indexes ----------
 // Their owners license the index values and no free source lets a public website show them, so these are TradingView's free
 // widget, with its logo and links kept on it as its terms ask. The widget refuses the official index feeds, so the prices
@@ -1019,7 +1107,7 @@ const back = (s, days) => { const i = backAt(s, days); return i < 0 ? null : s[i
 const since = (s, days) => { const i = backAt(s, days); return i < 0 ? null : s.slice(i).map(x => x[1]); };
 const hc = v => v?.length > 1 ? (v.at(-1) / v[0] - 1) * 100 : null;
 function market() {
-  indexes();
+  one(); indexes();
   const T = TRS.some(t => t[0] === ST.tr) ? ST.tr : 'd';
   let html = `<thead><tr><th>Market</th><th>Last</th>${TRS.map(([k, , n]) => `<th${k === T ? ' class="on"' : ''}>${n}</th>`).join('')}`
     + `<th><span class="trh">Trend<span class="seg" role="group" aria-label="Trend period">${TRS.map(([k, a, n]) => `<button type="button" data-tr="${k}" aria-pressed="${k === T}" aria-label="${n} trend" title="${n}">${a}</button>`).join('')}</span></span></th><th>As of</th></tr></thead><tbody>`;
@@ -1036,7 +1124,7 @@ function market() {
       const wv = hw || (x.mo ? null : since(s, 7)), wk = hw ? hc(hw) : x.mo ? null : ch(7), m = ch(30), y = ch(365);
       const [tv, tr] = {d:[dv, d], w:[wv, wk], m:[since(s, 30), m], y:[since(s, 365), y]}[T];
       const f = v => x.rate ? pts(v) : pct(v);
-      html += `<tr><td class="nm"><b>${esc(x.n)}</b><span>${esc(x.by)}${x.unit && !x.rate ? ', ' + esc(x.unit) : ''}</span></td><td><b>${esc(num((h1 || hh)?.at(-1) ?? l[1], x.dp))}${x.rate ? '%' : ''}</b></td>
+      html += `<tr data-n="${esc(x.n)}"><td class="nm"><b>${esc(x.n)}</b><span>${esc(x.by)}${x.unit && !x.rate ? ', ' + esc(x.unit) : ''}</span></td><td><b>${esc(num((h1 || hh)?.at(-1) ?? l[1], x.dp))}${x.rate ? '%' : ''}</b></td>
         <td class="${cls(d)}">${f(d)}</td><td class="${cls(wk)}">${f(wk)}</td><td class="${cls(m)}">${f(m)}</td><td class="${cls(y)}">${f(y)}</td>
         <td>${line(tv, tr)}</td><td style="color:var(--mute)">${h1 || hh ? esc(ago(x.at || D.at?.crypto)) : esc(kFmt(l[0], {month:'short', day:'numeric'}))}</td></tr>`;
     }
@@ -1138,12 +1226,117 @@ if (SWR) {
   if (first) SWR.addEventListener('controllerchange', () => { for (const x of document.querySelectorAll('script[src^="data.js"],link[rel=stylesheet]')) fetch(x.src || x.href).catch(() => {}); }, {once:true});
 }
 
+// ---------- market search ----------
+// Finds a market by its code or name and opens it at the top of the page with TradingView's chart, at #market=SYMBOL.
+// s: TradingView's symbol, c: the code shown, n: the name, k: the kind, a: other words people use. The symbols were
+// checked in TradingView's free chart on 17 to 19 Dec 2026. The few markets it has no chart for lead to their row here.
+const FXN = {EUR:'Euro', GBP:'British pound', AUD:'Australian dollar', NZD:'New Zealand dollar', USD:'US dollar', CAD:'Canadian dollar', CHF:'Swiss franc', JPY:'Japanese yen',  // in the order a pair is written
+  CZK:'Czech koruna', DKK:'Danish krone', HUF:'Hungarian forint', PLN:'Polish zloty', SEK:'Swedish krona', NOK:'Norwegian krone', TRY:'Turkish lira', HKD:'Hong Kong dollar', SGD:'Singapore dollar', ZAR:'South African rand', MXN:'Mexican peso', THB:'Thai baht'};
+const ORD = Object.keys(FXN).slice(0, 8);
+const PAIRS = [...ORD.flatMap((a, i) => ORD.slice(i + 1).map(b => [a, b])).sort((x, y) => y.includes('USD') - x.includes('USD')), ...Object.keys(FXN).slice(8).flatMap(c => c === 'MXN' || c === 'THB' ? [['USD', c]] : [['USD', c], ['EUR', c]])];
+const KNOWN = [
+  ...[['FOREXCOM:SPXUSD', 'S&P 500', 'US 500', 'spx sp sp500 us500 spx500'], ['FOREXCOM:NSXUSD', 'Nasdaq 100', 'US tech stocks', 'ndx nas100 us100 nasdaq'], ['FOREXCOM:DJI', 'Dow 30', 'Dow Jones', 'dow djia us30 industrial'],
+    ['FOREXCOM:US2000', 'Russell 2000', 'US small companies', 'rut us2000 russell'], ['NASDAQ:ONEQ', 'Nasdaq Composite', 'Through the ONEQ fund', 'ixic nasdaq'], ['CAPITALCOM:DXY', 'DXY', 'US dollar index', 'usdx dollar usd'], ['CAPITALCOM:VIX', 'VIX', 'S&P 500 volatility', 'fear index'],
+    ['FOREXCOM:GER40', 'DAX', 'Germany 40', 'de40 ger40 dax40'], ['FOREXCOM:UKXGBP', 'FTSE 100', 'UK 100', 'uk100 ukx footsie ftse'], ['FOREXCOM:FRA40', 'CAC 40', 'France 40', 'fra40 cac'], ['FOREXCOM:EU50', 'Euro Stoxx 50', 'Europe 50', 'eu50 stoxx50 sx5e stoxx'],
+    ['FOREXCOM:ESP35', 'IBEX 35', 'Spain 35', 'esp35 ibex'], ['OANDA:CH20CHF', 'SMI', 'Switzerland 20', 'swiss market index ch20'], ['OANDA:NL25EUR', 'AEX', 'Netherlands 25', 'nl25 amsterdam'], ['OANDA:JP225USD', 'Nikkei 225', 'Japan 225', 'jp225 nikkei'],
+    ['OANDA:HK33HKD', 'Hang Seng', 'Hong Kong', 'hk33 hsi hk50'], ['FOREXCOM:CHN50', 'China A50', 'China', 'cn50 china50'], ['FOREXCOM:AUS200', 'ASX 200', 'Australia 200', 'aus200 asx'], ['OANDA:SG30SGD', 'Singapore 30', 'Singapore', 'sg30 sti']].map(([s, c, n, a]) => ({s, c, n, k:'Index', a})),
+  ...PAIRS.map(([a, b]) => ({s:`OANDA:${a}${b}`, c:`${a}/${b}`, n:`${FXN[a]} / ${FXN[b]}`, k:'Forex', a:''})),
+  ...[['OANDA:XAUUSD', 'XAU/USD', 'Gold', 'gold xau'], ['OANDA:XAGUSD', 'XAG/USD', 'Silver', 'silver xag'], ['TVC:USOIL', 'WTI', 'Crude oil, US', 'oil usoil cl'], ['TVC:UKOIL', 'Brent', 'Crude oil, Europe', 'oil ukoil'], ['OANDA:NATGASUSD', 'Natural gas', 'Henry Hub, US', 'natgas gas ng'],
+    ['OANDA:XCUUSD', 'XCU/USD', 'Copper', 'copper xcu'], ['CAPITALCOM:ALUMINUM', 'Aluminium', 'Metal', 'aluminum'], ['CAPITALCOM:NICKEL', 'Nickel', 'Metal', ''], ['CAPITALCOM:LEAD', 'Lead', 'Metal', ''],
+    ['OANDA:WHEATUSD', 'Wheat', 'Crop', ''], ['OANDA:CORNUSD', 'Corn', 'Crop', 'maize'], ['OANDA:SUGARUSD', 'Sugar', 'Crop', ''], ['CAPITALCOM:COFFEE', 'Coffee', 'Crop', ''], ['CAPITALCOM:COCOA', 'Cocoa', 'Crop', '']].map(([s, c, n, a]) => ({s, c, n, k:'Commodity', a})),
+  ...[['BTC', 'Bitcoin'], ['ETH', 'Ethereum'], ['SOL', 'Solana'], ['BNB', 'Binance Coin'], ['XRP', 'Ripple'], ['DOGE', 'Dogecoin'], ['ADA', 'Cardano'], ['TRX', 'TRON'], ['HYPE', 'Hyperliquid', 'BYBIT:HYPEUSDT'], ['AVAX', 'Avalanche'], ['LINK', 'Chainlink'], ['DOT', 'Polkadot'], ['LTC', 'Litecoin'],
+    ['BCH', 'Bitcoin Cash'], ['SHIB', 'Shiba Inu'], ['SUI', 'Sui'], ['PEPE', 'Pepe'], ['XLM', 'Stellar'], ['HBAR', 'Hedera'], ['ZEC', 'Zcash'], ['XMR', 'Monero', 'KRAKEN:XMRUSD']].map(([c, n, s]) => ({s:s || `BINANCE:${c}USDT`, c, n, k:'Crypto', a:`${c}usd ${c}usdt`})),
+];
+// Markets in our table that the list above already has a chart for
+const HAS = new Set(['Gold (XAU/USD)', 'Silver (XAG/USD)', 'Copper', 'Aluminium', 'Nickel', 'Lead', 'WTI crude oil', 'Brent crude oil', 'Natural gas (Henry Hub)', 'Nikkei 225', 'VIX (S&P 500 volatility)']);
+const nrm = s => String(s).toLowerCase().replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(), sqz = s => nrm(s).replace(/ /g, '');
+// stocks.json has about 3,600 more companies and funds, best known first. It's loaded the first time the search is used.
+let list = null, stk = null;
+const loadStk = () => loadStk.p ||= fetch('stocks.json').then(r => r.ok ? r.json() : Promise.reject()).then(v => { stk = v; list = null; }, () => { loadStk.p = null; });
+function markets() {
+  if (list) return list;
+  const own = Object.entries(D.companies || {}).map(([tk, c]) => ({s:tk.replace('-', '.'), c:tk.replace('-', '.'), n:c.short || c.name, k:'Stock', a:'', full:c.name})), has = new Set(own.map(x => x.s));
+  const rows = MK.slice(1).flatMap(([g, xs]) => xs.filter(x => x.s?.length > 1 && !HAS.has(x.n)).map(x => ({row:x.n, c:x.n, n:x.rate ? 'US Treasury market' : x.by, k:x.rate ? 'Yield' : g === 'Indexes and volatility' ? 'Index' : 'Commodity', a:x.rate ? 'bond treasury yield' : ''})));
+  list = [...KNOWN, ...rows, ...own, ...(stk || []).filter(([t]) => !has.has(t)).map(([t, n]) => ({s:t, c:t, n, k:/\bETF$|\bFund$|^ProShares/.test(n) ? 'Fund' : 'Stock', a:''}))];
+  for (const x of list) { x.q = sqz(x.c); x.f = nrm(x.n); x.al = nrm(x.a).split(' '); x.w = `${nrm(x.c)} ${x.f} ${nrm(x.a)} ${nrm(x.full || '')}`.split(' '); }
+  return list;
+}
+const HOT = ['FOREXCOM:SPXUSD', 'FOREXCOM:NSXUSD', 'OANDA:EURUSD', 'OANDA:XAUUSD', 'TVC:USOIL', 'BINANCE:BTCUSDT', 'NVDA', 'AAPL'];
+function find(text) {
+  const all = markets(), t = nrm(text), q = sqz(text), ws = t.split(' ');
+  if (!q) return HOT.map(s => all.find(x => x.s === s)).filter(Boolean);
+  const out = [];
+  all.forEach((x, i) => {
+    const p = x.al.includes(q) ? 102 : x.q === q ? 100 : x.f === t ? 90 : x.q.startsWith(q) ? 74 - x.q.length + q.length : x.f.startsWith(t) ? 72 : ws.every(w => x.w.some(y => y.startsWith(w))) ? 60 : q.length > 3 && sqz(x.n).includes(q) ? 30 : 0;
+    if (p) out.push([p + (x.k === 'Stock' || x.k === 'Fund' ? 0 : 6) - i / all.length * 12, x]);
+  });
+  out.sort((a, b) => b[0] - a[0]);
+  const top = out[0]?.[0] || 0, r = out.filter(x => top < 45 || x[0] > 45).slice(0, 8).map(x => x[1]), tk = text.trim().toUpperCase();
+  if (top < 78 && /^[A-Z]{1,5}(\.[A-Z])?$/.test(tk) && !r.some(x => x.c === tk)) { r.splice(7); r.push({s:tk, c:tk, n:'Look it up as a ticker', k:'TradingView'}); }
+  return r;
+}
+let mHits = [], mAt = -1;
+function drawFind() {
+  mHits = find($('mQ').value); mAt = $('mQ').value.trim() && mHits.length ? 0 : -1;
+  $('mRes').innerHTML = mHits.map((x, i) => `<li role="option" id="mR${i}" data-i="${i}" aria-selected="${i === mAt}"><b>${esc(x.c)}</b><span>${esc(x.n)}</span><em>${esc(x.k)}</em></li>`).join('') || '<li class="no">Nothing found. Try a ticker, like MSFT.</li>';
+  openFind(true);
+}
+const markFind = () => { $('mRes').querySelectorAll('[data-i]').forEach((x, i) => { x.setAttribute('aria-selected', i === mAt); if (i === mAt) x.scrollIntoView({block:'nearest'}); }); $('mQ').setAttribute('aria-activedescendant', mAt < 0 ? '' : 'mR' + mAt); };
+function openFind(on) { $('mRes').hidden = !on; $('mQ').setAttribute('aria-expanded', on); if (on) markFind(); }
+function pick(x) {
+  if (!x) return;
+  $('mQ').value = ''; openFind(false); $('mQ').blur();
+  if (x.s) { location.hash = '#market=' + x.s; return; }
+  if (location.hash !== '#market') { history.pushState(null, '', route.last = '#market'); market(); }
+  const r = [...$('mk').querySelectorAll('[data-n]')].find(r => r.dataset.n === x.row); if (!r) return;
+  r.scrollIntoView({block:'center', behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+  r.classList.add('hit'); setTimeout(() => r.classList.remove('hit'), 2500);
+}
+$('mQ').onfocus = () => { drawFind(); if (!stk) loadStk().then(() => { if (document.activeElement === $('mQ')) drawFind(); }); };
+$('mQ').oninput = drawFind;
+$('mQ').onblur = () => setTimeout(() => openFind(false), 150);
+$('mQ').onkeydown = e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if ($('mRes').hidden) return drawFind(); if (mHits.length) { mAt = (mAt + (e.key === 'ArrowDown' ? 1 : mAt < 0 ? 0 : -1) + mHits.length) % mHits.length; markFind(); } }
+  else if (e.key === 'Enter') { e.preventDefault(); pick(mHits[Math.max(mAt, 0)]); }
+  else if (e.key === 'Escape') { if (!$('mRes').hidden) e.preventDefault(); openFind(false); }
+};
+$('mRes').onmousedown = e => e.preventDefault();  // the search box keeps the keyboard until the click is done
+$('mRes').onclick = e => { const b = e.target.closest('[data-i]'); if (b) pick(mHits[+b.dataset.i]); };
+// The market that was picked: its name and TradingView's chart, in the site's colours. Kept while nothing changed.
+const TV_TZ = 'Etc/UTC America/New_York America/Chicago America/Los_Angeles America/Toronto America/Sao_Paulo Europe/London Europe/Berlin Europe/Paris Europe/Madrid Europe/Rome Europe/Warsaw Europe/Zurich Europe/Athens Europe/Bucharest Europe/Helsinki Europe/Riga Europe/Istanbul Europe/Moscow Asia/Dubai Asia/Kolkata Asia/Singapore Asia/Hong_Kong Asia/Shanghai Asia/Tokyo Asia/Seoul Australia/Sydney Pacific/Auckland Pacific/Honolulu'.split(' ');
+const tvTz = () => { const now = Date.now(); return TV_TZ.includes(TZ) ? TZ : TV_TZ.find(z => offAt(z, now) === offAt(TZ, now)) || 'Etc/UTC'; };
+const TV_NO = new Set(['ROKU']);  // TradingView's free chart only has these from a foreign exchange
+function one() {
+  let s = ''; try { s = decodeURIComponent(/^#market=(.+)$/.exec(location.hash)?.[1] || '').toUpperCase(); } catch {}
+  if (!/^[A-Z0-9.:]{1,30}$/.test(s)) s = '';
+  $('mOne').hidden = !s;
+  if (!s) { $('mTv').innerHTML = ''; one.key = ''; return; }
+  const known = markets().find(x => x.s === s), x = known || {c:s.split(':').pop(), n:'', k:''}, tk = s.replace('.', '-'), nx = D.earnings?.[tk]?.next;
+  if (!known && !stk) loadStk().then(() => { if (stk) one(); });
+  $('mNm').textContent = x.c; $('mSub').textContent = [x.n, x.k].filter(Boolean).join(' · ');
+  const by = {OANDA:'OANDA', CAPITALCOM:'Capital.com', FOREXCOM:'FOREX.com'}[s.split(':')[0]];
+  $('mInfo').innerHTML = [nx && `Next earnings: ${nx.date < nyDay() ? 'any day now' : 'around ' + esc(kFmt(nx.date, {month:'long', day:'numeric'}))} (our estimate). <a href="#earnings=${esc(tk)}">See its earnings</a>`,
+    x.k === 'Index' && by && `This is ${by}'s price that follows the index.`, !s.includes(':') && !D.companies?.[tk] && 'If the chart says the symbol doesn’t exist, it may no longer trade in the US.'].filter(Boolean).join(' ');
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim(), key = [s, css('--bg'), css('--line'), TZ].join('|');
+  if (one.key === key && $('mTv').firstChild) return;
+  one.key = key;
+  const url = `https://www.tradingview.com/symbols/${esc(s.replace(':', '-'))}/`;
+  if (TV_NO.has(s)) { $('mTv').innerHTML = `<div class="empty">TradingView's free chart has no US price for this one. <a href="${url}" target="_blank" rel="noopener nofollow">See it on TradingView</a></div>`; return; }
+  if (!navigator.onLine) { $('mTv').innerHTML = '<div class="empty">The chart needs a connection.</div>'; one.key = ''; return; }
+  $('mTv').innerHTML = `<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><div class="tvc"><a href="${url}" rel="noopener nofollow" target="_blank">${esc(x.c)} chart by TradingView</a></div></div>`;
+  const j = document.createElement('script'); j.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js'; j.async = true;
+  j.textContent = JSON.stringify({autosize:true, symbol:s, interval:'D', timezone:tvTz(), theme:lum(css('--bg')) > .5 ? 'light' : 'dark', style:'1', locale:'en', backgroundColor:css('--panel'), gridColor:css('--line'),
+    allow_symbol_change:false, hide_side_toolbar:true, withdateranges:true, details:false, calendar:false, support_host:'https://www.tradingview.com'});
+  $('mTv').firstChild.append(j);
+}
+$('mX').onclick = () => { location.hash = '#market'; };
+
 // ---------- pages ----------
 function route() {
-  const v = ['calendar', 'news', 'market'].find(x => location.hash.slice(1).startsWith(x)) || 'calendar';
+  const v = ['calendar', 'earnings', 'news', 'market'].find(x => location.hash.slice(1).startsWith(x)) || 'calendar';
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   document.querySelectorAll('nav a[href^="#"]').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  ({calendar, news, market})[v](); tick();
+  ({calendar, earnings:earn, news, market})[v](); tick();
   if (location.hash !== route.last) { route.last = location.hash; scrollTo(0, 0); }
 }
 addEventListener('hashchange', route);
@@ -1158,7 +1351,7 @@ document.querySelector('.brand').onclick = e => {
 const srcs = list => [...new Set(list.map(e => e.src))].map(k => SRC[k]).filter(Boolean), used = srcs([...EV, ...HOL]), from = srcs(D.news || []);
 const links = (list, name) => list.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.credit || s.name)}">${esc(s[name])}</a>`).join(', ');
 $('foot').innerHTML = `<p>Owlstreet is a plain, table-first economic calendar, with news and market prices. Data built ${esc(ago(D.built))}. No forecasts, no broker data: release dates and figures come from the official sources below.</p>
-  <p>Calendar sources: ${links(used, 'short')}. News sources: ${links(from, 'name')}; UK government headlines are public sector information under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>. Currencies: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a>. Prices: <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>, <a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a>. Company filings: <a href="https://www.sec.gov/" target="_blank" rel="noopener">SEC EDGAR</a>.</p>`;
+  <p>Calendar sources: ${links(used, 'short')}. News sources: ${links(from, 'name')}; UK government headlines are public sector information under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>. Currencies: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a>. Prices: <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>, <a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a>. Company names in the search: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>. Company filings and earnings: <a href="https://www.sec.gov/" target="_blank" rel="noopener">SEC EDGAR</a>.</p>`;
 $('nCred').innerHTML = `<summary>Picture credits</summary>Pictures of the president are from the White House's own videos, and UK ministers' portraits from GOV.UK (Open Government Licence v3.0). The others are cropped from Wikimedia Commons: ${(D.pics || [])
   .map(([what, by, lic, url, page]) => `<a href="${esc(page)}" target="_blank" rel="noopener">${esc(what)}</a> by ${esc(by)} (${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(lic)}</a>` : esc(lic.toLowerCase())})`).join(', ')}.`;
 // Browsers keep a copy of this page for ten minutes, so a visitor could still be looking at an old one after a change.

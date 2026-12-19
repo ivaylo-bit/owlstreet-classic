@@ -881,6 +881,68 @@ def news():
     return sorted(out, key=lambda x: x.get("t") or x["day"] + "T23:59", reverse=True)
 
 
+# The stocks the Market page's search finds by name: companies on Nasdaq and the New York exchanges, from Wikidata
+# (public domain, CC0), best known first, and the funds people look up most. Any other ticker can still be typed in.
+WIKIDATA = "https://query.wikidata.org/sparql?"
+EXCHANGES = ("Q82059", "Q13677", "Q846626")  # Nasdaq, New York Stock Exchange, NYSE American
+FUNDS = {"SPY": "SPDR S&P 500 ETF", "VOO": "Vanguard S&P 500 ETF", "QQQ": "Invesco QQQ (Nasdaq 100) ETF", "VTI": "Vanguard Total Stock Market ETF",
+         "DIA": "SPDR Dow Jones ETF", "IWM": "iShares Russell 2000 ETF", "GLD": "SPDR Gold Shares ETF", "SLV": "iShares Silver Trust ETF",
+         "USO": "United States Oil Fund", "TLT": "iShares 20+ Year Treasury Bond ETF", "HYG": "iShares High Yield Corporate Bond ETF",
+         "ARKK": "ARK Innovation ETF", "SMH": "VanEck Semiconductor ETF", "SOXX": "iShares Semiconductor ETF", "IBIT": "iShares Bitcoin Trust ETF",
+         "XLF": "Financial Select Sector SPDR ETF", "XLE": "Energy Select Sector SPDR ETF", "XLK": "Technology Select Sector SPDR ETF",
+         "XLV": "Health Care Select Sector SPDR ETF", "XLY": "Consumer Discretionary Select Sector SPDR ETF",
+         "XLP": "Consumer Staples Select Sector SPDR ETF", "XLI": "Industrial Select Sector SPDR ETF", "XLU": "Utilities Select Sector SPDR ETF",
+         "VXUS": "Vanguard Total International Stock ETF", "EEM": "iShares MSCI Emerging Markets ETF", "EFA": "iShares MSCI EAFE ETF",
+         "VNQ": "Vanguard Real Estate ETF", "SCHD": "Schwab US Dividend Equity ETF", "JEPI": "JPMorgan Equity Premium Income ETF",
+         "TQQQ": "ProShares UltraPro QQQ", "SQQQ": "ProShares UltraPro Short QQQ"}
+
+
+MORE = {"SNDK": "Sandisk", "CELH": "Celsius Holdings", "B": "Barrick Mining"}  # missing from Wikidata, or under an old ticker there
+GONE = {"GOLD"}  # tickers Wikidata still gives to a company that has changed its own
+
+
+def filers():
+    """The SEC numbers of companies that filed a report in the last year."""
+    y, q, out = dt.date.today().year, (dt.date.today().month - 1) // 3 + 1, set()
+    for _ in range(5):
+        for what in ("dei/EntityCommonStockSharesOutstanding/shares", "us-gaap/Assets/USD"):
+            try:
+                out |= {r["cik"] for r in json.loads(get("https://data.sec.gov/api/xbrl/frames/%s/CY%dQ%dI.json" % (what, y, q), tries=1))["data"]}
+            except Exception as e:
+                print("  no SEC filers for", what, y, q, e, file=sys.stderr)
+        y, q = (y, q - 1) if q > 1 else (y - 1, 4)
+    if len(out) < 4000:
+        raise RuntimeError("too few SEC filers: %d" % len(out))
+    return out
+
+
+def stocks():
+    """[ticker, name] for each stock, best known first. US companies that stopped filing with the SEC have left the
+    exchanges, whatever Wikidata says; foreign ones file in other ways, so those stay."""
+    found, act = {}, filers()
+    for ex in EXCHANGES:
+        q = ("SELECT ?i ?iLabel ?t ?n ?c ?k WHERE { ?i p:P414 ?s . ?s ps:P414 wd:%s ; pq:P249 ?t . FILTER NOT EXISTS { ?s pq:P582 ?end } "
+             "FILTER NOT EXISTS { ?i wdt:P576 ?gone } FILTER NOT EXISTS { ?i wdt:P31 wd:Q223371 } ?i wikibase:sitelinks ?n . "  # Q223371: a stock index
+             "OPTIONAL { ?i wdt:P5531 ?c } OPTIONAL { ?i wdt:P17 ?k } "  # P5531: its SEC number, P17: its country
+             'SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". } }') % ex
+        for b in json.loads(get(WIKIDATA + urllib.parse.urlencode({"query": q, "format": "json"})))["results"]["bindings"]:
+            tk, name = b["t"]["value"].strip().upper().replace("-", "."), b["iLabel"]["value"].strip()
+            if re.fullmatch(r"[A-Z]{1,5}(\.[A-Z])?", tk) and not re.fullmatch(r"Q\d+", name) and tk not in GONE:
+                x = found.setdefault((tk, b["i"]["value"]), [name, int(b["n"]["value"]), set(), set()])
+                x[2].update(int(v) for v in [b.get("c", {}).get("value", "")] if v.isdigit())
+                x[3].add(b.get("k", {}).get("value", "").rsplit("/", 1)[-1])
+        time.sleep(2)
+    best = {}
+    for (tk, _), (name, n, ciks, lands) in found.items():
+        left = ciks and not ciks & act and (lands == {""} or "Q30" in lands)  # Q30: the United States
+        if not left and n > best.get(tk, ("", -1))[1]:
+            best[tk] = (name, n)
+    if len(best) < 2000:
+        raise RuntimeError("the stock list is too short: %d" % len(best))
+    own = {**FUNDS, **MORE}
+    return [[t, n] for t, n in own.items()] + [[t, v[0]] for t, v in sorted(best.items(), key=lambda x: -x[1][1]) if t not in own]
+
+
 CACHE = os.path.join(HERE, "cache")
 
 
@@ -931,6 +993,10 @@ def main():
     data["pics"] = list(PICS.values())
     with open(OUT, "w") as f:
         f.write("window.OWL=" + json.dumps(data, separators=(",", ":")) + ";\n")
+    names = section("stocks", stocks, 24 * 7)["v"]
+    if names:  # a file of its own: the page only loads it when its search is used
+        with open(os.path.join(HERE, "docs", "stocks.json"), "w", encoding="utf-8") as f:
+            json.dump(names, f, ensure_ascii=False, separators=(",", ":"))
     print("wrote", OUT, os.path.getsize(OUT), "bytes", file=sys.stderr)
 
 
