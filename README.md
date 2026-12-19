@@ -13,5 +13,5 @@ Live at https://ivaylo-bit.github.io/owlstreet-classic/
 - Sources: central banks and statistics offices for the calendar; those and the US, UK and EU governments' own feeds
   for news (headlines that link to the source); SEC EDGAR for company filings and earnings (coming report dates are our own estimates), the ECB and
   FRED for daily prices, and CoinGecko (credited on the page) for crypto, gold, silver and the 5-minute
-  currency lines. The stock indexes and the charts the search opens are TradingView's free widgets,
+  currency lines. Charts are our own, drawn with `docs/lightweight-charts.js` (Apache 2.0). Shares and the stock indexes we have no prices for are TradingView's free widgets,
   with its logo and links kept on it. No forecasts and no broker data in the calendar. No API keys are used.

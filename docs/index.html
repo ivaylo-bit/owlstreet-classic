@@ -151,7 +151,7 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .mk td{padding:8px 10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap;font-size:13px}.mk td:first-child{text-align:left;white-space:normal;padding-left:16px}
 .mk tr.g td{background:color-mix(in srgb,var(--chip) 55%,transparent);font:500 14px "Space Grotesk",sans-serif;color:var(--ink);text-align:left;border-top:1px solid color-mix(in srgb,var(--mute) 45%,var(--line))}
 .mk tbody tr:not(.g):hover td{background:color-mix(in srgb,var(--chip) 70%,transparent)}
-.mk .nm b{display:block;font-weight:500;font-size:14px}.mk .nm span{font-size:12px;color:var(--mute)}
+.mk .nm a{display:block;font-weight:500;font-size:14px;color:inherit}.mk .go{cursor:pointer}.mk .go:hover .nm a{text-decoration:underline;text-underline-offset:3px}.mk .nm span{font-size:12px;color:var(--mute)}
 .mk svg{display:block;margin-left:auto}
 .mk th.on{color:var(--at)}
 .trh{display:inline-flex;align-items:center;gap:8px}
@@ -324,7 +324,11 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
 #mRes [aria-selected=true],#mRes [data-i]:hover{background:var(--chip)}
 #mOne{padding:14px 16px 12px;border-bottom:1px solid var(--line)}.oh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px}.oh h2{font-size:20px}.oh span{color:var(--mute);font-size:13px}.oh .tbtn{margin-left:auto}
 #mTv>.tradingview-widget-container{height:500px!important;display:flex;flex-direction:column}#mTv iframe{flex:1;min-height:0;height:auto!important}.tvc{padding-top:6px;font-size:12px}.tvc a{color:var(--mute)}#mInfo{margin:8px 0 0;font-size:13px;color:var(--mute)}#mInfo:empty{display:none}
-.mk tr.hit td{background:color-mix(in srgb,var(--amber) 18%,transparent)!important}
+#oSt{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:start;gap:6px 34px;min-height:42px;margin-bottom:12px}#oSt span{display:block;font-size:12px;color:var(--mute)}#oSt b{font:500 16px "JetBrains Mono",monospace;white-space:nowrap}#oSt b.up{color:var(--up)}#oSt b.down{color:var(--down)}
+.obar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-bottom:10px}.obox{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden}#oCh{height:440px}
+#oLg{position:absolute;z-index:3;left:12px;top:10px;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--mute);pointer-events:none}#oLg b{font-weight:500;color:var(--ink)}
+#oMsg{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:12px;padding:20px;text-align:center;color:var(--mute)}#oMsg[hidden]{display:none}#oMsg p{margin:0;max-width:460px}
+#oNote{margin:10px 0 0;font-size:13px;color:var(--mute)}#oNote a{text-decoration:underline;text-underline-offset:3px}
 /* the app: the line shown without a connection, and the install steps */
 #off{padding:6px 18px;text-align:center;font-size:13px;background:var(--chip);color:var(--ink);border-top:1px solid var(--line)}
 .sr.al{flex-wrap:wrap}#appB p{font-size:14px;color:var(--ink)}#appB ol{margin:0;padding-left:22px}#appB li{padding:5px 0;font-size:15px}#appB li::marker{color:var(--amber);font-weight:600}#appB svg{width:18px;height:18px;vertical-align:-3px}#appB .mute{margin:12px 0 0;font-size:13px;color:var(--mute)}
@@ -334,7 +338,7 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
 .ixc h3{font:600 13px/1.4 Inter,sans-serif}.ixc p{margin:0 0 6px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ix tv-tickers{display:block;height:284px}  /* room for four rows and TradingView's own link under them */
 @media(max-width:1180px){.ix tv-tickers{zoom:.86}}
 @media(max-width:760px){.r.er{grid-template-columns:66px minmax(0,1fr) auto 34px;grid-template-areas:"c e f d" "c e g d"}.er .c-act{grid-area:f;align-self:end;padding-bottom:0}.er .c-prev{grid-area:g;align-self:start;padding-top:2px!important}.er .c-act,.er .c-prev{text-align:right;justify-self:end}.er .c-act::before,.er .c-prev::before{content:none!important}.er .c-act small,.er .c-prev small{display:inline;margin-left:5px}
-  .find{margin:0}.find .srch input{width:100%}#mRes{left:0;right:0;width:auto}#mRes li{grid-template-columns:88px minmax(0,1fr) auto}#mOne{padding:12px}#mTv>.tradingview-widget-container{height:420px!important}
+  .find{margin:0}.find .srch input{width:100%}#mRes{left:0;right:0;width:auto}#mRes li{grid-template-columns:88px minmax(0,1fr) auto}#mOne{padding:12px}#oSt{grid-template-columns:1fr 1fr;justify-content:stretch;gap:10px 16px}#oSt b{font-size:15px}.obar .pill{gap:4px}#oR button{padding:4px 9px}#oCh{height:330px}#mTv>.tradingview-widget-container{height:420px!important}
   .ix{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:88%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 12px}.ixc{scroll-snap-align:start;scroll-margin-left:12px}.ixh{padding:12px 12px 0}}
 /* A few accents in the logo's colour. --amber is the logo's main colour and --silver its gradient, both from the chosen style;
    --at is that colour nudged toward the text colour, so text in it stays easy to read on light and dark styles. */
@@ -418,7 +422,8 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
     <div class="box">
       <div class="bhead"><h1>Market</h1><span class="note" style="margin:0" id="mkAt"></span>
         <div class="tools find"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="mQ" placeholder="Stock, pair, index, coin…" aria-label="Find a market" role="combobox" aria-expanded="false" aria-controls="mRes" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false"></label><ul id="mRes" role="listbox" aria-label="Markets found" hidden></ul></div></div>
-      <div id="mOne" hidden><div class="oh"><h2 id="mNm"></h2><span id="mSub"></span><button class="tbtn" id="mX">Close chart</button></div><div id="mTv"></div><p id="mInfo"></p></div>
+      <div id="mOne" hidden><div class="oh"><h2 id="mNm"></h2><span id="mSub"></span><button class="tbtn" id="mX">Close chart</button></div><div id="mOwn" hidden><div id="oSt"></div><div class="obar"><div class="pill sm" id="oR" role="group" aria-label="Period"></div><div class="pill sm" id="oS" role="group" aria-label="Chart style"></div></div>
+        <div class="obox"><div id="oCh"></div><div id="oLg" class="num"></div><div id="oMsg" hidden></div></div><p id="oNote"></p></div><div id="mTv"></div><p id="mInfo"></p></div>
       <div class="ixh"><h2>Stock indexes</h2><span class="note" style="margin:0">Live, from <a href="https://www.tradingview.com/markets/indices/" target="_blank" rel="noopener nofollow">TradingView</a></span></div>
       <div class="ix" id="ix"></div>
       <div class="scroll"><table class="mk" id="mk"></table></div>
@@ -456,7 +461,7 @@ const D = window.OWL || {};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Settings: the style, time zone and clock ('owlc.set'); the calendar filters and trend period are in 'owl.classic'.
-const ST = {imp:['High','Medium','Low','Holiday'], cur:[], q:'', fold:false, tr:'d', ses:true, sk:'fx'};  // fold: the filter bar is folded away (open by default); tr: the Market page's trend period; ses: the sessions card is shown; sk: which sessions, fx for forex or nq for US stocks
+const ST = {imp:['High','Medium','Low','Holiday'], cur:[], q:'', fold:false, tr:'d', ses:true, sk:'fx', or:'1M', os:'candles'};  // fold: the filter bar is folded away (open by default); tr: the Market page's trend period; ses: the sessions card is shown; sk: which sessions, fx for forex or nq for US stocks; or and os: our own chart's period and style
 try { const o = JSON.parse(localStorage.getItem('owl.classic') || '{}'); for (const k in ST) if (k in o) ST[k] = o[k]; ST.cur = ST.cur.filter(c => c !== '-'); if (!ST.imp.length) ST.imp = ['High']; } catch {}
 const save = () => { try { localStorage.setItem('owl.classic', JSON.stringify(ST)); } catch {} };
 const DEF = {theme:'silver-black', tz:'', h12:false, al:0};  // al: alert this many minutes before a high-impact event, 0 for off
@@ -1075,6 +1080,7 @@ const FX = D.fx || {}, usdM = new Map((FX.USD || []).map(([d, v]) => [d, v]));
 const pairOf = (c, inv) => (FX[c] || []).map(([d, v]) => { const u = usdM.get(d); return u ? [d, inv ? u / v : v / u] : null; }).filter(Boolean);
 const FRED = Object.values(D.fred || {});
 const CH = D.coin_hist || {};  // gold and silver: tokens backed by one ounce each, as on the main site
+const STABLE = /^(USDT|USDC|USDS|USDE|DAI|FDUSD|PYUSD|USD1|BUIDL|LEO|WBTC|STETH|WSTETH|WEETH|WBETH|FIGR_HELOC|BSC-USD|USDT0|SUSDE|CBBTC)$/;  // coins that only follow a currency or another coin
 const MK = [
   ['Forex', [['EUR/USD', FX.USD, 4], ['GBP/USD', pairOf('GBP', true), 4], ['USD/JPY', pairOf('JPY'), 2], ['USD/CHF', pairOf('CHF'), 4], ['AUD/USD', pairOf('AUD', true), 4], ['NZD/USD', pairOf('NZD', true), 4], ['USD/CAD', pairOf('CAD'), 4],
     ['EUR/GBP', FX.GBP, 4], ['EUR/JPY', FX.JPY, 2], ['EUR/CHF', FX.CHF, 4]].map(([n, s, dp]) => ({n, s, dp, h1:FX1[n], at:D.at?.crypto, by:FX1[n] ? 'CoinGecko (last 24 h), ECB reference rate' : 'ECB reference rate'}))],
@@ -1124,12 +1130,11 @@ function market() {
       const wv = hw || (x.mo ? null : since(s, 7)), wk = hw ? hc(hw) : x.mo ? null : ch(7), m = ch(30), y = ch(365);
       const [tv, tr] = {d:[dv, d], w:[wv, wk], m:[since(s, 30), m], y:[since(s, 365), y]}[T];
       const f = v => x.rate ? pts(v) : pct(v);
-      html += `<tr data-n="${esc(x.n)}"><td class="nm"><b>${esc(x.n)}</b><span>${esc(x.by)}${x.unit && !x.rate ? ', ' + esc(x.unit) : ''}</span></td><td><b>${esc(num((h1 || hh)?.at(-1) ?? l[1], x.dp))}${x.rate ? '%' : ''}</b></td>
+      html += `<tr class="go" data-s="${esc(keyOf(x.n))}"><td class="nm"><a href="#market=${esc(keyOf(x.n))}" title="Open the chart">${esc(x.n)}</a><span>${esc(x.by)}${x.unit && !x.rate ? ', ' + esc(x.unit) : ''}</span></td><td><b>${esc(num((h1 || hh)?.at(-1) ?? l[1], x.dp))}${x.rate ? '%' : ''}</b></td>
         <td class="${cls(d)}">${f(d)}</td><td class="${cls(wk)}">${f(wk)}</td><td class="${cls(m)}">${f(m)}</td><td class="${cls(y)}">${f(y)}</td>
         <td>${line(tv, tr)}</td><td style="color:var(--mute)">${h1 || hh ? esc(ago(x.at || D.at?.crypto)) : esc(kFmt(l[0], {month:'short', day:'numeric'}))}</td></tr>`;
     }
   }
-  const STABLE = /^(USDT|USDC|USDS|USDE|DAI|FDUSD|PYUSD|USD1|BUIDL|LEO|WBTC|STETH|WSTETH|WEETH|WBETH|FIGR_HELOC|BSC-USD|USDT0|SUSDE|CBBTC)$/;
   const coins = (D.coins || []).filter(c => !STABLE.test(c.sym)).slice(0, 8);
   if (coins.length) {
     html += '<tr class="g"><td colspan="8">Crypto</td></tr>';
@@ -1138,14 +1143,14 @@ function market() {
       const hh = H7[c.id], hs = CH[c.id]?.length ? [...CH[c.id], [CH[c.id].at(-1)[0], c.price]] : null;
       const cm = days => { const b = hs && back(hs, days); return b ? (c.price / b - 1) * 100 : null; }, m = cm(30), y = cm(365);
       const [tv, tr] = {d:[D1[c.id] || hh?.slice(-25), c.ch24], w:[hh?.length > 150 ? hh : hs && since(hs, 7), c.ch7], m:[hs && since(hs, 30), m], y:[hs && since(hs, 365), y]}[T];
-      html += `<tr><td class="nm"><b>${esc(c.name)} (${esc(c.sym)})</b><span>CoinGecko, US dollars</span></td><td><b>$${esc(num(c.price))}</b></td><td class="${cls(c.ch24)}">${pct(c.ch24)}</td>
+      html += `<tr class="go" data-s="${esc(c.sym)}USD"><td class="nm"><a href="#market=${esc(c.sym)}USD" title="Open the chart">${esc(c.name)} (${esc(c.sym)})</a><span>CoinGecko, US dollars</span></td><td><b>$${esc(num(c.price))}</b></td><td class="${cls(c.ch24)}">${pct(c.ch24)}</td>
       <td class="${cls(c.ch7)}">${pct(c.ch7)}</td><td class="${cls(m)}">${pct(m)}</td><td class="${cls(y)}">${pct(y)}</td><td>${line(tv, tr)}</td><td style="color:var(--mute)">${esc(ago(D.at?.crypto))}</td></tr>`;
     }
   }
   $('mk').innerHTML = html + '</tbody>';
   $('mkAt').textContent = `Updated ${ago(D.built || D.at?.fx)}`;
 }
-$('mk').addEventListener('click', e => { const b = e.target.closest('[data-tr]'); if (!b) return; ST.tr = b.dataset.tr; save(); market(); $('mk').querySelector(`[data-tr="${ST.tr}"]`)?.focus({preventScroll:true}); });
+$('mk').addEventListener('click', e => { const g = e.target.closest('tr.go'); if (g && !e.target.closest('a') && !getSelection().toString()) location.hash = '#market=' + g.dataset.s; const b = e.target.closest('[data-tr]'); if (!b) return; ST.tr = b.dataset.tr; save(); market(); $('mk').querySelector(`[data-tr="${ST.tr}"]`)?.focus({preventScroll:true}); });
 
 // ---------- app and alerts ----------
 // The site installs as an app (manifest.webmanifest, sw.js). Chrome and Edge can ask to install it from a button; the
@@ -1226,42 +1231,189 @@ if (SWR) {
   if (first) SWR.addEventListener('controllerchange', () => { for (const x of document.querySelectorAll('script[src^="data.js"],link[rel=stylesheet]')) fetch(x.src || x.href).catch(() => {}); }, {once:true});
 }
 
+// ---------- our own chart ----------
+// Every market we have prices for gets our own chart, like on the main site: coins, gold and silver from CoinGecko,
+// currencies from CoinGecko's exchange rates (up to 3 months) and the ECB (longer), the rest from FRED's daily or
+// monthly prices. Drawn with the Lightweight Charts library (Apache 2.0; its notice is in the footer).
+// o, on a market in the search: cg: its CoinGecko id, or fx: its two currencies, or d: its prices [[day, price]], with
+// mo for one price a month and rate for yields, which change in points; by and unit say whose prices they are.
+const RG = {'1D':1, '1W':7, '1M':30, '3M':91, '6M':182, '1Y':365, '3Y':1096, 'All':1e5};
+const oRanges = o => o.cg ? ['1D', '1W', '1M', '3M', '6M', '1Y'] : o.fx ? ['1D', '1W', '1M', '3M', '6M', '1Y', '3Y'] : o.mo ? ['1Y', '3Y', 'All'] : ['1M', '3M', '6M', '1Y', '3Y'];
+const cgLink = '<a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a>';
+const lib = () => lib.p ||= new Promise((ok, no) => { const j = document.createElement('script'); j.src = 'lightweight-charts.js'; j.onload = ok; j.onerror = () => { lib.p = null; j.remove(); no(new Error('library')); }; document.head.append(j); });
+// CoinGecko's free feed allows a few requests a minute, so each answer is kept for almost 2 minutes.
+// market_chart gives [time, price]; ohlc gives [end of the candle, open, high, low, close]. Times in seconds.
+const cgC = {};
+function cg(kind, id, cur, days) {
+  const k = [kind, id, cur, days].join(), c = cgC[k];
+  if (c && Date.now() - c.at < 11e4) return c.p;
+  const p = fetch(`https://api.coingecko.com/api/v3/coins/${id}/${kind}?vs_currency=${cur}&days=${days}`).then(async r => {
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json(), rows = kind === 'ohlc' ? j : j.prices; if (!rows?.length) throw new Error('empty');
+    return rows.map(([t, ...v]) => [Math.floor(t / 1000), ...v]);
+  });
+  cgC[k] = {at:Date.now(), p}; p.catch(() => { if (cgC[k]?.p === p) delete cgC[k]; });
+  return p;
+}
+// Currencies trade from Sunday evening to Friday evening in New York. CoinGecko repeats Friday's rate in between.
+const fxShut = t => { const d = new Date(t * 1000), w = d.getUTCDay(), h = d.getUTCHours(); return w === 6 || (w === 5 && h >= 23) || (w === 0 && h < 22); };
+// A pair every 5 minutes (days 1) or every hour (days 90): Bitcoin's price in one currency over its price in the other.
+async function fxPts(a, b, days) {
+  const step = days === 1 ? 300 : 3600, [x, y] = await Promise.all([a, b].map(c => cg('market_chart', 'bitcoin', c.toLowerCase(), days)));
+  const m = new Map(x.map(([t, v]) => [Math.round(t / step), v])), out = new Map();
+  for (const [t, v] of y) { const k = Math.round(t / step); if (m.has(k) && !fxShut(k * step)) out.set(k * step, v / m.get(k)); }
+  return [...out];
+}
+const fxDay = (a, b) => { const A = a === 'EUR' ? null : new Map(FX[a] || []); return b === 'EUR' ? [...A].map(([d, v]) => [d, 1 / v]) : (FX[b] || []).filter(([d]) => !A || A.has(d)).map(([d, v]) => [d, A ? v / A.get(d) : v]); };
+// Candles from single prices: each opens at the last price before it and closes at its own last price, and its wicks
+// reach the highest and lowest price inside it. So a candle needs several prices: with one a day, the shortest is a week.
+const weekOf = d => { const t = new Date(d + 'T00:00Z'); t.setUTCDate(t.getUTCDate() - (t.getUTCDay() + 6) % 7); return t.toISOString().slice(0, 10); };
+function candles(all, from, key) {
+  const out = [], k0 = key(from); let prev = null;
+  for (const [t, v] of all) {
+    const k = key(t), o = out.at(-1);
+    if (k >= k0) { if (o?.time === k) { o.close = v; o.high = Math.max(o.high, v); o.low = Math.min(o.low, v); } else { const op = prev ?? v; out.push({time:k, open:op, high:Math.max(op, v), low:Math.min(op, v), close:v}); } }
+    prev = v;
+  }
+  return out;
+}
+// The prices for a period, as candles (rows) or single prices (pts). in: times are seconds, not days; ago: the price a day,
+// or the one before, to count the short change from; per: what one candle or price covers.
+async function oPrices(o, r, can) {
+  const span = RG[r] * 864e2;
+  if (o.cg && can && r !== '3M') {
+    // CoinGecko's own candles, with each period's true high and low, and the one still forming put together from shorter ones.
+    const dn = {'1D':1, '1W':7, '1M':30, '6M':180, '1Y':365}[r], size = dn === 1 ? 1800 : dn <= 30 ? 14400 : 345600;
+    const [big, small] = await Promise.all([cg('ohlc', o.cg, 'usd', dn), dn === 1 ? null : cg('ohlc', o.cg, 'usd', dn <= 30 ? 1 : 30)]);
+    const end = big.at(-1)[0], rest = (small || []).filter(x => x[0] > end), rows = big.map(([t, open, high, low, close]) => ({time:t - size, open, high, low, close}));
+    if (rest.length) rows.push({time:end, open:rest[0][1], high:Math.max(...rest.map(x => x[2])), low:Math.min(...rest.map(x => x[3])), close:rest.at(-1)[4]});
+    const last = rest.at(-1)?.[0] ?? end;
+    return {rows, in:size < 864e2, ago:dn === 1 || dn > 30 ? null : rows.find(x => x.time >= last - 864e2)?.open, short:'24 h', per:{1800:'30 minutes', 14400:'4 hours', 345600:'4 days'}[size], at:last};
+  }
+  if ((o.cg || o.fx) && RG[r] <= 91 || o.cg) {
+    const far = RG[r] > 91;
+    let all = o.fx ? await fxPts(...o.fx, r === '1D' ? 1 : 90) : await cg('market_chart', o.cg, 'usd', r === '1D' ? 1 : far ? 365 : 90), five = r === '1D';
+    if (o.fx && five && all.length < 100) { all = await fxPts(...o.fx, 90); five = false; }  // at a weekend: the last day of trading, hour by hour
+    if (all.length < 2) throw new Error('empty');
+    const end = all.at(-1)[0], from = end - span, pts = all.filter(([t]) => t >= from), size = five ? 1800 : r === '1D' ? 7200 : r === '3M' ? 864e2 : 14400;
+    const d = {in:!(can && size === 864e2) && !far, ago:r === '1D' || far ? null : all.find(([t]) => t >= end - 864e2)?.[1], short:'24 h', at:end};
+    return can ? {...d, rows:candles(all, pts[0][0], t => t - t % size), per:{1800:'30 minutes', 7200:'2 hours', 14400:'4 hours', 86400:'1 day'}[size]} : {...d, pts, per:five ? '5 minutes' : far ? 'day' : 'hour'};
+  }
+  const s = o.fx ? fxDay(...o.fx) : o.d, k0 = addDays(s.at(-1)[0], -Math.min(RG[r], 36500)), from = s.find(x => x[0] >= k0)[0], per = o.mo ? 'quarter' : RG[r] > 365 ? 'month' : 'week';
+  const d = {day:s.at(-1)[0], ago:s.at(-2)?.[1], short:o.mo ? 'Month' : 'Day'};
+  return can ? {...d, per, rows:candles(s, from, per === 'week' ? weekOf : k => per === 'month' ? k.slice(0, 8) + '01' : k.slice(0, 5) + String(Math.floor((+k.slice(5, 7) - 1) / 3) * 3 + 1).padStart(2, '0') + '-01')}
+    : {...d, per:o.mo ? 'month' : 'day', pts:s.filter(x => x[0] >= from)};
+}
+// The chart draws times as if they were UTC, so they're moved to the site's time zone first.
+function zoned(rows) {
+  const off = t => offMin(TZ, Math.floor(t / 3600) * 36e5) * 60, a = off(rows[0].time), b = off(rows.at(-1).time); let last = -Infinity;
+  return rows.map(x => ({...x, time:x.time + (a === b ? a : off(x.time))})).filter(x => x.time > last && (last = x.time));  // an hour repeats when summer time ends
+}
+const utc = (t, o) => new Intl.DateTimeFormat('en-US', {timeZone:'UTC', ...o}).format(new Date(t * 1000)), clock = t => utc(t, {hour:'numeric', minute:'2-digit', hourCycle:S.h12 ? 'h12' : 'h23'});
+const oDp = (v, o) => { const a = Math.abs(v); return o.rate ? 2 : o.fx ? (a >= 100 ? 2 : a >= 20 ? 3 : 4) : a >= 1e4 ? 0 : a >= 10 ? 2 : a >= 1 ? (o.cg ? 3 : 2) : a ? Math.min(10, 3 - Math.floor(Math.log10(a))) : 2; };
+let OC = null;  // the chart on the page
+const ownOff = () => { own.tok = null; OC?.c.remove(); OC = null; $('oSt').innerHTML = $('oLg').innerHTML = $('oNote').innerHTML = ''; };
+async function own(x, again) {
+  const o = x.o, tok = own.tok = {}, rs = oRanges(o), r = rs.includes(ST.or) ? ST.or : rs.find(k => RG[k] >= RG[ST.or]) || rs.at(-1), can = ST.os === 'candles';
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim(), key = [x.s, r, ST.os, css('--bg'), css('--amber'), TZ, S.h12].join('|');
+  own.x = x;
+  if (!again && OC?.key === key) return;
+  const pills = (el, list, on) => { if (el.dataset.k !== list.join() + on) { el.dataset.k = list.join() + on; el.innerHTML = list.map(([k, l]) => `<button type="button" data-v="${k}" aria-pressed="${k === on}">${l}</button>`).join(''); } };
+  pills($('oR'), rs.map(k => [k, k]), r); pills($('oS'), [['candles', 'Candles'], ['area', 'Area'], ['line', 'Line']], ST.os);
+  const say = (m, b) => { $('oMsg').hidden = !m; $('oMsg').innerHTML = m ? `<p>${m}</p>${b ? '<button class="tbtn" id="oTry">Try again</button>' : ''}` : ''; };
+  if (OC?.key !== key) { OC?.c.remove(); OC = null; $('oLg').innerHTML = ''; if ($('oSt').dataset.s !== x.s) $('oSt').innerHTML = ''; say('Loading prices…'); }
+  const net = o.cg || (o.fx && RG[r] <= 91); let d;
+  try {
+    [d] = await Promise.all([oPrices(o, r, can).catch(e => { if (o.cg && RG[r] > 91 && CH[o.cg]?.length > 1) return oPrices({d:CH[o.cg]}, r, can); throw e; }), lib()]);
+  } catch (e) {
+    if (own.tok !== tok || again) return;
+    const days = o.fx && !String(e).includes('library') ? ', or pick 6M or longer' : '';
+    say(!navigator.onLine ? `These prices need a connection${days && '. 6M or longer works without one'}.` : net ? `CoinGecko's free price feed didn't answer. It only takes a few requests a minute, so wait a moment and try again${days}.` : 'The chart could not be loaded.', true);
+    $('oTry').onclick = () => own(x); $('oSt').innerHTML = ''; $('oNote').innerHTML = net ? cgLink + '.' : '';
+    return;
+  }
+  if (own.tok !== tok) return;
+  say('');
+  const R = d.rows, v = R ? R.map(b => b.close) : d.pts.map(p => p[1]), last = v.at(-1), first = R ? R[0].open : v[0], hi = Math.max(...R ? R.map(b => b.high) : v), lo = Math.min(...R ? R.map(b => b.low) : v);
+  const dp = oDp(last, o), f = n => n.toLocaleString('en-US', {minimumFractionDigits:dp, maximumFractionDigits:dp}) + (o.rate ? '%' : ''), cash = o.cg ? '$' : '';
+  const ch = from => { const c = o.rate ? last - from : (last / from - 1) * 100; return `<b class="${cls(c)}">${o.rate ? pts(c) + ' points' : pct(c)}</b>`; };
+  $('oSt').dataset.s = x.s;
+  $('oSt').innerHTML = [['Last', `<b>${cash}${f(last)}</b>`], d.ago ? [d.short + ' change', ch(d.ago)] : null, [(r === '1D' ? '24 h' : r === 'All' ? 'Whole period' : r) + ' change', ch(first)], [(r === '1D' ? '24 h' : r === 'All' ? 'Whole period' : r) + ' low and high', `<b>${f(lo)} – ${f(hi)}</b>`]]
+    .filter(Boolean).map(([l, h]) => `<div><span>${l}</span>${h}</div>`).join('');
+  let data = R || d.pts.map(([time, value]) => ({time, value}));
+  if (d.in) data = zoned(data);
+  if (!OC) {
+    const LC = window.LightweightCharts, a = css('--amber'), no = 'rgba(0,0,0,0)', fmt = {priceFormat:{type:'custom', minMove:10 ** -dp, formatter:n => f(n)}};
+    const c = LC.createChart($('oCh'), {autoSize:true, layout:{background:{color:'transparent'}, textColor:css('--mute'), fontFamily:'Inter, sans-serif', attributionLogo:false}, grid:{vertLines:{color:no}, horzLines:{color:css('--line')}},
+      rightPriceScale:{borderColor:css('--line'), scaleMargins:{top:.12, bottom:.08}}, crosshair:{mode:0}, handleScroll:{vertTouchDrag:false},
+      timeScale:{borderColor:css('--line'), timeVisible:!!d.in, secondsVisible:false, ...(d.in ? {tickMarkFormatter:(t, y) => y >= 3 ? clock(t) : utc(t, y === 2 ? {day:'numeric', month:'short'} : y === 1 ? {month:'short'} : {year:'numeric'})} : {})},
+      localization:{locale:'en-US', ...(d.in ? {timeFormatter:t => `${utc(t, {weekday:'short', month:'short', day:'numeric'})}, ${clock(t)}`} : {dateFormat:'MMM dd, yyyy'})}});
+    // Candles in the colour theme, as on the main site: one that rose is hollow, one that fell is filled.
+    const s = can ? c.addCandlestickSeries({upColor:no, downColor:a, borderUpColor:a, borderDownColor:a, wickUpColor:a, wickDownColor:a, priceLineColor:a, ...fmt})
+      : ST.os === 'line' ? c.addLineSeries({color:a, lineWidth:2, ...fmt}) : c.addAreaSeries({lineColor:a, topColor:a + '55', bottomColor:a + '00', lineWidth:2, ...fmt});
+    const me = OC = {c, s, key, net:!!net};
+    me.leg = p => { const b = (p?.time != null && p.seriesData?.get(s)) || me.last; $('oLg').innerHTML = b ? (b.open == null ? `<span>Price <b>${f(b.value)}</b></span>` : [['O', b.open], ['H', b.high], ['L', b.low], ['C', b.close]].map(([l, n]) => `<span>${l} <b>${f(n)}</b></span>`).join('')) : ''; };
+    c.subscribeCrosshairMove(me.leg);
+  }
+  OC.last = data.at(-1); OC.s.setData(data); OC.leg();
+  if (!again) OC.c.timeScale().fitContent();
+  const at = d.at && new Date(d.at * 1000), when = at && esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, month:'short', day:'numeric'}).format(at) + ', ' + tFmt(at));
+  $('oNote').innerHTML = [
+    !d.at ? `${o.mo ? 'Monthly' : 'Daily'} prices: ${o.fx ? "the ECB's reference rates" : esc(o.by || 'CoinGecko')}, latest ${esc(kFmt(d.day, o.mo ? {month:'long', year:'numeric'} : {month:'short', day:'numeric'}))}.${o.fx ? ' Pick 3M or shorter for prices through the day.' : ` ${o.mo ? 'Once a month' : 'Once a day'} is the finest this free source gives.`}`
+      : o.fx ? `Worked out from CoinGecko's exchange rates, within about 0.1% of traded rates, up to ${when}.` : `${o.by ? esc(o.by) + ', u' : 'CoinGecko, u'}p to ${when}.`,
+    can ? `One candle covers ${/^\d/.test(d.per) ? d.per : 'a ' + d.per}. Hollow candles rose, filled candles fell.` : d.at ? `One price every ${d.per}.` : '',
+    d.in ? `Times are ${esc(zName(TZ))} time.` : '', d.at ? cgLink + '.' : ''].filter(Boolean).join(' ');
+}
+$('oR').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { ST.or = b.dataset.v; save(); own(own.x); $('oR').querySelector(`[data-v="${ST.or}"]`)?.focus({preventScroll:true}); } };
+$('oS').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { ST.os = b.dataset.v; save(); own(own.x); $('oS').querySelector(`[data-v="${ST.os}"]`)?.focus({preventScroll:true}); } };
+// Prices from CoinGecko are renewed every 2 minutes while the chart is on screen. The zoom stays where it is.
+setInterval(() => { if (!document.hidden && own.tok && (OC?.net || !$('oMsg').hidden) && $('v-market').classList.contains('on') && !$('mOwn').hidden) own(own.x, !!OC); }, 12e4);
+
 // ---------- market search ----------
-// Finds a market by its code or name and opens it at the top of the page with TradingView's chart, at #market=SYMBOL.
-// s: TradingView's symbol, c: the code shown, n: the name, k: the kind, a: other words people use. The symbols were
-// checked in TradingView's free chart on 17 to 19 Dec 2026. The few markets it has no chart for lead to their row here.
+// Finds a market by its code or name and opens it at the top of the page, at #market=ADDRESS: with our own chart (o) where
+// we have prices, or else TradingView's. s: its address, which for TradingView's is its symbol there (checked in their free
+// chart on 17 to 19 Dec 2026), c: the code shown, n: the name, k: the kind, a: other words people use.
 const FXN = {EUR:'Euro', GBP:'British pound', AUD:'Australian dollar', NZD:'New Zealand dollar', USD:'US dollar', CAD:'Canadian dollar', CHF:'Swiss franc', JPY:'Japanese yen',  // in the order a pair is written
   CZK:'Czech koruna', DKK:'Danish krone', HUF:'Hungarian forint', PLN:'Polish zloty', SEK:'Swedish krona', NOK:'Norwegian krone', TRY:'Turkish lira', HKD:'Hong Kong dollar', SGD:'Singapore dollar', ZAR:'South African rand', MXN:'Mexican peso', THB:'Thai baht'};
 const ORD = Object.keys(FXN).slice(0, 8);
 const PAIRS = [...ORD.flatMap((a, i) => ORD.slice(i + 1).map(b => [a, b])).sort((x, y) => y.includes('USD') - x.includes('USD')), ...Object.keys(FXN).slice(8).flatMap(c => c === 'MXN' || c === 'THB' ? [['USD', c]] : [['USD', c], ['EUR', c]])];
+// Markets TradingView has prices for and we don't: no free source lets a public site show these indexes.
+const TVI = [['FOREXCOM:SPXUSD', 'S&P 500', 'US 500', 'spx sp sp500 us500 spx500'], ['FOREXCOM:NSXUSD', 'Nasdaq 100', 'US tech stocks', 'ndx nas100 us100 nasdaq'], ['FOREXCOM:DJI', 'Dow 30', 'Dow Jones', 'dow djia us30 industrial'],
+  ['FOREXCOM:US2000', 'Russell 2000', 'US small companies', 'rut us2000 russell'], ['NASDAQ:ONEQ', 'Nasdaq Composite', 'Through the ONEQ fund', 'ixic nasdaq'], ['CAPITALCOM:DXY', 'DXY', 'US dollar index', 'usdx dollar usd'],
+  ['FOREXCOM:GER40', 'DAX', 'Germany 40', 'de40 ger40 dax40'], ['FOREXCOM:UKXGBP', 'FTSE 100', 'UK 100', 'uk100 ukx footsie ftse'], ['FOREXCOM:FRA40', 'CAC 40', 'France 40', 'fra40 cac'], ['FOREXCOM:EU50', 'Euro Stoxx 50', 'Europe 50', 'eu50 stoxx50 sx5e stoxx'],
+  ['FOREXCOM:ESP35', 'IBEX 35', 'Spain 35', 'esp35 ibex'], ['OANDA:CH20CHF', 'SMI', 'Switzerland 20', 'swiss market index ch20'], ['OANDA:NL25EUR', 'AEX', 'Netherlands 25', 'nl25 amsterdam'],
+  ['OANDA:HK33HKD', 'Hang Seng', 'Hong Kong', 'hk33 hsi hk50'], ['FOREXCOM:CHN50', 'China A50', 'China', 'cn50 china50'], ['FOREXCOM:AUS200', 'ASX 200', 'Australia 200', 'aus200 asx'], ['OANDA:SG30SGD', 'Singapore 30', 'Singapore', 'sg30 sti']];
+// Our table's markets under shorter names: [code, name, other words]
+const SHORT = {'Gold (XAU/USD)':['XAU/USD', 'Gold', 'gold xau'], 'Silver (XAG/USD)':['XAG/USD', 'Silver', 'silver xag'], 'WTI crude oil':['WTI', 'Crude oil, US', 'oil usoil cl'], 'Brent crude oil':['Brent', 'Crude oil, Europe', 'oil ukoil'],
+  'Natural gas (Henry Hub)':['Natural gas', 'Henry Hub, US', 'natgas gas ng'], 'Copper':['Copper', 'Metal', 'xcu'], 'Aluminium':['Aluminium', 'Metal', 'aluminum'], 'Corn':['Corn', 'Crop', 'maize'],
+  'Nikkei 225':['Nikkei 225', 'Japan', 'jp225 nikkei'], 'VIX (S&P 500 volatility)':['VIX', 'S&P 500 volatility', 'fear index']};
+const COINS = [['BTC', 'Bitcoin', 'bitcoin'], ['ETH', 'Ethereum', 'ethereum'], ['SOL', 'Solana', 'solana'], ['BNB', 'Binance Coin', 'binancecoin'], ['XRP', 'Ripple', 'ripple'], ['DOGE', 'Dogecoin', 'dogecoin'], ['ADA', 'Cardano', 'cardano'], ['TRX', 'TRON', 'tron'],
+  ['HYPE', 'Hyperliquid', 'hyperliquid'], ['AVAX', 'Avalanche', 'avalanche-2'], ['LINK', 'Chainlink', 'chainlink'], ['DOT', 'Polkadot', 'polkadot'], ['LTC', 'Litecoin', 'litecoin'], ['BCH', 'Bitcoin Cash', 'bitcoin-cash'], ['SHIB', 'Shiba Inu', 'shiba-inu'],
+  ['SUI', 'Sui', 'sui'], ['PEPE', 'Pepe', 'pepe'], ['XLM', 'Stellar', 'stellar'], ['HBAR', 'Hedera', 'hedera-hashgraph'], ['ZEC', 'Zcash', 'zcash'], ['XMR', 'Monero', 'monero']];
+for (const c of D.coins || []) if (!STABLE.test(c.sym) && !COINS.some(x => x[2] === c.id)) COINS.push([c.sym, c.name, c.id]);
+// Our own markets' addresses. US tickers have at most 5 letters, so these are all longer.
+const keyOf = n => { const k = /^[A-Z]{3}\/[A-Z]{3}$/.test(n) ? n.replace('/', '') : SHORT[n]?.[0].includes('/') ? SHORT[n][0].replace('/', '') : n.replace(/\(.*?\)/g, '').trim().toUpperCase().replace(/[^A-Z0-9]+/g, '-'); return k.length < 6 ? k + '-PRICE' : k; };
+const OURS = [...MK.slice(1), ['Crops', Object.values(D.fred || {}).filter(v => v.group === 'Agriculture').map(v => ({n:v.name, s:v.s, unit:v.unit, by:`${v.src} via FRED`, mo:true}))]].flatMap(([g, xs]) => xs.filter(x => x.s?.length > 1).map(x => {
+  const [c, n, a] = SHORT[x.n] || [x.n, x.rate ? 'US Treasury market' : g === 'Crops' ? 'Crop' : g === 'Metals' ? 'Metal' : x.by, x.rate ? 'bond treasury yield' : ''];
+  return {s:keyOf(x.n), c, n, a, k:x.rate ? 'Yield' : g === 'Indexes and volatility' ? 'Index' : 'Commodity', o:x.day ? {cg:x.day, by:x.by} : {d:x.s, mo:x.mo, rate:x.rate, by:x.by, unit:x.rate ? '' : x.unit}}; }));
 const KNOWN = [
-  ...[['FOREXCOM:SPXUSD', 'S&P 500', 'US 500', 'spx sp sp500 us500 spx500'], ['FOREXCOM:NSXUSD', 'Nasdaq 100', 'US tech stocks', 'ndx nas100 us100 nasdaq'], ['FOREXCOM:DJI', 'Dow 30', 'Dow Jones', 'dow djia us30 industrial'],
-    ['FOREXCOM:US2000', 'Russell 2000', 'US small companies', 'rut us2000 russell'], ['NASDAQ:ONEQ', 'Nasdaq Composite', 'Through the ONEQ fund', 'ixic nasdaq'], ['CAPITALCOM:DXY', 'DXY', 'US dollar index', 'usdx dollar usd'], ['CAPITALCOM:VIX', 'VIX', 'S&P 500 volatility', 'fear index'],
-    ['FOREXCOM:GER40', 'DAX', 'Germany 40', 'de40 ger40 dax40'], ['FOREXCOM:UKXGBP', 'FTSE 100', 'UK 100', 'uk100 ukx footsie ftse'], ['FOREXCOM:FRA40', 'CAC 40', 'France 40', 'fra40 cac'], ['FOREXCOM:EU50', 'Euro Stoxx 50', 'Europe 50', 'eu50 stoxx50 sx5e stoxx'],
-    ['FOREXCOM:ESP35', 'IBEX 35', 'Spain 35', 'esp35 ibex'], ['OANDA:CH20CHF', 'SMI', 'Switzerland 20', 'swiss market index ch20'], ['OANDA:NL25EUR', 'AEX', 'Netherlands 25', 'nl25 amsterdam'], ['OANDA:JP225USD', 'Nikkei 225', 'Japan 225', 'jp225 nikkei'],
-    ['OANDA:HK33HKD', 'Hang Seng', 'Hong Kong', 'hk33 hsi hk50'], ['FOREXCOM:CHN50', 'China A50', 'China', 'cn50 china50'], ['FOREXCOM:AUS200', 'ASX 200', 'Australia 200', 'aus200 asx'], ['OANDA:SG30SGD', 'Singapore 30', 'Singapore', 'sg30 sti']].map(([s, c, n, a]) => ({s, c, n, k:'Index', a})),
-  ...PAIRS.map(([a, b]) => ({s:`OANDA:${a}${b}`, c:`${a}/${b}`, n:`${FXN[a]} / ${FXN[b]}`, k:'Forex', a:''})),
-  ...[['OANDA:XAUUSD', 'XAU/USD', 'Gold', 'gold xau'], ['OANDA:XAGUSD', 'XAG/USD', 'Silver', 'silver xag'], ['TVC:USOIL', 'WTI', 'Crude oil, US', 'oil usoil cl'], ['TVC:UKOIL', 'Brent', 'Crude oil, Europe', 'oil ukoil'], ['OANDA:NATGASUSD', 'Natural gas', 'Henry Hub, US', 'natgas gas ng'],
-    ['OANDA:XCUUSD', 'XCU/USD', 'Copper', 'copper xcu'], ['CAPITALCOM:ALUMINUM', 'Aluminium', 'Metal', 'aluminum'], ['CAPITALCOM:NICKEL', 'Nickel', 'Metal', ''], ['CAPITALCOM:LEAD', 'Lead', 'Metal', ''],
-    ['OANDA:WHEATUSD', 'Wheat', 'Crop', ''], ['OANDA:CORNUSD', 'Corn', 'Crop', 'maize'], ['OANDA:SUGARUSD', 'Sugar', 'Crop', ''], ['CAPITALCOM:COFFEE', 'Coffee', 'Crop', ''], ['CAPITALCOM:COCOA', 'Cocoa', 'Crop', '']].map(([s, c, n, a]) => ({s, c, n, k:'Commodity', a})),
-  ...[['BTC', 'Bitcoin'], ['ETH', 'Ethereum'], ['SOL', 'Solana'], ['BNB', 'Binance Coin'], ['XRP', 'Ripple'], ['DOGE', 'Dogecoin'], ['ADA', 'Cardano'], ['TRX', 'TRON'], ['HYPE', 'Hyperliquid', 'BYBIT:HYPEUSDT'], ['AVAX', 'Avalanche'], ['LINK', 'Chainlink'], ['DOT', 'Polkadot'], ['LTC', 'Litecoin'],
-    ['BCH', 'Bitcoin Cash'], ['SHIB', 'Shiba Inu'], ['SUI', 'Sui'], ['PEPE', 'Pepe'], ['XLM', 'Stellar'], ['HBAR', 'Hedera'], ['ZEC', 'Zcash'], ['XMR', 'Monero', 'KRAKEN:XMRUSD']].map(([c, n, s]) => ({s:s || `BINANCE:${c}USDT`, c, n, k:'Crypto', a:`${c}usd ${c}usdt`})),
+  ...TVI.map(([s, c, n, a]) => ({s, c, n, k:'Index', a})),
+  ...PAIRS.map(([a, b]) => ({s:a + b, c:`${a}/${b}`, n:`${FXN[a]} / ${FXN[b]}`, k:'Forex', a:'', o:{fx:[a, b]}})),
+  ...OURS,
+  ...COINS.map(([c, n, id]) => ({s:c + 'USD', c, n, k:'Crypto', a:`${c}usd ${c}usdt`, o:{cg:id}})),
 ];
-// Markets in our table that the list above already has a chart for
-const HAS = new Set(['Gold (XAU/USD)', 'Silver (XAG/USD)', 'Copper', 'Aluminium', 'Nickel', 'Lead', 'WTI crude oil', 'Brent crude oil', 'Natural gas (Henry Hub)', 'Nikkei 225', 'VIX (S&P 500 volatility)']);
 const nrm = s => String(s).toLowerCase().replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(), sqz = s => nrm(s).replace(/ /g, '');
 // stocks.json has about 3,600 more companies and funds, best known first. It's loaded the first time the search is used.
 let list = null, stk = null;
 const loadStk = () => loadStk.p ||= fetch('stocks.json').then(r => r.ok ? r.json() : Promise.reject()).then(v => { stk = v; list = null; }, () => { loadStk.p = null; });
 function markets() {
   if (list) return list;
-  const own = Object.entries(D.companies || {}).map(([tk, c]) => ({s:tk.replace('-', '.'), c:tk.replace('-', '.'), n:c.short || c.name, k:'Stock', a:'', full:c.name})), has = new Set(own.map(x => x.s));
-  const rows = MK.slice(1).flatMap(([g, xs]) => xs.filter(x => x.s?.length > 1 && !HAS.has(x.n)).map(x => ({row:x.n, c:x.n, n:x.rate ? 'US Treasury market' : x.by, k:x.rate ? 'Yield' : g === 'Indexes and volatility' ? 'Index' : 'Commodity', a:x.rate ? 'bond treasury yield' : ''})));
-  list = [...KNOWN, ...rows, ...own, ...(stk || []).filter(([t]) => !has.has(t)).map(([t, n]) => ({s:t, c:t, n, k:/\bETF$|\bFund$|^ProShares/.test(n) ? 'Fund' : 'Stock', a:''}))];
+  const mine = Object.entries(D.companies || {}).map(([tk, c]) => ({s:tk.replace('-', '.'), c:tk.replace('-', '.'), n:c.short || c.name, k:'Stock', a:'', full:c.name})), has = new Set(mine.map(x => x.s));
+  list = [...KNOWN, ...mine, ...(stk || []).filter(([t]) => !has.has(t)).map(([t, n]) => ({s:t, c:t, n, k:/\bETF$|\bFund$|^ProShares/.test(n) ? 'Fund' : 'Stock', a:''}))];
   for (const x of list) { x.q = sqz(x.c); x.f = nrm(x.n); x.al = nrm(x.a).split(' '); x.w = `${nrm(x.c)} ${x.f} ${nrm(x.a)} ${nrm(x.full || '')}`.split(' '); }
   return list;
 }
-const HOT = ['FOREXCOM:SPXUSD', 'FOREXCOM:NSXUSD', 'OANDA:EURUSD', 'OANDA:XAUUSD', 'TVC:USOIL', 'BINANCE:BTCUSDT', 'NVDA', 'AAPL'];
+const HOT = ['EURUSD', 'GBPUSD', 'XAUUSD', 'BTCUSD', 'ETHUSD', 'WTI-CRUDE-OIL', 'FOREXCOM:SPXUSD', 'NVDA'];
 function find(text) {
   const all = markets(), t = nrm(text), q = sqz(text), ws = t.split(' ');
   if (!q) return HOT.map(s => all.find(x => x.s === s)).filter(Boolean);
@@ -1286,11 +1438,7 @@ function openFind(on) { $('mRes').hidden = !on; $('mQ').setAttribute('aria-expan
 function pick(x) {
   if (!x) return;
   $('mQ').value = ''; openFind(false); $('mQ').blur();
-  if (x.s) { location.hash = '#market=' + x.s; return; }
-  if (location.hash !== '#market') { history.pushState(null, '', route.last = '#market'); market(); }
-  const r = [...$('mk').querySelectorAll('[data-n]')].find(r => r.dataset.n === x.row); if (!r) return;
-  r.scrollIntoView({block:'center', behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
-  r.classList.add('hit'); setTimeout(() => r.classList.remove('hit'), 2500);
+  location.hash = '#market=' + x.s;
 }
 $('mQ').onfocus = () => { drawFind(); if (!stk) loadStk().then(() => { if (document.activeElement === $('mQ')) drawFind(); }); };
 $('mQ').oninput = drawFind;
@@ -1308,15 +1456,18 @@ const tvTz = () => { const now = Date.now(); return TV_TZ.includes(TZ) ? TZ : TV
 const TV_NO = new Set(['ROKU']);  // TradingView's free chart only has these from a foreign exchange
 function one() {
   let s = ''; try { s = decodeURIComponent(/^#market=(.+)$/.exec(location.hash)?.[1] || '').toUpperCase(); } catch {}
-  if (!/^[A-Z0-9.:]{1,30}$/.test(s)) s = '';
+  if (!/^[A-Z0-9.:-]{1,40}$/.test(s)) s = '';
   $('mOne').hidden = !s;
-  if (!s) { $('mTv').innerHTML = ''; one.key = ''; return; }
-  const known = markets().find(x => x.s === s), x = known || {c:s.split(':').pop(), n:'', k:''}, tk = s.replace('.', '-'), nx = D.earnings?.[tk]?.next;
+  if (!s) { $('mTv').innerHTML = ''; one.key = ''; ownOff(); return; }
+  const known = markets().find(x => x.s === s), x = known || {s, c:s.split(':').pop(), n:'', k:''}, tk = s.replace('.', '-'), nx = D.earnings?.[tk]?.next;
   if (!known && !stk) loadStk().then(() => { if (stk) one(); });
-  $('mNm').textContent = x.c; $('mSub').textContent = [x.n, x.k].filter(Boolean).join(' · ');
+  $('mNm').textContent = x.c; $('mSub').textContent = [x.n, x.k, x.o?.unit?.replace(', monthly', '')].filter(Boolean).join(' · ');
+  $('mOwn').hidden = !x.o; $('mTv').hidden = !!x.o;
+  if (x.o) { $('mTv').innerHTML = $('mInfo').innerHTML = ''; one.key = ''; return own(x); }
+  ownOff();
   const by = {OANDA:'OANDA', CAPITALCOM:'Capital.com', FOREXCOM:'FOREX.com'}[s.split(':')[0]];
   $('mInfo').innerHTML = [nx && `Next earnings: ${nx.date < nyDay() ? 'any day now' : 'around ' + esc(kFmt(nx.date, {month:'long', day:'numeric'}))} (our estimate). <a href="#earnings=${esc(tk)}">See its earnings</a>`,
-    x.k === 'Index' && by && `This is ${by}'s price that follows the index.`, !s.includes(':') && !D.companies?.[tk] && 'If the chart says the symbol doesn’t exist, it may no longer trade in the US.'].filter(Boolean).join(' ');
+    x.k === 'Index' ? `No free source lets us show this index ourselves, so this is TradingView's chart${by ? ` of ${by}'s price that follows it` : ''}.` : "No free source lets us show share prices ourselves, so this is TradingView's chart.", !s.includes(':') && !D.companies?.[tk] && 'If the chart says the symbol doesn’t exist, it may no longer trade in the US.'].filter(Boolean).join(' ');
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim(), key = [s, css('--bg'), css('--line'), TZ].join('|');
   if (one.key === key && $('mTv').firstChild) return;
   one.key = key;
@@ -1351,7 +1502,7 @@ document.querySelector('.brand').onclick = e => {
 const srcs = list => [...new Set(list.map(e => e.src))].map(k => SRC[k]).filter(Boolean), used = srcs([...EV, ...HOL]), from = srcs(D.news || []);
 const links = (list, name) => list.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.credit || s.name)}">${esc(s[name])}</a>`).join(', ');
 $('foot').innerHTML = `<p>Owlstreet is a plain, table-first economic calendar, with news and market prices. Data built ${esc(ago(D.built))}. No forecasts, no broker data: release dates and figures come from the official sources below.</p>
-  <p>Calendar sources: ${links(used, 'short')}. News sources: ${links(from, 'name')}; UK government headlines are public sector information under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>. Currencies: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a>. Prices: <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>, <a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a>. Company names in the search: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>. Company filings and earnings: <a href="https://www.sec.gov/" target="_blank" rel="noopener">SEC EDGAR</a>.</p>`;
+  <p>Calendar sources: ${links(used, 'short')}. News sources: ${links(from, 'name')}; UK government headlines are public sector information under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>. Currencies: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a>. Prices: <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>, <a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a>. Our charts are drawn with Lightweight Charts™, copyright © 2025 <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView, Inc.</a>; share and stock index charts are TradingView's own. Company names in the search: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>. Company filings and earnings: <a href="https://www.sec.gov/" target="_blank" rel="noopener">SEC EDGAR</a>.</p>`;
 $('nCred').innerHTML = `<summary>Picture credits</summary>Pictures of the president are from the White House's own videos, and UK ministers' portraits from GOV.UK (Open Government Licence v3.0). The others are cropped from Wikimedia Commons: ${(D.pics || [])
   .map(([what, by, lic, url, page]) => `<a href="${esc(page)}" target="_blank" rel="noopener">${esc(what)}</a> by ${esc(by)} (${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(lic)}</a>` : esc(lic.toLowerCase())})`).join(', ')}.`;
 // Browsers keep a copy of this page for ten minutes, so a visitor could still be looking at an old one after a change.
