@@ -372,7 +372,7 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
 .sevl .none{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;color:var(--mute);font-size:13px}.sevl .none b{color:var(--ink);font-weight:600}
 .sevl:has(>.none:only-child){align-content:center}.sevl .none:only-child{justify-content:center;text-align:center}
 /* no room beside the name: the market goes under it */
-@media(max-width:1140px){
+@media(max-width:1190px){
   .bar{gap:12px}nav a{padding:10px}.brand{font-size:20px}.brand>svg{width:34px;height:34px}.brand>span{transform:translateY(-8px)}
   .mst,.mst.on{position:absolute;left:44px;bottom:-3px;gap:6px;min-height:0;padding:0;border:0;background:none;font-size:11.5px;line-height:15px;font-weight:500;color:var(--mute);pointer-events:none}.mst i{width:7px;height:7px}
 }
@@ -402,12 +402,14 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
   .filt{gap:10px;padding:12px;flex-direction:column;align-items:stretch}.fbar{justify-content:flex-end}.filt.fold{flex-direction:row;padding:8px 12px}.tools,.srch{width:100%}.srch input{width:100%}
 }
 @media(max-width:840px){#me:not(.in){width:44px;padding:0;justify-content:center}#me:not(.in) span{display:none}#me svg{display:block}}
-@media(min-width:761px) and (max-width:840px){nav a{padding:10px 8px}.clock span{display:none}}
+@media(min-width:761px) and (max-width:1000px){.clock span{display:none}}
+@media(min-width:761px) and (max-width:860px){nav a{padding:10px 5px;font-size:14px}}
 @media(max-width:520px){.clock span{display:none}}
 @media(max-width:450px){.bar{gap:0 8px}}
 @media(max-width:400px){nav a{padding:11px 7px;font-size:14px}}
 @media(max-width:374px){.bar{gap:0 6px}#gear,#get,#me,#me.in,#me:not(.in){width:40px;height:40px}}
 /* the app can also be installed from Settings; a 12-hour clock is wider */
+@media(max-width:355px){nav a{padding:11px 4px;font-size:13px}}
 @media(max-width:345px){#get{display:none}.ap .clock b{font-size:13px}}
 @media(max-width:390px){.ap #get{display:none}}
 @media(max-width:370px){.dx dl{grid-template-columns:80px 1fr}.dx th,.dx td{padding:4px 3px}.dx .rep{gap:5px}.rep i{width:24px;height:24px}.dx table{font-size:12px}}
@@ -427,6 +429,26 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
 @media(max-width:760px){#oLg{left:8px;gap:2px 8px;font-size:10.5px}}
 #oMsg{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:12px;padding:20px;text-align:center;color:var(--mute)}#oMsg[hidden]{display:none}#oMsg p{margin:0;max-width:460px}
 #oNote{margin:10px 0 0;font-size:13px;color:var(--mute)}#oNote a{text-decoration:underline;text-underline-offset:3px}
+/* the forum */
+nav a[data-n]{position:relative}nav a[data-n]::after{content:attr(data-n);position:absolute;top:1px;right:0;min-width:16px;padding:0 4px;border-radius:8px;background:var(--silver);color:var(--on);font:600 10.5px/16px Inter,sans-serif;text-align:center}
+.pb{min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--amber);background:var(--silver);color:var(--on);font-weight:600;font-size:13.5px;cursor:pointer;white-space:nowrap}.pb:hover{filter:brightness(1.08)}.pb:disabled{opacity:.6;cursor:default}
+.fr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);color:var(--ink)}.fr:first-child{border-top:0}.fr:hover{background:color-mix(in srgb,var(--chip) 70%,transparent);text-decoration:none}
+.fr .avt,.fp .avt{width:40px;height:40px;font-size:16px}.fr b{display:block;font-weight:500;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.fr .m{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;margin-top:4px;font-size:12.5px;color:var(--mute)}.fr .m span{overflow-wrap:anywhere}
+.fn{display:flex;align-items:center;gap:6px;min-width:44px;justify-content:flex-end;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}.fn svg{width:17px;height:17px}
+.ftop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:14px 16px 0}.ftop a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--at)}.ftt{padding:8px 16px 12px;font-size:20px;line-height:1.3;overflow-wrap:anywhere}
+.fp{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:14px 16px;border-top:1px solid var(--line)}.fp.first{border-top:0;padding-top:0;padding-bottom:18px}
+.fh{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-height:32px;font-size:12.5px;color:var(--mute)}.fh b{color:var(--ink);font-size:14px;font-weight:600;overflow-wrap:anywhere}.fh .fa{margin-left:auto;display:flex;gap:4px}
+.fa button{display:grid;place-items:center;width:34px;height:32px;padding:0;border:1px solid transparent;border-radius:8px;background:none;color:var(--mute);cursor:pointer}.fa button:hover,.fa button:focus-visible{color:var(--ink);border-color:var(--line)}.fa svg{width:16px;height:16px}
+.bdg{padding:1px 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--amber) 55%,var(--line));color:var(--at);font-size:11px;font-weight:600}
+.fp p{margin:4px 0 0;font-size:14.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden}.fp.gone p{color:var(--mute);font-style:italic}
+.fsub{padding:10px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--chip) 45%,transparent)}
+.fcm{padding:16px;border-top:1px solid var(--line)}.fcm:empty{display:none}.fcm .fx{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute)}.fx a,#foB a{color:var(--at)}
+.fld{display:block;margin-bottom:14px;font-size:13px;color:var(--mute)}.fld input,.fld textarea,.fcm textarea{display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,sans-serif}.fld input{min-height:44px}.fld textarea,.fcm textarea{min-height:96px;resize:vertical}.fld textarea{min-height:140px}
+.fld input:focus-visible,.fld textarea:focus-visible,.fcm textarea:focus-visible{outline:0;border-color:var(--amber)}.fld .pill{margin-top:6px;display:flex}
+#foDlg{width:min(560px,calc(100% - 24px))}#foDlg .sg p{font-size:14px;line-height:1.5}#foDlg .df{position:sticky;bottom:0;background:var(--panel)}#foMsg:empty{display:none}#foDlg .sg #foMsg{margin:12px 0 0;color:var(--ink)}#foDlg .fck{display:flex;overflow-wrap:anywhere;align-items:center;gap:10px;margin-top:14px;font-size:14px}
+.fmod{margin:14px 16px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--amber) 40%,var(--line));border-radius:12px}.fmod h2{font-size:15px;margin-bottom:6px}.fmod .fq{padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}.fmod .fq:last-child{padding-bottom:0}.fmod .fq p{margin:4px 0 8px;color:var(--mute);white-space:pre-wrap;overflow-wrap:anywhere;max-height:7.5em;overflow:hidden}.fmod .fq div{display:flex;flex-wrap:wrap;gap:8px}.fmod a.tbtn{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:760px){#fHome .bhead h1{flex:1 0 auto}#fHome .bhead .tools{order:1;flex:none;width:auto}#fHome .bhead .pill{order:2;flex-basis:100%}.fr,.fp,.fcm,.fsub{padding-left:12px;padding-right:12px}.fr,.fp{gap:11px}.ftop{padding:12px 12px 0}.ftt{padding:8px 12px 12px;font-size:18px}.fmod{margin:12px}}
 /* the app: the line shown without a connection, and the install steps */
 #off{padding:6px 18px;text-align:center;font-size:13px;background:var(--chip);color:var(--ink);border-top:1px solid var(--line)}
 .sr.al{flex-wrap:wrap}#appB p{font-size:14px;color:var(--ink)}#appB ol{margin:0;padding-left:22px}#appB li{padding:5px 0;font-size:15px}#appB li::marker{color:var(--amber);font-weight:600}#appB svg{width:18px;height:18px;vertical-align:-3px}#appB .mute{margin:12px 0 0;font-size:13px;color:var(--mute)}
@@ -454,7 +476,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
   <div class="wrap bar">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="owl" viewBox="0 0 1024 1024"><g transform="translate(-272.09 138.54) scale(1.71012)"><path d="M260.971 92.081 L262.401 97.420 L263.807 102.415 L265.190 107.077 L265.911 109.408 L266.653 111.739 L268.093 116.068 L268.904 118.400 L269.620 120.398 L271.115 124.394 L271.895 126.392 L272.698 128.390 L273.525 130.388 L274.376 132.386 L275.253 134.384 L276.005 136.049 L276.931 138.047 L277.885 140.045 L278.868 142.043 L279.710 143.708 L280.749 145.706 L281.638 147.371 L282.734 149.369 L283.673 151.034 L284.830 153.033 L286.022 155.031 L287.457 157.362 L287.900 158.030 L328.010 172.215 L328.290 172.342 L328.553 172.503 L328.794 172.695 L328.969 172.869 L329.162 173.110 L329.294 173.318 L329.429 173.595 L329.512 173.828 L329.582 174.128 L329.616 174.434 L329.611 174.742 L329.568 175.048 L329.489 175.345 L329.373 175.631 L329.255 175.848 L329.079 176.101 L328.917 176.287 L328.737 176.455 L326.980 177.849 L325.425 179.153 L324.073 180.348 L322.915 181.420 L321.620 182.676 L320.356 183.963 L319.124 185.281 L317.925 186.628 L316.616 188.179 L315.489 189.588 L314.396 191.023 L313.340 192.485 L312.194 194.160 L311.215 195.675 L310.273 197.214 L309.370 198.775 L308.611 200.159 L307.780 201.760 L306.988 203.381 L306.237 205.021 L305.526 206.679 L304.856 208.354 L304.304 209.833 L303.712 211.537 L303.228 213.039 L302.715 214.769 L302.245 216.510 L301.817 218.263 L301.432 220.025 L301.091 221.797 L300.828 223.353 L300.569 225.138 L300.354 226.929 L300.164 228.950 L300.042 230.749 L299.965 232.552 L299.931 234.355 L299.942 236.159 L299.998 237.962 L300.097 239.763 L300.241 241.562 L300.428 243.356 L300.660 245.145 L300.936 246.927 L301.255 248.703 L301.666 250.690 L302.077 252.447 L302.532 254.192 L303.029 255.926 L303.639 257.862 L304.225 259.568 L304.854 261.259 L305.523 262.934 L306.234 264.592 L306.985 266.232 L307.776 267.853 L308.607 269.454 L309.477 271.035 L310.385 272.593 L311.331 274.129 L312.315 275.641 L313.335 277.129 L314.392 278.591 L315.484 280.027 L316.899 281.783 L318.366 283.495 L319.885 285.161 L321.455 286.780 L323.074 288.350 L324.740 289.869 L326.452 291.337 L328.030 292.612 L329.643 293.844 L331.475 295.159 L333.346 296.417 L335.254 297.618 L337.199 298.760 L338.978 299.735 L340.986 300.762 L343.024 301.726 L345.091 302.627 L347.185 303.464 L349.303 304.237 L351.229 304.877 L353.389 305.525 L355.567 306.106 L357.763 306.621 L359.973 307.068 L362.196 307.446 L364.429 307.757 L366.446 307.977 L368.694 308.157 L370.721 308.260 L372.975 308.309 L375.230 308.288 L377.483 308.198 L379.508 308.058 L381.752 307.837 L383.765 307.580 L385.992 307.229 L388.208 306.809 L390.190 306.374 L392.159 305.884 L394.330 305.276 L396.482 304.601 L398.400 303.938 L400.299 303.223 L402.178 302.455 L404.239 301.541 L406.070 300.665 L407.875 299.739 L409.851 298.652 L411.407 297.739 L412.940 296.788 L414.449 295.800 L416.117 294.644 L417.572 293.578 L419.178 292.337 L420.749 291.052 L422.115 289.874 L423.120 288.969 L424.109 288.045 L424.919 287.261 L425.876 286.304 L426.815 285.330 L427.736 284.339 L428.638 283.331 L429.376 282.479 L430.101 281.615 L430.953 280.564 L431.648 279.676 L432.464 278.597 L433.260 277.503 L434.035 276.394 L434.790 275.272 L435.543 274.112 L435.821 273.783 L436.102 273.543 L436.415 273.346 L436.753 273.198 L437.110 273.101 L437.538 273.056 L437.907 273.076 L438.269 273.151 L438.616 273.278 L438.835 273.391 L439.092 273.561 L439.281 273.719 L439.453 273.895 L439.608 274.087 L439.773 274.347 L439.881 274.568 L439.985 274.858 L458.500 344.999 L477.015 274.858 L477.095 274.625 L477.227 274.347 L477.357 274.137 L477.506 273.941 L477.675 273.761 L477.908 273.561 L478.112 273.422 L478.384 273.278 L478.731 273.151 L479.154 273.069 L479.524 273.058 L479.891 273.101 L480.247 273.198 L480.586 273.346 L480.898 273.543 L481.179 273.783 L481.457 274.112 L482.206 275.266 L482.961 276.388 L483.736 277.497 L484.532 278.591 L485.211 279.491 L486.043 280.558 L486.895 281.609 L487.619 282.473 L488.506 283.495 L489.411 284.500 L490.180 285.325 L491.119 286.299 L492.076 287.256 L492.886 288.040 L493.874 288.964 L494.880 289.869 L496.246 291.047 L497.640 292.192 L499.062 293.302 L500.694 294.508 L502.358 295.669 L503.864 296.662 L505.394 297.618 L507.143 298.648 L509.118 299.735 L510.924 300.662 L512.754 301.538 L514.608 302.363 L516.694 303.220 L518.593 303.936 L520.725 304.670 L522.662 305.274 L524.834 305.882 L526.803 306.372 L528.785 306.808 L531.001 307.227 L533.228 307.579 L535.241 307.837 L537.485 308.058 L539.509 308.198 L541.537 308.282 L543.792 308.310 L546.046 308.268 L548.298 308.158 L550.322 307.999 L552.564 307.758 L554.797 307.447 L557.020 307.069 L559.230 306.622 L561.425 306.108 L563.604 305.527 L565.764 304.879 L567.903 304.165 L570.019 303.386 L572.110 302.543 L573.969 301.729 L576.007 300.765 L578.015 299.739 L579.795 298.763 L581.739 297.622 L583.648 296.422 L585.519 295.163 L587.351 293.848 L588.964 292.617 L590.543 291.341 L592.255 289.874 L593.921 288.355 L595.540 286.785 L597.110 285.166 L598.629 283.500 L600.097 281.788 L601.511 280.032 L602.604 278.597 L603.660 277.135 L604.681 275.647 L605.665 274.135 L606.611 272.600 L607.630 270.845 L608.495 269.262 L609.321 267.658 L610.108 266.035 L610.854 264.392 L611.560 262.732 L612.224 261.055 L612.848 259.362 L613.430 257.655 L613.969 255.934 L614.466 254.200 L614.921 252.454 L615.332 250.697 L615.701 248.932 L616.025 247.157 L616.339 245.152 L616.571 243.363 L616.759 241.569 L616.902 239.771 L617.002 237.970 L617.057 236.167 L617.069 234.363 L617.036 232.559 L616.945 230.532 L616.818 228.732 L616.647 226.937 L616.432 225.145 L616.173 223.360 L615.870 221.582 L615.569 220.032 L615.185 218.270 L614.757 216.517 L614.287 214.776 L613.774 213.046 L613.290 211.544 L612.698 209.840 L612.146 208.361 L611.477 206.686 L610.766 205.028 L610.111 203.592 L609.325 201.968 L608.499 200.365 L607.634 198.782 L606.731 197.220 L605.669 195.491 L604.685 193.979 L603.665 192.491 L602.608 191.029 L601.516 189.593 L600.389 188.185 L599.080 186.634 L597.881 185.286 L596.649 183.968 L595.385 182.681 L594.090 181.425 L592.765 180.201 L591.581 179.158 L590.026 177.853 L588.263 176.455 L588.083 176.286 L587.920 176.101 L587.745 175.848 L587.601 175.575 L587.492 175.286 L587.420 174.987 L587.389 174.742 L587.384 174.434 L587.418 174.128 L587.488 173.828 L587.596 173.539 L587.737 173.265 L587.912 173.011 L588.073 172.824 L588.299 172.615 L588.498 172.468 L588.764 172.314 L588.990 172.215 L629.100 158.030 L629.540 157.366 L630.975 155.035 L632.167 153.037 L633.324 151.039 L634.263 149.374 L635.360 147.376 L636.249 145.711 L637.287 143.713 L638.129 142.047 L639.113 140.049 L640.067 138.051 L640.994 136.053 L641.745 134.388 L642.622 132.390 L643.474 130.392 L644.301 128.394 L645.104 126.395 L645.884 124.397 L646.642 122.399 L647.499 120.068 L648.212 118.070 L649.019 115.739 L650.453 111.409 L651.192 109.078 L651.911 106.747 L653.289 102.085 L654.781 96.756 L655.763 93.093 L656.023 92.105 L656.100 91.760 L649.503 95.958 L637.627 103.575 L632.019 107.130 L628.720 109.190 L625.422 111.222 L622.453 113.021 L619.484 114.790 L616.183 116.716 L612.887 118.596 L609.588 120.428 L606.619 122.035 L603.320 123.770 L600.351 125.286 L597.379 126.760 L594.413 128.186 L591.771 129.419 L588.802 130.763 L585.836 132.062 L582.867 133.320 L579.898 134.537 L576.929 135.714 L573.960 136.854 L570.991 137.958 L568.352 138.913 L565.713 139.845 L562.744 140.867 L559.775 141.868 L554.167 143.709 L541.631 147.754 L538.662 148.732 L535.694 149.732 L532.725 150.760 L530.086 151.703 L527.447 152.681 L524.809 153.698 L521.840 154.897 L518.871 156.163 L516.232 157.352 L513.594 158.608 L510.955 159.938 L508.646 161.168 L506.337 162.465 L504.028 163.834 L502.378 164.860 L501.059 165.710 L499.409 166.812 L498.090 167.726 L496.440 168.911 L495.121 169.895 L493.471 171.170 L492.152 172.228 L490.832 173.321 L489.513 174.450 L488.193 175.617 L486.874 176.822 L485.554 178.068 L484.234 179.354 L482.915 180.683 L481.595 182.055 L479.946 183.833 L478.626 185.308 L477.306 186.830 L475.987 188.401 L474.667 190.023 L473.348 191.697 L472.028 193.423 L470.708 195.204 L469.389 197.041 L468.069 198.935 L466.749 200.888 L465.760 202.393 L464.440 204.452 L463.450 206.037 L462.131 208.207 L460.631 210.751 L460.493 210.955 L460.293 211.188 L460.065 211.394 L459.814 211.572 L459.599 211.691 L459.315 211.808 L459.079 211.877 L458.776 211.930 L458.531 211.945 L458.224 211.930 L457.921 211.877 L457.627 211.788 L457.401 211.691 L457.134 211.539 L456.887 211.355 L456.707 211.188 L456.507 210.954 L456.368 210.751 L454.873 208.214 L453.554 206.044 L452.564 204.459 L451.245 202.400 L450.255 200.896 L448.936 198.943 L447.616 197.049 L446.297 195.212 L444.978 193.431 L443.658 191.704 L442.339 190.030 L441.019 188.409 L439.700 186.837 L438.380 185.315 L437.061 183.840 L435.412 182.062 L434.092 180.690 L432.773 179.361 L431.453 178.075 L430.134 176.829 L428.814 175.624 L427.495 174.457 L426.175 173.327 L424.526 171.966 L423.206 170.916 L421.557 169.651 L420.237 168.676 L418.588 167.500 L417.268 166.593 L415.619 165.500 L414.299 164.656 L412.650 163.639 L410.341 162.279 L408.031 160.992 L405.722 159.771 L403.083 158.450 L400.443 157.203 L397.804 156.021 L395.165 154.899 L392.196 153.700 L389.556 152.682 L386.917 151.704 L384.278 150.760 L381.308 149.732 L378.339 148.732 L375.370 147.754 L362.834 143.710 L357.227 141.868 L354.258 140.868 L351.289 139.845 L348.650 138.914 L346.011 137.959 L343.040 136.854 L340.071 135.714 L337.102 134.537 L334.136 133.321 L331.167 132.063 L328.524 130.908 L325.559 129.570 L322.916 128.342 L319.951 126.920 L316.982 125.453 L314.013 123.942 L311.044 122.387 L308.075 120.790 L305.103 119.151 L302.134 117.473 L298.838 115.566 L295.539 113.615 L292.240 111.625 L288.941 109.600 L285.312 107.338 L279.704 103.786 L267.498 95.959 L260.900 91.760 Z M417.429 235.080 L417.409 236.160 L417.363 237.239 L417.290 238.316 L417.191 239.391 L417.065 240.464 L416.913 241.533 L416.735 242.598 L416.531 243.659 L416.301 244.714 L416.045 245.763 L415.763 246.805 L415.456 247.841 L415.124 248.868 L414.766 249.887 L414.384 250.897 L413.977 251.897 L413.545 252.887 L413.089 253.866 L412.610 254.834 L412.107 255.789 L411.580 256.732 L411.031 257.662 L410.458 258.578 L409.864 259.479 L409.248 260.366 L408.610 261.237 L407.950 262.093 L407.271 262.931 L406.570 263.753 L405.850 264.558 L405.110 265.345 L404.351 266.113 L403.574 266.862 L402.778 267.593 L401.965 268.303 L401.134 268.993 L400.287 269.663 L399.423 270.311 L398.544 270.939 L397.650 271.544 L396.741 272.127 L395.819 272.688 L394.882 273.226 L393.933 273.741 L392.971 274.233 L391.998 274.700 L391.013 275.144 L390.018 275.563 L389.013 275.958 L387.999 276.328 L386.975 276.673 L385.944 276.993 L384.905 277.287 L383.859 277.556 L382.807 277.799 L381.749 278.016 L380.686 278.208 L379.619 278.373 L378.548 278.511 L377.474 278.624 L376.398 278.710 L375.319 278.769 L374.240 278.803 L373.160 278.809 L372.080 278.789 L371.001 278.743 L369.924 278.670 L368.849 278.571 L367.776 278.445 L366.707 278.293 L365.642 278.115 L364.581 277.911 L363.526 277.681 L362.477 277.425 L361.435 277.143 L360.399 276.836 L359.372 276.504 L358.353 276.146 L357.343 275.764 L356.343 275.357 L355.353 274.925 L354.374 274.469 L353.406 273.990 L352.451 273.487 L351.508 272.960 L350.578 272.411 L349.662 271.838 L348.761 271.244 L347.874 270.628 L347.003 269.990 L346.147 269.330 L345.309 268.651 L344.487 267.950 L343.682 267.230 L342.895 266.490 L342.127 265.731 L341.378 264.954 L340.647 264.158 L339.937 263.345 L339.247 262.514 L338.577 261.667 L337.929 260.803 L337.301 259.924 L336.696 259.030 L336.113 258.121 L335.552 257.199 L335.014 256.262 L334.499 255.313 L334.007 254.351 L333.540 253.378 L333.096 252.393 L332.677 251.398 L332.282 250.393 L331.912 249.379 L331.567 248.355 L331.247 247.324 L330.953 246.285 L330.684 245.239 L330.441 244.187 L330.224 243.129 L330.032 242.066 L329.867 240.999 L329.729 239.928 L329.616 238.854 L329.530 237.778 L329.471 236.699 L329.437 235.620 L329.431 234.540 L329.451 233.460 L329.497 232.381 L329.570 231.304 L329.669 230.229 L329.795 229.156 L329.947 228.087 L330.125 227.022 L330.329 225.961 L330.559 224.906 L330.815 223.857 L331.097 222.815 L331.404 221.779 L331.736 220.752 L332.094 219.733 L332.476 218.723 L332.883 217.723 L333.315 216.733 L333.771 215.754 L334.250 214.786 L334.753 213.831 L335.280 212.888 L335.829 211.958 L336.402 211.042 L336.996 210.141 L337.612 209.254 L338.250 208.383 L338.910 207.527 L339.589 206.689 L340.290 205.867 L341.010 205.062 L341.750 204.275 L342.509 203.507 L343.286 202.758 L344.082 202.027 L344.895 201.317 L345.726 200.627 L346.573 199.957 L347.437 199.309 L348.316 198.681 L349.210 198.076 L350.119 197.493 L351.041 196.932 L351.978 196.394 L352.927 195.879 L353.889 195.387 L354.862 194.920 L355.847 194.476 L356.842 194.057 L357.847 193.662 L358.861 193.292 L359.885 192.947 L360.916 192.627 L361.955 192.333 L363.001 192.064 L364.053 191.821 L365.111 191.604 L366.174 191.412 L367.241 191.247 L368.312 191.109 L369.386 190.996 L370.462 190.910 L371.541 190.851 L372.620 190.817 L373.700 190.811 L374.780 190.831 L375.859 190.877 L376.936 190.950 L378.011 191.049 L379.084 191.175 L380.153 191.327 L381.218 191.505 L382.279 191.709 L383.334 191.939 L384.383 192.195 L385.425 192.477 L386.461 192.784 L387.488 193.116 L388.507 193.474 L389.517 193.856 L390.517 194.263 L391.507 194.695 L392.486 195.151 L393.454 195.630 L394.409 196.133 L395.352 196.660 L396.282 197.209 L397.198 197.782 L398.099 198.376 L398.986 198.992 L399.857 199.630 L400.713 200.290 L401.551 200.969 L402.373 201.670 L403.178 202.390 L403.965 203.130 L404.733 203.889 L405.482 204.666 L406.213 205.462 L406.923 206.275 L407.613 207.106 L408.283 207.953 L408.931 208.817 L409.559 209.696 L410.164 210.590 L410.747 211.499 L411.308 212.421 L411.846 213.358 L412.361 214.307 L412.853 215.269 L413.320 216.242 L413.764 217.227 L414.183 218.222 L414.578 219.227 L414.948 220.241 L415.293 221.265 L415.613 222.296 L415.907 223.335 L416.176 224.381 L416.419 225.433 L416.636 226.491 L416.828 227.554 L416.993 228.621 L417.131 229.692 L417.244 230.766 L417.330 231.842 L417.389 232.921 L417.423 234.000 Z M587.570 234.945 L587.553 236.025 L587.510 237.104 L587.441 238.181 L587.345 239.257 L587.222 240.330 L587.074 241.400 L586.899 242.465 L586.698 243.526 L586.471 244.582 L586.218 245.632 L585.940 246.675 L585.636 247.712 L585.307 248.740 L584.952 249.760 L584.573 250.771 L584.169 251.773 L583.740 252.764 L583.288 253.744 L582.811 254.713 L582.311 255.670 L581.787 256.615 L581.240 257.546 L580.671 258.464 L580.079 259.367 L579.466 260.256 L578.831 261.129 L578.174 261.986 L577.497 262.828 L576.799 263.652 L576.081 264.458 L575.344 265.247 L574.587 266.018 L573.812 266.770 L573.018 267.502 L572.207 268.215 L571.379 268.908 L570.534 269.580 L569.672 270.231 L568.795 270.861 L567.903 271.469 L566.996 272.056 L566.075 272.619 L565.140 273.160 L564.192 273.678 L563.232 274.172 L562.260 274.643 L561.277 275.090 L560.283 275.512 L559.279 275.910 L558.266 276.283 L557.244 276.631 L556.213 276.954 L555.175 277.252 L554.130 277.524 L553.079 277.770 L552.022 277.991 L550.959 278.185 L549.893 278.353 L548.822 278.495 L547.748 278.611 L546.672 278.701 L545.594 278.763 L544.515 278.800 L543.435 278.810 L542.355 278.793 L541.276 278.750 L540.199 278.681 L539.123 278.585 L538.050 278.462 L536.980 278.314 L535.915 278.139 L534.854 277.938 L533.798 277.711 L532.748 277.458 L531.705 277.180 L530.668 276.876 L529.640 276.547 L528.620 276.192 L527.609 275.813 L526.607 275.409 L525.616 274.980 L524.636 274.528 L523.667 274.051 L522.710 273.551 L521.765 273.027 L520.834 272.480 L519.916 271.911 L519.013 271.319 L518.124 270.706 L517.251 270.071 L516.394 269.414 L515.552 268.737 L514.728 268.039 L513.922 267.321 L513.133 266.584 L512.362 265.827 L511.610 265.052 L510.878 264.258 L510.165 263.447 L509.472 262.619 L508.800 261.774 L508.149 260.912 L507.519 260.035 L506.911 259.143 L506.324 258.236 L505.761 257.315 L505.220 256.380 L504.702 255.432 L504.208 254.472 L503.737 253.500 L503.290 252.517 L502.868 251.523 L502.470 250.519 L502.097 249.506 L501.749 248.484 L501.426 247.453 L501.128 246.415 L500.856 245.370 L500.610 244.319 L500.389 243.262 L500.195 242.199 L500.027 241.133 L499.885 240.062 L499.769 238.988 L499.679 237.912 L499.617 236.834 L499.580 235.755 L499.570 234.675 L499.587 233.595 L499.630 232.516 L499.699 231.439 L499.795 230.363 L499.918 229.290 L500.066 228.220 L500.241 227.155 L500.442 226.094 L500.669 225.038 L500.922 223.988 L501.200 222.945 L501.504 221.908 L501.833 220.880 L502.188 219.860 L502.567 218.849 L502.971 217.847 L503.400 216.856 L503.852 215.876 L504.329 214.907 L504.829 213.950 L505.353 213.005 L505.900 212.074 L506.469 211.156 L507.061 210.253 L507.674 209.364 L508.309 208.491 L508.966 207.634 L509.643 206.792 L510.341 205.968 L511.059 205.162 L511.796 204.373 L512.553 203.602 L513.328 202.850 L514.122 202.118 L514.933 201.405 L515.761 200.712 L516.606 200.040 L517.468 199.389 L518.345 198.759 L519.237 198.151 L520.144 197.564 L521.065 197.001 L522.000 196.460 L522.948 195.942 L523.908 195.448 L524.880 194.977 L525.863 194.530 L526.857 194.108 L527.861 193.710 L528.874 193.337 L529.896 192.989 L530.927 192.666 L531.965 192.368 L533.010 192.096 L534.061 191.850 L535.118 191.629 L536.181 191.435 L537.247 191.267 L538.318 191.125 L539.392 191.009 L540.468 190.919 L541.546 190.857 L542.625 190.820 L543.705 190.810 L544.785 190.827 L545.864 190.870 L546.941 190.939 L548.017 191.035 L549.090 191.158 L550.160 191.306 L551.225 191.481 L552.286 191.682 L553.342 191.909 L554.392 192.162 L555.435 192.440 L556.472 192.744 L557.500 193.073 L558.520 193.428 L559.531 193.807 L560.533 194.211 L561.524 194.640 L562.504 195.092 L563.473 195.569 L564.430 196.069 L565.375 196.593 L566.306 197.140 L567.224 197.709 L568.127 198.301 L569.016 198.914 L569.889 199.549 L570.746 200.206 L571.588 200.883 L572.412 201.581 L573.218 202.299 L574.007 203.036 L574.778 203.793 L575.530 204.568 L576.262 205.362 L576.975 206.173 L577.668 207.001 L578.340 207.846 L578.991 208.708 L579.621 209.585 L580.229 210.477 L580.816 211.384 L581.379 212.305 L581.920 213.240 L582.438 214.188 L582.932 215.148 L583.403 216.120 L583.850 217.103 L584.272 218.097 L584.670 219.101 L585.043 220.114 L585.391 221.136 L585.714 222.167 L586.012 223.205 L586.284 224.250 L586.530 225.301 L586.751 226.358 L586.945 227.421 L587.113 228.487 L587.255 229.558 L587.371 230.632 L587.461 231.708 L587.523 232.786 L587.560 233.865 Z" fill-rule="evenodd"/></g></symbol></svg>
     <div class="bl"><a class="brand" href="#calendar" title="Home"><svg width="38" height="38" viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="lgH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--l1)"/><stop offset=".45" style="stop-color:var(--l2)"/><stop offset=".55" style="stop-color:var(--l3)"/><stop offset="1" style="stop-color:var(--l4)"/></linearGradient></defs><use href="#owl" fill="url(#lgH)"/></svg><span><b style="color:var(--ink)">Owl</b>street</span></a><span class="mst" id="mst"></span></div>
-    <nav aria-label="Pages"><a href="#calendar">Calendar</a><a href="#companies">Companies</a><a href="#news">News</a><a href="#market">Market</a></nav>
+    <nav aria-label="Pages"><a href="#calendar">Calendar</a><a href="#companies">Companies</a><a href="#news">News</a><a href="#market">Market</a><a href="#forum">Forum</a></nav>
     <button class="clock num" id="clock" title="Time zone and clock (Settings)"></button>
     <button id="get" aria-label="Get the app" title="Get the app" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg></button>
     <button id="gear" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -495,6 +517,15 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
         <div class="tools"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="nQ" placeholder="Search headlines" aria-label="Search headlines"></label></div></div>
       <div id="nFeat"></div>
       <div id="nList"></div>
+    </div>
+  </section>
+
+  <!-- FORUM: topics and replies by visitors -->
+  <section class="view" id="v-forum">
+    <div class="box">
+      <div id="fHome"><div class="bhead"><h1>Forum</h1><div class="pill sm" id="fTabs" role="group" aria-label="Show"></div><div class="tools"><button class="pb" id="fNew">New topic</button></div></div>
+        <div id="fMod"></div><div id="fList"></div></div>
+      <div id="fThr" hidden><div id="fPosts"></div><div class="fcm" id="fCom"></div></div>
     </div>
   </section>
 
@@ -570,13 +601,21 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
         <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v3m0 8v4M17 5v4m0 6v4"/><rect x="4.5" y="7" width="5" height="8" rx="1"/><rect x="14.5" y="9" width="5" height="6" rx="1"/></svg>Charts and search</h2><ul>
           <li>Our charts are drawn with Lightweight Charts™, copyright © 2025 <a style="white-space:nowrap" href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView, Inc.</a> Share and stock index charts are TradingView's own.</li>
           <li>Company names in the search come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>.</li></ul></section>
+        <section id="abFo"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15a3 3 0 0 1-3 3H9l-5 3V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"/></svg>Forum rules</h2><ul>
+          <li>Be decent. No insults, threats or hate.</li>
+          <li>No ads, spam, paid signal groups or promises of profit.</li>
+          <li>Nothing against the law, and no private details about you or anyone else.</li>
+          <li>Posts are the opinions of visitors. They are not investment advice, and Owlstreet doesn't check them.</li>
+          <li><b>Reporting:</b> press the flag on a post. The moderator decides, can remove a post with a reason, and can block people from writing.</li>
+          <li><b>Without an account,</b> or if you think a decision was wrong, use "Ask a question" below.</li></ul></section>
         <section id="abMe" hidden><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>Accounts and privacy</h2><ul>
           <li>Signing in is optional. Every page works without an account.</li>
           <li><b>What is kept:</b> your name, email address and picture from your Google account, when you signed in, the name and picture colours you choose here, and your colours, time zone and clock.</li>
-          <li><b>What it is for:</b> only to bring your settings back on your other devices. It is not used for ads and not passed on to anyone else.</li>
-          <li><b>Where:</b> with Google Firebase. Your settings are stored in the European Union. The sign-in itself is handled in the United States, where Google also keeps the internet address of sign-ins for a few weeks.</li>
-          <li><b>Deleting it:</b> sign in, then <button class="lnk" id="abDel">delete your account</button>. Your settings and sign-in are removed right away, and from Google's backups within 180 days.</li>
-          <li>Without an account, your settings stay in your own browser and are not sent anywhere.</li></ul>
+          <li><b>In the forum:</b> everyone can read what you write there, with the name and picture colours you chose. Your Google name and email address are never shown. To stop spam, the time of your last post and the number Google gives your account are kept for about a month, or for as long as you are blocked.</li>
+          <li><b>What it is for:</b> to bring your settings back on your other devices, and for the forum. It is not used for ads and not passed on to anyone else.</li>
+          <li><b>Where:</b> with Google Firebase. Your settings and posts are stored in the European Union. The sign-in itself is handled in the United States, where Google also keeps the internet address of sign-ins for a few weeks.</li>
+          <li><b>Deleting it:</b> sign in, then <button class="lnk" id="abDel">delete your account</button>. Your settings, posts and sign-in are removed right away, and from Google's backups within 180 days.</li>
+          <li>Without an account, your settings stay in your own browser and are not sent anywhere. Opening the Forum loads it from Google Firebase.</li></ul>
           <h3>More</h3><div class="src"><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase's privacy information</a><a href="https://github.com/ivaylo-bit/owlstreet-classic/issues" target="_blank" rel="noopener">Ask a question</a></div></section>
         <section id="abPics"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-4 3 2 4-4 5 5"/></svg>Picture credits</h2><p id="nCred"></p></section>
       </div>
@@ -603,6 +642,12 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
   <div class="dh"><h2 id="acT"></h2><button id="acX">Close</button></div>
   <div class="sg"><div id="acB"></div><p id="acMsg" role="status"></p></div>
   <div class="df" id="acF"></div>
+</dialog>
+
+<dialog id="foDlg" aria-labelledby="foT">
+  <div class="dh"><h2 id="foT"></h2><button id="foX">Close</button></div>
+  <div class="sg"><div id="foB"></div><p id="foMsg" role="status"></p></div>
+  <div class="df" id="foF"></div>
 </dialog>
 
 <dialog id="appDlg" aria-labelledby="appT">
@@ -1195,14 +1240,16 @@ let me = readMe(), mail = '', fbOn = null, fbUp = null, keepT = 0, pullAt = 0, s
 const mine = () => ({theme:S.theme, tz:S.tz, h12:S.h12, name:me?.nm || '', pic:me?.pc || ''}), says = () => JSON.stringify(mine());
 const kept = () => { try { const a = JSON.parse(me.v), b = mine(); return Object.keys(b).every(k => (a[k] ?? '') === b[k]); } catch { return false; } };  // is all of it in the account?
 const cleanN = v => [...String(v ?? '').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim()].slice(0, 30).join('');
+const picLook = id => { const a = ACCENTS.find(a => a[0] === id); return a ? `background:${picBg(a[3])};color:${onTop(a[2], a[3])};border-color:${a[2]}` : ''; };  // no colour chosen: the site's own
+const fLet = n => esc(([...String(n)][0] || 'O').toUpperCase());
 const picBg = g => `linear-gradient(135deg,${g[0]} 0%,${g[1]} 45%,${g[2]} 55%,${g[3]} 100%)`;
-const setMe = m => { me = m; try { m ? localStorage.setItem(ME, JSON.stringify(m)) : localStorage.removeItem(ME); } catch {} drawMe(); };
+const setMe = m => { const was = `${!!me} ${me?.nm}`; me = m; try { m ? localStorage.setItem(ME, JSON.stringify(m)) : localStorage.removeItem(ME); } catch {} drawMe(); if (was !== `${!!me} ${me?.nm}`) fMe(); };
 // Google's code, about 110 KB, fetched once when it is first needed.
 const fb = () => fbUp ||= (async () => {
   const [app, au, fs] = await Promise.all(['app', 'auth', 'firestore-lite'].map(x => import(`${FBJS}${x}.js`)));
   const a = app.initializeApp(FB), auth = au.getAuth(a), db = fs.getFirestore(a);
   await auth.authStateReady();
-  return fbOn = {au, fs, auth, rec:() => fs.doc(db, 'users', auth.currentUser.uid)};
+  return fbOn = {au, fs, auth, db, rec:() => fs.doc(db, 'users', auth.currentUser.uid)};
 })().catch(e => { fbUp = null; throw e; });
 // Saves the settings a moment after the last change. What doesn't get through (no connection) goes up the next time.
 function keepS() { if (me) { clearTimeout(keepT); drawMe(); keepT = setTimeout(push, 700); } }
@@ -1219,7 +1266,7 @@ async function pull() {
   pullAt = Date.now();
   try {
     const {fs, auth, rec} = await fb(), u = auth.currentUser; if (!u) return setMe(null);
-    mail = u.email || '';
+    mail = u.email || ''; fReps();
     const d = (await fs.getDoc(rec())).data(); if (!me) return;
     if (!d || me.v && !kept()) return push();
     if (d.at !== me.at) {
@@ -1253,13 +1300,13 @@ async function erase(b) {
   b.disabled = true; clearTimeout(keepT);
   try {
     const {au, fs, auth, rec} = await fb(), u = auth.currentUser;
-    if (u) { if (Date.now() - Date.parse(u.metadata.lastSignInTime) > 18e4) await au.reauthenticateWithPopup(u, gWin(au)); await fs.deleteDoc(rec()); await au.deleteUser(u); }
-    mail = ''; sure = false; setMe(null); $('acMsg').textContent = 'Your account and its saved settings are deleted. Your colours stay in this browser.';
+    if (u) { if (Date.now() - Date.parse(u.metadata.lastSignInTime) > 18e4) await au.reauthenticateWithPopup(u, gWin(au)); await fWipe(); await fs.deleteDoc(rec()); await au.deleteUser(u); }
+    mail = ''; sure = false; setMe(null); $('acMsg').textContent = 'Your account, its settings and your posts are deleted. Your colours stay in this browser.';
   } catch (e) { oops(e); b.disabled = false; }
 }
 function drawMe() {
-  const b = $('me'), nm = me && (me.nm || me.n), l = me && esc(([...nm][0] || 'O').toUpperCase()), ok = me && kept(); b.hidden = $('abMe').hidden = !FB; if (!FB) return;
-  const a = me && ACCENTS.find(a => a[0] === me.pc), look = a ? `background:${picBg(a[3])};color:${onTop(a[2], a[3])};border-color:${a[2]}` : '';  // no colour chosen: the site's own
+  const b = $('me'), nm = me && (me.nm || me.n), l = me && fLet(nm), ok = me && kept(); b.hidden = $('abMe').hidden = !FB; if (!FB) return;
+  const a = me && ACCENTS.find(a => a[0] === me.pc), look = me ? picLook(me.pc) : '';
   b.className = me ? 'in' : ''; b.style.cssText = look; b.innerHTML = me ? l : PERSON + '<span>Sign in</span>'; b.title = me ? `Your account: ${nm}` : 'Sign in'; b.setAttribute('aria-label', b.title);
   $('sKept').innerHTML = me ? 'Your choice is saved to your account.' : 'Your choice is saved in this browser. <button class="lnk" id="sIn">Sign in</button> to have it on all your devices.';
   ed = ed && !!me;
@@ -1270,8 +1317,8 @@ function drawMe() {
   $('acT').textContent = !me ? 'Sign in' : ed ? 'Your profile' : sure ? 'Delete account' : 'Your account';
   $('acB').innerHTML = !me ? `<p>Your colours, time zone and clock come back on every phone and computer where you sign in. It’s optional, and everything on Owlstreet works without it.</p>
       <button class="gbtn" id="acG">${GLOGO}<span>Continue with Google</span></button><p class="fine">Owlstreet gets your name, email address and picture from Google. <a href="#about=account">What is kept, and how to delete it</a></p>`
-    : sure ? '<p>This deletes your account and the settings saved in it, for good. Your colours stay in this browser, and you can sign in again at any time.</p>'
-    : ed ? `<div class="who"><span class="avt" style="${look}" aria-hidden="true">${l}</span><label>Name<input id="acNm" maxlength="30" autocomplete="off" spellcheck="false" placeholder="${esc(me.n)}" value="${esc(me.nm || '')}"></label></div>
+    : sure ? '<p>This deletes your account, the settings saved in it and what you wrote in the forum, for good. Your colours stay in this browser, and you can sign in again at any time.</p>'
+    : ed ? `<div class="who"><span class="avt" style="${look}" aria-hidden="true">${l}</span><label>Name, shown on your forum posts<input id="acNm" maxlength="30" autocomplete="off" spellcheck="false" placeholder="${esc(me.n)}" value="${esc(me.nm || '')}"></label></div>
       <div class="pch"><span>Picture colours</span><button data-p="" aria-pressed="${!a}">Same as the site</button></div>
       <div class="pcs">${ACCENTS.map(x => `<button data-p="${x[0]}" aria-pressed="${x === a}" title="${esc(x[1])}" aria-label="${esc(x[1])}" style="background:${picBg(x[3])}"></button>`).join('')}</div>`
     : `<div class="who"><span class="avt" style="${look}" aria-hidden="true">${l}</span><div><b>${esc(nm)}</b><span>${esc(mail)}</span></div><button id="acEd" aria-label="Change your name and picture" title="Change your name and picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span>Edit</span></button></div>
@@ -2182,14 +2229,228 @@ function one() {
 $('mX').onclick = () => { location.hash = '#market'; };
 
 // ---------- pages ----------
+// ---------- forum ----------
+// Topics and replies, in the same Firebase project as the accounts. Everyone reads, signed-in visitors write, and
+// firebase/firestore.rules decides what gets through. Nothing is asked from Google until the Forum is opened.
+const FCAT = {all:'All', forex:'Forex', stocks:'US stocks', crypto:'Crypto', news:'News', general:'General'};
+const FWHY = {spam:'Spam or ads', scam:'Scam', abuse:'Insults or threats', illegal:'Against the law', other:'Something else'};
+const MODS = ['uHscQdbSUwNk4a0q51aFFCmg2GV2'];  // the same as in firestore.rules
+const FI = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const F_SAY = FI('M20 15a3 3 0 0 1-3 3H9l-5 3V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z'), F_FLAG = FI('M5 21V4m0 1c5-3 8 3 14 0v9c-6 3-9-3-14 0'), F_BIN = FI('M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13'), F_BACK = FI('m15 5-7 7 7 7');
+const FO = {cat:'all', id:'', lists:{}, th:null, err:'', reps:null, bans:[], act:null};  // act: what the window is open for
+const myId = () => fbOn?.auth.currentUser?.uid || '', isMod = () => MODS.includes(myId());
+const fMs = t => t?.toMillis?.() ?? 0, fAgo = t => `<span title="${esc(new Date(t).toLocaleString('en-GB', {timeZone:TZ, dateStyle:'medium', timeStyle:'short'}))}">${Date.now() - t < 6e4 ? 'just now' : ago(new Date(t).toISOString())}</span>`;
+const fDoc = x => { const d = x.data(); return {...d, id:x.id, at:fMs(d.at), last:fMs(d.last)}; };
+const fPic = p => `<span class="avt" style="${picLook(p.pic)}" aria-hidden="true">${fLet(p.name)}</span>`;
+const fDraft = (k, v) => { try { const a = JSON.parse(sessionStorage.getItem('owlc.fd') || '{}'); if (v === undefined) return a[k] || ''; v ? a[k] = v : delete a[k]; sessionStorage.setItem('owlc.fd', JSON.stringify(a)); } catch { return ''; } };  // what someone is writing survives a reload
+const fBusy = () => $('foDlg').open || !!document.activeElement?.closest('#fCom textarea');
+const fTidy = v => v.replace(/[\u0000-\u0009\u000b-\u001f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/ +\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+const fCount = n => `${n} ${n === 1 ? 'reply' : 'replies'}`;
+
+function forum() {
+  const id = /^#forum=([\w-]{1,40})$/.exec(location.hash)?.[1] || '';
+  if (id !== FO.id) { FO.id = id; FO.err = ''; if (FO.th?.id !== id) FO.th = null; }
+  fDraw(); fLoad();
+}
+async function fLoad(force, more) {
+  const id = FO.id, cat = FO.cat, had = id ? FO.th : FO.lists[cat];
+  if (!more && !force && had && Date.now() - had.t < 6e4) return;
+  try {
+    const {fs, db} = await fb(), {collection:col, query, where, orderBy, limit, startAfter, getDocs, getDoc, doc} = fs, next = more && had?.end ? [startAfter(had.end)] : [];
+    if (id) {
+      const [t, r] = await Promise.all([next.length ? null : getDoc(doc(db, 'topics', id)), getDocs(query(col(db, 'posts'), where('topic', '==', id), orderBy('at'), ...next, limit(50)))]);
+      const old = next.length ? had.posts : [], th = {id, t:Date.now(), topic:t ? t.exists() ? fDoc(t) : null : had.topic, posts:[...old, ...r.docs.map(fDoc).filter(x => !old.some(y => y.id === x.id))], more:r.docs.length === 50, end:r.docs.at(-1)};
+      if (FO.id === id) FO.th = th;
+    } else {
+      const r = await getDocs(query(col(db, 'topics'), where('gone', '==', 0), ...(cat === 'all' ? [] : [where('cat', '==', cat)]), orderBy('last', 'desc'), ...next, limit(25)));
+      const old = next.length ? had.rows : [];
+      FO.lists[cat] = {t:Date.now(), rows:[...old, ...r.docs.map(fDoc).filter(x => !old.some(y => y.id === x.id))], more:r.docs.length === 25, end:r.docs.at(-1)};
+      fReps();
+    }
+    FO.err = '';
+  } catch { FO.err = navigator.onLine ? 'The forum can’t be loaded right now. Try again in a while.' : 'The forum needs a connection.'; }
+  if (FO.id === id && FO.cat === cat && $('v-forum').classList.contains('on')) fDraw();
+}
+const fSigned = () => { if (me) return true; $('me').click(); return false; };
+const fNone = t => `<div class="empty">${FO.err ? `${FO.err}<br><button class="tbtn" data-again style="margin-top:12px">Try again</button>` : t}</div>`;
+function fDraw() {
+  const id = FO.id; $('fHome').hidden = !!id; $('fThr').hidden = !id;
+  if (id) return fThread();
+  $('fTabs').innerHTML = Object.entries(FCAT).map(([k, l]) => `<button data-c="${k}" aria-pressed="${FO.cat === k}">${l}</button>`).join('');
+  const L = FO.lists[FO.cat];
+  $('fList').innerHTML = L?.rows.length ? L.rows.map(t => `<a class="fr" href="#forum=${esc(t.id)}">${fPic(t)}<span><b>${esc(t.title)}</b><span class="m"><span class="kind">${FCAT[t.cat] || ''}</span><span>${esc(t.name)}</span>${t.n ? `<span>last reply ${fAgo(t.last)}</span>` : fAgo(t.at)}</span></span>
+      <span class="fn" title="${fCount(t.n)}">${F_SAY}${t.n}</span></a>`).join('') + (L.more ? '<button class="nmore" data-more>Show more</button>' : '')
+    : fNone(L ? 'No topics here yet. Start the first one.' : 'Loading the forum…');
+  fModDraw();
+}
+const fGone = p => p.gone === 2 ? `removed by the moderator: ${esc((FWHY[p.why] || FWHY.other).toLowerCase())}` : 'removed by its writer';
+function fPost(p, kind) {
+  const mine = p.uid && p.uid === myId(), name = esc(p.name);
+  if (p.gone) return `<article class="fp gone"><span class="avt" style="background:var(--chip);color:var(--mute)" aria-hidden="true">–</span><div><div class="fh">${fAgo(p.at)}</div><p>This reply was ${fGone(p)}.</p></div></article>`;
+  return `<article class="fp${kind === 'topics' ? ' first' : ''}" data-k="${kind}" data-id="${esc(p.id)}">${fPic(p)}<div><div class="fh"><b>${name}</b>${MODS.includes(p.uid) ? '<span class="bdg">Moderator</span>' : ''}${fAgo(p.at)}<span class="fa">${mine ? '' : `<button data-do="report" title="Report" aria-label="Report this post by ${name}">${F_FLAG}</button>`}${mine || isMod() ? `<button data-do="remove" title="Remove" aria-label="Remove this post by ${name}">${F_BIN}</button>` : ''}</span></div><p>${esc(p.text)}</p></div></article>`;
+}
+function fThread() {
+  const T = FO.th, t = T?.topic, back = `<div class="ftop"><a href="#forum">${F_BACK.replace('<svg', '<svg width="16" height="16"')}All topics</a>${t && !t.gone ? `<span class="kind">${FCAT[t.cat] || ''}</span>` : ''}</div>`;
+  if (!t || t.gone) {
+    $('fPosts').innerHTML = back + fNone(!T ? 'Loading the topic…' : t ? `This topic was ${fGone(t)}.` : 'This topic isn’t here any more.');
+    $('fCom').innerHTML = ''; fThread.key = ''; return;
+  }
+  $('fPosts').innerHTML = `${back}<h1 class="ftt">${esc(t.title)}</h1>${fPost(t, 'topics')}<div class="fsub">${t.n ? fCount(t.n) : 'No replies yet'}</div>${T.posts.map(p => fPost(p, 'posts')).join('')}${T.more ? '<button class="nmore" data-more>Show more replies</button>' : ''}`;
+  const key = `${t.id} ${!!me} ${!!me?.nm}`; if (fThread.key === key) return;  // someone may be writing in it
+  fThread.key = key;
+  $('fCom').innerHTML = !me ? '<div class="fx" style="margin:0"><span>Sign in to write a reply.</span><button class="pb" data-do="in">Sign in</button></div>'
+    : `${fName()}<textarea id="fTx" maxlength="3000" placeholder="Write a reply" aria-label="Your reply">${esc(fDraft(t.id))}</textarea><div class="fx"><span id="fSay" role="status">Everyone can read this. <a href="#about=forum">Forum rules</a></span><button class="pb" data-do="reply">Reply</button></div>`;
+}
+// The first time, people choose the name on their posts: the one from Google is never shown.
+const fName = () => me?.nm ? '' : '<label class="fld">Name on your posts<input id="fNm" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Everyone can see it"></label>';
+const fOkName = n => { if (!isMod() && /owlstreet|moderator|\badmin\b/i.test(n)) throw {say:'That name looks like the site’s own. Choose another one' + (me.nm ? ' in your account window.' : '.')}; };
+function fNamed() {
+  if (me.nm) return;
+  const i = document.querySelector(FO.act?.do === 'new' && $('foDlg').open ? '#foDlg #fNm' : '#fCom #fNm'), n = cleanN(i?.value);
+  if (!n) { i?.focus(); throw {say:'Choose a name first.'}; }
+  fOkName(n); setMe({...me, nm:n}); keepS();
+}
+const fSays = e => e?.say || (e?.code === 'resource-exhausted' ? 'The forum is full for today. Try again tomorrow.' : !navigator.onLine ? 'There is no connection. Your text is kept here.' : 'That didn’t work. Try again in a moment.');
+// Writes a topic or a reply together with the writer's turn: 20 seconds between two posts, 60 points a day (a topic is 5).
+async function fSend(kind, d) {
+  const {fs, db, auth} = await fb(), u = auth.currentUser; if (!u) throw {say:'Sign in again first.'};
+  fOkName(me.nm);
+  const g = u.providerData?.find(p => p.providerId === 'google.com')?.uid || '', tr = fs.doc(db, 'turns', u.uid), old = (await fs.getDoc(tr)).data(), w = kind === 'topics' ? 5 : 1;
+  const left = old ? 20.5 - (Date.now() - fMs(old.at)) / 1000 : 0; if (left > 0 && left <= 21) throw {say:`You can post again in ${Math.ceil(left)} seconds.`};
+  const ref = fs.doc(fs.collection(db, kind)), now = fs.serverTimestamp(), same = !!old && Date.now() < fMs(old.t0) + 864e5;
+  if (same && old.c + w > 60) throw {say:'That’s the most you can post in one day. Try again tomorrow.'};
+  const post = {...d, uid:u.uid, name:me.nm, pic:me.pc || '', gone:0, ...(kind === 'topics' ? {n:0} : {})}, go = same => {
+    const b = fs.writeBatch(db); b.set(ref, {...post, at:now, ...(kind === 'topics' ? {last:now} : {})});
+    if (kind === 'posts') b.update(fs.doc(db, 'topics', d.topic), {n:fs.increment(1), last:now});
+    b.set(tr, {at:now, post:ref.id, w, g, t0:same ? old.t0 : now, c:same ? old.c + w : w}); return b.commit();
+  };
+  try { await go(same); } catch (e) {
+    if (e?.code !== 'permission-denied') throw e;
+    if (g && (await fs.getDoc(fs.doc(db, 'bans', g))).exists()) throw {say:'You can’t write in the forum any more: the moderator blocked this account.'};
+    if (kind === 'posts' && (await fs.getDoc(fs.doc(db, 'topics', d.topic))).data()?.gone !== 0) throw {say:'This topic was removed.'};
+    if (!old) throw e; await go(!same);  // this device's clock may be off
+  }
+  return {...post, id:ref.id, at:Date.now(), last:Date.now()};
+}
+const fEmpty = (kind, why) => ({uid:'', name:'', pic:'', text:'', ...(kind === 'topics' ? {title:''} : {}), ...(why ? {gone:2, why} : {gone:1})});
+// Empties what this account wrote, for when it's deleted.
+async function fWipe() {
+  const {fs, db, auth} = await fb(), uid = auth.currentUser.uid;
+  for (const kind of ['topics', 'posts']) for (;;) {
+    const r = await fs.getDocs(fs.query(fs.collection(db, kind), fs.where('uid', '==', uid), fs.limit(50))); if (!r.docs.length) break;
+    const b = fs.writeBatch(db); r.docs.forEach(x => b.update(x.ref, fEmpty(kind))); await b.commit();
+  }
+  await fs.deleteDoc(fs.doc(db, 'turns', uid)).catch(() => {});  // not possible within a day of the last post: the moderator's page clears it later
+  FO.lists = {}; FO.th = null;
+}
+// ----- the moderator: reports, removing, blocking
+async function fReps(force) {
+  if (!isMod() || !force && FO.reps && Date.now() - FO.reps.t < 6e4) return;
+  try {
+    const {fs, db} = fbOn, r = await fs.getDocs(fs.query(fs.collection(db, 'reports'), fs.orderBy('at'), fs.limit(50))), by = {};
+    for (const x of r.docs) { const d = fDoc(x); (by[d.doc] ||= {kind:d.kind, doc:d.doc, topic:d.topic, all:[]}).all.push(d); }
+    const rows = await Promise.all(Object.values(by).map(async q => { const x = await fs.getDoc(fs.doc(db, q.kind, q.doc)); return {...q, post:x.exists() ? fDoc(x) : null}; }));
+    const done = rows.filter(q => !q.post || q.post.gone); if (done.length) await fKeep(done);
+    FO.reps = {t:Date.now(), rows:rows.filter(q => q.post && !q.post.gone)};
+    FO.bans = (await fs.getDocs(fs.query(fs.collection(db, 'bans'), fs.limit(50)))).docs.map(fDoc);
+    const late = await fs.getDocs(fs.query(fs.collection(db, 'turns'), fs.where('at', '<', fs.Timestamp.fromMillis(Date.now() - 2592e6)), fs.limit(50)));  // a month old
+    if (late.docs.length) { const b = fs.writeBatch(db); late.docs.forEach(x => b.delete(x.ref)); await b.commit(); }
+  } catch { FO.reps ||= {t:0, rows:[]}; }
+  fModDraw(); fBadge();
+}
+const fKeep = async rows => { const {fs, db} = await fb(), b = fs.writeBatch(db); rows.forEach(q => q.all.forEach(r => b.delete(fs.doc(db, 'reports', r.id)))); await b.commit(); };
+const fBadge = () => { const a = document.querySelector('nav a[href="#forum"]'), n = FO.reps?.rows.length; if (n) { a.dataset.n = n; a.title = `${n} reported`; } else { delete a.dataset.n; a.removeAttribute('title'); } };
+function fModDraw() {
+  const R = FO.reps?.rows || [], B = FO.bans;
+  $('fMod').innerHTML = !isMod() || !R.length && !B.length ? '' : `<div class="fmod">${R.length ? `<h2>Reported posts</h2>${R.map(q => `<div class="fq" data-q="${esc(q.doc)}"><b>${esc(q.post.name)}</b> · ${[...new Set(q.all.map(r => FWHY[r.why] || FWHY.other))].map(esc).join(', ')}${q.all.length > 1 ? ` · ${q.all.length} reports` : ''}
+      <p>${esc((q.post.title ? q.post.title + '\n' : '') + q.post.text)}</p>${q.all.filter(r => r.note).map(r => `<p>Note: “${esc(r.note)}”</p>`).join('')}<div><button class="tbtn" data-do="remove">Remove or block</button><button class="tbtn" data-do="keep">Keep it</button><a class="tbtn" href="#forum=${esc(q.topic)}">Open the topic</a></div></div>`).join('')}` : ''}${B.length ? `<h2${R.length ? ' style="margin-top:8px"' : ''}>Blocked from writing</h2><div class="fq"><div>${B.map(b => `<button class="tbtn" data-unban="${esc(b.id)}" title="Let them write again" aria-label="Let ${esc(b.name)} write again">${esc(b.name)} ✕</button>`).join('')}</div></div>` : ''}</div>`;
+}
+// ----- the window: a new topic, a report, removing a post
+function fOpen(act) {
+  const {do:d, p, k, own} = act, whys = list => `<div class="pill sm" id="foWhy" role="group" aria-label="${d === 'new' ? 'About' : 'Reason'}">${Object.entries(list).map(([x, l]) => `<button data-w="${x}" aria-pressed="${x === act.why}">${l}</button>`).join('')}</div>`;
+  act.why = d === 'new' ? FO.cat === 'all' ? 'general' : FO.cat : d === 'remove' && !own ? act.why || 'spam' : ''; FO.act = act; $('foMsg').textContent = ''; closeDlg();
+  $('foT').textContent = {new:'New topic', report:'Report a post', remove:k === 'topics' ? 'Remove topic' : 'Remove reply'}[d];
+  $('foB').innerHTML = d === 'new' ? `<div class="fld">About${whys(Object.fromEntries(Object.entries(FCAT).slice(1)))}</div>${fName()}<label class="fld">Title<input id="foTi" maxlength="100" autocomplete="off" value="${esc(fDraft('ti'))}"></label><label class="fld">Text<textarea id="foTx" maxlength="3000">${esc(fDraft('tx'))}</textarea></label><p style="margin:0;font-size:13px">Everyone can read this. <a href="#about=forum">Forum rules</a></p>`
+    : d === 'report' ? `<p>What is wrong with this post by ${esc(p.name)}? Only the moderator sees your report.</p>${whys(FWHY)}<label class="fld" style="margin:14px 0 0">Anything to add (optional)<textarea id="foNo" maxlength="500" style="min-height:80px"></textarea></label>`
+    : `<p${own ? ' style="margin:0"' : ''}>${k === 'topics' ? 'The topic and its replies will no longer be shown.' : 'The text will be gone for good.'}${own ? '' : ' People see the reason in its place.'}</p>${own ? '' : whys(FWHY) + (MODS.includes(p.uid) ? '' : `<label class="fck"><input type="checkbox" id="foBan"> Also block ${esc(p.name)} from writing</label>`)}`;
+  $('foF').innerHTML = `<button data-x>Cancel</button><button class="pri" id="foGo">${{new:'Post', report:'Send report', remove:'Remove'}[d]}</button>`;
+  $('foDlg').showModal(); if (d === 'new' && matchMedia('(pointer:fine)').matches) $('foB').querySelector('input').focus(); else document.activeElement?.blur();
+}
+const FDO = {
+  async new(a) {
+    const title = fTidy($('foTi').value).replace(/\s+/g, ' '), text = fTidy($('foTx').value);
+    if (title.length < 3) { $('foTi').focus(); throw {say:'Give your topic a title.'}; } if (!text) { $('foTx').focus(); throw {say:'Write something first.'}; }
+    fNamed(); const t = await fSend('topics', {title, text, cat:a.why}); fDraft('ti', ''); fDraft('tx', '');
+    for (const k of ['all', a.why]) FO.lists[k]?.rows.unshift(t);
+    FO.th = {id:t.id, t:Date.now(), topic:{...t}, posts:[], more:false}; $('foDlg').close(); location.hash = `#forum=${t.id}`;
+  },
+  async report(a) {
+    if (!a.why) throw {say:'Choose a reason.'};
+    const {fs, db, auth} = await fb(), uid = auth.currentUser?.uid; if (!uid) throw {say:'Sign in again first.'};
+    try { await fs.setDoc(fs.doc(db, 'reports', `${a.p.id}_${uid}`), {kind:a.k, doc:a.p.id, topic:a.p.topic || a.p.id, why:a.why, note:fTidy($('foNo').value), uid, at:fs.serverTimestamp()}); }
+    catch (e) { throw e?.code === 'permission-denied' ? {say:'You already reported this post, or it was removed.'} : e; }
+    $('foB').innerHTML = '<p style="margin:0">Thank you. The moderator will look at it.</p>'; $('foF').innerHTML = '<button class="pri" data-x style="margin-left:auto">Done</button>';
+  },
+  async remove({p, k, own, why}) {
+    const {fs, db} = await fb(), b = fs.writeBatch(db), gone = fEmpty(k, own ? '' : why);
+    if (!own && $('foBan')?.checked) {
+      const g = (await fs.getDoc(fs.doc(db, 'turns', p.uid))).data()?.g; if (!g) throw {say:'This person can’t be blocked: their last post is too old. Untick the box to remove the post.'};
+      b.set(fs.doc(db, 'bans', g), {name:p.name, at:fs.serverTimestamp()});
+    }
+    b.update(fs.doc(db, k, p.id), gone); await b.commit();
+    if (!own && k === 'topics') for (;;) {  // the replies go with it
+      const r = await fs.getDocs(fs.query(fs.collection(db, 'posts'), fs.where('topic', '==', p.id), fs.orderBy('at'), fs.limit(50))); if (!r.docs.length) break;
+      const x = fs.writeBatch(db); r.docs.forEach(d => x.delete(d.ref)); await x.commit();
+    }
+    if (k === 'topics') { FO.lists = {}; FO.th = null; } else { const x = FO.th?.posts.find(x => x.id === p.id); if (x) Object.assign(x, gone); }
+    $('foDlg').close(); await fReps(true); if (k === 'topics' && FO.id) location.hash = '#forum'; else forum();
+  }
+};
+$('foDlg').addEventListener('click', async e => {
+  const b = e.target.closest('button');
+  if (e.target === $('foDlg') || e.target.closest('a') || b?.id === 'foX' || b?.dataset.x !== undefined) return $('foDlg').close();
+  if (b?.dataset.w) { FO.act.why = b.dataset.w; return $('foWhy').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
+  if (b?.id !== 'foGo') return;
+  b.disabled = true; $('foMsg').textContent = '';
+  try { await FDO[FO.act.do](FO.act); } catch (x) { $('foMsg').textContent = fSays(x); $('foMsg').scrollIntoView({block:'nearest'}); }
+  b.disabled = false;
+});
+$('foDlg').addEventListener('input', e => { const k = {foTi:'ti', foTx:'tx'}[e.target.id]; if (k) fDraft(k, e.target.value); });
+$('fCom').addEventListener('input', e => { if (e.target.id === 'fTx') fDraft(FO.id, e.target.value); });
+$('fTabs').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { FO.cat = b.dataset.c; FO.err = ''; forum(); $('fTabs').querySelector(`[data-c="${FO.cat}"]`)?.focus({preventScroll:true}); } };
+$('fNew').onclick = () => { if (fSigned()) fOpen({do:'new'}); };
+$('v-forum').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.more !== undefined || b.dataset.again !== undefined) { b.disabled = true; return fLoad(true, b.dataset.more !== undefined); }
+  if (b.dataset.unban) { b.disabled = true; const {fs, db} = await fb(); await fs.deleteDoc(fs.doc(db, 'bans', b.dataset.unban)).catch(() => {}); return fReps(true); }
+  const d = b.dataset.do, a = b.closest('[data-id]'), qe = b.closest('[data-q]'), q = qe && FO.reps?.rows.find(x => x.doc === qe.dataset.q);
+  if (d === 'in') $('me').click();
+  else if (d === 'keep') { b.disabled = true; await fKeep([q]).catch(() => {}); fReps(true); }
+  else if (d === 'reply') {
+    const id = FO.id, text = fTidy($('fTx').value), say = t => { if ($('fSay')) $('fSay').textContent = t; }, off = x => { const z = $('fCom').querySelector('[data-do=reply]'); if (z) z.disabled = x; };
+    if (!text) return $('fTx').focus();
+    try {
+      fNamed(); off(true); say('Sending…'); const p = await fSend('posts', {topic:id, text}); fDraft(id, ''); fThread.key = ''; FO.lists = {};
+      if (FO.th?.id === id) { FO.th.topic.n++; if (!FO.th.more) FO.th.posts.push(p); }
+      if (FO.id === id) { fDraw(); if (FO.th?.more) say('Sent. It comes after the last reply.'); }
+    } catch (y) { off(false); say(fSays(y)); }
+  }
+  else if (d === 'report' || d === 'remove') {
+    const k = q ? q.kind : a.dataset.k, p = q ? q.post : k === 'topics' ? FO.th.topic : FO.th.posts.find(x => x.id === a.dataset.id);
+    if (d === 'remove' || fSigned()) fOpen({do:d, k, p, own:d === 'remove' && p.uid === myId(), why:q?.all[0].why});
+  }
+});
+// Signed in or out, or with another name: what the page offers changes.
+function fMe() { if (!me) { FO.reps = null; FO.bans = []; fBadge(); } if ($('v-forum').classList.contains('on')) fDraw(); }
+
 function route() {
-  const h = location.hash.slice(1), sub = /^(earnings|reports)/.exec(h)?.[1], v = sub ? 'companies' : ['calendar', 'companies', 'news', 'market', 'about'].find(x => h.startsWith(x)) || 'calendar';
+  const h = location.hash.slice(1), sub = /^(earnings|reports)/.exec(h)?.[1], v = sub ? 'companies' : ['calendar', 'companies', 'news', 'market', 'forum', 'about'].find(x => h.startsWith(x)) || 'calendar';
   if (sub && ST.cm !== (sub === 'reports' ? 'y' : 'q')) { ST.cm = sub === 'reports' ? 'y' : 'q'; save(); }
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   document.querySelectorAll('nav a[href^="#"]').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  ({calendar, companies: () => { cMode(); if (Y() && !D.reports) repIn(); earn(); earnCal(); const k = earn.lk?.toUpperCase(); if (k && (CO()[k] || !(Y() ? D.reports : MORE.on)) && location.hash !== route.last) ST[SM()] = k; sumDraw(); }, news, market, about})[v](); tick();
+  ({calendar, companies: () => { cMode(); if (Y() && !D.reports) repIn(); earn(); earnCal(); const k = earn.lk?.toUpperCase(); if (k && (CO()[k] || !(Y() ? D.reports : MORE.on)) && location.hash !== route.last) ST[SM()] = k; sumDraw(); }, news, market, forum, about})[v](); tick();
   $('foot').dataset.on = v;
-  if (location.hash !== route.last) { route.last = location.hash; scrollTo(0, 0); if (v === 'companies' && earn.lk && ST[SM()]) pickSum(ST[SM()], 'now'); const at = {'#about=pictures':'abPics', '#about=account':'abMe'}[location.hash]; if (at) $(at).scrollIntoView({block:'center'}); }
+  if (location.hash !== route.last) { route.last = location.hash; scrollTo(0, 0); if (v === 'companies' && earn.lk && ST[SM()]) pickSum(ST[SM()], 'now'); const at = {'#about=pictures':'abPics', '#about=account':'abMe', '#about=forum':'abFo'}[location.hash]; if (at) $(at).scrollIntoView({block:'center'}); }
 }
 addEventListener('hashchange', route);
 // The rest of the companies: right away for the Companies page, else when the page has settled. Then what shows them is drawn again.
@@ -2217,7 +2478,7 @@ $('nCred').innerHTML = `Pictures of the president are from the White House's own
 // On opening it and on coming back to it, see if a newer one is live and load that, on the same dates.
 let freshAt = 0;
 async function fresh() {
-  if (document.hidden || Date.now() - freshAt < 2e4) return;
+  if (document.hidden || Date.now() - freshAt < 2e4 || fBusy()) return;
   freshAt = Date.now();
   try {
     const r = await fetch(location.pathname, {method:'HEAD', cache:'no-store'}), live = Date.parse(r.headers.get('last-modified') || '');
