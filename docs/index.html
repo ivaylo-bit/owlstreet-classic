@@ -695,10 +695,10 @@ function tipEvents(t) {
 }
 // a session: its hours here and in its own city, and whether it is open
 function tipSession(t) {
-  const {full, z, city} = sesSet()[+t.style.getPropertyValue('--i')], s = +t.dataset.s, e = +t.dataset.e, now = Date.now();
+  const {full, z, home = z, city} = sesSet()[+t.style.getPropertyValue('--i')], s = +t.dataset.s, e = +t.dataset.e, now = Date.now();
   const hrs = zone => [s, e].map(x => tFmt(new Date(x), zone)).join('–'), st = now < s ? ['', until('opens ', s, now)] : now < e ? ['o', until('open, closes ', e, now)] : ['', 'closed'];
-  const rows = [...new Map([[canon(TZ), zName(TZ)], [canon(z), city]])];
-  return `<h5>${esc(full)}<em class="${st[0]}">${st[1]}</em></h5><div class="g two"><span>Day</span><time>${tipDay(dayKey(new Date(s)))}</time>${rows.map(([zone, name]) => `<span>${esc(name)} time</span><time>${esc(hrs(zone))}</time>`).join('')}${isNq() && NQ_EARLY.includes(ymdIn(z, s)) ? '<span>Early close</span><time>1pm New York</time>' : ''}</div>`;
+  const rows = [...new Map([[canon(TZ), zName(TZ)], [canon(home), city], ...(isNq() ? [[canon(z), 'New York']] : [])])];
+  return `<h5>${esc(full)}<em class="${st[0]}">${st[1]}</em></h5><div class="g two"><span>Day</span><time>${tipDay(dayKey(new Date(s)))}</time>${rows.map(([zone, name]) => `<span>${esc(name)} time</span><time>${esc(hrs(zone))}</time>`).join('')}${isNq() && home === z && NQ_EARLY.includes(ymdIn(z, s)) ? '<span>Early close</span><time>1pm New York</time>' : ''}</div>`;
 }
 document.addEventListener('pointerover', e => {
   if (e.pointerType !== 'mouse') return;
@@ -721,8 +721,10 @@ for (const ev of ['pointerdown', 'scroll', 'keydown']) addEventListener(ev, hide
 // to Friday 5pm in New York, so also between New York's close and Tokyo's open, and stops for Christmas and New Year's Day
 // (https://www.cboe.com/about/hours/fx).
 // US stocks: the hours, holidays and early closes Nasdaq publishes, https://www.nasdaq.com/market-activity/stock-market-holiday-schedule
-// An early close moves the 4pm close to 1pm. After-hours (4pm to 8pm) is left out on purpose. The overnight session started on Sunday
-// 6 December 2026; it belongs to the date it ends on, so there is none on the evening before a holiday.
+// They are split by the region that is awake: Asia from Nasdaq's overnight open (9pm in New York) until London opens at 8am, London
+// until New York's opening bell at 9:30am, and New York until the close at 4pm, or 1pm on an early close. After-hours (4pm to 8pm) is
+// left out on purpose. Overnight trading started on Sunday 6 December 2026 and belongs to the date it ends on, so there is none on
+// the evening before a holiday; until then the trading day began at 4am in New York.
 // Once a year: add the next year's dates here.
 const NQ_SHUT = {
   '2026-01-01':"New Year's Day", '2026-01-19':'Martin Luther King Jr. Day', '2026-02-16':'Presidents Day', '2026-04-03':'Good Friday', '2026-05-25':'Memorial Day',
@@ -733,11 +735,12 @@ const NQ_EARLY = ['2026-11-27', '2026-12-24', '2027-11-26'];
 const FX_SHUT = {'01-01':"New Year's Day", '12-25':'Christmas Day'};
 const workday = k => new Date(k + 'T12:00:00Z').getUTCDay() % 6 > 0;
 const fxCity = (n, abbr, z, o, c) => ({n, abbr, full:n, z, city:n, on: k => workday(k) && !FX_SHUT[k.slice(5)] && [o, c]});
-const nqPart = (n, abbr, full, hours) => ({n, abbr, full, z:'America/New_York', city:'New York', on: k => workday(k) && !NQ_SHUT[k] && hours(NQ_EARLY.includes(k) ? 3 : 0, k)});
+const nqPart = (n, abbr, home, city, hours) => ({n, abbr, full:n, z:'America/New_York', home, city, on: k => workday(k) && !NQ_SHUT[k] && hours(k, k >= '2026-12-07')});
+const ldnOpen = k => (atIn(k, 8, 'Europe/London') - atIn(k, 0, 'America/New_York')) / 36e5;  // 3am in New York, 4am while only one of them is on summer time
 const SETS = {
   fx: [fxCity('Tokyo', ['TYO'], 'Asia/Tokyo', 9, 18), fxCity('London', ['LDN'], 'Europe/London', 8, 17), fxCity('New York', ['NY'], 'America/New_York', 8, 17)],
-  nq: [nqPart('Overnight', ['Night'], 'Overnight', (x, k) => k >= '2026-12-07' && [-3, 4]), nqPart('Pre-market', ['Pre-mkt', 'Pre'], 'Pre-market', () => [4, 9.5]),
-    nqPart('Regular', ['Reg'], 'Regular session', x => [9.5, 16 - x])]};
+  nq: [nqPart('Asia', [], 'Asia/Tokyo', 'Tokyo', (k, night) => night && [-3, ldnOpen(k)]), nqPart('London', ['LDN'], 'Europe/London', 'London', (k, night) => [night ? ldnOpen(k) : 4, 9.5]),
+    nqPart('New York', ['NY'], 'America/New_York', 'New York', k => [9.5, NQ_EARLY.includes(k) ? 13 : 16])]};
 // the forex day changes at 5pm in New York: it is open when the day it is trading for is one it works
 const fxOpen = t => { const z = 'America/New_York', k = ymdIn(z, t), d = t >= atIn(k, 17, z) ? addDays(k, 1) : k; return workday(d) && !FX_SHUT[d.slice(5)]; };
 const isNq = () => ST.sk === 'nq', sesSet = () => SETS[ST.sk] || SETS.fx, shut = k => workday(k) && (isNq() ? NQ_SHUT[k] : FX_SHUT[k.slice(5)]);  // the holiday that closes the whole market on day k
@@ -765,7 +768,7 @@ function showEvent(id) {
   r.scrollIntoView({block:'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
   r.querySelector('.det')?.focus({preventScroll:true});
 }
-// Every name sits inside its bar, all in one size. A name too long to be readable there gets a shorter form (Pre-mkt, Pre).
+// Every name sits inside its bar, all in one size. A name too long to be readable there gets a shorter form (LDN, NY).
 // A bar cut off by the edge of the chart may be too narrow for any. The hours join the name where there is room.
 const textW = (g => t => (g.font = '600 100px "Space Grotesk"', g.measureText(t).width / 100))(document.createElement('canvas').getContext('2d'));
 function fitBars() {
