@@ -246,6 +246,8 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .pill button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;color:var(--mute)}
 .pill button[aria-pressed=true]{background:var(--silver);color:var(--on);border-color:var(--amber);-webkit-text-stroke:.35px}
 .tl{font-size:13px;color:var(--mute);margin:10px 0 6px}
+#sTheme h4{margin:18px 0 0;font:600 15px Inter,sans-serif}
+.tn{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.tn svg{width:38px;height:38px;flex:none}
 .tb,.ta{display:flex;flex-wrap:wrap;gap:6px}
 .tb button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
 .ta button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);cursor:pointer;padding:0;display:grid;place-items:center}
@@ -410,6 +412,7 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
 /* A few accents in the logo's colour. --amber is the logo's main colour and --silver its gradient, both from the chosen style;
    --at is that colour nudged toward the text colour, so text in it stays easy to read on light and dark styles. */
 :root{--at:color-mix(in srgb,var(--amber) 78%,var(--ink))}
+.lt{--up:#12803F;--down:#C9302C}  /* deeper on light backgrounds, so the figures stay easy to read */
 header{border-bottom:0}header::after{content:"";display:block;height:2px;background:var(--silver)}
 nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
 .brand small{border-color:color-mix(in srgb,var(--amber) 55%,var(--line));color:var(--at)}
@@ -580,71 +583,138 @@ const DEF = {theme:'silver-black', tz:'', h12:false, al:0};  // al: alert this m
 let S = {...DEF};
 try { Object.assign(S, JSON.parse(localStorage.getItem('owlc.set') || '{}')); } catch {}
 const saveS = () => { try { const o = JSON.parse(localStorage.getItem('owlc.set') || '{}'); localStorage.setItem('owlc.set', JSON.stringify({...o, theme:S.theme, tz:S.tz, h12:S.h12, al:S.al})); } catch {} };
+// Backgrounds and logo colours in the groups that Settings shows.
 const BASES = [
+  // Dark
+  ['pureblack','Pure black','#000000','#0B0B0C','#232428','#18191C','#ECEEF1','#8D929A'],
   ['black','Black','#0A0A0B','#141416','#26272B','#1E1F23','#ECEEF1','#8D929A'],
   ['charcoal','Charcoal','#17181B','#202226','#33363C','#2A2D32','#EDEEF0','#9A9EA6'],
+  ['slate','Slate','#161D26','#1F2833','#344150','#283340','#EAF0F6','#98A6B6'],
   ['ink','Ink','#0F1623','#151D2C','#243046','#1C2638','#E8ECF2','#8C97AA'],
   ['midnight','Midnight blue','#0B1430','#111D3F','#24335E','#1A284E','#EEF2FB','#93A0C2'],
+  ['navy','Navy','#04142B','#0A1E3C','#1C375E','#122A4C','#E9F1FB','#8AA2C0'],
+  ['indigo','Indigo','#0D0A2C','#16123D','#2D2763','#201A4F','#EDEBFC','#9B95C9'],
+  ['lagoon','Deep teal','#04161A','#0A2126','#193B42','#112D33','#E4F3F4','#85A6AA'],
   ['forest','Forest','#07110C','#0E1B14','#1E3428','#15261D','#E6F2EC','#89A496'],
+  ['moss','Moss','#12140A','#1B1E11','#343922','#272B18','#F0F2E4','#9DA287'],
   ['plum','Plum','#0E0A19','#171126','#2E2444','#221A36','#EEE9F8','#9A8FB4'],
+  ['grape','Grape','#170823','#221031','#3F2355','#301842','#F3E8FA','#AB90BD'],
+  ['rosenight','Rose night','#1B0814','#28101F','#4A2139','#38172B','#FAE8F2','#B98DA4'],
   ['wine','Wine','#110709','#1C0E11','#3A1E24','#2A1519','#F4E6E8','#A88C91'],
+  ['ember','Ember','#190B04','#25130A','#472919','#351D11','#FAECE3','#B5937F'],
   ['espresso','Espresso','#120D0A','#1C1511','#352A22','#281F19','#F3ECE6','#A69587'],
+  // Light
   ['white','White','#F6F6F4','#FFFFFF','#E3E3DF','#EFEFEC','#0F1623','#5F6672'],
+  ['fog','Fog','#E8EBEF','#F8F9FB','#D3D8DF','#E0E4EA','#141A24','#575F6C'],
+  ['ice','Pale blue','#E6F0FA','#F8FBFE','#CFDFEF','#DBE8F5','#0F1C2E','#52647A'],
+  ['mint','Pale mint','#E6F4EC','#F8FCFA','#CDE4D7','#DAEDE3','#0F2118','#50695C'],
+  ['lavender','Pale lavender','#EEEAFA','#FBFAFE','#DAD3F0','#E4DEF5','#1C1630','#625A7C'],
+  ['blush','Blush','#FAEAEE','#FEF9FA','#F0D3DA','#F5DEE4','#2B141A','#7A5A63'],
+  ['butter','Butter','#FAF4D8','#FFFDF2','#EADFB4','#F3EAC6','#221D0C','#6D6443'],
   ['cream','Cream','#F5F0E6','#FFFCF5','#E6DDCB','#EFE7D6','#1E1A14','#6E6658'],
+  ['sand','Sand','#EADFCC','#F9F4EA','#D6C7AC','#E1D4BD','#231B10','#685B47'],
 ];
 const ACCENTS = [
+  // Metals
   ['silver','Silver','#C9CED6',['#F4F6F8','#B9BFC8','#DDE1E6','#8A9099']],
   ['platinum','Platinum','#E5E4E2',['#FFFFFF','#D9D8D6','#F2F1EF','#A9A8A5']],
   ['pearl','Pearl','#EDE6F0',['#FFFFFF','#E2D6E8','#F7F0FA','#B8A9C2']],
   ['white','White','#F2F4F8',['#FFFFFF','#E3E7EE','#FFFFFF','#C5CCD8']],
   ['titanium','Titanium','#AEB8C4',['#E4EAF0','#93A0AE','#C8D1DB','#5F6B78']],
   ['gunmetal','Gunmetal','#8A939E',['#C9D0D8','#6E7782','#A4ACB6','#3F4650']],
+  ['chrome','Black chrome','#3A3F47',['#8C939C','#2A2E34','#5D636B','#14171B']],
+  ['ink','Ink','#1B2433',['#3A4558','#0F1623','#2A3344','#0F1623']],
+  ['steel','Blue steel','#9DB4CB',['#E3ECF5','#86A0BB','#BFD0E1','#4C6480']],
   ['champagne','Champagne','#E9D7B0',['#FFF6E0','#D8C08E','#F3E4C3','#A88E5C']],
   ['gold','Gold','#E2B84E',['#FFF1B8','#D9A93A','#F2D27A','#9C7420']],
   ['brass','Brass','#C9A646',['#F3E19A','#B8932E','#DEC26A','#7A5F14']],
   ['rosegold','Rose gold','#E8A598',['#FBE1D9','#D98C7E','#F3C0B3','#A8625A']],
   ['copper','Copper','#D9844A',['#FFC79A','#C8692E','#E9A06A','#8C4518']],
   ['bronze','Bronze','#B98A52',['#E9C894','#A87A43','#CFA36A','#6F4E26']],
-  ['lemon','Lemon','#F2E35B',['#FFF9C4','#EAD52C','#F7EB86','#B09A0A']],
+  // Yellow and orange
+  ['sand','Sand','#DDC9A0',['#F8EED6','#CDB583','#EAD9B7','#87703F']],
+  ['honey','Honey','#F0BE4A',['#FFEBB0','#E5A823','#F7D27C','#8F5E06']],
   ['amber','Amber','#F5A524',['#FFC860','#F5A524','#F5A524','#D98A0C']],
+  ['mango','Mango','#FFB020',['#FFE39A','#FF9D0A','#FFC55C','#B85F00']],
+  ['lemon','Lemon','#F2E35B',['#FFF9C4','#EAD52C','#F7EB86','#B09A0A']],
+  ['neonyellow','Neon yellow','#EEFF41',['#FBFFC2','#E2F50A','#F4FF85','#7E8A00']],
   ['orange','Orange','#FF9A3C',['#FFD3A1','#FF8A1F','#FFB766','#C25A00']],
+  ['tangerine','Tangerine','#FF7F2A',['#FFC79B','#F96A0B','#FF9E5C','#A83E00']],
   ['peach','Peach','#FFB38A',['#FFE2D1','#FF9F6E','#FFC8A8','#D9714A']],
-  ['sunset','Sunset','#FF8A5B',['#FFD29A','#FF7A59','#FFB07A','#D9486B']],
+  ['mocha','Mocha','#B98F6C',['#E8CDB5','#A67A55','#CFAA8A','#6A4527']],
+  // Red and pink
+  ['terracotta','Terracotta','#D97757',['#F6C4B0','#C45F3E','#E7967A','#8A3A1F']],
   ['coral','Coral','#FF7F7F',['#FFD0CF','#FF6B6B','#FF9F9E','#C94545']],
+  ['scarlet','Scarlet','#FF4632',['#FFB4A8','#F22B16','#FF7A6A','#A31405']],
   ['ruby','Ruby','#F2555F',['#FFB3B8','#E23A47','#FF7C85','#9E1C28']],
+  ['cherry','Cherry','#E9335F',['#FFA6BB','#D81547','#F56A8B','#8C0A2D']],
   ['crimson','Crimson','#D7263D',['#FF8A97','#C81D34','#EE5468','#7A0E1D']],
+  ['blush','Blush','#F7C8D4',['#FFF0F4','#EFAFC0','#FBDCE4','#B0607A']],
+  ['rose','Rose','#FF7096',['#FFC9D7','#F94D7B','#FF98B3','#AD1F49']],
   ['pink','Pink','#F472B6',['#FBCFE8','#EC4899','#F9A8D4','#9D174D']],
+  ['hotpink','Hot pink','#FF45A8',['#FFB5DB','#FA1E93','#FF7CC1','#A30A5C']],
+  ['raspberry','Raspberry','#DE3A82',['#FBA9CC','#C9206A','#EE6BA2','#820E42']],
+  // Purple
   ['magenta','Magenta','#E046D8',['#F9C2F5','#D12FC8','#EA7BE3','#86137F']],
+  ['orchid','Orchid','#DE7BDC',['#F9D3F8','#CF58CD','#EAA0E8','#872C86']],
+  ['lilac','Lilac','#D9B3F2',['#F6EAFE','#C994EA','#E6CCF8','#8A4FB3']],
   ['lavender','Lavender','#C8B6FF',['#F0EAFF','#B39DFF','#D9CCFF','#7D66D6']],
   ['amethyst','Amethyst','#B794F6',['#E9D8FD','#9F7AEA','#D6BCFA','#6B46C1']],
   ['violet','Violet','#8B5CF6',['#D4C4FF','#7C3AED','#A98BFA','#4C1D95']],
-  ['cobalt','Cobalt','#3B6FE0',['#A9C2FF','#2F5BD0','#6F95F0','#173A8F']],
+  ['grape','Grape','#A45BD9',['#DDB9F7','#8E3FC9','#BC81E6','#58208A']],
+  // Blue
+  ['indigo','Indigo','#7A78F8',['#CBCAFF','#5D5AF0','#A09EFB','#322FA8']],
+  ['periwinkle','Periwinkle','#A3AEFF',['#E2E6FF','#8593FA','#C2CAFF','#4554C4']],
   ['sapphire','Sapphire','#5B8DEF',['#BFD3FF','#3B6FE0','#8FB1FA','#1E3F99']],
+  ['cobalt','Cobalt','#3B6FE0',['#A9C2FF','#2F5BD0','#6F95F0','#173A8F']],
+  ['navy','Navy','#27457F',['#5F7FBE','#1B3567','#3E5F9E','#102348']],
+  ['denim','Denim','#7099C8',['#C6DAF0','#557FB2','#94B5DA','#2C4E7C']],
+  ['electric','Electric blue','#3D94FF',['#B8D8FF','#1A7CF5','#76B3FF','#0B4DA6']],
   ['sky','Sky blue','#5EC8F2',['#D2F1FF','#3DB6EA','#8CDAF7','#1A86B8']],
   ['ice','Ice blue','#9BE7FF',['#E8FBFF','#7FD8F5','#C2F0FF','#4BA3C7']],
+  // Green
+  ['turquoise','Turquoise','#35D6E8',['#C4F7FC','#14C0D4','#7DE6F1','#087A89']],
   ['aqua','Aqua','#2EE6D6',['#C5FFF9','#14D6C5','#7AF0E5','#0A9488']],
   ['teal','Teal','#3CCBB0',['#B2F5EA','#2CB8A0','#7DE3D1','#127A6A']],
+  ['seafoam','Seafoam','#84E0C0',['#DBF8EE','#5FD0A9','#AAEBD5','#23805F']],
+  ['mint','Mint','#9FF5C8',['#E5FFF1','#7DEBB2','#C1F9DC','#3FB37A']],
   ['jade','Jade','#3FB68B',['#BDEBD8','#2FA07A','#7FD1B0','#17684D']],
   ['emerald','Emerald','#34D399',['#A7F3D0','#10B981','#6EE7B7','#047857']],
-  ['mint','Mint','#9FF5C8',['#E5FFF1','#7DEBB2','#C1F9DC','#3FB37A']],
+  ['grass','Grass','#5CBF4A',['#C0EBB6','#45A833','#86D477','#256B17']],
+  ['neongreen','Neon green','#3DFF6E',['#C0FFCF','#12F04A','#80FF9F','#08872A']],
   ['lime','Lime','#A3E635',['#E6FCB0','#84CC16','#C3F06B','#4D7C0F']],
+  ['pistachio','Pistachio','#C3E08E',['#EEF8D8','#ACD069','#D6EBB1','#5F8022']],
+  ['sage','Sage','#AFC3A0',['#E3ECDC','#97AF85','#C8D7BC','#566E45']],
   ['olive','Olive','#A3A65A',['#E1E3A6','#8F9343','#C2C47A','#5A5C22']],
+  // Blends
   ['holo','Holographic','#C9B6FF',['#FFC3F0','#9EC9FF','#B8FFE1','#C9A8FF']],
-  ['aurora','Aurora','#5CE0B8',['#7CF7C9','#43B3F5','#9B7BFF','#36D6A8']],
+  ['galaxy','Galaxy','#A78BFF',['#FFA3EC','#7A5CFF','#4FC4FF','#4326A8']],
+  ['vapor','Vaporwave','#FF7AD3',['#FF8BDA','#36CFFB','#C07BFF','#B0279A']],
+  ['candy','Candy','#FFA0CF',['#FF8AC9','#FFC97A','#FFA3DA','#79CFFF']],
+  ['berry','Berry','#E267C6',['#FF8FBC','#B43AD4','#E971C9','#5B249F']],
+  ['dusk','Dusk','#E08CBB',['#FFC09E','#B565D9','#EE92BE','#3F47B0']],
+  ['sunset','Sunset','#FF8A5B',['#FFD29A','#FF7A59','#FFB07A','#D9486B']],
+  ['sunrise','Sunrise','#FFB07C',['#FFE795','#FF9E7A','#FFCB92','#D8488F']],
   ['fire','Fire','#FF6A3D',['#FFE066','#FF8A3D','#FF4D4D','#C2185B']],
+  ['lava','Lava','#FF5A2E',['#FFC94A','#FF4B1F','#FF8F45','#86101E']],
+  ['tropic','Tropic','#7DDE8C',['#FFE766','#3FD6A0','#A6EA72','#0F7F98']],
+  ['aurora','Aurora','#5CE0B8',['#7CF7C9','#43B3F5','#9B7BFF','#36D6A8']],
+  ['lagoon','Lagoon','#3FD2CB',['#BDFFD6','#22C7B8','#66E4E4','#14609F']],
   ['ocean','Ocean','#3AA8E8',['#9AF0FF','#2C8FE0','#2CC7C7','#1B4F9E']],
+  ['peacock','Peacock','#36BFD0',['#58EBC2','#1F93D6','#3DCEDB','#5B3BC4']],
   ['rainbow','Rainbow','#FF7AB6',['#FF6B6B','#FFD93D','#6BCB77','#4D96FF']],
-  ['ink','Ink','#1B2433',['#3A4558','#0F1623','#2A3344','#0F1623']],
-  ['chrome','Black chrome','#3A3F47',['#8C939C','#2A2E34','#5D636B','#14171B']],
 ];
+const BGROUPS = {pureblack:'Dark', white:'Light'}, AGROUPS = {silver:'Metals', sand:'Yellow and orange', terracotta:'Red and pink', magenta:'Purple', indigo:'Blue', turquoise:'Green', holo:'Blends'};  // the first one of each group: its title
 const lum = h => { const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4); return .2126*c[0]+.7152*c[1]+.0722*c[2]; };
 const contrast = (a,b) => { const x=lum(a), y=lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+// Text on the theme's colour and its gradient: black or white, whichever is easier to read on the worst spot.
+const onTop = (a, g) => { const w = x => Math.min(...[a, g[1], g[2]].map(c => contrast(x, c))); return w('#0A0A0B') >= w('#FFFFFF') ? '#0A0A0B' : '#FFFFFF'; };
 const THEMES = [];
 for (const [bid,bn,bg,panel,line,chip,ink,mute] of BASES)
   for (const [aid,an,acc,g] of ACCENTS)
   { const light = lum(bg) > .5, a = light ? g[3] : acc, gg = light ? [g[1],g[3],g[1],g[3]] : g;
     if (contrast(a,bg) >= (light ? 2.6 : 3.2))
-      THEMES.push([`${aid}-${bid}`, `${an} on ${bn.toLowerCase()}`, bg,panel,line,chip,ink,mute,a,gg, lum(a)>.35?'#0A0A0B':'#FFFFFF', bid, an]); }
+      THEMES.push([`${aid}-${bid}`, `${an} on ${bn.toLowerCase()}`, bg,panel,line,chip,ink,mute,a,gg, onTop(a, gg), bid, an]); }
 const OLD = {silver:'silver-black',gold:'gold-ink',amber:'amber-ink',midnight:'white-midnight',emerald:'emerald-ink',teal:'teal-ink',crimson:'ruby-wine',purple:'amethyst-plum',sunset:'sunset-espresso',ink:'ink-white'};
 function applyTheme(){
   const id = OLD[S.theme] || S.theme;
@@ -652,8 +722,9 @@ function applyTheme(){
   const [,,bg,panel,line,chip,ink,mute,acc,g,on] = t;
   Object.entries({'--bg':bg,'--panel':panel,'--line':line,'--chip':chip,'--ink':ink,'--mute':mute,'--amber':acc,'--on':on,'--l1':g[0],'--l2':g[1],'--l3':g[2],'--l4':g[3],
     '--silver':`linear-gradient(135deg,${g[0]} 0%,${g[1]} 45%,${g[2]} 55%,${g[3]} 100%)`}).forEach(([k,v])=>r.setProperty(k,v));
-  document.documentElement.classList.toggle('red', /^(ruby|crimson|coral)-/.test(t[0]));
+  document.documentElement.classList.toggle('red', /^(ruby|crimson|coral|scarlet|cherry|terracotta|lava)-/.test(t[0]));
   r.colorScheme = lum(bg) > .5 ? 'light' : 'dark';
+  document.documentElement.classList.toggle('lt', lum(bg) > .5);
   document.querySelector('meta[name=theme-color]').content = bg;  // the app's title bar
 }
 applyTheme();
@@ -1045,10 +1116,13 @@ function drawSettings() {
   $('sClock').innerHTML = [[false, '24 hour'], [true, '12 hour']].map(([v, l]) => `<button data-v="${v}" aria-pressed="${S.h12 === v}">${l}</button>`).join('');
   const cur = OLD[S.theme] || S.theme, ct = THEMES.find(t => t[0] === cur) || THEMES[0];
   const owlSw = (id, g) => `<svg viewBox="0 0 1024 1024"><defs><linearGradient id="sw-${id}" x1="0" y1="0" x2="1" y2="1">${g.map((c, i) => `<stop offset="${[0, .45, .55, 1][i]}" stop-color="${c}"/>`).join('')}</linearGradient></defs><use href="#owl" fill="url(#sw-${id})"/></svg>`;
-  $('sTheme').innerHTML = `<div class="tl">Background</div><div class="tb">${BASES.map(([bid, bn, bg]) => `<button data-b="${bid}" aria-pressed="${ct[11] === bid}" title="${esc(bn)}" aria-label="${esc(bn)} background" style="background:${bg}"></button>`).join('')}</div>
-    <div class="tl">Logo colour</div><div class="ta">${THEMES.filter(t => t[11] === ct[11]).map(t => `<button data-t="${t[0]}" aria-pressed="${cur === t[0]}" title="${esc(t[12])}" aria-label="${esc(t[12])}" style="background:${t[2]}">${owlSw(t[0], t[9])}</button>`).join('')}</div>
-    <div class="mute" style="margin-top:8px;font-size:13px">Current: ${esc(ct[1])}</div>`;
-  $('sCount').textContent = `${THEMES.length} styles`;
+  const sets = (list, id, G, btn) => { let h = '', open = false, t = '';  // a title before the first one shown of each group
+    for (const x of list) { if (G[x.g]) t = G[x.g]; if (!x.on) continue; if (t) { h += `${open ? '</div>' : ''}<div class="tl">${t}</div><div class="${id}">`; open = true; t = ''; } h += btn(x.v); }
+    return h + (open ? '</div>' : ''); };
+  $('sTheme').innerHTML = `<div class="tn"><svg viewBox="0 0 1024 1024" aria-hidden="true">${owlSw('now', ct[9]).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg><b>${esc(ct[1])}</b></div>
+    <h4>Background</h4>${sets(BASES.map(b => ({g:b[0], on:true, v:b})), 'tb', BGROUPS, ([bid, bn, bg,, line]) => `<button data-b="${bid}" aria-pressed="${ct[11] === bid}" title="${esc(bn)}" aria-label="${esc(bn)} background" style="background:linear-gradient(135deg,${bg} 50%,${line} 50%)"></button>`)}
+    <h4>Logo colour</h4>${sets(ACCENTS.map(a => { const t = THEMES.find(t => t[0] === `${a[0]}-${ct[11]}`); return {g:a[0], on:!!t, v:t}; }), 'ta', AGROUPS, t => `<button data-t="${t[0]}" aria-pressed="${ct[0] === t[0]}" title="${esc(t[12])}" aria-label="${esc(t[12])}" style="background:${t[2]}">${owlSw(t[0], t[9])}</button>`)}`;
+  $('sCount').textContent = `${THEMES.length.toLocaleString('en-US')} styles`;
   drawApp();
 }
 function changed() { TZ = pickTz(); saveS(); applyTheme(); drawSettings(); route(); }
