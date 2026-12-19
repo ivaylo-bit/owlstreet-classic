@@ -3,9 +3,12 @@
 A plain, table-first economic calendar with news and market prices, in Owlstreet's own look.
 Live at https://ivaylo-bit.github.io/owlstreet-classic/
 
-- `docs/index.html` is the whole site (one page: Calendar, Earnings, News, Market and Settings).
+- `docs/index.html` is the whole site (one page: Calendar, Companies, News, Market and Settings).
 - `docs/data.js` is the data snapshot, rebuilt by `build_data.py` (with `calendar_sources.py`).
-- `docs/earnings.json` and `docs/co/` hold the rest of the 1,000 companies on the Earnings page, from SEC filings. The page loads the first after it has opened, and a company's own file when it is picked. `build_data.py` refreshes the ones with new filings, up to 150 a run.
+- `docs/earnings.json` and `docs/co/` hold the rest of the 1,000 US companies on the Companies page (Earnings), from SEC filings. The page loads the first after it has opened, and a company's own file when it is picked. `build_data.py` refreshes the ones with new filings, up to 150 a run.
+- `docs/reports.json` holds the yearly reports of large companies from outside the US (Companies page, Reports). It is made by
+  `build_reports.py` from the list in `reports.txt`, with figures from the SEC (20-F and 40-F filings) and
+  [filings.xbrl.org](https://filings.xbrl.org/) (European yearly reports, XBRL International). The page loads it when Reports is opened.
 - `logos.txt` has the websites of those companies, which their logos are found by.
 - `docs/stocks.json` is the list of stocks the Market page's search knows by name, from Wikidata (CC0), also built by `build_data.py`.
 - The site installs as an app: `docs/manifest.webmanifest` (name, icons in `docs/app/`) and `docs/sw.js` (the saved copy
@@ -13,7 +16,7 @@ Live at https://ivaylo-bit.github.io/owlstreet-classic/
 - `docs/pics/` has the news pictures: photos of the sources and speakers (credited on the page, list in `PICS` in
   `build_data.py`), and in `news/` the ones that came with a headline. Resizing those needs Pillow (`pip install pillow`).
 - Sources: central banks and statistics offices for the calendar; those and the US, UK and EU governments' own feeds
-  for news (headlines that link to the source); SEC EDGAR for company filings and earnings (coming report dates are our own estimates), the ECB and
+  for news (headlines that link to the source); SEC EDGAR for company filings and earnings (coming report dates are our own estimates), filings.xbrl.org for European yearly reports, the ECB and
   FRED for daily prices, and CoinGecko (credited on the page) for crypto, gold, silver and the 5-minute
   currency lines. Charts are our own, drawn with `docs/lightweight-charts.js` (Apache 2.0). Shares and the stock indexes we have no prices for are TradingView's free widgets,
   with its logo and links kept on it. No forecasts and no broker data in the calendar. No API keys are used.

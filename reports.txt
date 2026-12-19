@@ -1,0 +1,849 @@
+# The companies with yearly reports: KEY|Name|website|Country|number at the SEC, or Legal Entity Identifier (see build_reports.py)
+TM|Toyota|global.toyota|Japan|1094517
+SHEL|Shell|shell.com|United Kingdom|1306965
+TTE|TotalEnergies|totalenergies.com|France|879764
+BP|BP|bp.com|United Kingdom|313807
+JD|JD.com|jd.com|China|1549802
+STLA|Stellantis|stellantis.com|Netherlands|1605484
+TSM|TSMC|tsmc.com|Taiwan|1046179
+BABA|Alibaba|alibabagroup.com|China|1577552
+HMC|Honda|global.honda|Japan|715153
+EQNR|Equinor|equinor.com|Norway|1140625
+E|Eni|eni.com|Italy|1002242
+HSBC|HSBC|hsbc.com|United Kingdom|1089113
+PBR|Petrobras|petrobras.com.br|Brazil|1119639
+JBS|JBS|jbsglobal.com|Brazil|1791942
+SONY|Sony|sony.com|Japan|313838
+MUFG|Mitsubishi UFJ|mufg.jp|Japan|67088
+BN|Brookfield|brookfield.com|Canada|1001085
+SAN|Banco Santander|santander.com|Spain|891478
+KEP|Korea Electric Power|kepco.co.kr|South Korea|887225
+NVO|Novo Nordisk|novonordisk.com|Denmark|353278
+MT|ArcelorMittal|arcelormittal.com|Luxembourg|1243429
+PDD|PDD (Temu, Pinduoduo)|pddholdings.com|China|1737806
+BUD|AB InBev|ab-inbev.com|Belgium|1668717
+TD|TD Bank|td.com|Canada|947263
+AZN|AstraZeneca|astrazeneca.com|United Kingdom|901832
+RY|Royal Bank of Canada|rbc.com|Canada|1000275
+UL|Unilever|unilever.com|United Kingdom|217410
+RIO|Rio Tinto|riotinto.com|United Kingdom|863064
+MFG|Mizuho|mizuhogroup.com|Japan|1335730
+NVS|Novartis|novartis.com|Switzerland|1114448
+PKX|POSCO|posco.com|South Korea|889132
+BHP|BHP|bhp.com|Australia|811809
+SNY|Sanofi|sanofi.com|France|1121404
+UBS|UBS|ubs.com|Switzerland|1610520
+BBVA|BBVA|bbva.com|Spain|842180
+AMX|América Móvil|americamovil.com|Mexico|1129137
+ASML|ASML|asml.com|Netherlands|937966
+GSK|GSK|gsk.com|United Kingdom|1131399
+VOD|Vodafone|vodafone.com|United Kingdom|839923
+FMX|FEMSA|femsa.com|Mexico|1061736
+SAP|SAP|sap.com|Germany|1000184
+MGA|Magna|magna.com|Canada|749098
+BTI|British American Tobacco|bat.com|United Kingdom|1303523
+NWG|NatWest|natwestgroup.com|United Kingdom|844150
+VALE|Vale|vale.com|Brazil|917851
+ING|ING|ing.com|Netherlands|1039765
+BCS|Barclays|barclays.com|United Kingdom|312069
+SU|Suncor|suncor.com|Canada|311337
+DB|Deutsche Bank|db.com|Germany|1159508
+CVE|Cenovus|cenovus.com|Canada|1475260
+EC|Ecopetrol|ecopetrol.com.co|Colombia|1444406
+CNQ|Canadian Natural|cnrl.com|Canada|1017413
+ITUB|Itaú Unibanco|itau.com.br|Brazil|1132597
+HDB|HDFC Bank|hdfcbank.com|India|1144967
+NMR|Nomura|nomuraholdings.com|Japan|1163653
+SLF|Sun Life|sunlife.com|Canada|1097362
+TAK|Takeda|takeda.com|Japan|1395064
+DEO|Diageo|diageo.com|United Kingdom|835403
+BNS|Scotiabank|scotiabank.com|Canada|9631
+NTR|Nutrien|nutrien.com|Canada|1725964
+BMO|Bank of Montreal|bmo.com|Canada|927971
+LYG|Lloyds|lloydsbankinggroup.com|United Kingdom|1160106
+ERIC|Ericsson|ericsson.com|Sweden|717826
+UGP|Ultrapar|ultra.com.br|Brazil|1094972
+NGG|National Grid|nationalgrid.com|United Kingdom|1004315
+CM|CIBC|cibc.com|Canada|1045520
+CCEP|Coca-Cola Europacific|cocacolaep.com|United Kingdom|1650107
+BIP|Brookfield Infrastructure|bip.brookfield.com|Bermuda|1406234
+SE|Sea (Shopee, Garena)|sea.com|Singapore|1703399
+NOK|Nokia|nokia.com|Finland|924613
+FMS|Fresenius Medical Care|freseniusmedicalcare.com|Germany|1333141
+IX|Orix|orix.co.jp|Japan|1070304
+ASX|ASE Technology|aseglobal.com|Taiwan|1122411
+PHG|Philips|philips.com|Netherlands|313216
+B|Barrick Mining|barrick.com|Canada|756894
+RCI|Rogers|rogers.com|Canada|733099
+SPOT|Spotify|spotify.com|Luxembourg|1639920
+NTES|NetEase|netease.com|China|1110646
+INFY|Infosys|infosys.com|India|1067491
+BCE|BCE (Bell Canada)|bce.ca|Canada|718940
+TCOM|Trip.com|trip.com|China|1269238
+LPL|LG Display|lgdisplay.com|South Korea|1290109
+KT|KT|kt.com|South Korea|892450
+YPF|YPF|ypf.com|Argentina|904851
+BIDU|Baidu|baidu.com|China|1329099
+WPP|WPP|wpp.com|United Kingdom|806968
+AEM|Agnico Eagle|agnicoeagle.com|Canada|2809
+BBD|Bradesco|bradesco.com.br|Brazil|1160330
+ABEV|Ambev|ambev.com.br|Brazil|1565025
+CX|Cemex|cemex.com|Mexico|1076378
+MFC|Manulife|manulife.com|Canada|1086888
+RYAAY|Ryanair|ryanair.com|Ireland|1038683
+PUK|Prudential plc|prudentialplc.com|United Kingdom|1116578
+LI|Li Auto|lixiang.com|China|1791706
+TX|Ternium|ternium.com|Luxembourg|1342874
+KOF|Coca-Cola FEMSA|coca-colafemsa.com|Mexico|910631
+AER|AerCap|aercap.com|Ireland|1378789
+VIPS|Vipshop|vip.com|China|1529192
+TU|Telus|telus.com|Canada|868675
+HLN|Haleon|haleon.com|United Kingdom|1900304
+SSL|Sasol|sasol.com|South Africa|314590
+BAK|Braskem|braskem.com.br|Brazil|1071438
+LTM|LATAM Airlines|latamairlines.com|Chile|1047716
+KB|KB Financial|kbfg.com|South Korea|1445930
+CNI|Canadian National Railway|cn.ca|Canada|16868
+BEKE|KE Holdings (Beike)|ke.com|China|1809587
+WDS|Woodside Energy|woodside.com|Australia|844551
+GGB|Gerdau|gerdau.com|Brazil|1073404
+RELX|RELX|relx.com|United Kingdom|929869
+AU|AngloGold Ashanti|anglogoldashanti.com|United Kingdom|1973832
+SKM|SK Telecom|sktelecom.com|South Korea|1015650
+SHG|Shinhan Financial|shinhangroup.com|South Korea|1263043
+SMFG|Sumitomo Mitsui|smfg.co.jp|Japan|1022837
+NIO|NIO|nio.com|China|1736541
+TS|Tenaris|tenaris.com|Luxembourg|1190723
+STM|STMicroelectronics|st.com|Switzerland|932787
+NU|Nubank|nubank.com.br|Brazil|1691493
+FER|Ferrovial|ferrovial.com|Netherlands|1468522
+GFL|GFL Environmental|gflenv.com|Canada|1780232
+TRP|TC Energy|tcenergy.com|Canada|1232384
+XPEV|XPeng|xpeng.com|China|1810997
+GIB|CGI|cgi.com|Canada|1061574
+AEG|Aegon|aegon.com|Netherlands|769218
+ALC|Alcon|alcon.com|Switzerland|1167379
+WIT|Wipro|wipro.com|India|1123799
+SUZ|Suzano|suzano.com.br|Brazil|909327
+KGC|Kinross Gold|kinross.com|Canada|701818
+BSBR|Santander Brasil|santander.com.br|Brazil|1471055
+JKS|JinkoSolar|jinkosolar.com|China|1481513
+FTS|Fortis|fortisinc.com|Canada|1666175
+WF|Woori Financial|woorifg.com|South Korea|1264136
+JOYY|JOYY|joyy.com|Singapore|1530238
+GRFS|Grifols|grifols.com|Spain|1438569
+ICLR|Icon|iconplc.com|Ireland|1060955
+RACE|Ferrari|ferrari.com|Italy|1648416
+PSNY|Polestar|polestar.com|Sweden|1884082
+SID|CSN|csn.com.br|Brazil|1049659
+BAP|Credicorp|grupocredicorp.com|Peru|1001290
+ESLT|Elbit Systems|elbitsystems.com|Israel|1027664
+TFII|TFI International|tfiintl.com|Canada|1588823
+TECK|Teck Resources|teck.com|Canada|886986
+EMBJ|Embraer|embraer.com|Brazil|1355444
+TRI|Thomson Reuters|thomsonreuters.com|Canada|1075124
+UMC|United Microelectronics|umc.com|Taiwan|1033767
+CIG|Cemig|cemig.com.br|Brazil|1157557
+CHT|Chunghwa Telecom|cht.com.tw|Taiwan|1132924
+ICL|ICL Group|icl-group.com|Israel|941221
+SBS|Sabesp|sabesp.com.br|Brazil|1170858
+RTO|Rentokil Initial|rentokil-initial.com|United Kingdom|930157
+ZIM|ZIM Shipping|zim.com|Israel|1654126
+ZTO|ZTO Express|zto.com|China|1677250
+AS|Amer Sports|amersports.com|Finland|1988894
+SBSW|Sibanye-Stillwater|sibanyestillwater.com|South Africa|1786909
+VIK|Viking|viking.com|Bermuda|1745201
+BEP|Brookfield Renewable|bep.brookfield.com|Bermuda|1533232
+EMA|Emera|emera.com|Canada|1127248
+SNN|Smith & Nephew|smith-nephew.com|United Kingdom|845982
+DOO|BRP (Ski-Doo, Can-Am)|brp.com|Canada|1748797
+WPM|Wheaton Precious Metals|wheatonpm.com|Canada|1323404
+STN|Stantec|stantec.com|Canada|1131383
+TEO|Telecom Argentina|telecom.com.ar|Argentina|932470
+TIGO|Millicom (Tigo)|millicom.com|Luxembourg|912958
+FUTU|Futu|futuholdings.com|China|1754581
+TLK|Telkom Indonesia|telkom.co.id|Indonesia|1001807
+EDU|New Oriental|neworiental.org|China|1372920
+PBA|Pembina Pipeline|pembina.com|Canada|1546066
+CSIQ|Canadian Solar|canadiansolar.com|Canada|1375877
+CIGI|Colliers|colliers.com|Canada|913353
+FSV|FirstService|firstservice.com|Canada|1637810
+WFG|West Fraser|westfraser.com|Canada|1402388
+GGAL|Grupo Galicia|gfgsa.com|Argentina|1114700
+BCH|Banco de Chile|bancochile.cl|Chile|1161125
+BNTX|BioNTech|biontech.com|Germany|1776985
+GFI|Gold Fields|goldfields.com|South Africa|1172724
+IHG|InterContinental Hotels|ihgplc.com|United Kingdom|858446
+ARGX|argenx|argenx.com|Netherlands|1697862
+MLCO|Melco Resorts|melco-resorts.com|Hong Kong|1381640
+TIMB|TIM Brasil|tim.com.br|Brazil|1826168
+ARM|Arm|arm.com|United Kingdom|1973239
+PSO|Pearson|pearson.com|United Kingdom|938323
+ARCO|Arcos Dorados|arcosdorados.com|Uruguay|1508478
+VIV|Telefônica Brasil|telefonica.com.br|Brazil|1066119
+HMY|Harmony Gold|harmony.co.za|South Africa|1023514
+SQM|SQM|sqm.com|Chile|909037
+FNV|Franco-Nevada|franco-nevada.com|Canada|1456346
+VEON|Veon|veon.com|United Arab Emirates|1468091
+BSAC|Santander Chile|santander.cl|Chile|1027552
+TBBB|Tiendas 3B|tiendas3b.com|Mexico|1978954
+BILI|Bilibili|bilibili.com|China|1723690
+CHKP|Check Point|checkpoint.com|Israel|1015922
+ELPC|Copel|copel.com|Brazil|1041792
+ENIC|Enel Chile|enel.cl|Chile|1659939
+TME|Tencent Music|tencentmusic.com|China|1744676
+PAAS|Pan American Silver|panamericansilver.com|Canada|771992
+GMAB|Genmab|genmab.com|Denmark|1434265
+IQ|iQIYI|iqiyi.com|China|1722608
+ONON|On (running shoes)|on.com|Switzerland|1858985
+RDY|Dr. Reddy's|drreddys.com|India|1135951
+PHI|PLDT|pldt.com|Philippines|78150
+GIL|Gildan|gildancorp.com|Canada|1061894
+CPA|Copa Airlines|copaair.com|Panama|1345105
+MEOH|Methanex|methanex.com|Canada|886977
+AKO-B|Andina (Coca-Cola bottler)|koandina.com|Chile|925261
+AGI|Alamos Gold|alamosgold.com|Canada|1178819
+HTHT|H World (Huazhu)|hworld.com|China|1483994
+NOMD|Nomad Foods|nomadfoods.com|United Kingdom|1651717
+PAGS|PagBank|pagbank.com.br|Brazil|1712807
+TV|Televisa|televisa.com|Mexico|912892
+DDL|Dingdong|100.me|China|1854545
+CAE|CAE|cae.com|Canada|1173382
+GRAB|Grab|grab.com|Singapore|1855612
+QFIN|Qfin|qifu.tech|China|1741530
+XP|XP|xpinc.com|Brazil|1787425
+BGSI|Boyd Group|boydgroup.com|Canada|2091467
+CCU|CCU (Chile's brewer)|ccu.cl|Chile|888746
+HAFN|Hafnia|hafnia.com|Singapore|1815779
+ASR|ASUR Airports|asur.com.mx|Mexico|1123452
+TAL|TAL Education|100tal.com|China|1499620
+NICE|NICE|nice.com|Israel|1003935
+IAG|Iamgold|iamgold.com|Canada|1203464
+ASTL|Algoma Steel|algoma.com|Canada|1860805
+FORTY|Formula Systems|formulasystems.com|Israel|1045986
+LSPD|Lightspeed|lightspeedhq.com|Canada|1823306
+EFXT|Enerflex|enerflex.com|Canada|1904856
+TKC|Turkcell|turkcell.com.tr|Türkiye|1071321
+BRSL|Brightstar Lottery|brightstarlottery.com|United Kingdom|1619762
+CCJ|Cameco|cameco.com|Canada|1009001
+PLGO|Pelagos Insurance|pelagosinsurance.com|Bermuda|1636639
+YMM|Full Truck Alliance|fulltruckalliance.com|China|1838413
+PAM|Pampa Energía|pampa.com|Argentina|1469395
+GLOB|Globant|globant.com|Luxembourg|1557860
+STNE|StoneCo|stone.com.br|Brazil|1745431
+AQN|Algonquin Power|algonquinpower.com|Canada|1174169
+BIRK|Birkenstock|birkenstock.com|Germany|1977102
+BTDR|Bitdeer|bitdeer.com|Singapore|1899123
+MNSO|Miniso|miniso.com|China|1815846
+SIM|Grupo Simec|gsimec.com.mx|Mexico|887153
+HBM|Hudbay|hudbayminerals.com|Canada|1322422
+ZGN|Zegna|zegna.com|Italy|1877787
+LU|Lufax|lufaxholding.com|China|1816007
+QGEN|Qiagen|qiagen.com|Netherlands|1015820
+EGO|Eldorado Gold|eldoradogold.com|Canada|918608
+MRX|Marex|marex.com|United Kingdom|1997464
+WIX|Wix|wix.com|Israel|1576789
+SOBO|South Bow|southbow.com|Canada|2019061
+DAC|Danaos|danaos.com|Greece|1369241
+FRO|Frontline|frontlineplc.cy|Cyprus|913290
+CAAP|Corporación América Airports|caap.aero|Luxembourg|1717393
+SGHC|Super Group (Betway)|supergroup.com|Guernsey|1878057
+VIST|Vista Energy|vistaenergy.com|Mexico|1762506
+FINV|FinVolution|finvgroup.com|China|1691445
+PAC|GAP Airports|aeropuertosgap.com.mx|Mexico|1347557
+VET|Vermilion Energy|vermilionenergy.com|Canada|1293135
+HCM|Hutchmed|hutch-med.com|China|1648257
+ATS|ATS|atsautomation.com|Canada|1394832
+EQX|Equinox Gold|equinoxgold.com|Canada|1756607
+WB|Weibo|weibo.com|China|1595761
+BTE|Baytex Energy|baytexenergy.com|Canada|1279495
+TAC|TransAlta|transalta.com|Canada|1144800
+PSFE|Paysafe|paysafe.com|United Kingdom|1833835
+GSL|Global Ship Lease|globalshiplease.com|United Kingdom|1430725
+BVN|Buenaventura|buenaventura.com|Peru|1013131
+BTG|B2Gold|b2gold.com|Canada|1429937
+GDS|GDS|gds-services.com|China|1526125
+IHS|IHS Towers|ihstowers.com|United Kingdom|1876183
+TSEM|Tower Semiconductor|towersemi.com|Israel|928876
+BZ|Kanzhun (Boss Zhipin)|zhipin.com|China|1842827
+IFS|Intercorp Financial|ifs.com.pe|Peru|1615903
+SRAD|Sportradar|sportradar.com|Switzerland|1836470
+LKFT|Lakefront (was Galapagos)|lakefrontbio.com|Belgium|1421876
+MOMO|Hello Group (Momo)|hellogroup.com|China|1610601
+TNK|Teekay Tankers|teekay.com|Bermuda|1419945
+STNG|Scorpio Tankers|scorpiotankers.com|Monaco|1483934
+ATAT|Atour|yaduo.com|China|1853717
+STVN|Stevanato|stevanatogroup.com|Italy|1849853
+NMM|Navios Maritime|navios-mlp.com|Greece|1415921
+TRMD|Torm|torm.com|Denmark|1655891
+KC|Kingsoft Cloud|ksyun.com|China|1795589
+AAUC|Allied Gold|alliedgold.com|Canada|1993344
+PDS|Precision Drilling|precisiondrilling.com|Canada|1013605
+AG|First Majestic Silver|firstmajestic.com|Canada|1308648
+MNDY|monday.com|monday.com|Israel|1845338
+INTR|Inter|inter.co|Brazil|1864163
+FSM|Fortuna Mining|fortunamining.com|Canada|1341335
+CGAU|Centerra Gold|centerragold.com|Canada|1854640
+DLO|dLocal|dlocal.com|Uruguay|1846832
+OMAB|OMA Airports|oma.aero|Mexico|1378239
+ERO|Ero Copper|erocopper.com|Canada|1853860
+ASND|Ascendis Pharma|ascendispharma.com|Denmark|1612042
+SBLK|Star Bulk|starbulk.com|Greece|1386716
+NVMI|Nova|novami.com|Israel|1109345
+TGS|TGS Argentina|tgs.com.ar|Argentina|931427
+BBAR|BBVA Argentina|bbva.com.ar|Argentina|913059
+MMYT|MakeMyTrip|makemytrip.com|India|1495153
+GOOS|Canada Goose|canadagoose.com|Canada|1690511
+BWLP|BW LPG|bwlpg.com|Singapore|1649313
+VTMX|Vesta|vesta.com.mx|Mexico|1969373
+GLBE|Global-e|global-e.com|Israel|1835963
+TFPM|Triple Flag|tripleflagpm.com|Canada|1829726
+NTB|Butterfield|butterfieldgroup.com|Bermuda|1653242
+ARIS|Aris Mining|aris-mining.com|Canada|1964504
+NOA|North American Construction|nacg.ca|Canada|1368519
+EVO|Evotec|evotec.com|Germany|1412558
+BMA|Banco Macro|macro.com.ar|Argentina|1347426
+ATHM|Autohome|autohome.com.cn|China|1527636
+NXE|NexGen Energy|nexgenenergy.ca|Canada|1698535
+SIMO|Silicon Motion|siliconmotion.com|Taiwan|1329394
+KEN|Kenon|kenon-holdings.com|Singapore|1611005
+DHT|DHT (oil tankers)|dhtankers.com|Bermuda|1331284
+HIMX|Himax|himax.com.tw|Taiwan|1342338
+OR|OR Royalties|orroyalties.com|Canada|1627272
+BLX|Bladex|bladex.com|Panama|890541
+ODD|Oddity Tech|oddity.com|Israel|1907085
+TLX|Telix|telixpharma.com|Australia|2007191
+SFL|SFL|sflcorp.com|Bermuda|1289877
+DSGX|Descartes|descartes.com|Canada|1050140
+IMOS|ChipMOS|chipmos.com|Taiwan|1123134
+SNDL|SNDL|sndl.com|Canada|1766600
+TIGR|Tiger Brokers|itigerup.com|China|1756699
+AFYA|Afya|afya.com.br|Brazil|1771007
+DQ|Daqo New Energy|dqsolar.com|China|1477641
+GENI|Genius Sports|geniussports.com|United Kingdom|1834489
+DNN|Denison Mines|denisonmines.com|Canada|1063259
+ALVO|Alvotech|alvotech.com|Luxembourg|1898416
+RLX|RLX Technology|relxtech.com|China|1828365
+SSYS|Stratasys|stratasys.com|Israel|1517396
+PONY|Pony AI|pony.ai|China|1969302
+WRD|WeRide|weride.ai|China|1867729
+NBIS|Nebius|nebius.com|Netherlands|1513845
+ENLT|Enlight Energy|enlightenergy.co.il|Israel|1922641
+CEPU|Central Puerto|centralpuerto.com|Argentina|1717161
+CAMT|Camtek|camtek.com|Israel|1109138
+EXK|Endeavour Silver|edrsilver.com|Canada|1277866
+CLBT|Cellebrite|cellebrite.com|Israel|1854587
+FVRR|Fiverr|fiverr.com|Israel|1762301
+HSAI|Hesai|hesaitech.com|China|1861737
+GLNG|Golar LNG|golarlng.com|Bermuda|1207179
+INMD|InMode|inmodemd.com|Israel|1742692
+PAX|Patria|patria.com|Brazil|1825570
+FLNG|Flex LNG|flexlng.com|Bermuda|1772253
+TUYA|Tuya|tuya.com|China|1829118
+NAT|Nordic American Tankers|nat.bm|Bermuda|1000177
+NYAX|Nayax|nayax.com|Israel|1901279
+EH|EHang|ehang.com|China|1759783
+AC.PA|Accor|group.accor.com|France|969500QZC2Q0TK11NV07
+AI.PA|Air Liquide|airliquide.com|France|969500MMPQVHK671GT54
+ALO.PA|Alstom|alstom.com|France|96950032TUYMW11FB530
+ATE.PA|Alten|alten.com|France|969500Y7G9TY7Y24GN07
+AMUN.PA|Amundi|amundi.com|France|96950010FL2T1TJKR531
+AKE.PA|Arkema|arkema.com|France|9695000EHMS84KKP2785
+ATO.PA|Atos|atos.net|France|5493001EZOOA66PTBR68
+CS.PA|AXA|axa.com|France|F5WCUMTUM4RKZ1MAIE39
+AYV.PA|Ayvens|ayvens.com|France|969500E7V019H9NP7427
+BIM.PA|bioMérieux|biomerieux.com|France|549300AK8Y0LBIQ4T071
+BNP.PA|BNP Paribas|group.bnpparibas|France|R0MUWSFPU8MPRO8K5P83
+BOL.PA|Bolloré|bollore.com|France|969500LEKCHH6VV86P94
+EN.PA|Bouygues|bouygues.com|France|969500MOCLNQFNZN0D63
+BVI.PA|Bureau Veritas|bureauveritas.com|France|969500TPU5T3HA5D1F11
+CAP.PA|Capgemini|capgemini.com|France|96950077L0TN7BAROX36
+CA.PA|Carrefour|carrefour.com|France|549300B8P6MUJ1YWTS08
+COFA.PA|Coface|coface.com|France|96950025N07LTJYFSN57
+SGO.PA|Saint-Gobain|saint-gobain.com|France|NFONVGN05Z0FMN5PEC35
+ML.PA|Michelin|michelin.com|France|549300SOSI58J6VIW052
+ACA.PA|Crédit Agricole|credit-agricole.com|France|969500TJ5KRTCJQWXH05
+BN.PA|Danone|danone.com|France|969500KMUQ2B6CBAF162
+DSY.PA|Dassault Systèmes|3ds.com|France|96950065LBWY0APQIM86
+EDEN.PA|Edenred|edenred.com|France|9695006LOD5B2D7Y0N70
+ELIS.PA|Elis|elis.com|France|969500UX71LCE8MAY492
+ENGI.PA|Engie|engie.com|France|LAXUQCHT4FH58LRZDY46
+ERA.PA|Eramet|eramet.com|France|549300LUH78PG2MP6N64
+EL.PA|EssilorLuxottica|essilorluxottica.com|France|549300M3VH1A3ER1TB49
+ETL.PA|Eutelsat|eutelsat.com|France|549300EFWH9UR17YSK05
+FNAC.PA|Fnac Darty|fnacdarty.com|France|96950091FL62XSLPHO35
+GTT.PA|GTT|gtt.fr|France|969500BVOHVZUUFWDT54
+GET.PA|Getlink|getlinkgroup.com|France|9695007ZEQ7M0OE74G82
+RMS.PA|Hermès|hermes.com|France|969500Y4IJGHJE2MTJ13
+NK.PA|Imerys|imerys.com|France|54930075MZSSIB2TGC64
+IPN.PA|Ipsen|ipsen.com|France|549300M6SGDPB4Z94P11
+IPS.PA|Ipsos|ipsos.com|France|9695002OY2X35E9X8W87
+DEC.PA|JCDecaux|jcdecaux.com|France|969500G83IPSX1HQL497
+LI.PA|Klépierre|klepierre.com|France|969500PB4U31KEFHZ621
+OR.PA|L'Oréal|loreal.com|France|529900JI1GG6F7RKVI53
+FDJU.PA|FDJ United|fdjunited.com|France|969500R4CLSQFTYYI535
+LR.PA|Legrand|legrandgroup.com|France|969500XXRPGD7HCAFA90
+MC.PA|LVMH|lvmh.com|France|IOG4E947OATN0KJYSD45
+NEX.PA|Nexans|nexans.com|France|96950015FU78G84UIV14
+ORA.PA|Orange|orange.com|France|969500MCOONR8990S771
+OVH.PA|OVHcloud|ovhcloud.com|France|9695001J8OSOVX4TP939
+RI.PA|Pernod Ricard|pernod-ricard.com|France|52990097YFPX9J0H5D87
+OPM.PA|Opmobility|opmobility.com|France|969500E35QZFDE7TVG55
+PUB.PA|Publicis|publicisgroupe.com|France|2138004KW8BV57III342
+RCO.PA|Rémy Cointreau|remy-cointreau.com|France|5493004V6A3Z027YT216
+RNO.PA|Renault|renaultgroup.com|France|969500F7JLTX36OUI695
+RUI.PA|Rubis|rubis.fr|France|969500MGFIKUGLTC9742
+SAF.PA|Safran|safran-group.com|France|969500UIC89GT3UL7L24
+DIM.PA|Sartorius Stedim Biotech|sartorius.com|France|52990006IVXY7GCSSR39
+SU.PA|Schneider Electric|se.com|France|969500A1YF1XUYYXS284
+SCR.PA|SCOR|scor.com|France|96950056ULJ4JI7V3752
+SK.PA|Groupe SEB|groupeseb.com|France|969500WP61NBK098AC47
+BB.PA|BIC|bic.com|France|969500UR00DF63I0VH67
+GLE.PA|Société Générale|societegenerale.com|France|O2RNE8IBXP4R0TD8PU41
+SW.PA|Sodexo|sodexo.com|France|969500LCBOG12HXPYM84
+SOI.PA|Soitec|soitec.com|France|969500ZR92SQCU9TST26
+SOP.PA|Sopra Steria|soprasteria.com|France|96950020QIOHAAK9V551
+SPIE.PA|SPIE|spie.com|France|969500TJNS5GSFWJ8X85
+TEP.PA|Teleperformance|teleperformance.com|France|9695004GI61FHFFNRG61
+TFI.PA|TF1|groupe-tf1.fr|France|969500WQFC6OAQYG7E65
+HO.PA|Thales|thalesgroup.com|France|529900FNDVTQJOVVPZ19
+UBI.PA|Ubisoft|ubisoft.com|France|969500I7C8V1LBIMSM05
+URW.PA|Unibail-Rodamco-Westfield|urw.com|France|969500SHQITWXSIS7N89
+FR.PA|Valeo|valeo.com|France|5493006IH2N2WMIBB742
+VK.PA|Vallourec|vallourec.com|France|969500P2Q1B47H4MCJ34
+VIE.PA|Veolia|veolia.com|France|969500LENY69X51OOT31
+DG.PA|Vinci|vinci.com|France|213800WFQ334R8UXUG83
+VIRI.PA|Viridien|viridiengroup.com|France|969500FCVQ5SLAAUJV59
+VIV.PA|Vivendi|vivendi.com|France|969500FU4DRAEVJW7U54
+MF.PA|Wendel|wendelgroup.com|France|969500M98ZMIZYJD5O34
+WLN.PA|Worldline|worldline.com|France|549300CJMQNCA0U4TS33
+ABN.AS|ABN AMRO|abnamro.com|Netherlands|BFXS5XCH7N0Y05NIXW11
+AIR.PA|Airbus|airbus.com|Netherlands|MINO79WLOO247M1IL051
+AMG.AS|AMG Critical Materials|amg-nv.com|Netherlands|5493006MN6OH67U2YI74
+ARCAD.AS|Arcadis|arcadis.com|Netherlands|7245000UZH70GO047N03
+ASM.AS|ASM International|asm.com|Netherlands|7245001I22ND6ZFHX623
+ASRNL.AS|ASR Nederland|asrnl.com|Netherlands|7245000G0HS48PZWUD53
+ADYEN.AS|Adyen|adyen.com|Netherlands|724500973ODKK3IFQ447
+AKZA.AS|AkzoNobel|akzonobel.com|Netherlands|724500XYIJUGXAA5QD70
+BESI.AS|BE Semiconductor|besi.com|Netherlands|7245007A1YFLI2GNYX06
+BRE.MI|Brembo|brembo.com|Italy|549300BLWVJN2BAT0A44
+BNJ.AS|Banijay|group.banijay.com|France|894500G73K46H93RF180
+BFIT.AS|Basic-Fit|corporate.basic-fit.com|Netherlands|724500HUXGTQC07CAZ61
+CPR.MI|Campari|camparigroup.com|Italy|213800ED5AN2J56N6Z02
+EXO.AS|Exor|exor.com|Netherlands|5493002ENHZ6NYET7405
+ENX.PA|Euronext|euronext.com|Netherlands|724500QJ4QSZ3H9QU415
+FUR.AS|Fugro|fugro.com|Netherlands|7245000R8GNBSDTSZ396
+HAVAS.AS|Havas|havas.com|France|894500L53AVOFQK7T710
+HEIA.AS|Heineken|theheinekencompany.com|Netherlands|724500K5PTPSST86UQ23
+IMCD.AS|IMCD|imcdgroup.com|Netherlands|724500NSJPNFJPDAUP02
+IVG.MI|Iveco|ivecogroup.com|Italy|549300ZWF2ZJDD9EOR96
+JDEP.AS|JDE Peet's|jdepeets.com|Netherlands|724500EHG519SE5ZRT89
+AD.AS|Ahold Delhaize|aholddelhaize.com|Netherlands|724500C9GNBV20UYRX36
+BAMNB.AS|BAM|bam.com|Netherlands|724500V38C5KTDY5BS93
+KPN.AS|KPN|kpn.com|Netherlands|549300YO0JZHAL7FVP81
+VPK.AS|Vopak|vopak.com|Netherlands|724500UL634GFV1KYF10
+MFEA.MI|MFE-MediaForEurope|mfemediaforeurope.com|Italy|213800DIFN7NR7B97A50
+NN.AS|NN Group|nn-group.com|Netherlands|724500OHYNDT9OY6Q215
+PCO.WA|Pepco|pepcogroup.eu|Poland|213800OVMJPFP79OB449
+PLX.PA|Pluxee|pluxeegroup.com|France|213800RQNIQT48SEEO85
+PNL.AS|PostNL|postnl.nl|Netherlands|724500Q41FHN0P1GPC53
+RAND.AS|Randstad|randstad.com|Netherlands|7245009EAAUUQJ0U4T57
+RDC.DE|Redcare Pharmacy|redcare-pharmacy.com|Netherlands|529900JK6UXHY1YKZ082
+SBMO.AS|SBM Offshore|sbmoffshore.com|Netherlands|549300RDGCRYZ5QE6513
+LIGHT.AS|Signify|signify.com|Netherlands|549300072P3J1X8NZO35
+TWEKA.AS|TKH Group|tkhgroup.com|Netherlands|7245008G22FOV7TYYJ34
+TOM2.AS|TomTom|tomtom.com|Netherlands|724500WAU923OTVC7M86
+TE.PA|Technip Energies|ten.com|France|724500FLODI49NSCIP70
+UMG.AS|Universal Music Group|universalmusic.com|Netherlands|724500GJBUL3D9TW9Y18
+WKL.AS|Wolters Kluwer|wolterskluwer.com|Netherlands|724500TEM53I0U077B74
+AALB.AS|Aalberts|aalberts.com|Netherlands|549300EMP9DT6Q35HZ31
+BAR.BR|Barco|barco.com|Belgium|549300N17QCD827TII61
+COLR.BR|Colruyt|colruytgroup.com|Belgium|5493000O0NZ1BCXO8K39
+DIE.BR|D'Ieteren|dieterengroup.com|Belgium|549300DV5KJ23OKVTW34
+DEME.BR|DEME|deme-group.com|Belgium|549300FPFPQPKI3PJV37
+ELI.BR|Elia|eliagroup.eu|Belgium|549300S1MP1NFDIKT460
+GBLB.BR|GBL|gbl.com|Belgium|549300KV0ZEHT2KVU152
+KBC.BR|KBC|kbc.com|Belgium|213800X3Q9LSAKRUWY91
+LOTB.BR|Lotus Bakeries|lotusbakeries.com|Belgium|5493004C0K34IFI67I03
+MELE.BR|Melexis|melexis.com|Belgium|549300QRPSGOJRPUFO80
+BEKB.BR|Bekaert|bekaert.com|Belgium|5493008SR6XZECH6BN71
+PROX.BR|Proximus|proximus.com|Belgium|549300CWRXC5EP004533
+SOF.BR|Sofina|sofinagroup.com|Belgium|5493000GMVR38VUO5D39
+SOLB.BR|Solvay|solvay.com|Belgium|549300MMVL80RTBP3O28
+SYENS.BR|Syensqo|syensqo.com|Belgium|549300060XNJ90PLNS10
+TITC.BR|Titan|titanmaterials.com|Greece|213800H2CDP9I374WH83
+UMI.BR|Umicore|umicore.com|Belgium|529900F3AIQECS8ZSV61
+ACX.MC|Acerinox|acerinox.com|Spain|95980020140005582721
+ACS.MC|ACS|grupoacs.com|Spain|95980020140005558665
+AENA.MC|Aena|aena.es|Spain|959800R7QMXKF0NFMT29
+ALM.MC|Almirall|almirall.com|Spain|95980020140005007996
+AMS.MC|Amadeus IT|amadeus.com|Spain|9598004A3FTY3TEHHN09
+ANA.MC|Acciona|acciona.com|Spain|54930002KP75TLLLNO21
+SAB.MC|Banco Sabadell|bancsabadell.com|Spain|SI5RG2M0WQQLZCXKRM20
+BKT.MC|Bankinter|bankinter.com|Spain|VWMYAEQSTOPNV0SUGU82
+CABK.MC|CaixaBank|caixabank.com|Spain|7CUNS533WID6K7DGFI87
+CLNX.MC|Cellnex|cellnex.com|Spain|5493008T4YG3AQUI7P67
+CIE.MC|CIE Automotive|cieautomotive.com|Spain|95980020140005381252
+DIA.MC|Dia|diacorporate.com|Spain|54930063C6K2TNFL6H10
+EBRO.MC|Ebro Foods|ebrofoods.es|Spain|959800NW6DLQT89M3240
+ENG.MC|Enagás|enagas.es|Spain|213800OU3FQKGM4M2U23
+ELE.MC|Endesa|endesa.com|Spain|549300LHK07F2CHV4X31
+FDR.MC|Fluidra|fluidra.com|Spain|95980020140005026620
+FCC.MC|FCC|fcc.es|Spain|95980020140005178328
+GEST.MC|Gestamp|gestamp.com|Spain|95980020140005484363
+IBE.MC|Iberdrola|iberdrola.com|Spain|5QK37QC7NWOJ8D7WVQ45
+IDR.MC|Indra|indracompany.com|Spain|95980020140005308793
+ITX.MC|Inditex|inditex.com|Spain|549300TTCXZOGZM2EY83
+IAG.MC|IAG|iairgroup.com|Spain|959800TZHQRUSH1ESL13
+LOG.MC|Logista|logista.com|Spain|9598000ANNAL42UJ7X28
+MAP.MC|Mapfre|mapfre.com|Spain|95980020140005693107
+MEL.MC|Meliá Hotels|meliahotelsinternational.com|Spain|959800JRKSZ6YZD4EL80
+MRL.MC|Merlin Properties|merlinproperties.com|Spain|959800L8KD863DP30X04
+NTGY.MC|Naturgy|naturgy.com|Spain|TL2N6M87CW970S5SV098
+PSG.MC|Prosegur|prosegur.com|Spain|549300N94L4D5NDBFG97
+PUIG.MC|Puig|puig.com|Spain|549300OVHNSX30L1AQ94
+RED.MC|Redeia|redeia.com|Spain|5493009HMD0C90GUV498
+REP.MC|Repsol|repsol.com|Spain|BSYCX13Y0NOTV14V9N85
+SCYR.MC|Sacyr|sacyr.com|Spain|959800XKAB9VNAVN9425
+TRE.MC|Técnicas Reunidas|tecnicasreunidas.es|Spain|213800JEZBUPZKWJGF49
+TEF.MC|Telefónica|telefonica.com|Spain|549300EEJH4FEPDBBR25
+UNI.MC|Unicaja|unicajabanco.com|Spain|5493007SJLLCTM6J6M37
+VID.MC|Vidrala|vidrala.com|Spain|95980020140005399488
+VIS.MC|Viscofan|viscofan.com|Spain|95980020140005684765
+A2A.MI|A2A|a2a.it|Italy|815600B7FD80E48C1896
+ACE.MI|Acea|acea.it|Italy|549300Q3448N041CTH56
+AMP.MI|Amplifon|amplifon.com|Italy|ZYXJDNVM2JI3VBM8G556
+G.MI|Generali|generali.com|Italy|549300X5UKJVE386ZB61
+AZM.MI|Azimut|azimut-group.com|Italy|81560025690EF8540635
+BMED.MI|Banca Mediolanum|bancamediolanum.it|Italy|7LVZJ6XRIE7VNZ4UBX81
+BMPS.MI|Monte dei Paschi|gruppomps.it|Italy|J4CP7MHCXR8DAQMKIL78
+BAMI.MI|Banco BPM|bancobpm.it|Italy|815600E4E6DCD2D25E30
+BPE.MI|BPER Banca|bper.it|Italy|N747OI7JINV7RUUH6190
+BC.MI|Brunello Cucinelli|brunellocucinelli.com|Italy|5493003CX2RZ0FOBH256
+BZU.MI|Buzzi|buzzi.com|Italy|5299003DX5YLKSVJ6K59
+DLG.MI|De'Longhi|delonghigroup.com|Italy|8156000E09A52C4F8A38
+DIA.MI|DiaSorin|diasorin.com|Italy|8156002878BDF0EE4348
+ENAV.MI|Enav|enav.it|Italy|81560048ECF8D2059980
+ENEL.MI|Enel|enel.com|Italy|WOCMU6HCI0OJWNPRZS33
+FCT.MI|Fincantieri|fincantieri.com|Italy|8156005BDF49128B6239
+FBK.MI|FinecoBank|finecobank.com|Italy|549300L7YCATGO57ZE10
+HER.MI|Hera|gruppohera.it|Italy|8156009414FD99443B48
+IP.MI|Interpump|interpumpgroup.it|Italy|815600C79D0F31F4D395
+INW.MI|Inwit|inwit.it|Italy|81560066183FE361C071
+IRE.MI|Iren|gruppoiren.it|Italy|8156001EBD33FD474E60
+IG.MI|Italgas|italgas.it|Italy|815600F25FF44EF1FA76
+LDO.MI|Leonardo|leonardo.com|Italy|529900X4EEX1U9LN3U39
+LTMC.MI|Lottomatica|lottomaticagroup.com|Italy|549300R72LKEGT4EX026
+MAIRE.MI|Maire|groupmaire.com|Italy|815600D85A61200A1B83
+MB.MI|Mediobanca|mediobanca.com|Italy|PSNL19R2RXX5U3QWHI44
+MONC.MI|Moncler|monclergroup.com|Italy|815600EBD7FB00525B20
+NEXI.MI|Nexi|nexigroup.com|Italy|5493000P70CQRQG8SN85
+OVS.MI|OVS|ovscorporate.it|Italy|8156001A772766DCAA71
+PIA.MI|Piaggio|piaggiogroup.com|Italy|8156000256C2431C2E92
+PIRC.MI|Pirelli|pirelli.com|Italy|815600A0C9AFC1F2A709
+PST.MI|Poste Italiane|posteitaliane.it|Italy|815600354DEDBD0BA991
+PRY.MI|Prysmian|prysmian.com|Italy|529900X0H1IO3RS1A464
+REC.MI|Recordati|recordati.com|Italy|815600FBF92FD3531704
+REY.MI|Reply|reply.com|Italy|815600DAEFB0388F3521
+SFER.MI|Salvatore Ferragamo|ferragamo.com|Italy|5493005GRP0FEE3NRI35
+SRG.MI|Snam|snam.it|Italy|8156002278562044AF79
+TIT.MI|Telecom Italia (TIM)|gruppotim.it|Italy|549300W384M3RI3VXU42
+UCG.MI|UniCredit|unicreditgroup.eu|Italy|549300TRUWO2CD2G5692
+UNI.MI|Unipol|unipol.com|Italy|8156005CE5E7340CCA86
+WBD.MI|Webuild|webuildgroup.com|Italy|549300UKR289DF4UXQ47
+ELISA.HE|Elisa|elisa.com|Finland|743700TU2S3DXWGU7H32
+FIA1S.HE|Finnair|finnair.com|Finland|213800SB6EOB8SSK9W63
+FORTUM.HE|Fortum|fortum.com|Finland|635400IUIZZIUJSAMF76
+HUH1V.HE|Huhtamäki|huhtamaki.com|Finland|5493007050SJVMXN6L29
+KNEBV.HE|Kone|kone.com|Finland|2138001CNF45JP5XZK38
+KESKOB.HE|Kesko|kesko.fi|Finland|743700OX6HSVMCAHPB95
+KCR.HE|Konecranes|konecranes.com|Finland|549300EF0CDEQZBMA096
+METSO.HE|Metso|metso.com|Finland|549300R0VN9C371W0E07
+MANTA.HE|Mandatum|mandatum.fi|Finland|743700OAJK6L28Y2NN56
+NESTE.HE|Neste|neste.com|Finland|5493009GY1X8GQ66AM14
+TYRES.HE|Nokian Tyres|nokiantyres.com|Finland|743700YQIO8Y4L4WKR40
+NDA.HE|Nordea|nordea.com|Finland|529900ODI3047E2LIV03
+ORNBV.HE|Orion|orion.fi|Finland|74370029VAHCXDR7B745
+OUT1V.HE|Outokumpu|outokumpu.com|Finland|5493009YRUJJDCFF0R80
+SAMPO.HE|Sampo|sampo.com|Finland|743700UF3RL386WIDA22
+STERV.HE|Stora Enso|storaenso.com|Finland|7437000ZP669LKUTZ738
+TIETO.HE|Tieto|tieto.com|Finland|549300EW2KM4KROKQV31
+UPM.HE|UPM|upm.com|Finland|213800EC6PW5VU4J9U64
+VALMT.HE|Valmet|valmet.com|Finland|213800D9O7FUQDH83V62
+WRT1V.HE|Wärtsilä|wartsila.com|Finland|743700G7A9J1PHM3X223
+YIT.HE|YIT|yitgroup.com|Finland|529900M13GM4VSTE6W80
+AKRBP.OL|Aker BP|akerbp.com|Norway|549300NFTY73920OYK69
+AKER.OL|Aker|akerasa.com|Norway|5967007LIEEXZXJ10071
+AKSO.OL|Aker Solutions|akersolutions.com|Norway|5967007LIEEXZXG42836
+ATEA.OL|Atea|atea.com|Norway|5967007LIEEXZXINVS13
+AUSS.OL|Austevoll Seafood|auss.no|Norway|5967007LIEEXZXFFDC03
+AUTO.OL|AutoStore|autostoresystem.com|Norway|549300KYN3M0LSM5A413
+BRG.OL|Borregaard|borregaard.com|Norway|5967007LIEEXZXGYXC05
+DNB.OL|DNB|dnb.no|Norway|549300GKFG0RYRRQ1414
+ENTRA.OL|Entra|entra.no|Norway|549300APU14LQKTYCH34
+EPR.OL|Europris|europris.no|Norway|5967007LIEEXZXGA8G28
+GJF.OL|Gjensidige|gjensidige.no|Norway|5967007LIEEXZX6FAO47
+HAUTO.OL|Höegh Autoliners|hoeghautoliners.com|Norway|549300D7GNMPKTA4HD46
+KOG.OL|Kongsberg Gruppen|kongsberg.com|Norway|5967007LIEEXZXJ9HK73
+LSG.OL|Lerøy Seafood|leroyseafood.com|Norway|5967007LIEEXZXJ2JK50
+MOWI.OL|Mowi|mowi.com|Norway|549300W1OGQF5LZIH349
+NOD.OL|Nordic Semiconductor|nordicsemi.com|Norway|5967007LIEEXZXJGFK95
+NAS.OL|Norwegian Air Shuttle|norwegian.com|Norway|549300IEUH2FEM2Y6B51
+NHY.OL|Norsk Hydro|hydro.com|Norway|549300N1SDN71ZZ8BO45
+ORK.OL|Orkla|orkla.com|Norway|549300PZS8G8RG6RVZ52
+BAKKA.OL|Bakkafrost|bakkafrost.com|Faroe Islands|2138007LH7OP4V112978
+SALM.OL|SalMar|salmar.no|Norway|5967007LIEEXZXGDBK67
+SCATC.OL|Scatec|scatec.com|Norway|5967007LIEEXZXIARK36
+SNI.OL|Stolt-Nielsen|stolt-nielsen.com|United Kingdom|213800VZX4LWJSGRLR94
+STB.OL|Storebrand|storebrand.no|Norway|5967007LIEEXZX7NA051
+SUBC.OL|Subsea7|subsea7.com|United Kingdom|222100AIF0CBCY80AH62
+TEL.OL|Telenor|telenor.com|Norway|549300IM1QSBY4SLPM26
+TGS.OL|TGS|tgs.com|Norway|549300NUPLAXPB0WYH90
+TOM.OL|Tomra|tomra.com|Norway|549300J726JCFJU3VT89
+VEND.OL|Vend Marketplaces|vend.com|Norway|5967007LIEEXZXHT0O36
+VAR.OL|Vår Energi|varenergi.no|Norway|549300LIVN3FFOJN2K47
+WAWI.OL|Wallenius Wilhelmsen|walleniuswilhelmsen.com|Norway|549300NBN0URT3RA3Y54
+YAR.OL|Yara|yara.com|Norway|213800WKOUWXWFJ5Z514
+AAK.ST|AAK|aak.com|Sweden|549300GK4LGIDDWJWL07
+AFRY.ST|AFRY|afry.com|Sweden|549300Q87LKPPD4X9R30
+ASSAB.ST|Assa Abloy|assaabloy.com|Sweden|549300YECS8HKCIMMB67
+ATCOA.ST|Atlas Copco|atlascopcogroup.com|Sweden|213800T8PC8Q4FYJZR07
+ADDTB.ST|Addtech|addtech.com|Sweden|549300QZ5U2IDRHPWL60
+ELUXB.ST|Electrolux|electroluxgroup.com|Sweden|549300Y3HHZB1ZGFPJ93
+INDUC.ST|Industrivärden|industrivarden.se|Sweden|549300TM1DLIQI3B3T37
+VOLVB.ST|Volvo|volvogroup.com|Sweden|549300HGV012CNC8JD22
+ALFA.ST|Alfa Laval|alfalaval.com|Sweden|549300UCKT2UK88AG251
+AXFO.ST|Axfood|axfood.com|Sweden|549300QIXCZWZLHE8L05
+SAGAB.ST|Sagax|sagax.se|Sweden|549300LJX28T6OM8DT95
+BOL.ST|Boliden|boliden.com|Sweden|21380059QU7IM1ONDJ56
+BEIJB.ST|Beijer Ref|beijerref.com|Sweden|549300PZZEUVH08H4G75
+BILL.ST|Billerud|billerud.com|Sweden|549300YJUYJ9A24RXL71
+CAST.ST|Castellum|castellum.com|Sweden|549300GU5OHTR1T5IY68
+DOM.ST|Dometic|dometic.com|Sweden|549300STIPMK5VSA7Y59
+EQT.ST|EQT|eqtgroup.com|Sweden|213800U7P9GOIRKCTB34
+EKTAB.ST|Elekta|elekta.com|Sweden|54930044O54BK617EP80
+EMBRACB.ST|Embracer|embracer.com|Sweden|549300RFXXKT652HB549
+EPIA.ST|Epiroc|epirocgroup.com|Sweden|5493004Q73OEYW1SPE91
+ESSITYB.ST|Essity|essity.com|Sweden|549300G8E6YUVJ1DA153
+EVO.ST|Evolution|evolution.com|Sweden|549300SUH6ZR1RF6TA88
+BALDB.ST|Balder|balder.se|Sweden|549300GHKJCEZOAEUU82
+GETIB.ST|Getinge|getinge.com|Sweden|5493003PZ4F570G3W735
+HMB.ST|H&M|hmgroup.com|Sweden|529900O5RR7R39FRDM42
+HPOLB.ST|Hexpol|hexpol.com|Sweden|549300MN30TBRLYN3465
+HEXAB.ST|Hexagon|hexagon.com|Sweden|549300WJFW6ILNI4TA80
+HOLMB.ST|Holmen|holmen.com|Sweden|52990080SH3454F0QE68
+HUSQB.ST|Husqvarna|husqvarnagroup.com|Sweden|549300GYQIIJ3UXB7655
+INDT.ST|Indutrade|indutrade.com|Sweden|549300FISLQ6CEFP1867
+INVEB.ST|Investor|investorab.com|Sweden|549300VEBQPHRZBKUX38
+KINVB.ST|Kinnevik|kinnevik.com|Sweden|2138006PZH76JOS6MN27
+LUNDB.ST|Lundbergs|lundbergforetagen.se|Sweden|529900BPSFZS6O3A9R04
+LIFCOB.ST|Lifco|lifco.se|Sweden|549300RTLL4VDQRCTW41
+LOOMIS.ST|Loomis|loomis.com|Sweden|213800NS2XXVRYS7WP40
+NCCB.ST|NCC|ncc.com|Sweden|213800WRGLW3CY4MHW53
+NIBEB.ST|NIBE|nibe.com|Sweden|549300ZQH0FIF1P0MX67
+PEABB.ST|Peab|peab.com|Sweden|549300FQS4VD3153I854
+SAABB.ST|Saab|saab.com|Sweden|549300ZHO4JCQQI13M69
+SECUB.ST|Securitas|securitas.com|Sweden|635400TTYKE8EIWDS617
+SKFB.ST|SKF|skf.com|Sweden|894500JU9WRAJQOVBI12
+SSABA.ST|SSAB|ssab.com|Sweden|529900329VS14ZIML164
+SWECB.ST|Sweco|swecogroup.com|Sweden|549300Q4Y55VICYV6U90
+SAND.ST|Sandvik|home.sandvik|Sweden|5299008ZUAXN43LVZF54
+SINCH.ST|Sinch|sinch.com|Sweden|549300UXY7QM6IDCGI12
+SEBA.ST|SEB|sebgroup.com|Sweden|F3JS33DEI6XQ4ZBPTN86
+SKAB.ST|Skanska|skanska.com|Sweden|549300UINV5RINHGMG07
+SCAB.ST|SCA|sca.com|Sweden|549300FW5JDRV1IJ0M67
+SHBA.ST|Handelsbanken|handelsbanken.com|Sweden|NHBDILHZTYCNBV5UYZ31
+SWEDA.ST|Swedbank|swedbank.com|Sweden|M312WZV08Y7LYUC71685
+SOBI.ST|Sobi|sobi.com|Sweden|549300124Y3MQI87PT35
+TEL2B.ST|Tele2|tele2.com|Sweden|213800EKD193RVI9HL76
+TELIA.ST|Telia|teliacompany.com|Sweden|213800FSR9RNDUOTXO25
+THULE.ST|Thule|thulegroup.com|Sweden|549300XHHOGBOERKU333
+TRELB.ST|Trelleborg|trelleborg.com|Sweden|213800XY16PAWG2PAD14
+VSURE.ST|Verisure|verisure.com|Switzerland|636700ZY9PP0NGXTA943
+VOLCARB.ST|Volvo Cars|volvocars.com|Sweden|5299000EAMGGBEYP7J33
+MAERSKB.CO|Maersk|maersk.com|Denmark|549300D2K6PKKKXVNN73
+ALKB.CO|ALK-Abelló|alk.net|Denmark|529900SGCREUZCZ7P020
+ALMB.CO|Alm. Brand|almbrand.dk|Denmark|549300H4TGLJVZ6VTA48
+AMBUB.CO|Ambu|ambu.com|Denmark|5299008W2A69WX355710
+BAVA.CO|Bavarian Nordic|bavarian-nordic.com|Denmark|2138006JCDVYIN6INP51
+CARLB.CO|Carlsberg|carlsberggroup.com|Denmark|5299001O0WJQYB5GYZ19
+COLOB.CO|Coloplast|coloplast.com|Denmark|529900NN7SOJ5QG82X67
+DANSKE.CO|Danske Bank|danskebank.com|Denmark|MAES062Z21O4RZ2U7M96
+DEMANT.CO|Demant|demant.com|Denmark|213800RM6L9LN78BVA56
+DFDS.CO|DFDS|dfds.com|Denmark|549300JZVW1Y1UZ5UK38
+DSV.CO|DSV|dsv.com|Denmark|529900X41C0BSLK67H70
+FLS.CO|FLSmidth|flsmidth.com|Denmark|213800MXXDGQ3ITPXI41
+GN.CO|GN Store Nord|gn.com|Denmark|5493008U3H3W0NKPFL10
+HLUNB.CO|Lundbeck|lundbeck.com|Denmark|5493006R4KC2OI5D3470
+ISS.CO|ISS|issworld.com|Denmark|213800LEZA58SZNCBN19
+JYSK.CO|Jyske Bank|jyskebank.dk|Denmark|3M5E1GQGKL17HI6CPN30
+NKT.CO|NKT|nkt.com|Denmark|529900197LKWCEQ0NL18
+NSISB.CO|Novonesis|novonesis.com|Denmark|529900T6WNZXD2R3JW38
+NETC.CO|Netcompany|netcompany.com|Denmark|5299006DEGAWX1Z1X779
+PNDORA.CO|Pandora|pandoragroup.com|Denmark|5299007OWYZ6I1E46843
+ROCKB.CO|Rockwool|rockwool.com|Denmark|213800QRC7LNX935OZ09
+RBREW.CO|Royal Unibrew|royalunibrew.com|Denmark|529900D69KFL8IAP8Q63
+VWS.CO|Vestas|vestas.com|Denmark|549300DYMC8BGZZC8844
+ZEAL.CO|Zealand Pharma|zealandpharma.com|Denmark|549300ITBB1ULBL4CZ12
+ORSTED.CO|Ørsted|orsted.com|Denmark|W9NG6WMZIYEU8VEDOG48
+ANDR.VI|Andritz|andritz.com|Austria|549300VZKC61IR5U8G96
+BG.VI|BAWAG|bawaggroup.com|Austria|529900S9YO2JHTIIDG38
+CAI.VI|CA Immo|caimmo.com|Austria|5299003ICAPV07J0R180
+DOC.VI|DO & CO|doco.com|Austria|5299002NFQKOBT1E8569
+EBS.VI|Erste Group|erstegroup.com|Austria|PQOH26KWDF7CG10L6792
+EVN.VI|EVN|evn.at|Austria|529900P4JZBFEVNEAE60
+LNZ.VI|Lenzing|lenzing.com|Austria|529900BKFJBI0QRDJH63
+MMK.VI|Mayr-Melnhof Karton|mm.group|Austria|5299001AMHDLKUM80611
+OMV.VI|OMV|omv.com|Austria|549300V62YJ9HTLRI486
+RBI.VI|Raiffeisen Bank International|rbinternational.com|Austria|9ZHRYM6F437SQJ6OUG95
+STR.VI|Strabag|strabag.com|Austria|529900TYYSRJH2VJSP60
+TKA.VI|A1 Group|a1.group|Austria|529900KCNFQU5OJH7L33
+UQA.VI|Uniqa|uniqagroup.com|Austria|529900OOW8ELHOXWZP82
+VER.VI|Verbund|verbund.com|Austria|5299006UDSEJCTTEJS30
+VIG.VI|Vienna Insurance Group|group.vig|Austria|549300JCRU23I1THU176
+WIE.VI|Wienerberger|wienerberger.com|Austria|529900VXIFBHO0SW2I31
+VOE.VI|voestalpine|voestalpine.com|Austria|529900ZAXBMQDIWPNB72
+POST.VI|Austrian Post|post.at|Austria|529900MVUWACNUTK8467
+BCP.LS|Millennium BCP|millenniumbcp.pt|Portugal|JU1U6S0DG9YLT7N8ZV32
+EDP.LS|EDP|edp.com|Portugal|529900CLC3WDMGI9VH80
+EDPR.LS|EDP Renováveis|edpr.com|Spain|529900MUFAH07Q1TAX06
+GALP.LS|Galp|galp.com|Portugal|2138003319Y7NM75FG53
+JMT.LS|Jerónimo Martins|jeronimomartins.com|Portugal|259400A8SZP10GB5IB19
+EGL.LS|Mota-Engil|mota-engil.com|Portugal|549300L6RR1203WN9F57
+NOS.LS|NOS|nos.pt|Portugal|5493004DM8FGIY6QKF37
+RENE.LS|REN|ren.pt|Portugal|549300FR1FN48IGHR915
+SON.LS|Sonae|sonae.pt|Portugal|549300847SOBT7HY7R50
+NVG.LS|Navigator|thenavigatorcompany.com|Portugal|549300UNIB7M2AXUXS35
+III.L|3i Group|3i.com|United Kingdom|35GDVHRBMFE7NWATNM84
+ABDN.L|Aberdeen|aberdeenplc.com|United Kingdom|0TMBS544NMO7GLCE7H90
+ADM.L|Admiral|admiralgroup.co.uk|United Kingdom|213800FGVM7Z9EJB2685
+AIB.IR|AIB|aib.ie|Ireland|635400AKJBGNS5WNQL34
+AAF.L|Airtel Africa|airtel.africa|United Kingdom|254900ZNZDQL6OWQH623
+AAL.L|Anglo American|angloamerican.com|United Kingdom|549300S9XF92D1X8ME43
+ANTO.L|Antofagasta|antofagasta.co.uk|Chile|213800MY6QVH4FVLD628
+AHT.L|Ashtead|ashtead-group.com|United Kingdom|2138007UTBN8X9K1A235
+ASC.L|ASOS|asosplc.com|United Kingdom|213800H8DBB8JSKDW630
+ABF.L|Associated British Foods|abf.co.uk|United Kingdom|GBQKSY6W7G0OHCQ8OQ72
+AML.L|Aston Martin|astonmartin.com|United Kingdom|213800167WOVOK5ZC776
+AUTO.L|Auto Trader|autotrader.co.uk|United Kingdom|213800QLK9BZILB1DI86
+AV.L|Aviva|aviva.com|United Kingdom|YF0Y5B0IB8SM0ZFG9G81
+BME.L|B&M|bandmretail.com|United Kingdom|213800UK7ZRLY2K1X530
+BAB.L|Babcock|babcockinternational.com|United Kingdom|213800TSKOLX4EU6L377
+BA.L|BAE Systems|baesystems.com|United Kingdom|8SVCSVKSGDWMW2QHOH83
+BBY.L|Balfour Beatty|balfourbeatty.com|United Kingdom|CT4UIJ3TUKGYYHMENQ17
+BIRG.IR|Bank of Ireland|bankofireland.com|Ireland|635400C8EK6DRI12LJ39
+BTRW.L|Barratt Redrow|barrattredrow.co.uk|United Kingdom|2138006R85VEOF5YNK29
+BEZ.L|Beazley|beazley.com|United Kingdom|213800VTOMUWD41GIT12
+BWY.L|Bellway|bellway.co.uk|United Kingdom|213800CY4L3HST4FGZ98
+BLND.L|British Land|britishland.com|United Kingdom|RV5B68J2GV3QGMRPW209
+BT.L|BT Group|bt.com|United Kingdom|213800LRO7NS5CYQMN21
+BNZL.L|Bunzl|bunzl.com|United Kingdom|213800Q1Q9DV4L78UM09
+BRBY.L|Burberry|burberryplc.com|United Kingdom|213800PE1KEFCNFR1R50
+CNA.L|Centrica|centrica.com|United Kingdom|E26EDV109X6EEPBKVH76
+CPG.L|Compass Group|compass-group.com|United Kingdom|2138008M6MH9OZ6U2T68
+CCC.L|Computacenter|computacenter.com|United Kingdom|549300XSXUZ1I19DB105
+CTEC.L|ConvaTec|convatecgroup.com|United Kingdom|213800LS272L4FIDOH92
+CRDA.L|Croda|croda.com|United Kingdom|2138004WCNBFJEEOXV26
+CURY.L|Currys|currysplc.com|United Kingdom|2138001E12GWLLDQQF16
+CCH.L|Coca-Cola HBC|coca-colahellenic.com|Switzerland|549300EFP3TNG7JGVE49
+DCC.L|DCC|dcc.ie|Ireland|213800UPS1QEE4TD3T45
+DPLM.L|Diploma|diplomaplc.com|United Kingdom|2138008OGI7VYG8FGR19
+DRX.L|Drax|drax.com|United Kingdom|549300YPSNTXR4ZHSR98
+DNLM.L|Dunelm|dunelm.com|United Kingdom|213800WCOWEI3T5DUV19
+EZJ.L|easyJet|corporate.easyjet.com|United Kingdom|2138001S47XKWIB7TH90
+EDV.L|Endeavour Mining|endeavourmining.com|United Kingdom|529900NI5MXQ91GHXR07
+ENT.L|Entain|entaingroup.com|United Kingdom|213800GNI3K45LQR8L28
+EXPN.L|Experian|experianplc.com|Ireland|635400RXXHHYT1JTSZ26
+FRAS.L|Frasers Group|frasers.group|United Kingdom|213800JEGHHEAXIJDX34
+FRES.L|Fresnillo|fresnilloplc.com|Mexico|549300JXWH1UV5J0XV81
+GAW.L|Games Workshop|games-workshop.com|United Kingdom|213800RP9QJQYGWHNT41
+GLEN.L|Glencore|glencore.com|Switzerland|2138002658CPO9NBH955
+GRG.L|Greggs|greggs.co.uk|United Kingdom|213800I71QMUFJ64IW20
+HLMA.L|Halma|halma.com|United Kingdom|2138007FRGLUR9KGBT40
+HBR.L|Harbour Energy|harbourenergy.com|United Kingdom|213800YPC42DYBKVPF97
+HIK.L|Hikma|hikma.com|United Kingdom|549300BNS685UXH4JI75
+HSX.L|Hiscox|hiscoxgroup.com|United Kingdom|5493007JXOLJ0QCY2D70
+HWDN.L|Howdens|howdenjoinerygroupplc.com|United Kingdom|213800KC1LJOJTY3JP45
+IMI.L|IMI|imiplc.com|United Kingdom|2138002W9Q21PF751R30
+IMB.L|Imperial Brands|imperialbrandsplc.com|United Kingdom|549300DFVPOB67JL3A42
+INCH.L|Inchcape|inchcape.com|United Kingdom|213800RGEH1MPPNM2T57
+INF.L|Informa|informa.com|United Kingdom|5493006VM2LKUPSEDU20
+ITRK.L|Intertek|intertek.com|United Kingdom|2138003GAT25WW1RN369
+INVP.L|Investec|investec.com|South Africa|2138007Z3U5GWDN3MY22
+ITV.L|ITV|itvplc.com|United Kingdom|ZLECI7ED2QMWFGYCXZ59
+JDW.L|Wetherspoon|jdwetherspoon.com|United Kingdom|213800CHWARFAAN7UB85
+SBRY.L|Sainsbury's|about.sainsburys.co.uk|United Kingdom|213800VGZAAJIKJ9Y484
+JAR.SI|Jardine Matheson|jardines.com|Hong Kong|2138009KENVUNWOLPK41
+JD.L|JD Sports|jdplc.com|United Kingdom|213800HROV6Y9MUU8375
+JMAT.L|Johnson Matthey|matthey.com|United Kingdom|2138001AVBSD1HSC6Z10
+KGF.L|Kingfisher|kingfisher.com|United Kingdom|213800KBMEV7I92FY281
+LAND.L|Landsec|landsec.com|United Kingdom|213800V8IAVKS37D6B88
+LGEN.L|Legal & General|group.legalandgeneral.com|United Kingdom|213800JH9QQWHLO99821
+LSEG.L|London Stock Exchange Group|lseg.com|United Kingdom|213800QAUUUP6I445N30
+MNG.L|M&G|mandg.com|United Kingdom|254900TWUJUQ44TQJY84
+MKS.L|Marks & Spencer|corporate.marksandspencer.com|United Kingdom|213800EJP14A79ZG1X44
+MRO.L|Melrose|melroseplc.net|United Kingdom|213800RGNXXZY2M7TR85
+MTLN.L|Metlen|metlengroup.com|Greece|213800ZSR3HVKMMPVG86
+MTO.L|Mitie|mitie.com|United Kingdom|213800MTCLTKEHWZMJ03
+MNDI.L|Mondi|mondigroup.com|United Kingdom|213800LOZA69QFDC9N34
+EMG.L|Man Group|man.com|United Kingdom|2549003YWC1DW6LALB09
+NXT.L|Next|nextplc.co.uk|United Kingdom|213800WQD8ECPZP9PH98
+OCDO.L|Ocado|ocadogroup.com|United Kingdom|213800LO8F61YB8MBC74
+PNN.L|Pennon|pennon-group.co.uk|United Kingdom|213800V1CCTS41GWH423
+PSN.L|Persimmon|persimmonhomes.com|United Kingdom|213800XI72Y57UWN6F31
+PETS.L|Pets at Home|petsathomeplc.com|United Kingdom|2138003Y9ULD24PD3J93
+SDLF.L|Standard Life|standardlifeplc.com|United Kingdom|2138001P49OLAEU33T68
+QQ.L|QinetiQ|qinetiq.com|United Kingdom|213800S8OBDOZMCMUW34
+RKT.L|Reckitt|reckitt.com|United Kingdom|5493003JFSMOJG48V108
+RMV.L|Rightmove|rightmove.co.uk|United Kingdom|2138001JXGCFKBXYB828
+RR.L|Rolls-Royce|rolls-royce.com|United Kingdom|213800EC7997ZBLZJH69
+RS1.L|RS Group|rsgroup.com|United Kingdom|549300KVXDURRKVW7R37
+SDR.L|Schroders|schroders.com|United Kingdom|2138001YYBULX5SZ2H24
+SGRO.L|Segro|segro.com|United Kingdom|213800XC35KGM9NFC641
+SRP.L|Serco|serco.com|United Kingdom|549300PT2CIHYN5GWJ21
+SVT.L|Severn Trent|severntrent.com|United Kingdom|213800RPBXRETY4A4C59
+SMIN.L|Smiths Group|smiths.com|United Kingdom|213800MJL6IPZS3ASA11
+S32.L|South32|south32.net|Australia|213800LAZNPXSBKVHR17
+SPX.L|Spirax|spiraxgroup.com|United Kingdom|213800WFVZQMHOZP2W17
+SSE.L|SSE|sse.com|United Kingdom|549300KI75VYLLMSK856
+SSPG.L|SSP Group|foodtravelexperts.com|United Kingdom|213800QGNIWTXFMENJ24
+STJ.L|St. James's Place|sjp.co.uk|United Kingdom|213800M993ICXOMBCP87
+STAN.L|Standard Chartered|sc.com|United Kingdom|U4LOSYZ7YG4W3S5F2G91
+TATE.L|Tate & Lyle|tateandlyle.com|United Kingdom|2138008K14474WPKZ244
+TW.L|Taylor Wimpey|taylorwimpey.co.uk|United Kingdom|21380089BTRXTD8S3R66
+TSCO.L|Tesco|tescoplc.com|United Kingdom|2138002P5RNKC5W2JZ46
+MICC.AS|The Magnum Ice Cream Company|corporate.magnumicecream.com|Netherlands|25490052LLF3XH6G9847
+BKG.L|Berkeley Group|berkeleygroup.co.uk|United Kingdom|2138009OQSSLVVHQAL78
+SGE.L|Sage|sage.com|United Kingdom|2138005RN5XYLTF8G138
+TPK.L|Travis Perkins|travisperkinsplc.co.uk|United Kingdom|2138001I27OUBAF22K83
+TLW.L|Tullow Oil|tullowoil.com|United Kingdom|2138003EYHWO75RKS857
+UU.L|United Utilities|unitedutilities.com|United Kingdom|2138002IEYQAOC88ZJ59
+VTY.L|Vistry|vistrygroup.co.uk|United Kingdom|2138001KOWN7CG9SLK53
+WEIR.L|Weir Group|global.weir|United Kingdom|549300KDR56WHY9I3D10
+SMWH.L|WHSmith|whsmithplc.co.uk|United Kingdom|2138001KJNGUJ34G7X91
+WTB.L|Whitbread|whitbread.co.uk|United Kingdom|21380099VMZKRMN3EX36
+WISE.L|Wise|wise.com|United Kingdom|213800LD9XCHIC1C4V71
+WIZZ.L|Wizz Air|wizzair.com|Hungary|213800COXGZCORLJZA85
+005930.KS|Samsung Electronics|samsung.com|South Korea|9884007ER46L6N7EI764
+ALWN.AT|Allwyn|allwyn.com|Switzerland|213800M4NRGFJCI34834
+ALPHA.AT|Alpha Bank|alpha.gr|Greece|213800DBQIB6VBNU5C64
+EUROB.AT|Eurobank|eurobankholdings.gr|Greece|213800KGF4EFNUQKAT69
+ETE.AT|National Bank of Greece|nbg.gr|Greece|5UMCZOEYKCVFAW8ZLO05
+TPEIR.AT|Piraeus Bank|piraeusholdings.gr|Greece|213800OYHR1MPQ5VJL60
+HTO.AT|OTE|cosmote.gr|Greece|ELPUFM0XZRZO4LFXW404
+PPC.AT|PPC|ppcgroup.com|Greece|213800T9Y5XCOVRZ4Y57
+BELA.AT|Jumbo|corporate.e-jumbo.gr|Greece|549300TGIVUUMY40MZ05
+MOH.AT|Motor Oil|moh.gr|Greece|213800U3Y9UL7Y4QVM11
+ELPE.AT|Helleniq Energy|helleniqenergy.gr|Greece|213800YUBJMZYR1SNG35
+GEKTERNA.AT|GEK Terna|gekterna.com|Greece|2138003TO2MTRHWVP686
+AEGN.AT|Aegean Airlines|aegeanair.com|Greece|213800VI8OH5EJM18L21
+SAR.AT|Sarantis|sarantisgroup.com|Greece|21380078FJXYHFE8KP46
+OTP.BD|OTP Bank|otpgroup.info|Hungary|529900W3MOO00A18X956
+MOL.BD|MOL|molgroup.info|Hungary|213800R83KX5FQFGXS67
+MTELEKOM.BD|Magyar Telekom|telekom.hu|Hungary|529900CA1YDA41X76751
+ICEAIR.IC|Icelandair|icelandair.com|Iceland|549300UMI5MBLZSXGL15
+ARION.IC|Arion Bank|arionbanki.is|Iceland|RIL4VBPDB0M7Z3KXSF19
+KRKG.LJ|Krka|krka.biz|Slovenia|549300H9RLRTRTLRUZ73
+PETG.LJ|Petrol|petrol.eu|Slovenia|549300CAAOUTT4QDOZ16
+IGN.VS|Ignitis|ignitisgrupe.lt|Lithuania|5493005RZJHJT5PNHY10
+ALE.WA|Allegro|allegro.eu|Poland|222100VRLXV3FPMG4982

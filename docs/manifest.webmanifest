@@ -18,7 +18,7 @@
   ],
   "shortcuts": [
     {"name": "Calendar", "url": "./#calendar", "icons": [{"src": "app/icon-192.png", "sizes": "192x192"}]},
-    {"name": "Earnings", "url": "./#earnings", "icons": [{"src": "app/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Companies", "url": "./#companies", "icons": [{"src": "app/icon-192.png", "sizes": "192x192"}]},
     {"name": "News", "url": "./#news", "icons": [{"src": "app/icon-192.png", "sizes": "192x192"}]},
     {"name": "Market", "url": "./#market", "icons": [{"src": "app/icon-192.png", "sizes": "192x192"}]}
   ],

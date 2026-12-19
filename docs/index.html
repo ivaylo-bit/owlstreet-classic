@@ -50,7 +50,7 @@ main{padding:24px 0 40px}
 /* cards and controls */
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .bhead{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
-.bhead h1{font-size:22px;margin-right:4px}
+.bhead h1,.bhead h2{font-size:22px;margin-right:4px}.coh{margin-bottom:14px}.coh .bhead{border-bottom:0}.coh .note{margin:0}
 .view{display:none}.view.on{display:block}
 .note{color:var(--mute);font-size:13px;margin:12px 2px 0}
 .tbtn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;white-space:nowrap;color:var(--mute);font-size:13px}
@@ -217,11 +217,11 @@ footer .abl:hover,footer .abl:focus-visible{color:var(--at);border-color:var(--a
 .smw{margin:0 16px;padding:14px 0 12px;border-top:1px solid var(--line)}.sma{width:100%;margin-top:6px;border-collapse:collapse;font-size:14px}.sma tr{border-bottom:1px solid var(--line)}.sma tbody tr:last-child{border-bottom:0}.sma th,.sma td{padding:8px 6px;text-align:right;white-space:nowrap}.sma th:first-child,.sma td:first-child{padding-left:0}.sma .mg{padding-right:0}.sma th{font-size:12px;font-weight:500;color:var(--mute)}.sma th:nth-child(-n+2),.sma td:nth-child(-n+2){text-align:left}.sma td b{font-weight:500}.sma td.num small{display:inline-block;width:64px;margin-left:6px;font:500 12px Inter,sans-serif;color:var(--mute)}.sma.ls td:nth-child(n+4) small{width:84px}.sma .mg,.sma .rp{width:auto}i.nb{font-style:normal;white-space:nowrap}.sma tbody tr:hover{background:color-mix(in srgb,var(--amber) 5%,transparent)}
 .sma .rep{display:inline-flex;align-items:center;gap:9px;color:var(--ink)}.qd .rep,.qd small,.norep{display:none}
 @media(max-width:760px){#sBox{scroll-margin-top:118px}#sBox .shd .ti{flex:1 0 100%}#sBox .find{flex:1 1 100%}#sRes{width:auto}.smq{padding:0 12px 14px}.smq span:first-child:not(.lo){flex:1 0 100%}.smh,.smt4,.smw{margin-left:12px;margin-right:12px}.smv,.smn{margin-left:12px;margin-right:12px}.smt4{grid-template-columns:1fr 1fr}.smt4 div+div{border-left:0}.smt4 div:nth-of-type(even){border-left:1px solid var(--line)}.smt4 div:nth-of-type(n+3){border-top:1px solid var(--line)}
-  .smg{grid-template-columns:minmax(0,1fr);padding:16px 12px}.smc{min-height:270px}.smy{width:42px}.smb>span,.smb small{font-size:10px}.sma{font-size:13px}.sma th,.sma td{padding:8px 3px}.sma .mg{display:none}.sma td small,.sma td.num small,.sma.ls td:nth-child(n+4) small{display:block;width:auto;margin:2px 0 0;font-size:11.5px}.sma .rp{display:none}.sma .qd{display:flex;align-items:center;gap:8px}.qd .rep{display:inline-flex;gap:0}.qd small,.norep{display:block}.qd small{margin:2px 0 0;font-size:11.5px;color:var(--mute)}.norep{width:30px}.sma td:nth-last-child(2),.sma th:nth-last-child(2){padding-right:0}
-  .smh{display:grid;grid-template-columns:40px minmax(0,1fr) 42px 42px}.smh>.lo{width:40px;height:40px}.smh>div{display:contents}.smh h3{margin:0;font-size:18px}.smh p{grid-row:2;grid-column:1/-1}}
+  .smg{grid-template-columns:minmax(0,1fr);padding:16px 12px}.smc{min-height:270px}.smy{width:42px}.smb>span,.smb small{font-size:10px}.sma{font-size:13px}.sma th,.sma td{padding:8px 3px}.sma th{white-space:normal;vertical-align:bottom}.sma .mg{display:none}.sma td small,.sma td.num small,.sma.ls td:nth-child(n+4) small{display:block;width:auto;margin:2px 0 0;font-size:11.5px}.sma .rp{display:none}.sma .qd{display:flex;align-items:center;gap:8px}.qd .rep{display:inline-flex;gap:0}.qd small,.norep{display:block}.qd small{margin:2px 0 0;font-size:11.5px;color:var(--mute)}.norep{width:30px}.sma td:nth-last-child(2),.sma th:nth-last-child(2){padding-right:0}
+  .smh{display:grid;grid-template-columns:40px minmax(0,1fr) 42px 42px}.smh>.lo{width:40px;height:40px}.smh>div{display:contents}.smh h3{margin:0;font-size:18px;overflow-wrap:anywhere}#sX{grid-column:4}.smh p{grid-row:2;grid-column:1/-1}}
 @media(max-width:900px){.sma.ls .mg{display:none}.sma.ls td:nth-last-child(2),.sma.ls th:nth-last-child(2){padding-right:0}}
-@media(max-width:400px){.smt4 small{display:block;margin-top:2px}.sma td.num small{white-space:normal}}
-@media(max-width:345px){.sma{font-size:11.5px}.sma td small,.sma td.num small{font-size:10px;white-space:normal}.sma .qd{gap:4px}.sma .rep i{width:20px;height:22px}.norep{width:20px}.sma th,.sma td{padding:8px 1.5px}.sma th:first-child,.sma td:first-child{padding-left:0}.sma th{font-size:11px}.smb:not(.k)>span{visibility:hidden}}
+@media(max-width:400px){.smh h3{font-size:16px}.sma{font-size:12.5px}.sma th,.sma td{padding:8px 2px}.smt4 small{display:block;margin-top:2px}.sma td.num small{white-space:normal}}
+@media(max-width:345px){.smh h3{font-size:14px}.sma{font-size:11px}.sma td small,.sma td.num small{font-size:10px;white-space:normal}.sma .qd{gap:4px}.sma .rep i{width:20px;height:22px}.norep{width:20px}.sma th,.sma td{padding:8px 1.5px}.sma th:first-child,.sma td:first-child{padding-left:0}.sma th{font-size:11px}.smb:not(.k)>span{visibility:hidden}}
 /* about: what each page shows and its sources, in two columns */
 .abi{margin:0;padding:16px 16px 2px;max-width:78ch;font-size:15px}.abg{columns:2;column-gap:14px;padding:14px 16px 16px}
 .abg section{break-inside:avoid;padding:16px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--chip) 38%,transparent);font-size:13.5px;color:var(--mute)}
@@ -417,7 +417,7 @@ header{border-bottom:0}header::after{content:"";display:block;height:2px;backgro
 nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
 .brand small{border-color:color-mix(in srgb,var(--amber) 55%,var(--line));color:var(--at)}
 .box::before{content:"";display:block;height:2px;background:var(--silver)}
-.bhead h1,.dh h2{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bhead h1,.bhead h2,.dh h2{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
 .dband.td b{color:var(--at)}
 .tbtn,.pill button{position:relative;isolation:isolate;transition:color .15s,border-color .15s,box-shadow .15s}
 .tbtn::before,.pill button::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--silver);opacity:0;transition:opacity .15s;z-index:-1;pointer-events:none}
@@ -431,7 +431,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
   <div class="wrap bar">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="owl" viewBox="0 0 1024 1024"><g transform="translate(-272.09 138.54) scale(1.71012)"><path d="M260.971 92.081 L262.401 97.420 L263.807 102.415 L265.190 107.077 L265.911 109.408 L266.653 111.739 L268.093 116.068 L268.904 118.400 L269.620 120.398 L271.115 124.394 L271.895 126.392 L272.698 128.390 L273.525 130.388 L274.376 132.386 L275.253 134.384 L276.005 136.049 L276.931 138.047 L277.885 140.045 L278.868 142.043 L279.710 143.708 L280.749 145.706 L281.638 147.371 L282.734 149.369 L283.673 151.034 L284.830 153.033 L286.022 155.031 L287.457 157.362 L287.900 158.030 L328.010 172.215 L328.290 172.342 L328.553 172.503 L328.794 172.695 L328.969 172.869 L329.162 173.110 L329.294 173.318 L329.429 173.595 L329.512 173.828 L329.582 174.128 L329.616 174.434 L329.611 174.742 L329.568 175.048 L329.489 175.345 L329.373 175.631 L329.255 175.848 L329.079 176.101 L328.917 176.287 L328.737 176.455 L326.980 177.849 L325.425 179.153 L324.073 180.348 L322.915 181.420 L321.620 182.676 L320.356 183.963 L319.124 185.281 L317.925 186.628 L316.616 188.179 L315.489 189.588 L314.396 191.023 L313.340 192.485 L312.194 194.160 L311.215 195.675 L310.273 197.214 L309.370 198.775 L308.611 200.159 L307.780 201.760 L306.988 203.381 L306.237 205.021 L305.526 206.679 L304.856 208.354 L304.304 209.833 L303.712 211.537 L303.228 213.039 L302.715 214.769 L302.245 216.510 L301.817 218.263 L301.432 220.025 L301.091 221.797 L300.828 223.353 L300.569 225.138 L300.354 226.929 L300.164 228.950 L300.042 230.749 L299.965 232.552 L299.931 234.355 L299.942 236.159 L299.998 237.962 L300.097 239.763 L300.241 241.562 L300.428 243.356 L300.660 245.145 L300.936 246.927 L301.255 248.703 L301.666 250.690 L302.077 252.447 L302.532 254.192 L303.029 255.926 L303.639 257.862 L304.225 259.568 L304.854 261.259 L305.523 262.934 L306.234 264.592 L306.985 266.232 L307.776 267.853 L308.607 269.454 L309.477 271.035 L310.385 272.593 L311.331 274.129 L312.315 275.641 L313.335 277.129 L314.392 278.591 L315.484 280.027 L316.899 281.783 L318.366 283.495 L319.885 285.161 L321.455 286.780 L323.074 288.350 L324.740 289.869 L326.452 291.337 L328.030 292.612 L329.643 293.844 L331.475 295.159 L333.346 296.417 L335.254 297.618 L337.199 298.760 L338.978 299.735 L340.986 300.762 L343.024 301.726 L345.091 302.627 L347.185 303.464 L349.303 304.237 L351.229 304.877 L353.389 305.525 L355.567 306.106 L357.763 306.621 L359.973 307.068 L362.196 307.446 L364.429 307.757 L366.446 307.977 L368.694 308.157 L370.721 308.260 L372.975 308.309 L375.230 308.288 L377.483 308.198 L379.508 308.058 L381.752 307.837 L383.765 307.580 L385.992 307.229 L388.208 306.809 L390.190 306.374 L392.159 305.884 L394.330 305.276 L396.482 304.601 L398.400 303.938 L400.299 303.223 L402.178 302.455 L404.239 301.541 L406.070 300.665 L407.875 299.739 L409.851 298.652 L411.407 297.739 L412.940 296.788 L414.449 295.800 L416.117 294.644 L417.572 293.578 L419.178 292.337 L420.749 291.052 L422.115 289.874 L423.120 288.969 L424.109 288.045 L424.919 287.261 L425.876 286.304 L426.815 285.330 L427.736 284.339 L428.638 283.331 L429.376 282.479 L430.101 281.615 L430.953 280.564 L431.648 279.676 L432.464 278.597 L433.260 277.503 L434.035 276.394 L434.790 275.272 L435.543 274.112 L435.821 273.783 L436.102 273.543 L436.415 273.346 L436.753 273.198 L437.110 273.101 L437.538 273.056 L437.907 273.076 L438.269 273.151 L438.616 273.278 L438.835 273.391 L439.092 273.561 L439.281 273.719 L439.453 273.895 L439.608 274.087 L439.773 274.347 L439.881 274.568 L439.985 274.858 L458.500 344.999 L477.015 274.858 L477.095 274.625 L477.227 274.347 L477.357 274.137 L477.506 273.941 L477.675 273.761 L477.908 273.561 L478.112 273.422 L478.384 273.278 L478.731 273.151 L479.154 273.069 L479.524 273.058 L479.891 273.101 L480.247 273.198 L480.586 273.346 L480.898 273.543 L481.179 273.783 L481.457 274.112 L482.206 275.266 L482.961 276.388 L483.736 277.497 L484.532 278.591 L485.211 279.491 L486.043 280.558 L486.895 281.609 L487.619 282.473 L488.506 283.495 L489.411 284.500 L490.180 285.325 L491.119 286.299 L492.076 287.256 L492.886 288.040 L493.874 288.964 L494.880 289.869 L496.246 291.047 L497.640 292.192 L499.062 293.302 L500.694 294.508 L502.358 295.669 L503.864 296.662 L505.394 297.618 L507.143 298.648 L509.118 299.735 L510.924 300.662 L512.754 301.538 L514.608 302.363 L516.694 303.220 L518.593 303.936 L520.725 304.670 L522.662 305.274 L524.834 305.882 L526.803 306.372 L528.785 306.808 L531.001 307.227 L533.228 307.579 L535.241 307.837 L537.485 308.058 L539.509 308.198 L541.537 308.282 L543.792 308.310 L546.046 308.268 L548.298 308.158 L550.322 307.999 L552.564 307.758 L554.797 307.447 L557.020 307.069 L559.230 306.622 L561.425 306.108 L563.604 305.527 L565.764 304.879 L567.903 304.165 L570.019 303.386 L572.110 302.543 L573.969 301.729 L576.007 300.765 L578.015 299.739 L579.795 298.763 L581.739 297.622 L583.648 296.422 L585.519 295.163 L587.351 293.848 L588.964 292.617 L590.543 291.341 L592.255 289.874 L593.921 288.355 L595.540 286.785 L597.110 285.166 L598.629 283.500 L600.097 281.788 L601.511 280.032 L602.604 278.597 L603.660 277.135 L604.681 275.647 L605.665 274.135 L606.611 272.600 L607.630 270.845 L608.495 269.262 L609.321 267.658 L610.108 266.035 L610.854 264.392 L611.560 262.732 L612.224 261.055 L612.848 259.362 L613.430 257.655 L613.969 255.934 L614.466 254.200 L614.921 252.454 L615.332 250.697 L615.701 248.932 L616.025 247.157 L616.339 245.152 L616.571 243.363 L616.759 241.569 L616.902 239.771 L617.002 237.970 L617.057 236.167 L617.069 234.363 L617.036 232.559 L616.945 230.532 L616.818 228.732 L616.647 226.937 L616.432 225.145 L616.173 223.360 L615.870 221.582 L615.569 220.032 L615.185 218.270 L614.757 216.517 L614.287 214.776 L613.774 213.046 L613.290 211.544 L612.698 209.840 L612.146 208.361 L611.477 206.686 L610.766 205.028 L610.111 203.592 L609.325 201.968 L608.499 200.365 L607.634 198.782 L606.731 197.220 L605.669 195.491 L604.685 193.979 L603.665 192.491 L602.608 191.029 L601.516 189.593 L600.389 188.185 L599.080 186.634 L597.881 185.286 L596.649 183.968 L595.385 182.681 L594.090 181.425 L592.765 180.201 L591.581 179.158 L590.026 177.853 L588.263 176.455 L588.083 176.286 L587.920 176.101 L587.745 175.848 L587.601 175.575 L587.492 175.286 L587.420 174.987 L587.389 174.742 L587.384 174.434 L587.418 174.128 L587.488 173.828 L587.596 173.539 L587.737 173.265 L587.912 173.011 L588.073 172.824 L588.299 172.615 L588.498 172.468 L588.764 172.314 L588.990 172.215 L629.100 158.030 L629.540 157.366 L630.975 155.035 L632.167 153.037 L633.324 151.039 L634.263 149.374 L635.360 147.376 L636.249 145.711 L637.287 143.713 L638.129 142.047 L639.113 140.049 L640.067 138.051 L640.994 136.053 L641.745 134.388 L642.622 132.390 L643.474 130.392 L644.301 128.394 L645.104 126.395 L645.884 124.397 L646.642 122.399 L647.499 120.068 L648.212 118.070 L649.019 115.739 L650.453 111.409 L651.192 109.078 L651.911 106.747 L653.289 102.085 L654.781 96.756 L655.763 93.093 L656.023 92.105 L656.100 91.760 L649.503 95.958 L637.627 103.575 L632.019 107.130 L628.720 109.190 L625.422 111.222 L622.453 113.021 L619.484 114.790 L616.183 116.716 L612.887 118.596 L609.588 120.428 L606.619 122.035 L603.320 123.770 L600.351 125.286 L597.379 126.760 L594.413 128.186 L591.771 129.419 L588.802 130.763 L585.836 132.062 L582.867 133.320 L579.898 134.537 L576.929 135.714 L573.960 136.854 L570.991 137.958 L568.352 138.913 L565.713 139.845 L562.744 140.867 L559.775 141.868 L554.167 143.709 L541.631 147.754 L538.662 148.732 L535.694 149.732 L532.725 150.760 L530.086 151.703 L527.447 152.681 L524.809 153.698 L521.840 154.897 L518.871 156.163 L516.232 157.352 L513.594 158.608 L510.955 159.938 L508.646 161.168 L506.337 162.465 L504.028 163.834 L502.378 164.860 L501.059 165.710 L499.409 166.812 L498.090 167.726 L496.440 168.911 L495.121 169.895 L493.471 171.170 L492.152 172.228 L490.832 173.321 L489.513 174.450 L488.193 175.617 L486.874 176.822 L485.554 178.068 L484.234 179.354 L482.915 180.683 L481.595 182.055 L479.946 183.833 L478.626 185.308 L477.306 186.830 L475.987 188.401 L474.667 190.023 L473.348 191.697 L472.028 193.423 L470.708 195.204 L469.389 197.041 L468.069 198.935 L466.749 200.888 L465.760 202.393 L464.440 204.452 L463.450 206.037 L462.131 208.207 L460.631 210.751 L460.493 210.955 L460.293 211.188 L460.065 211.394 L459.814 211.572 L459.599 211.691 L459.315 211.808 L459.079 211.877 L458.776 211.930 L458.531 211.945 L458.224 211.930 L457.921 211.877 L457.627 211.788 L457.401 211.691 L457.134 211.539 L456.887 211.355 L456.707 211.188 L456.507 210.954 L456.368 210.751 L454.873 208.214 L453.554 206.044 L452.564 204.459 L451.245 202.400 L450.255 200.896 L448.936 198.943 L447.616 197.049 L446.297 195.212 L444.978 193.431 L443.658 191.704 L442.339 190.030 L441.019 188.409 L439.700 186.837 L438.380 185.315 L437.061 183.840 L435.412 182.062 L434.092 180.690 L432.773 179.361 L431.453 178.075 L430.134 176.829 L428.814 175.624 L427.495 174.457 L426.175 173.327 L424.526 171.966 L423.206 170.916 L421.557 169.651 L420.237 168.676 L418.588 167.500 L417.268 166.593 L415.619 165.500 L414.299 164.656 L412.650 163.639 L410.341 162.279 L408.031 160.992 L405.722 159.771 L403.083 158.450 L400.443 157.203 L397.804 156.021 L395.165 154.899 L392.196 153.700 L389.556 152.682 L386.917 151.704 L384.278 150.760 L381.308 149.732 L378.339 148.732 L375.370 147.754 L362.834 143.710 L357.227 141.868 L354.258 140.868 L351.289 139.845 L348.650 138.914 L346.011 137.959 L343.040 136.854 L340.071 135.714 L337.102 134.537 L334.136 133.321 L331.167 132.063 L328.524 130.908 L325.559 129.570 L322.916 128.342 L319.951 126.920 L316.982 125.453 L314.013 123.942 L311.044 122.387 L308.075 120.790 L305.103 119.151 L302.134 117.473 L298.838 115.566 L295.539 113.615 L292.240 111.625 L288.941 109.600 L285.312 107.338 L279.704 103.786 L267.498 95.959 L260.900 91.760 Z M417.429 235.080 L417.409 236.160 L417.363 237.239 L417.290 238.316 L417.191 239.391 L417.065 240.464 L416.913 241.533 L416.735 242.598 L416.531 243.659 L416.301 244.714 L416.045 245.763 L415.763 246.805 L415.456 247.841 L415.124 248.868 L414.766 249.887 L414.384 250.897 L413.977 251.897 L413.545 252.887 L413.089 253.866 L412.610 254.834 L412.107 255.789 L411.580 256.732 L411.031 257.662 L410.458 258.578 L409.864 259.479 L409.248 260.366 L408.610 261.237 L407.950 262.093 L407.271 262.931 L406.570 263.753 L405.850 264.558 L405.110 265.345 L404.351 266.113 L403.574 266.862 L402.778 267.593 L401.965 268.303 L401.134 268.993 L400.287 269.663 L399.423 270.311 L398.544 270.939 L397.650 271.544 L396.741 272.127 L395.819 272.688 L394.882 273.226 L393.933 273.741 L392.971 274.233 L391.998 274.700 L391.013 275.144 L390.018 275.563 L389.013 275.958 L387.999 276.328 L386.975 276.673 L385.944 276.993 L384.905 277.287 L383.859 277.556 L382.807 277.799 L381.749 278.016 L380.686 278.208 L379.619 278.373 L378.548 278.511 L377.474 278.624 L376.398 278.710 L375.319 278.769 L374.240 278.803 L373.160 278.809 L372.080 278.789 L371.001 278.743 L369.924 278.670 L368.849 278.571 L367.776 278.445 L366.707 278.293 L365.642 278.115 L364.581 277.911 L363.526 277.681 L362.477 277.425 L361.435 277.143 L360.399 276.836 L359.372 276.504 L358.353 276.146 L357.343 275.764 L356.343 275.357 L355.353 274.925 L354.374 274.469 L353.406 273.990 L352.451 273.487 L351.508 272.960 L350.578 272.411 L349.662 271.838 L348.761 271.244 L347.874 270.628 L347.003 269.990 L346.147 269.330 L345.309 268.651 L344.487 267.950 L343.682 267.230 L342.895 266.490 L342.127 265.731 L341.378 264.954 L340.647 264.158 L339.937 263.345 L339.247 262.514 L338.577 261.667 L337.929 260.803 L337.301 259.924 L336.696 259.030 L336.113 258.121 L335.552 257.199 L335.014 256.262 L334.499 255.313 L334.007 254.351 L333.540 253.378 L333.096 252.393 L332.677 251.398 L332.282 250.393 L331.912 249.379 L331.567 248.355 L331.247 247.324 L330.953 246.285 L330.684 245.239 L330.441 244.187 L330.224 243.129 L330.032 242.066 L329.867 240.999 L329.729 239.928 L329.616 238.854 L329.530 237.778 L329.471 236.699 L329.437 235.620 L329.431 234.540 L329.451 233.460 L329.497 232.381 L329.570 231.304 L329.669 230.229 L329.795 229.156 L329.947 228.087 L330.125 227.022 L330.329 225.961 L330.559 224.906 L330.815 223.857 L331.097 222.815 L331.404 221.779 L331.736 220.752 L332.094 219.733 L332.476 218.723 L332.883 217.723 L333.315 216.733 L333.771 215.754 L334.250 214.786 L334.753 213.831 L335.280 212.888 L335.829 211.958 L336.402 211.042 L336.996 210.141 L337.612 209.254 L338.250 208.383 L338.910 207.527 L339.589 206.689 L340.290 205.867 L341.010 205.062 L341.750 204.275 L342.509 203.507 L343.286 202.758 L344.082 202.027 L344.895 201.317 L345.726 200.627 L346.573 199.957 L347.437 199.309 L348.316 198.681 L349.210 198.076 L350.119 197.493 L351.041 196.932 L351.978 196.394 L352.927 195.879 L353.889 195.387 L354.862 194.920 L355.847 194.476 L356.842 194.057 L357.847 193.662 L358.861 193.292 L359.885 192.947 L360.916 192.627 L361.955 192.333 L363.001 192.064 L364.053 191.821 L365.111 191.604 L366.174 191.412 L367.241 191.247 L368.312 191.109 L369.386 190.996 L370.462 190.910 L371.541 190.851 L372.620 190.817 L373.700 190.811 L374.780 190.831 L375.859 190.877 L376.936 190.950 L378.011 191.049 L379.084 191.175 L380.153 191.327 L381.218 191.505 L382.279 191.709 L383.334 191.939 L384.383 192.195 L385.425 192.477 L386.461 192.784 L387.488 193.116 L388.507 193.474 L389.517 193.856 L390.517 194.263 L391.507 194.695 L392.486 195.151 L393.454 195.630 L394.409 196.133 L395.352 196.660 L396.282 197.209 L397.198 197.782 L398.099 198.376 L398.986 198.992 L399.857 199.630 L400.713 200.290 L401.551 200.969 L402.373 201.670 L403.178 202.390 L403.965 203.130 L404.733 203.889 L405.482 204.666 L406.213 205.462 L406.923 206.275 L407.613 207.106 L408.283 207.953 L408.931 208.817 L409.559 209.696 L410.164 210.590 L410.747 211.499 L411.308 212.421 L411.846 213.358 L412.361 214.307 L412.853 215.269 L413.320 216.242 L413.764 217.227 L414.183 218.222 L414.578 219.227 L414.948 220.241 L415.293 221.265 L415.613 222.296 L415.907 223.335 L416.176 224.381 L416.419 225.433 L416.636 226.491 L416.828 227.554 L416.993 228.621 L417.131 229.692 L417.244 230.766 L417.330 231.842 L417.389 232.921 L417.423 234.000 Z M587.570 234.945 L587.553 236.025 L587.510 237.104 L587.441 238.181 L587.345 239.257 L587.222 240.330 L587.074 241.400 L586.899 242.465 L586.698 243.526 L586.471 244.582 L586.218 245.632 L585.940 246.675 L585.636 247.712 L585.307 248.740 L584.952 249.760 L584.573 250.771 L584.169 251.773 L583.740 252.764 L583.288 253.744 L582.811 254.713 L582.311 255.670 L581.787 256.615 L581.240 257.546 L580.671 258.464 L580.079 259.367 L579.466 260.256 L578.831 261.129 L578.174 261.986 L577.497 262.828 L576.799 263.652 L576.081 264.458 L575.344 265.247 L574.587 266.018 L573.812 266.770 L573.018 267.502 L572.207 268.215 L571.379 268.908 L570.534 269.580 L569.672 270.231 L568.795 270.861 L567.903 271.469 L566.996 272.056 L566.075 272.619 L565.140 273.160 L564.192 273.678 L563.232 274.172 L562.260 274.643 L561.277 275.090 L560.283 275.512 L559.279 275.910 L558.266 276.283 L557.244 276.631 L556.213 276.954 L555.175 277.252 L554.130 277.524 L553.079 277.770 L552.022 277.991 L550.959 278.185 L549.893 278.353 L548.822 278.495 L547.748 278.611 L546.672 278.701 L545.594 278.763 L544.515 278.800 L543.435 278.810 L542.355 278.793 L541.276 278.750 L540.199 278.681 L539.123 278.585 L538.050 278.462 L536.980 278.314 L535.915 278.139 L534.854 277.938 L533.798 277.711 L532.748 277.458 L531.705 277.180 L530.668 276.876 L529.640 276.547 L528.620 276.192 L527.609 275.813 L526.607 275.409 L525.616 274.980 L524.636 274.528 L523.667 274.051 L522.710 273.551 L521.765 273.027 L520.834 272.480 L519.916 271.911 L519.013 271.319 L518.124 270.706 L517.251 270.071 L516.394 269.414 L515.552 268.737 L514.728 268.039 L513.922 267.321 L513.133 266.584 L512.362 265.827 L511.610 265.052 L510.878 264.258 L510.165 263.447 L509.472 262.619 L508.800 261.774 L508.149 260.912 L507.519 260.035 L506.911 259.143 L506.324 258.236 L505.761 257.315 L505.220 256.380 L504.702 255.432 L504.208 254.472 L503.737 253.500 L503.290 252.517 L502.868 251.523 L502.470 250.519 L502.097 249.506 L501.749 248.484 L501.426 247.453 L501.128 246.415 L500.856 245.370 L500.610 244.319 L500.389 243.262 L500.195 242.199 L500.027 241.133 L499.885 240.062 L499.769 238.988 L499.679 237.912 L499.617 236.834 L499.580 235.755 L499.570 234.675 L499.587 233.595 L499.630 232.516 L499.699 231.439 L499.795 230.363 L499.918 229.290 L500.066 228.220 L500.241 227.155 L500.442 226.094 L500.669 225.038 L500.922 223.988 L501.200 222.945 L501.504 221.908 L501.833 220.880 L502.188 219.860 L502.567 218.849 L502.971 217.847 L503.400 216.856 L503.852 215.876 L504.329 214.907 L504.829 213.950 L505.353 213.005 L505.900 212.074 L506.469 211.156 L507.061 210.253 L507.674 209.364 L508.309 208.491 L508.966 207.634 L509.643 206.792 L510.341 205.968 L511.059 205.162 L511.796 204.373 L512.553 203.602 L513.328 202.850 L514.122 202.118 L514.933 201.405 L515.761 200.712 L516.606 200.040 L517.468 199.389 L518.345 198.759 L519.237 198.151 L520.144 197.564 L521.065 197.001 L522.000 196.460 L522.948 195.942 L523.908 195.448 L524.880 194.977 L525.863 194.530 L526.857 194.108 L527.861 193.710 L528.874 193.337 L529.896 192.989 L530.927 192.666 L531.965 192.368 L533.010 192.096 L534.061 191.850 L535.118 191.629 L536.181 191.435 L537.247 191.267 L538.318 191.125 L539.392 191.009 L540.468 190.919 L541.546 190.857 L542.625 190.820 L543.705 190.810 L544.785 190.827 L545.864 190.870 L546.941 190.939 L548.017 191.035 L549.090 191.158 L550.160 191.306 L551.225 191.481 L552.286 191.682 L553.342 191.909 L554.392 192.162 L555.435 192.440 L556.472 192.744 L557.500 193.073 L558.520 193.428 L559.531 193.807 L560.533 194.211 L561.524 194.640 L562.504 195.092 L563.473 195.569 L564.430 196.069 L565.375 196.593 L566.306 197.140 L567.224 197.709 L568.127 198.301 L569.016 198.914 L569.889 199.549 L570.746 200.206 L571.588 200.883 L572.412 201.581 L573.218 202.299 L574.007 203.036 L574.778 203.793 L575.530 204.568 L576.262 205.362 L576.975 206.173 L577.668 207.001 L578.340 207.846 L578.991 208.708 L579.621 209.585 L580.229 210.477 L580.816 211.384 L581.379 212.305 L581.920 213.240 L582.438 214.188 L582.932 215.148 L583.403 216.120 L583.850 217.103 L584.272 218.097 L584.670 219.101 L585.043 220.114 L585.391 221.136 L585.714 222.167 L586.012 223.205 L586.284 224.250 L586.530 225.301 L586.751 226.358 L586.945 227.421 L587.113 228.487 L587.255 229.558 L587.371 230.632 L587.461 231.708 L587.523 232.786 L587.560 233.865 Z" fill-rule="evenodd"/></g></symbol></svg>
     <div class="bl"><a class="brand" href="#calendar" title="Home"><svg width="38" height="38" viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="lgH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--l1)"/><stop offset=".45" style="stop-color:var(--l2)"/><stop offset=".55" style="stop-color:var(--l3)"/><stop offset="1" style="stop-color:var(--l4)"/></linearGradient></defs><use href="#owl" fill="url(#lgH)"/></svg><span><b style="color:var(--ink)">Owl</b>street</span></a><span class="mst" id="mst"></span></div>
-    <nav aria-label="Pages"><a href="#calendar">Calendar</a><a href="#earnings">Earnings</a><a href="#news">News</a><a href="#market">Market</a></nav>
+    <nav aria-label="Pages"><a href="#calendar">Calendar</a><a href="#companies">Companies</a><a href="#news">News</a><a href="#market">Market</a></nav>
     <button class="clock num" id="clock" title="Time zone and clock (Settings)"></button>
     <button id="get" aria-label="Get the app" title="Get the app" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg></button>
     <button id="gear" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -474,20 +474,21 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
     </div>
   </section>
 
-  <!-- EARNINGS -->
-  <section class="view" id="v-earnings">
+  <!-- COMPANIES: quarterly earnings of US companies, or yearly reports of companies from elsewhere -->
+  <section class="view" id="v-companies">
+    <div class="box coh"><div class="bhead"><h1>Companies</h1><div class="pill sm" id="cTabs" role="group" aria-label="Show"></div><span class="note" id="cSub"></span></div></div>
     <div class="box ecal">
-      <div class="shd"><div class="ti"><div class="tt"><h2>Earnings calendar</h2></div><div class="leg" id="ecLeg"></div></div>
+      <div class="shd"><div class="ti"><div class="tt"><h2 id="ecH">Earnings calendar</h2></div><div class="leg" id="ecLeg"></div></div>
         <div class="range"><button class="tbtn" id="ecP" aria-label="Earlier month">‹</button><span id="ecT" aria-live="polite"></span><button class="tbtn" id="ecN" aria-label="Later month">›</button></div><button class="tbtn" id="ecNow">This month</button></div>
       <div class="ecw" id="ecW" aria-hidden="true"></div><div class="ecg" id="ecG"></div>
     </div>
     <div class="box" id="sBox">
-      <div class="shd"><div class="ti"><div class="tt"><h2>Earnings summary</h2></div><div class="sub">All the reports of one company in one place</div></div>
+      <div class="shd"><div class="ti"><div class="tt"><h2 id="sH">Earnings summary</h2></div><div class="sub">All the reports of one company in one place</div></div>
         <div class="find"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="sQ" placeholder="Pick a company" aria-label="Pick a company to summarise" role="combobox" aria-expanded="false" aria-controls="sRes" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false"></label><ul class="fres" id="sRes" role="listbox" aria-label="Companies" hidden></ul></div></div>
       <div id="sOut"></div>
     </div>
     <div class="box" id="eBox">
-      <div class="bhead"><h1>Earnings</h1><div class="pill sm" id="eTabs"></div><button class="tbtn" id="eDay" aria-pressed="true" hidden></button>
+      <div class="bhead"><h2 id="eH">Earnings</h2><div class="pill sm" id="eTabs"></div><button class="tbtn" id="eDay" aria-pressed="true" hidden></button>
         <div class="tools"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="eQ" placeholder="Company or ticker" aria-label="Search companies" autocomplete="off"></label></div></div>
       <div class="cal" id="eList" role="table" aria-label="Company earnings"></div>
     </div>
@@ -518,13 +519,19 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
           <li>There is no Forecast column, because official sources don't publish forecasts.</li>
           <li>Bank holidays are the days banks close in each currency's country.</li></ul>
           <h3>Releases</h3><div class="src" id="abCal"></div><h3>Bank holidays</h3><div class="src" id="abHol"></div></section>
-        <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16v-5m5 5V6m5 10v-7"/></svg>Earnings</h2><ul>
-          <li>Results of about 1,000 of the largest US companies, from their own SEC filings. Dates are US dates, and there are no analyst forecasts. Foreign companies that don't file quarterly reports with the SEC, such as Toyota or Alibaba, are not among them.</li>
+        <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16v-5m5 5V6m5 10v-7"/></svg>Companies</h2><h3>Earnings, every quarter</h3><ul>
+          <li>Results of about 1,000 of the largest US companies, from their own SEC filings. Dates are US dates, and there are no analyst forecasts.</li>
           <li>EPS is profit per share (diluted). The percentages compare with the same quarter a year earlier. A dash means the figure isn't in a filing yet. In the earnings calendar, green means EPS rose from a year earlier and red means it fell.</li>
           <li>The SEC doesn't publish coming dates, so expected dates are Owlstreet's estimates from last year's. In a test on past reports, 55% were right to the day and 97% within a week. Check with the company before relying on one.</li>
           <li>The earnings summary covers about three years of reports. Its sentences are put together automatically from the figures in the filings, and each change is the one the company's own report shows. It is not investment advice.</li>
+          </ul><h3>Reports, once a year</h3><ul>
+          <li id="abRep">Yearly reports of large companies from outside the US. The ones that are also listed in the US, such as Toyota or Shell, file them with the SEC. The European ones come from filings.xbrl.org, a free index kept by the non-profit XBRL International.</li>
+          <li>The dates are those of the full yearly report. Many of these companies give their first results some weeks before it. "Around" marks a date that is only roughly known, and the next date is our estimate, a year after the last one.</li>
+          <li>Amounts are in the currency each company reports in, and EPS is for one ordinary share, which is not always the share that trades in the US. Banks and insurers often have no one revenue figure, so theirs shows net interest income or insurance revenue instead.</li>
+          <li>The index has no reports filed in Germany, Ireland or Switzerland, so most companies from there are only here if they are listed in the US. For some companies the newest report is missing.</li>
+          </ul><h3>Logos</h3><ul>
           <li>Company logos are trademarks of their owners and are only there to show which company is meant. Owlstreet is not connected to any of them.</li></ul>
-          <h3>Filings, earnings and logos</h3><div class="src"><a href="https://www.sec.gov/" target="_blank" rel="noopener">SEC EDGAR</a><a href="https://www.allinvestview.com/tools/ticker-logos/" target="_blank" rel="noopener">Logos by AllInvestView</a></div></section>
+          <h3>Filings and logos</h3><div class="src"><a href="https://www.sec.gov/" target="_blank" rel="noopener">SEC EDGAR</a><a href="https://filings.xbrl.org/" target="_blank" rel="noopener">filings.xbrl.org</a><a href="https://www.allinvestview.com/tools/ticker-logos/" target="_blank" rel="noopener">Logos by AllInvestView</a></div></section>
         <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5m-5 4h5"/></svg>News</h2><ul>
           <li>Headlines from the last 30 days, each linking to its source's own site: speeches, governments (US, UK and EU), central banks and statistics agencies, and the 8-K, 10-Q and 10-K filings of 159 of the best-known companies on the earnings calendar.</li>
           <li>UK government headlines are public sector information under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>.</li></ul>
@@ -576,7 +583,7 @@ const D = window.OWL || {};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Settings: the style, time zone and clock ('owlc.set'); the calendar filters and trend period are in 'owl.classic'.
-const ST = {imp:['High','Medium','Low','Holiday'], cur:[], q:'', fold:false, tr:'d', ses:true, sk:'fx', or:'1M', os:'candles', sm:''};  // fold: the filter bar is folded away (open by default); tr: the Market page's trend period; ses: the sessions card is shown; sk: which sessions, fx for forex or nq for US stocks; or and os: our own chart's period and style
+const ST = {imp:['High','Medium','Low','Holiday'], cur:[], q:'', fold:false, tr:'d', ses:true, sk:'fx', or:'1M', os:'candles', sm:'', sy:'', cm:'q'};  // fold: the filter bar is folded away (open by default); tr: the Market page's trend period; ses: the sessions card is shown; sk: which sessions, fx for forex or nq for US stocks; or and os: our own chart's period and style
 try { const o = JSON.parse(localStorage.getItem('owl.classic') || '{}'); for (const k in ST) if (k in o) ST[k] = o[k]; ST.cur = ST.cur.filter(c => c !== '-'); if (!ST.imp.length) ST.imp = ['High']; } catch {}
 const save = () => { try { localStorage.setItem('owl.classic', JSON.stringify(ST)); } catch {} };
 const DEF = {theme:'silver-black', tz:'', h12:false, al:0};  // al: alert this many minutes before a high-impact event, 0 for off
@@ -1227,15 +1234,19 @@ const oneCo = tk => MORE.got[tk] ||= getJson(`co/${encodeURIComponent(tk)}.json`
 }).catch(() => { MORE.got[tk] = null; });
 // A company's full name. The SEC has some only in capitals.
 const fullName = tk => { const n = D.companies?.[tk]?.name; return n && n !== n.toUpperCase() ? n.replace(/ \/[A-Z]{2,3}\/?$/, '') : D.earnings[tk].name; };
-const usd = v => v == null ? '–' : (v < 0 ? '−$' : '$') + Math.abs(v).toFixed(2);
-const big = v => { if (v == null) return '–'; const a = Math.abs(v), [d, u] = a >= 1e12 ? [1e12, 'T'] : a >= 1e9 ? [1e9, 'B'] : [1e6, 'M']; return `${v < 0 ? '−' : ''}$${(a / d).toFixed(a / d >= 100 ? 0 : a / d >= 10 ? 1 : 2)}${u}`; };
+// Amounts, in dollars or with another currency's sign before them.
+const perIn = s => v => v == null ? '–' : (v < 0 ? '−' : '') + s + (a => s === '$' ? a.toFixed(2) : a >= 1000 ? Math.round(a).toLocaleString('en-US') : a.toFixed(a && a < .1 ? 3 : 2))(Math.abs(v));
+const bigIn = s => v => { if (v == null) return '–'; const a = Math.abs(v), [d, u] = a >= 1e12 ? [1e12, 'T'] : a >= 1e9 ? [1e9, 'B'] : [1e6, 'M']; return `${v < 0 ? '−' : ''}${s}${(a / d).toFixed(a / d >= 100 ? 0 : a / d >= 10 ? 1 : 2)}${u}`; };
+const usd = perIn('$'), big = bigIn('$');
+const SIGN = {USD:'$', EUR:'€', GBP:'£', JPY:'¥', CNY:'CN¥', CAD:'C$', AUD:'A$', HKD:'HK$', SGD:'S$', TWD:'NT$', KRW:'₩', INR:'₹', BRL:'R$', MXN:'MX$', PHP:'₱', ILS:'₪', TRY:'₺'}, MON = {};
+const money = cur => MON[cur] ||= (s => ({s, big:bigIn(s), per:perIn(s)}))(SIGN[cur] || cur + '\u00a0');
 // The change from a year ago. From zero or a loss, or into a loss, a percentage says nothing, so that shows the old figure instead.
 const yoy = (v, ya, f) => v == null || ya == null ? '' : `<small class="${v > ya ? 'up' : v < ya ? 'down' : ''}">${ya > 0 && v >= 0 ? (v >= ya ? '+' : '−') + (p => p >= 100 ? Math.round(p).toLocaleString('en-US') : p.toFixed(1))(Math.abs((v / ya - 1) * 100)) + '%' : `from <i class="nb">${f(ya)}</i>`}</small>`;
 // Company logos, by the company's own address, from a free service without an account. Its terms: the images stay on its server, are not
 // changed, and every page that shows them has a visible link to it (in the footer): https://www.allinvestview.com/tools/ticker-logos/terms/
 // Capital One has none there, and the ones for RTX, Zoom and Philip Morris are wrong. Those, and any that don't load, show a letter.
 const LOGO = new Map('AAPL apple.com MSFT microsoft.com NVDA nvidia.com AMZN amazon.com GOOGL google.com META meta.com TSLA tesla.com AVGO broadcom.com BRK-B berkshirehathaway.com LLY lilly.com JPM jpmorganchase.com NFLX netflix.com MA mastercard.com V visa.com COST costco.com WMT corporate.walmart.com HD homedepot.com MU micron.com JNJ jnj.com BAC bankofamerica.com ORCL oracle.com PG pginvestor.com AMAT appliedmaterials.com ABBV abbvie.com KO coca-colacompany.com PLTR palantir.com CSCO cisco.com UNH unitedhealthgroup.com IBM ibm.com GE geaerospace.com WFC wellsfargo.com CVX chevron.com ABT abbott.com AXP americanexpress.com LIN linde.com MS morganstanley.com GS goldmansachs.com MCD mcdonalds.com T att.com MRK merck.com ISRG intuitive.com CRM salesforce.com TXN ti.com UBER uber.com BKNG bookingholdings.com VZ verizon.com CAT caterpillar.com PEP pepsico.com LRCX lamresearch.com NOW servicenow.com ADI analog.com DIS thewaltdisneycompany.com SPGI spglobal.com KLAC kla.com BLK blackrock.com BSX bostonscientific.com BA boeing.com SCHW schwab.com C citigroup.com PGR progressive.com DE deere.com TMO thermofisher.com AMGN amgen.com HON honeywell.com ADBE adobe.com SYK stryker.com GEV gevernova.com NEE nexteraenergy.com TJX tjx.com ETN eaton.com PFE pfizer.com UNP up.com INTU intuit.com QCOM qualcomm.com CMCSA corporate.comcast.com ACN accenture.com LOW lowes.com DHR danaher.com PANW paloaltonetworks.com MDT medtronic.com CB chubb.com VRTX vrtx.com TMUS t-mobile.com COP conocophillips.com CRWD crowdstrike.com BX blackstone.com LMT lockheedmartin.com ANET arista.com MSTR strategy.com GILD gilead.com APP applovin.com INTC intel.com SBUX starbucks.com MO altria.com BMY bms.com DASH doordash.com CVS cvshealth.com MMM 3m.com NKE nike.com COIN coinbase.com SNOW snowflake.com UPS ups.com PYPL paypal.com HOOD robinhood.com GD gd.com NOC northropgrumman.com FDX fedex.com MRVL marvell.com CMG chipotle.com MAR marriott.com ABNB airbnb.com FCX fcx.com NEM newmont.com USB usbank.com PNC pnc.com RBLX corp.roblox.com SHOP shopify.com AMD amd.com GM gm.com F ford.com TGT corporate.target.com DELL dell.com SMCI supermicro.com LULU lululemon.com DAL delta.com UAL united.com CCL carnivalcorp.com RIVN rivian.com GIS generalmills.com KHC kraftheinzcompany.com KR thekrogerco.com MRNA modernatx.com ROKU roku.com EBAY ebayinc.com DDOG datadoghq.com NET cloudflare.com SOFI sofi.com RDDT redditinc.com CVNA carvana.com GME gamestop.com HPQ hp.com CHTR corporate.charter.com HUM humana.com VLO valero.com OXY oxy.com SLB slb.com LEN lennar.com DHI drhorton.com DG dollargeneral.com BBY investors.bestbuy.com ULTA ulta.com YUM yum.com STZ cbrands.com HSY thehersheycompany.com XOM corporate.exxonmobil.com'.match(/\S+ \S+/g).map(x => x.split(' '))), LOGO_OK = new Set();
-const logo = tk => { const d = LOGO.get(tk), l = esc(tk[0]); return `<span class="lo" data-l="${l}" aria-hidden="true">${!d || LG.bad.has(d) ? l : LOGO_OK.has(d) ? `<img src="${LG.at}${d}" alt="" width="32" height="32" decoding="sync" data-d="${d}" data-l="${l}">` : `<img alt="" width="32" height="32" data-d="${d}" data-l="${l}" data-w>`}</span>`; };
+const logo = tk => { const d = LOGO.get(tk), l = esc((D.reports?.[tk]?.name || tk)[0]); return `<span class="lo" data-l="${l}" aria-hidden="true">${!d || LG.bad.has(d) ? l : LOGO_OK.has(d) ? `<img src="${LG.at}${d}" alt="" width="32" height="32" decoding="sync" data-d="${d}" data-l="${l}">` : `<img alt="" width="32" height="32" data-d="${d}" data-l="${l}" data-w>`}</span>`; };
 // The service allows 150 pictures in 10 seconds. So only logos that are (nearly) on screen are asked for, at most 90 in 10 seconds, the rest
 // showing their letter until it's their turn. After five refusals in a row nothing more is asked for half an hour.
 const LG = {at:'https://cdn.tickerlogos.com/', bad:new Set(), q:new Set(), sent:[], no:0, off:() => { try { return +localStorage.getItem('owl.nologo') > Date.now(); } catch { return false; } }};
@@ -1251,33 +1262,69 @@ const lgSeen = new IntersectionObserver(es => { for (const e of es) { const i = 
 new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) for (const i of n.matches('img[data-w]') ? [n] : n.querySelectorAll('img[data-w]')) lgSeen.observe(i.parentNode); }).observe(document.body, {childList:true, subtree:true});
 for (const ev of ['load', 'error']) document.addEventListener(ev, e => { const i = e.target; if (!i.dataset?.l) return;
   if (ev === 'load') { LOGO_OK.add(i.dataset.d); LG.no = 0; i.parentNode.classList.remove('w'); return; }
-  LG.bad.add(i.dataset.d); i.parentNode.textContent = i.dataset.l; if (++LG.no === 5) try { localStorage.setItem('owl.nologo', Date.now() + 18e5); } catch {} }, true);
+  LG.bad.add(i.dataset.d); i.parentNode.textContent = i.dataset.l; if (++LG.no % 5) return;
+  // Five in a row: either the service has no logo for these, or it has had enough of us. One that it surely has tells which.
+  const d = [...LOGO.values()].slice(0, 100).find(d => !LOGO_OK.has(d) && !LG.bad.has(d)), t = new Image(); if (!d) return;
+  LG.sent.push(Date.now()); t.onload = () => { LG.no = 0; LOGO_OK.add(d); }; t.onerror = () => { LG.bad.add(d); try { localStorage.setItem('owl.nologo', Date.now() + 18e5); } catch {} }; t.src = LG.at + d; }, true);
+
+// ---------- yearly reports ----------
+// Most large companies outside the US publish their figures once a year. Those are in reports.json (made by build_reports.py), which is
+// loaded the first time Reports is picked. The same calendar, summary and list then show years in place of quarters.
+const Y = () => ST.cm === 'y', CO = () => (Y() ? D.reports : D.earnings) || {}, LIST = () => Y() ? REPS : ERN, SM = () => Y() ? 'sy' : 'sm', HASH = () => Y() ? '#reports' : '#earnings';
+let REPS = [];
+const sy = tk => D.reports?.[tk] ? tk.split('.')[0] : tk;  // MC.PA is LVMH in Paris: MC
+// What stands for revenue in a company's reports.
+const KINDS = ['Revenue', 'Net interest income', 'Insurance revenue', 'Product revenue', 'Rental income'], KIND_TIP = ['', 'This bank’s reports have no one figure for its whole revenue, so this is what it earned in interest minus what it paid', 'What it earned from insurance contracts', 'What it earned from selling its products', 'What it earned in rent'];
+const apart = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
+const moreReps = () => moreReps.p ||= getJson('reports.json').then(v => {
+  const all = {}, from = addDays(nyDay(), -800), m = x => x == null ? null : x * 1e6; REPS = [];
+  const link = (sec, p) => !p ? '' : sec ? `https://www.sec.gov/Archives/edgar/data/${p}` : `https://filings.xbrl.org/${p}${/html?$/.test(p) ? '' : '/reports/ixbrlviewer.html'}`;
+  for (const [tk, [name, site, country, cur, kind, sec, rows, next]] of Object.entries(v.co)) {
+    const who = {tk, name, country, cur, kind}, past = rows.map(([end, date, about, p, rev, ni, eps]) => ({...who, id:tk + end, end, date, about, url:link(sec, p), rev:m(rev), ni:m(ni), eps, done:true}));
+    const nx = next && {...who, id:tk + next[0], end:next[0], date:next[1], done:false};
+    for (const r of nx ? [...past, nx] : past) { const y = r === nx ? past.findLast(x => x.rev != null || x.ni != null) : past.find(x => Math.abs(apart(x.end, r.end) - 365) < 16); for (const k of ['rev', 'ni', 'eps']) r[k + '_ya'] = y?.[k] ?? null; }
+    all[tk] = {...who, sec, past, next:nx}; LOGO.set(tk, site);
+    REPS.push(...past.filter(r => r.date > from), ...(nx ? [nx] : []));
+  }
+  D.reports = all;
+}).catch(() => { moreReps.p = null; moreReps.off = true; });
+// The switch at the top, and the words that go with it.
+function cMode() {
+  const y = Y(), n = Object.keys(CO()).length.toLocaleString('en-US');
+  $('cTabs').innerHTML = [['q', 'Earnings'], ['y', 'Reports']].map(([k, l]) => `<button type="button" data-m="${k}" aria-pressed="${ST.cm === k}">${l}</button>`).join('');
+  $('cSub').textContent = y ? `Once a year, ${D.reports ? n + ' ' : ''}companies outside the US` : `Every quarter, ${MORE.on ? n + ' ' : ''}US companies`;
+  $('ecH').textContent = y ? 'Reports calendar' : 'Earnings calendar'; $('sH').textContent = y ? 'Reports summary' : 'Earnings summary'; $('eH').textContent = y ? 'Reports' : 'Earnings';
+  $('eList').setAttribute('aria-label', y ? 'Yearly reports' : 'Company earnings');
+  if (cMode.on !== ST.cm) { if (cMode.on) { EN = {tab:'up', q:'', n:60, day:''}; $('eQ').value = $('sQ').value = ''; EC = ''; eOpen.clear(); sumK = 'rev'; } cMode.on = ST.cm; }
+}
+$('cTabs').onclick = e => { const b = e.target.closest('[data-m]'); if (!b || b.dataset.m === ST.cm) return; location.hash = b.dataset.m === 'y' ? '#reports' : '#earnings'; };
 let EN = {tab:'up', q:'', n:60, day:''}; const eOpen = new Set();
 const eDate = (k, o = {month:'short', day:'numeric', year:'numeric'}) => esc(kFmt(k, o));
 function earn() {
-  // #earnings=TICKER opens the page on one company.
-  const lk = /^#earnings=([A-Z.-]{1,8})$/i.exec(location.hash)?.[1];
+  // #earnings=TICKER or #reports=TICKER opens the page on one company.
+  const lk = /^#(?:earnings|reports)=([A-Z0-9.-]{1,12})$/i.exec(location.hash)?.[1], y = Y();
   if (lk && earn.lk !== lk) { EN = {tab:'up', q:lk.toUpperCase(), one:lk.toUpperCase(), n:60, day:''}; $('eQ').value = EN.q; }
   earn.lk = lk;
-  const q = EN.q.toLowerCase(), hit = r => EN.one ? r.tk === EN.one : !q || r.tk.toLowerCase().startsWith(q) || `${r.name} ${D.companies?.[r.tk]?.name || ''}`.toLowerCase().includes(q);
-  const all = ERN.filter(r => hit(r) && (!EN.day || r.date === EN.day)), t0 = nyDay(), up = EN.tab === 'up';
+  const q = EN.q.toLowerCase(), hit = r => EN.one ? r.tk === EN.one : !q || r.tk.toLowerCase().startsWith(q) || `${r.name} ${y ? r.country : D.companies?.[r.tk]?.name || ''}`.toLowerCase().includes(q);
+  const all = LIST().filter(r => hit(r) && (!EN.day || r.date === EN.day)), t0 = nyDay(), up = EN.tab === 'up';
   $('eDay').hidden = !EN.day; if (EN.day) $('eDay').innerHTML = `${eDate(EN.day, {weekday:'short', month:'short', day:'numeric', year:'numeric'})} <span aria-hidden="true">✕</span>`;
-  $('eTabs').innerHTML = [['up', 'Upcoming'], ['done', 'Reported']].map(([k, l]) => `<button type="button" data-t="${k}" aria-pressed="${EN.tab === k}">${l} <span class="num">${all.filter(r => !!r.done === (k === 'done')).length}</span></button>`).join('');
+  $('eTabs').innerHTML = [['up', 'Upcoming'], ['done', y ? 'Published' : 'Reported']].map(([k, l]) => `<button type="button" data-t="${k}" aria-pressed="${EN.tab === k}">${l} <span class="num">${all.filter(r => !!r.done === (k === 'done')).length}</span></button>`).join('');
   const rows = all.filter(r => !r.done === up).map(r => ({...r, k:up && r.date < t0 ? '' : r.date}))
-    .sort((a, b) => (up ? a.k.localeCompare(b.k) : b.k.localeCompare(a.k)) || WHEN[a.when][1] - WHEN[b.when][1]);
+    .sort((a, b) => (up ? a.k.localeCompare(b.k) : b.k.localeCompare(a.k)) || (y ? 0 : WHEN[a.when][1] - WHEN[b.when][1]));
+  const A = y ? 'ni' : 'eps', fa = r => y ? money(r.cur).big : usd, fb = r => y ? money(r.cur).big : big;  // what the two columns of figures show
   const n = {}; rows.forEach(r => n[r.k] = (n[r.k] || 0) + 1);
-  let html = `<div class="r er h" role="row"><div>Ticker</div><div>Company</div><div class="c-act">${up ? 'EPS a year ago' : 'EPS'}</div><div class="c-prev">${up ? 'Revenue a year ago' : 'Revenue'}</div><div></div></div>`, last = null;
+  let html = `<div class="r er h" role="row"><div>Ticker</div><div>Company</div><div class="c-act">${y ? up ? 'Last net profit' : 'Net profit' : up ? 'EPS a year ago' : 'EPS'}</div><div class="c-prev">${up ? y ? 'Last revenue' : 'Revenue a year ago' : 'Revenue'}</div><div></div></div>`, last = null;
   for (const r of rows.slice(0, EN.n)) {
-    if (r.k !== last) html += `<div class="dband ${r.k === t0 ? 'td' : ''}" role="row"><b>${r.k ? eDate(r.k, {weekday:'long'}) : 'Any day now'}</b><span>${r.k ? eDate(r.k, {month:'long', day:'numeric', ...(r.k.slice(0, 4) !== t0.slice(0, 4) ? {year:'numeric'} : {})}) + (r.k === t0 ? ' · Today' : '') : 'Expected earlier, no results in a filing yet'}</span><em>${n[r.k]} ${n[r.k] === 1 ? 'company' : 'companies'}</em></div>`;
+    if (r.k !== last) html += `<div class="dband ${r.k === t0 ? 'td' : ''}" role="row"><b>${r.k ? eDate(r.k, {weekday:'long'}) : 'Any day now'}</b><span>${r.k ? eDate(r.k, {month:'long', day:'numeric', ...(r.k.slice(0, 4) !== t0.slice(0, 4) ? {year:'numeric'} : {})}) + (r.k === t0 ? ' · Today' : '') : y ? 'Expected earlier, no report yet' : 'Expected earlier, no results in a filing yet'}</span><em>${n[r.k]} ${n[r.k] === 1 ? 'company' : 'companies'}</em></div>`;
     last = r.k;
     const op = eOpen.has(r.id);
-    html += `<div class="r er ev ${op ? 'open' : ''}" data-id="${esc(r.id)}" role="row"><div class="c-cur">${logo(r.tk)}<span class="cc">${esc(r.tk)}</span></div>
-      <div class="c-ev"><b>${esc(r.name)}</b><small>${up ? `Expected ${WHEN[r.when][0]}` : cap(WHEN[r.when][0])} · quarter to ${eDate(r.end, {month:'short', day:'numeric'})}</small></div>
-      <div class="c-act num">${up ? usd(r.eps_ya) : usd(r.eps) + yoy(r.eps, r.eps_ya, usd)}</div><div class="c-prev num">${up ? big(r.rev_ya) : big(r.rev) + yoy(r.rev, r.rev_ya, big)}</div>
+    html += `<div class="r er ev ${op ? 'open' : ''}" data-id="${esc(r.id)}" role="row"><div class="c-cur">${logo(r.tk)}<span class="cc">${esc(sy(r.tk))}</span></div>
+      <div class="c-ev"><b>${esc(r.name)}</b><small>${y ? `${esc(r.country)} · year to ${eDate(r.end, {month:'short', year:'numeric'})}` : `${up ? `Expected ${WHEN[r.when][0]}` : cap(WHEN[r.when][0])} · quarter to ${eDate(r.end, {month:'short', day:'numeric'})}`}</small></div>
+      <div class="c-act num">${up ? fa(r)(r[A + '_ya']) : fa(r)(r[A]) + yoy(r[A], r[A + '_ya'], fa(r))}</div><div class="c-prev num">${up ? fb(r)(r.rev_ya) : fb(r)(r.rev) + yoy(r.rev, r.rev_ya, fb(r))}</div>
       <div class="c-det"><button class="det" aria-expanded="${op}" aria-label="Details: ${esc(r.name)}" title="Details">${ICON}</button></div></div>`;
-    if (op) html += eDetail(r, t0);
+    if (op) html += y ? rDetail(r, t0) : eDetail(r, t0);
   }
-  if (!rows.length) html += `<div class="empty">${!ERN.length ? 'The earnings data has not loaded.' : EN.q && moreCos.p && !MORE.on ? 'Loading…' : EN.q ? `No company on this list matches “${esc(EN.q)}”.` : 'No company on this list for that day.'}</div>`;
+  if (!rows.length) html += `<div class="empty">${!LIST().length ? y && !moreReps.off ? 'Loading…' : `The ${y ? 'reports' : 'earnings data'} did not load.` : EN.q && !y && moreCos.p && !MORE.on ? 'Loading…' : EN.q ? `No company on this list matches “${esc(EN.q)}”.` : 'No company on this list for that day.'}</div>`;
   if (rows.length > EN.n) html += `<div class="empty"><button class="lnk" id="eMore">Show more (${rows.length - EN.n} ${up ? 'later' : 'older'})</button></div>`;
   $('eList').innerHTML = html;
 }
@@ -1285,7 +1332,7 @@ function earn() {
 // Three candles like the ones in our charts: one that fell, then two that rose.
 const CANDLES = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v3m0 8v3M12 8v3m0 7v3M19 2v3m0 8v3"/><rect x="2.7" y="8" width="4.6" height="8" rx=".8"/><rect x="9.7" y="11" width="4.6" height="7" rx=".8" fill="currentColor"/><rect x="16.7" y="5" width="4.6" height="8" rx=".8" fill="currentColor"/></svg>';
 // A report at the SEC: a document icon with its date beside it.
-const report = (url, text) => `<a class="rep" href="${esc(url)}" target="_blank" rel="noopener" title="Open the report at the SEC"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg></i>${text}</a>`;
+const report = (url, text) => `<a class="rep" href="${esc(url)}" target="_blank" rel="noopener" title="Open the report at ${url.includes('sec.gov') ? 'the SEC' : 'filings.xbrl.org'}"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg></i>${text}</a>`;
 function eDetail(r, t0) {
   const nx = D.earnings[r.tk].next, hist = ERN.filter(x => x.tk === r.tk && x.done).reverse();
   return `<div class="dx"><div><h4>${esc(fullName(r.tk))}</h4><dl>
@@ -1297,14 +1344,26 @@ function eDetail(r, t0) {
       <button type="button" class="tbtn sgo" data-sum="${esc(r.tk)}">Summary of all its reports</button></div>
     <div><h4>Last reports</h4><table><tr><th>Reported</th><th>Quarter to</th><th>EPS</th><th>Revenue</th></tr>${hist.map(x => `<tr><td>${x.url ? report(x.url, eDate(x.date)) : eDate(x.date)}</td><td>${eDate(x.end, {month:'short', day:'numeric'})}</td><td><b>${usd(x.eps)}</b></td><td>${big(x.rev)}</td></tr>`).join('')}</table></div></div>`;
 }
-$('eTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; EN.tab = b.dataset.t; EN.n = 60; if (EN.day && !ERN.some(r => r.date === EN.day && !!r.done === (EN.tab === 'done'))) pickDay(''); else earn(); $('eTabs').querySelector(`[data-t="${EN.tab}"]`)?.focus({preventScroll:true}); };
-$('eQ').oninput = () => { EN.q = $('eQ').value.trim(); EN.one = ''; EN.n = 60; if (EN.day) pickDay(''); if (location.hash.includes('=')) history.replaceState(null, '', route.last = '#earnings'); earn(); };
+// The same for a yearly report.
+function rDetail(r, t0) {
+  const c = D.reports[r.tk], nx = c.next, {big:B} = money(c.cur), hist = c.past.slice().reverse(), around = x => (x.about ? 'Around ' : '') + eDate(x.date);
+  return `<div class="dx"><div><h4>${esc(c.name)}, ${esc(c.country)}</h4><dl>
+      <dt>${r.done ? 'Published' : 'Expected'}</dt><dd>${r.done && !r.about ? '' : 'Around '}${eDate(r.date, {weekday:'long', month:'long', day:'numeric', year:'numeric'})}</dd>
+      <dt>Year to</dt><dd>${eDate(r.end)}</dd>
+      ${r.done && nx ? `<dt>Next report</dt><dd>${nx.date < t0 ? 'Any day now' : 'Around ' + eDate(nx.date)} (our estimate)</dd>` : ''}
+      ${r.url ? `<dt>Source</dt><dd>${report(r.url, 'The whole report')}</dd>` : ''}
+      ${c.sec ? `<dt>Share price</dt><dd><a class="cbtn" href="#market=${esc(r.tk.replace('-', '.'))}" title="See the chart" aria-label="See the chart of ${esc(c.name)}">${CANDLES}</a></dd>` : ''}</dl>
+      <button type="button" class="tbtn sgo" data-sum="${esc(r.tk)}">Summary of all its reports</button></div>
+    <div><h4>Last reports</h4><table><tr><th>Published</th><th>Year to</th><th>Net profit</th><th>${KINDS[c.kind]}</th></tr>${hist.map(x => `<tr><td>${!x.date ? '–' : x.url ? report(x.url, around(x)) : around(x)}</td><td>${eDate(x.end, {month:'short', year:'numeric'})}</td><td><b>${B(x.ni)}</b></td><td>${B(x.rev)}</td></tr>`).join('')}</table></div></div>`;
+}
+$('eTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; EN.tab = b.dataset.t; EN.n = 60; if (EN.day && !LIST().some(r => r.date === EN.day && !!r.done === (EN.tab === 'done'))) pickDay(''); else earn(); $('eTabs').querySelector(`[data-t="${EN.tab}"]`)?.focus({preventScroll:true}); };
+$('eQ').oninput = () => { EN.q = $('eQ').value.trim(); EN.one = ''; EN.n = 60; if (EN.day) pickDay(''); if (location.hash.includes('=')) history.replaceState(null, '', route.last = HASH()); earn(); };
 $('eList').addEventListener('click', e => {
   if (e.target.closest('#eMore')) { EN.n += 60; return earn(); }
   const go = e.target.closest('[data-sum]'); if (go) return pickSum(go.dataset.sum, true);
   const r = e.target.closest('.r.ev'); if (!r || e.target.closest('a')) return;
   const id = r.dataset.id, flip = () => { eOpen.has(id) ? eOpen.delete(id) : eOpen.add(id); earn(); $('eList').querySelector(`.r.ev[data-id="${CSS.escape(id)}"] .det`)?.focus({preventScroll:true}); };
-  const tk = ERN.find(x => x.id === id)?.tk; whole(tk) ? flip() : oneCo(tk).then(flip);
+  const tk = LIST().find(x => x.id === id)?.tk; Y() || whole(tk) ? flip() : oneCo(tk).then(flip);
 });
 
 // ---------- earnings summary ----------
@@ -1323,25 +1382,34 @@ const add = (rows, k) => rows.length === 4 && rows.every(r => r[k] != null) ? ro
 const pc = x => `${Math.abs(x * 100).toFixed(Math.abs(x) < .1 ? 1 : 0)}%`;
 // "12% more than a year earlier", for two figures above zero.
 const vsYa = (v, ya) => ya == null ? '' : v / ya >= 3 ? `${(v / ya).toFixed(1)} times as much as a year earlier` : Math.abs(v / ya - 1) < .005 ? 'about the same as a year earlier' : `${pc(v / ya - 1)} ${v > ya ? 'more' : 'less'} than a year earlier`;
+const way = (v, ya) => Math.abs(v - ya) < Math.abs(ya) * .01 ? 0 : v > ya ? 1 : -1, TREND = ['falling', 'about flat', 'growing'];
+// The headline from revenue and the net result, each against a year earlier: [text, above 0 good, below 0 bad].
+function verdict(R, Ry, N, Ny, what = 'Revenue') {
+  if (R == null || Ry == null) return ['', 0];
+  const r = way(R, Ry), rt = TREND[r + 1]; let head, tone = 0;
+  if (N == null || Ny == null) head = `${what} is ${rt}`;
+  else if (N < 0) head = `${what} is ${rt}, ${Ny >= 0 ? (r < 0 ? 'and' : 'but') + ' the profit has turned into a loss' : N > Ny ? 'and the losses are getting smaller' : 'and the losses are getting bigger'}`;
+  else if (Ny <= 0) head = `${what} is ${rt}, and the losses have turned into a profit`;
+  else { const n = way(N, Ny), nt = TREND[n + 1]; head = r === n ? `${what} and profit are both ${rt}` : `${what} is ${rt}, ${r * n < 0 ? 'but' : 'and'} profit is ${nt}`; tone = r + n; }
+  if (N != null && N < 0) tone = Ny < N ? 0 : -1; else if (Ny != null && Ny <= 0) tone = 1; else if (N == null || Ny == null) tone = r;
+  return [head, tone];
+}
+// The same from the net result alone.
+const netVerdict = (N, Ny) => { const n = way(N, Ny); return [N < 0 ? (Ny >= 0 ? 'The profit has turned into a loss' : !n ? 'The losses are about as big as a year ago' : `The losses are getting ${n > 0 ? 'smaller' : 'bigger'}`) : Ny <= 0 ? 'The losses have turned into a profit' : `Profit is ${TREND[n + 1]}`, n]; };
+const netSays = (r, B = big) => r.ni == null ? '' : r.ni >= 0 ? `the net profit was ${B(r.ni)}${r.ni_ya == null ? '' : r.ni_ya > 0 ? `, ${vsYa(r.ni, r.ni_ya).replace(' than a year earlier', '').replace(' as a year earlier', ' as then')}` : `, after a loss of ${B(-r.ni_ya)} a year earlier`}`
+  : `it lost ${B(-r.ni)}${r.ni_ya == null ? '' : r.ni_ya >= 0 ? `, after a profit of ${B(r.ni_ya)} a year earlier` : `, ${r.ni > r.ni_ya ? 'less' : 'more'} than the ${B(-r.ni_ya)} of a year earlier`}`;
+// What every 100 of revenue left as profit, against the year before: [above 0 better, below 0 worse, text].
+const marginSays = (N, R, Ny, Ry, s = '$') => { const m = N / R * 100, my = Ry && Ny != null ? Ny / Ry * 100 : null, d = x => s + Math.abs(x).toFixed(2);
+  return [my == null ? 0 : Math.abs(m - my) < .3 ? 0 : m > my ? 1 : -1, `it ${m >= 0 ? `kept ${d(m)} as profit` : `lost ${d(m)}`}${my == null || Math.abs(my) >= 100 ? '' : Math.abs(m - my) < .3 ? ', about the same as a year before' : m >= 0 && my >= 0 ? `, ${m > my ? 'up' : 'down'} from ${d(my)} a year before` : `, after ${my >= 0 ? 'keeping' : 'losing'} ${d(my)} a year before`}.`]; };
 function sumUp(tk) {
   const c = D.companies?.[tk] || {}, q = sumRows(tk), sold = q.filter(r => r.rev != null), net = q.filter(r => r.ni != null);
   // some have no revenue, or none any more: then it's all about the net result
   const bare = net.length > 1 && (!sold.length || Date.parse(net.at(-1).end) - Date.parse(sold.at(-1).end) > 1e2 * 864e5), f = bare ? net : sold, L = f.at(-1), out = [], say = (d, t) => out.push([d, t]);
   const day = k => eDate(k), last4 = f.slice(-4), prev4 = f.slice(-8, -4), solid = rows => rows.length === 4 && Date.parse(rows[3].end) - Date.parse(rows[0].end) < 290 * 864e5;
   const t = {}; for (const k of ['rev', 'ni', 'eps']) { t[k] = solid(last4) ? add(last4, k) : null; t[k + '_ya'] = t[k] == null ? null : add(last4, k + '_ya'); }
-  const R = t.rev, Ry = t.rev_ya, N = t.ni, Ny = t.ni_ya, way = (v, ya) => Math.abs(v - ya) < Math.abs(ya) * .01 ? 0 : v > ya ? 1 : -1;
-  let head = '', tone = 0;
+  const R = t.rev, Ry = t.rev_ya, N = t.ni, Ny = t.ni_ya;
   // without a figure for one of the four quarters a year earlier, the latest quarter alone decides the headline
-  const said = (R, Ry, N, Ny) => {
-    if (R == null || Ry == null) return;
-    const r = way(R, Ry), rt = ['falling', 'about flat', 'growing'][r + 1];
-    if (N == null || Ny == null) head = `Revenue is ${rt}`;
-    else if (N < 0) head = `Revenue is ${rt}, ${Ny >= 0 ? (r < 0 ? 'and' : 'but') + ' the profit has turned into a loss' : N > Ny ? 'and the losses are getting smaller' : 'and the losses are getting bigger'}`;
-    else if (Ny <= 0) head = `Revenue is ${rt}, and the losses have turned into a profit`;
-    else { const n = way(N, Ny), nt = ['falling', 'about flat', 'growing'][n + 1]; head = r === n ? `Revenue and profit are both ${rt}` : `Revenue is ${rt}, ${r * n < 0 ? 'but' : 'and'} profit is ${nt}`; tone = r + n; }
-    if (N != null && N < 0) tone = Ny < N ? 0 : -1; else if (Ny != null && Ny <= 0) tone = 1; else if (N == null || Ny == null) tone = r;
-  };
-  if (bare) {} else if (Ry != null) said(R, Ry, N, Ny); else if (L) said(L.rev, L.rev_ya, L.ni, L.ni_ya);
+  let [head, tone] = bare ? ['', 0] : Ry != null ? verdict(R, Ry, N, Ny) : L ? verdict(L.rev, L.rev_ya, L.ni, L.ni_ya) : ['', 0];
   if (!L) return {q, t, head, tone, out};
   const often = (k, up, down, f) => {
     const g = f.filter(r => r[k] != null && r[k + '_ya'] != null); if (g.length < 4) return;
@@ -1349,19 +1417,17 @@ function sumUp(tk) {
     return ups === g.length || !ups ? [ups ? 1 : -1, `${ups ? up : down} in all ${g.length} quarters`] : n >= 4 ? [s ? 1 : -1, `${s ? up : down} in each of the last ${n} quarters`] : [ups / g.length >= .7 ? 1 : ups / g.length <= .3 ? -1 : 0, `${up} in ${ups} of the last ${g.length} quarters`];
   };
   // the latest quarter
-  const ni = r => r.ni == null ? '' : r.ni >= 0 ? `the net profit was ${big(r.ni)}${r.ni_ya == null ? '' : r.ni_ya > 0 ? `, ${vsYa(r.ni, r.ni_ya).replace(' than a year earlier', '').replace(' as a year earlier', ' as then')}` : `, after a loss of ${big(-r.ni_ya)} a year earlier`}`
-    : `it lost ${big(-r.ni)}${r.ni_ya == null ? '' : r.ni_ya >= 0 ? `, after a profit of ${big(r.ni_ya)} a year earlier` : `, ${r.ni > r.ni_ya ? 'less' : 'more'} than the ${big(-r.ni_ya)} of a year earlier`}`;
   const losses = P => { const n = P.filter(r => r.ni < 0).length; return !n ? 'No quarter made a loss' : n === P.length ? `All ${n} made a loss` : `${n} of ${P.length} made a loss`; };
   if (bare) {
-    if (N != null && Ny != null) { tone = way(N, Ny); head = N < 0 ? (Ny >= 0 ? 'The profit has turned into a loss' : !tone ? 'The losses are about as big as a year ago' : `The losses are getting ${tone > 0 ? 'smaller' : 'bigger'}`) : Ny <= 0 ? 'The losses have turned into a profit' : `Profit is ${['falling', 'about flat', 'growing'][tone + 1]}`; }
+    if (N != null && Ny != null) [head, tone] = netVerdict(N, Ny);
     else if (L.ni_ya != null) { tone = way(L.ni, L.ni_ya); head = L.ni < 0 ? (L.ni_ya >= 0 ? 'The profit has turned into a loss' : `The losses are getting ${tone > 0 ? 'smaller' : 'bigger'}`) : ''; }
-    say(L.ni_ya == null ? 0 : way(L.ni, L.ni_ya), `<b>Latest quarter, to ${day(L.end)}:</b> ${ni(L)}.`);
+    say(L.ni_ya == null ? 0 : way(L.ni, L.ni_ya), `<b>Latest quarter, to ${day(L.end)}:</b> ${netSays(L)}.`);
     const b = often('ni', 'better than a year earlier', 'worse than a year earlier', f); if (b) say(b[0], `<b>The net result</b> was ${b[1]}. ${losses(f)}.`);
     const z = f.reduce((x, r) => r.ni < x.ni ? r : x); if (z.ni < 0 && f.length > 3) say(z === L ? -1 : 0, z === L ? `<b>Biggest loss:</b> the latest one is the biggest of all ${f.length} quarters.` : `<b>Biggest loss:</b> ${big(-z.ni)}, in the quarter to ${day(z.end)}.`);
     say(0, '<b>Revenue:</b> the SEC’s data has no figure for it in the latest quarters, so this is about the net result alone.');
     return {q, t, head, tone, out, L};
   }
-  say(L.rev_ya == null ? 0 : way(L.rev, L.rev_ya), `<b>Latest quarter, to ${day(L.end)}:</b> revenue was ${big(L.rev)}${L.rev_ya ? `, ${vsYa(L.rev, L.rev_ya)}` : ''}${L.ni == null ? '' : `, and ${ni(L)}`}.`);
+  say(L.rev_ya == null ? 0 : way(L.rev, L.rev_ya), `<b>Latest quarter, to ${day(L.end)}:</b> revenue was ${big(L.rev)}${L.rev_ya ? `, ${vsYa(L.rev, L.rev_ya)}` : ''}${L.ni == null ? '' : `, and ${netSays(L)}`}.`);
   // how often they grew
   const a = often('rev', 'higher than a year earlier', 'lower than a year earlier', f); if (a) say(a[0], `<b>Revenue</b> was ${a[1]}.`);
   const P = f.filter(r => r.ni != null), b = often('ni', 'better than a year earlier', 'worse than a year earlier', f);
@@ -1370,8 +1436,7 @@ function sumUp(tk) {
   const o = solid(prev4) ? add(prev4, 'rev') : null, oy = o == null ? null : add(prev4, 'rev_ya');
   if (R != null && Ry && oy) { const g = R / Ry - 1, h = o / oy - 1, w = x => `${x >= 0 ? 'grew' : 'fell'} ${pc(x)}`;
     say(way(R, Ry), `<b>Pace:</b> over the last 4 quarters revenue ${w(g)}, ${g * h > 0 ? (Math.abs(g - h) < .01 ? 'about as much as in the 4 before' : `${Math.abs(g) > Math.abs(h) ? 'more' : 'less'} than the ${pc(h)} of the 4 before`) : `after it ${w(h)} in the 4 before`}.`); }
-  if (R && N != null && Math.abs(N / R) < 1) { const m = N / R * 100, my = Ry && Ny != null ? Ny / Ry * 100 : null, d = x => `$${Math.abs(x).toFixed(2)}`;
-    say(my == null ? 0 : Math.abs(m - my) < .3 ? 0 : m > my ? 1 : -1, `<b>Out of every $100 of revenue</b> it ${m >= 0 ? `kept ${d(m)} as profit` : `lost ${d(m)}`}${my == null || Math.abs(my) >= 100 ? '' : Math.abs(m - my) < .3 ? ', about the same as a year before' : m >= 0 && my >= 0 ? `, ${m > my ? 'up' : 'down'} from ${d(my)} a year before` : `, after ${my >= 0 ? 'keeping' : 'losing'} ${d(my)} a year before`}.`); }
+  if (R && N != null && Math.abs(N / R) < 1) { const [d, x] = marginSays(N, R, Ny, Ry); say(d, `<b>Out of every $100 of revenue</b> ${x}`); }
   if (!c.redone?.length) {
     const top = f.reduce((x, r) => r.rev > x.rev ? r : x), yrs = [0, 1, 2].map(i => f.slice(f.length - 4 * (i + 1), f.length - 4 * i || undefined)).filter(g => solid(g)), peak = yrs.map(g => g.indexOf(g.reduce((x, r) => r.rev > x.rev ? r : x)));
     const season = yrs.length === 3 && peak.every(p => p === peak[0]) && peak[0] !== 3;
@@ -1381,53 +1446,82 @@ function sumUp(tk) {
   }
   return {q, t, head, tone, out, L};
 }
+// The same for yearly reports, in the company's own currency.
+function yearUp(tk) {
+  const c = D.reports[tk], {big:B, per, s} = money(c.cur), w = KINDS[c.kind], wl = w.toLowerCase(), K = {rev:[w, B], ni:['Net profit', B], eps:['EPS', per]}, q = c.past.slice(Math.max(0, c.past.findIndex(r => r.rev != null || r.ni != null)));
+  const sold = q.filter(r => r.rev != null), net = q.filter(r => r.ni != null), bare = net.length > 0 && (!sold.length || apart(sold.at(-1).end, net.at(-1).end) > 100), f = bare ? net : sold, L = f.at(-1), out = [], say = (d, t) => out.push([d, t]), n = f.length;
+  if (!L) return {q, t:{}, head:'', tone:0, out, K, s};
+  const [head, tone] = bare ? L.ni_ya == null ? ['', 0] : netVerdict(L.ni, L.ni_ya) : verdict(L.rev, L.rev_ya, L.ni, L.ni_ya, w), day = k => eDate(k), name = r => eDate(r.end, {month:'long', year:'numeric'});
+  const runs = (k, up, down) => { const g = f.filter(r => r[k] != null && r[k + '_ya'] != null), ups = g.filter(r => r[k] > r[k + '_ya']).length; return g.length < 3 ? null : !ups || ups === g.length ? [ups ? 1 : -1, `${ups ? up : down} than the year before in each of the last ${g.length} years`] : [ups / g.length >= .7 ? 1 : ups / g.length <= .3 ? -1 : 0, `${up} than the year before in ${ups} of the last ${g.length} years`]; };
+  const P = f.filter(r => r.ni != null), bad = P.filter(r => r.ni < 0).length, losses = P.length < 2 ? '' : !bad ? ' No year made a loss.' : bad === P.length ? ` All ${bad} made a loss.` : ` ${bad} of ${P.length} made a loss.`;
+  if (bare) say(L.ni_ya == null ? 0 : way(L.ni, L.ni_ya), `<b>Latest year, to ${day(L.end)}:</b> ${netSays(L, B)}.`);
+  else say(L.rev_ya == null ? 0 : way(L.rev, L.rev_ya), `<b>Latest year, to ${day(L.end)}:</b> ${wl} was ${B(L.rev)}${L.rev_ya ? `, ${vsYa(L.rev, L.rev_ya)}` : ''}${L.ni == null ? '' : `, and ${netSays(L, B)}`}.`);
+  const a = bare ? null : runs('rev', 'higher', 'lower'), b = runs('ni', 'better', 'worse');
+  if (a) say(a[0], `<b>${w}</b> was ${a[1]}.`);
+  if (b) say(b[0], `<b>The net result</b> was ${b[1]}.${losses}`);
+  if (!bare && (c.kind === 0 || c.kind === 3) && L.ni != null && Math.abs(L.ni / L.rev) < 1) { const [d, x] = marginSays(L.ni, L.rev, L.ni_ya, L.rev_ya, s); say(d, `<b>Out of every ${s}100 of ${wl}</b> ${x}`); }
+  if (n > 2) {
+    const k = bare ? 'ni' : 'rev', top = f.reduce((x, r) => r[k] > x[k] ? r : x), z = f[0], yrs = Math.round(apart(z.end, L.end) / 365.25);
+    if (top[k] > 0) say(top === L ? 1 : 0, `<b>Best year:</b> ${top === L ? `the latest one had the highest ${bare ? 'net profit' : wl} of all ${n}` : `the one to ${day(top.end)}, with ${B(top[k])} of ${bare ? 'net profit' : wl}`}.`);
+    if (!bare && yrs >= 2) say(way(L.rev, z.rev), `<b>Over ${yrs} years:</b> ${wl} went from ${B(z.rev)} in the year to ${name(z)} to ${B(L.rev)} in the year to ${name(L)}${L.rev / z.rev >= 3 ? `, ${(L.rev / z.rev).toFixed(1)} times as much` : way(L.rev, z.rev) ? `, ${pc(L.rev / z.rev - 1)} ${L.rev > z.rev ? 'more' : 'less'}` : ', about the same'}.`);
+  }
+  if (bare) say(0, '<b>Revenue:</b> its latest reports have no one figure for it, so this is about the net result alone.');
+  return {q, t:L, head, tone, out, L, K, s, kind:c.kind};
+}
 const SK = {rev:['Revenue', big], ni:['Net profit', big], eps:['EPS', usd]};
 const ARR = d => `<i class="ar ${d > 0 ? 'up' : d < 0 ? 'down' : ''}" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d > 0 ? 'M6 18 18 6M9 6h9v9' : d < 0 ? 'M6 6l12 12M18 9v9H9' : 'M5 12h14'}"/></svg></i>`;
-// One bar a quarter, the latest one in the full colour. Losses hang below the zero line.
+// One bar a quarter (or a year), the latest one in the full colour. Losses hang below the zero line.
 function sumBars(q, k) {
-  const f = SK[k][1], rows = q.filter(r => r.rev != null || r.ni != null), v = rows.map(r => r[k]), have = v.filter(x => x != null); if (!have.length) return '<div class="empty">The filings don’t give one figure for all of its shares.</div>';
+  const y = Y(), f = sumS.K[k][1], rows = q.filter(r => r.rev != null || r.ni != null), v = rows.map(r => r[k]), have = v.filter(x => x != null); if (!have.length) return '<div class="empty">The filings don’t give one figure for all of its shares.</div>';
   let hi = Math.max(0, ...have), lo = Math.min(0, ...have); const raw = (hi - lo || 1) / 3.2, p = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 2.5, 5, 10].map(x => x * p).find(x => x >= raw);
-  hi = Math.ceil(hi / st - 1e-9) * st; lo = Math.floor(lo / st + 1e-9) * st; const y = x => (x - lo) / (hi - lo) * 100, ticks = []; for (let x = lo; x <= hi + st / 2; x += st) ticks.push(Math.abs(x) < st / 1e6 ? 0 : x);
-  const tf = x => k === 'eps' ? (x < 0 ? '−$' : '$') + +Math.abs(x).toFixed(2) : x === 0 ? '$0' : big(x).replace(/\.?0+(?=[A-Z]$)/, m => m.startsWith('.') ? '' : m), end = v.findLastIndex(x => x != null), turn = rows.findIndex((r, i) => i && r.end.slice(0, 4) !== rows[i - 1].end.slice(0, 4)) % 2; let yr = '';
-  return `<div class="smy" aria-hidden="true">${ticks.map(x => `<span style="bottom:${y(x)}%">${tf(x)}</span>`).join('')}</div><div class="smp">${ticks.map(x => `<u class="${x === 0 ? 'z' : ''}" style="bottom:${y(x)}%"></u>`).join('')}${rows.map((r, i) => { const x = v[i], Y = r.end.slice(0, 4), nw = Y !== yr && (i || rows[1]?.end.slice(0, 4) === Y); yr = Y;
-    return `<div class="smb${i === end ? ' on' : ''}${i % 2 === turn ? ' k' : ''}" data-q="${esc(r.end)}">${x == null ? '' : `<b class="${x < 0 ? 'n' : ''}" style="bottom:${y(Math.min(x, 0))}%;height:${Math.max(y(Math.max(x, 0)) - y(Math.min(x, 0)), .6)}%"></b>${i === end ? `<em style="bottom:${y(Math.max(x, 0))}%">${f(x)}</em>` : ''}`}<span>${eDate(r.end, {month:'short'})}${nw ? `<small>${Y}</small>` : ''}</span></div>`; }).join('')}</div>`;
+  hi = Math.ceil(hi / st - 1e-9) * st; lo = Math.floor(lo / st + 1e-9) * st; const at = x => (x - lo) / (hi - lo) * 100, ticks = []; for (let x = lo; x <= hi + st / 2; x += st) ticks.push(Math.abs(x) < st / 1e6 ? 0 : x);
+  const s = sumS.s.length > 1 ? '' : sumS.s, B = bigIn(s);  // a longer sign, such as NT$, has no room beside the bars
+  const tf = x => k === 'eps' ? (x < 0 ? '−' : '') + s + (+Math.abs(x).toFixed(2)).toLocaleString('en-US') : x === 0 ? s + '0' : B(x).replace(/\.?0+(?=[A-Z]$)/, m => m.startsWith('.') ? '' : m), end = v.findLastIndex(x => x != null), turn = rows.findIndex((r, i) => i && r.end.slice(0, 4) !== rows[i - 1].end.slice(0, 4)) % 2; let yr = '';
+  return `<div class="smy" aria-hidden="true">${ticks.map(x => `<span style="bottom:${at(x)}%">${tf(x)}</span>`).join('')}</div><div class="smp">${ticks.map(x => `<u class="${x === 0 ? 'z' : ''}" style="bottom:${at(x)}%"></u>`).join('')}${rows.map((r, i) => { const x = v[i], R = r.end.slice(0, 4), nw = y || R !== yr && (i || rows[1]?.end.slice(0, 4) === R); yr = R;
+    return `<div class="smb${i === end ? ' on' : ''}${y || i % 2 === turn ? ' k' : ''}" data-q="${esc(r.end)}">${x == null ? '' : `<b class="${x < 0 ? 'n' : ''}" style="bottom:${at(Math.min(x, 0))}%;height:${Math.max(at(Math.max(x, 0)) - at(Math.min(x, 0)), .6)}%"></b>${i === end ? `<em style="bottom:${at(Math.max(x, 0))}%">${f(x)}</em>` : ''}`}<span>${eDate(r.end, {month:'short'})}${nw ? `<small>${R}</small>` : ''}</span></div>`; }).join('')}</div>`;
 }
-let sumK = 'rev', sumS = null; const HOT8 = Object.keys(D.earnings || {}).slice(0, 8);
+let sumK = 'rev', sumS = null; const HOT8 = Object.keys(D.earnings || {}).slice(0, 8), HOT8Y = ['TM', 'TSM', 'AIR.PA', 'SHEL', 'SAP', 'NVO', 'BABA', 'SPOT'];
 function sumDraw() {
-  const box = $('sOut'), wait = ST.sm && !D.earnings?.[ST.sm] && !MORE.on && !MORE.off, tk = D.earnings?.[ST.sm] || wait ? ST.sm : ''; sumS = null;
-  if (wait || tk && !whole(tk) && MORE.got[tk] !== null) {  // a moment, until the rest of it is here
-    if (!box.querySelector('.smh')) box.innerHTML = '<div class="smld">Loading…</div>'; else box.classList.add('busy');
-    return void (wait ? moreCos() : oneCo(tk)).then(() => { if (ST.sm === tk) sumDraw(); });
+  const y = Y(), box = $('sOut'), P = CO(), k0 = ST[SM()], on = y ? D.reports : MORE.on, wait = (y || k0 && !P[k0]) && !on && !(y ? moreReps.off : MORE.off), tk = P[k0] || wait ? k0 : ''; sumS = null;
+  if (wait || !y && tk && !whole(tk) && MORE.got[tk] !== null) {  // a moment, until the rest of it is here
+    if (!box.querySelector('.smh') || y) box.innerHTML = k0 ? '<div class="smld">Loading…</div>' : ''; else box.classList.add('busy');
+    return void (y ? moreReps() : wait ? moreCos() : oneCo(tk)).then(() => { if (Y() === y && ST[SM()] === k0) sumDraw(); });
   }
   box.classList.remove('busy');
-  if (!tk) { box.innerHTML = `<div class="smq"><span>Or start with one of these</span>${HOT8.map(k => `<button type="button" data-sum="${esc(k)}">${logo(k)}${esc(D.earnings[k].name.replace(/ \(.*/, '').replace(' Platforms', ''))}</button>`).join('')}</div>`; return; }
-  const c = D.companies?.[tk] || {}, nx = D.earnings[tk].next, t0 = nyDay(); sumS = {tk, ...sumUp(tk)}; const {q, t, head, tone, out, L} = sumS, n = q.length, late = L ? q.filter(r => r.end > L.end) : [];
+  if (!tk) { const hot = (y ? HOT8Y : HOT8).filter(k => P[k]); box.innerHTML = hot.length ? `<div class="smq"><span>Or start with one of these</span>${hot.map(k => `<button type="button" data-sum="${esc(k)}">${logo(k)}${esc(P[k].name.replace(/ \(.*/, '').replace(' Platforms', ''))}</button>`).join('')}</div>` : ''; return; }
+  const c = !y && D.companies?.[tk] || {}, nx = P[tk].next, t0 = nyDay(), full = y ? P[tk].name : fullName(tk); sumS = {tk, K:SK, s:'$', kind:0, ...(y ? yearUp(tk) : sumUp(tk))}; const {q, t, head, tone, out, L, K, kind} = sumS, n = q.length, late = L ? q.filter(r => r.end > L.end) : [];
   if (!q.some(r => r[sumK] != null)) sumK = q.some(r => r.rev != null) ? 'rev' : 'ni';
-  const tile = (l, v, s) => `<div><span>${l}</span><b class="num">${v}</b>${s || '<small>&nbsp;</small>'}</div>`, m = (a, b) => a != null && b ? a / b * 100 : null, mg = m(t.ni, t.rev), mgY = m(t.ni_ya, t.rev_ya), pct = x => x == null || Math.abs(x) >= 1000 ? '–' : `${x <= -.05 ? '−' : ''}${Math.abs(x).toFixed(1)}%`;
-  const cell = (r, k) => `<td class="num"><b>${SK[k][1](r[k])}</b>${yoy(r[k], r[k + '_ya'], SK[k][1])}</td>`;
-  box.innerHTML = `<div class="smh">${logo(tk)}<div><h3>${esc(fullName(tk))}</h3><p><span class="cc">${esc(tk)}</span><span class="nx">${nx ? `Next report ${nx.date < t0 ? 'any day now' : 'around ' + eDate(nx.date, {month:'long', day:'numeric'})} (our estimate)` : ''}</span></p></div>
-      <a class="cbtn" href="#market=${esc(tk.replace('-', '.'))}" title="See the chart" aria-label="See the share price chart of ${esc(D.earnings[tk].name)}">${CANDLES}</a><button type="button" class="cbtn" id="sX" title="Close" aria-label="Close the summary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  const tile = (l, v, s, tip) => `<div><span${tip ? ` title="${tip}"` : ''}>${l}</span><b class="num">${v}</b>${s || '<small>&nbsp;</small>'}</div>`, m = (a, b) => a != null && b && (kind === 0 || kind === 3) ? a / b * 100 : null, mg = m(t.ni, t.rev), mgY = m(t.ni_ya, t.rev_ya), pct = x => x == null || Math.abs(x) >= 1000 ? '–' : `${x <= -.05 ? '−' : ''}${Math.abs(x).toFixed(1)}%`;
+  const wide = sumS.s.length > 1, T = wide ? {rev:bigIn(''), ni:bigIn(''), eps:perIn('')} : {rev:K.rev[1], ni:K.ni[1], eps:K.eps[1]};  // a longer sign, such as NT$, is named once above the table
+  const cell = (r, k) => `<td class="num"><b>${T[k](r[k])}</b>${yoy(r[k], r[k + '_ya'], T[k])}</td>`, fig = k => K[k][1](t[k]), chg = k => yoy(t[k], t[k + '_ya'], K[k][1]);
+  const notes = y ? [late.length && `${late.length > 1 ? `The last ${late.length} reports are out, but their figures are` : `The report for the year to ${eDate(late[0].end)} is out, but its figures are`} not in the ${P[tk].sec ? 'SEC’s data' : 'index we use'} yet.`, !late.length && L && nx && apart(L.end, nx.end) > 500 && `The index we use doesn’t have the figures for the year to ${eDate(`${nx.end.slice(0, 4) - 1}${nx.end.slice(4)}`)} yet.`]
+    : [late.length && `${late.length === 1 ? `The report from ${eDate(late[0].date || late[0].end)} is out, but not all of its figures are` : `The last ${late.length} reports are out, but their figures are not`} in the SEC’s data yet.`, c.redone?.length && 'This company restated some of these quarters later, which often happens after it sells or splits off a part of the business. Compare them with a year earlier, not with the quarter before.'];
+  const outOn = r => (r.about ? 'around ' : '') + eDate(r.date, {month:'short', day:'numeric', ...(y ? {year:'numeric'} : {})});
+  box.innerHTML = `<div class="smh">${logo(tk)}<div><h3>${esc(full)}</h3><p><span class="cc">${esc(sy(tk))}</span>${y ? `<span>${esc(P[tk].country)}</span>` : ''}<span class="nx">${nx ? `Next report ${nx.date < t0 ? 'any day now' : 'around ' + eDate(nx.date, {month:'long', day:'numeric'})} (our estimate)` : ''}</span></p></div>
+      ${!y || P[tk].sec ? `<a class="cbtn" href="#market=${esc(tk.replace('-', '.'))}" title="See the chart" aria-label="See the share price chart of ${esc(P[tk].name)}">${CANDLES}</a>` : ''}<button type="button" class="cbtn" id="sX" title="Close" aria-label="Close the summary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     ${head ? `<p class="smv">${ARR(tone)}<b>${head}</b></p>` : ''}
-    <div class="smt4"><h4>Last 4 quarters${L ? `, to ${eDate(L.end)}` : ''}, against the 4 before</h4>${tile('Revenue', big(t.rev), yoy(t.rev, t.rev_ya, big))}${tile('Net profit', big(t.ni), yoy(t.ni, t.ni_ya, big))}${tile('EPS', usd(t.eps), yoy(t.eps, t.eps_ya, usd))}${tile('Kept as profit', pct(mg), mg == null || mgY == null || Math.abs(mg) >= 1000 || Math.abs(mgY) >= 1000 ? '' : `<small>from ${pct(mgY)}</small>`)}</div>
+    <div class="smt4"><h4>${y ? L ? `Year to ${eDate(L.end)}, against the year before` : 'No figures yet' : `Last 4 quarters${L ? `, to ${eDate(L.end)}` : ''}, against the 4 before`}</h4>${tile(K.rev[0], fig('rev'), chg('rev'), KIND_TIP[kind])}${tile('Net profit', fig('ni'), chg('ni'))}${tile('EPS', fig('eps'), chg('eps'))}${tile('Kept as profit', pct(mg), mg == null || mgY == null || Math.abs(mg) >= 1000 || Math.abs(mgY) >= 1000 ? '' : `<small>from ${pct(mgY)}</small>`)}</div>
     <div class="smg"><section><h4>In short</h4><ul class="sms">${out.map(([d, x]) => `<li>${ARR(d)}<span>${x}</span></li>`).join('')}</ul></section>
-      <section><div class="smk"><h4>Quarter by quarter</h4><div class="pill sm" id="sK">${Object.entries(SK).map(([k, [l]]) => `<button type="button" data-k="${k}" aria-pressed="${k === sumK}" ${q.some(r => r[k] != null) ? '' : 'disabled title="Not in its filings as one figure"'}>${l}</button>`).join('')}</div></div><div class="smc" id="sC" role="img" aria-label="${SK[sumK][0]} by quarter. The same figures are in the table below.">${sumBars(q, sumK)}</div></section></div>
-    ${late.length ? `<p class="smn">${late.length === 1 ? `The report from ${eDate(late[0].date || late[0].end)} is out, but not all of its figures are` : `The last ${late.length} reports are out, but their figures are not`} in the SEC’s data yet.</p>` : ''}${c.redone?.length ? '<p class="smn">This company restated some of these quarters later, which often happens after it sells or splits off a part of the business. Compare them with a year earlier, not with the quarter before.</p>' : ''}
-    <div class="smw"><h4>All ${n} reports</h4><table class="sma${q.some(r => r.ni < 0 || r.ni_ya < 0) ? ' ls' : ''}"><thead><tr><th>Quarter to</th><th class="rp">Reported</th><th>Revenue</th><th>Net profit</th><th>EPS</th><th class="mg">Kept as profit</th></tr></thead><tbody>${q.slice().reverse().map(r => `<tr><td><div class="qd">${r.url ? report(r.url, '').replace('title=', `aria-label="The report at the SEC" title=`) : '<i class="norep"></i>'}<span>${eDate(r.end)}${r.date ? `<small>out ${eDate(r.date, {month:'short', day:'numeric'})}</small>` : ''}</span></div></td><td class="rp">${r.url ? report(r.url, eDate(r.date)) : '–'}</td>${cell(r, 'rev')}${cell(r, 'ni')}${cell(r, 'eps')}<td class="num mg">${pct(m(r.ni, r.rev))}</td></tr>`).join('')}</tbody></table></div>`;
+      <section><div class="smk"><h4>${y ? 'Year by year' : 'Quarter by quarter'}</h4><div class="pill sm" id="sK">${Object.entries(K).map(([k, [l]]) => `<button type="button" data-k="${k}" aria-pressed="${k === sumK}" ${q.some(r => r[k] != null) ? '' : 'disabled title="Not in its filings as one figure"'}>${l}</button>`).join('')}</div></div><div class="smc" id="sC" role="img">${sumBars(q, sumK)}</div></section></div>
+    ${notes.filter(Boolean).map(x => `<p class="smn">${x}</p>`).join('')}
+    <div class="smw"><h4>${n > 1 ? `All ${n} reports` : 'Its report'}${wide ? `, in ${esc(P[tk].cur)}` : ''}</h4><table class="sma${q.some(r => r.ni < 0 || r.ni_ya < 0) ? ' ls' : ''}"><thead><tr><th>${y ? 'Year to' : 'Quarter to'}</th><th class="rp">${y ? 'Published' : 'Reported'}</th><th>${K.rev[0]}</th><th>Net profit</th><th>EPS</th><th class="mg">Kept as profit</th></tr></thead><tbody>${q.slice().reverse().map(r => `<tr><td><div class="qd">${r.url ? report(r.url, '').replace('title=', `aria-label="The report" title=`) : '<i class="norep"></i>'}<span>${eDate(r.end)}${r.date ? `<small>out ${outOn(r)}</small>` : ''}</span></div></td><td class="rp">${r.url && r.date ? report(r.url, (r.about ? 'Around ' : '') + eDate(r.date)) : '–'}</td>${cell(r, 'rev')}${cell(r, 'ni')}${cell(r, 'eps')}<td class="num mg">${pct(m(r.ni, r.rev))}</td></tr>`).join('')}</tbody></table></div>`;
+  sumSay();
 }
+const sumSay = () => $('sC').setAttribute('aria-label', `${sumS.K[sumK][0]} by ${Y() ? 'year' : 'quarter'}. The same figures are in the table below.`);
 function tipSum(t) {
-  const r = sumS.q.find(x => x.end === t.dataset.q);
-  return `<h5>Quarter to ${eDate(r.end)}</h5><div class="g two">${r.date ? `<span>Reported</span><time>${eDate(r.date)}</time>` : ''}${Object.entries(SK).map(([k, [l, f]]) => `<span>${l}</span><time>${f(r[k])} ${yoy(r[k], r[k + '_ya'], f)}</time>`).join('')}</div>`;
+  const r = sumS.q.find(x => x.end === t.dataset.q), y = Y();
+  return `<h5>${y ? 'Year' : 'Quarter'} to ${eDate(r.end)}</h5><div class="g two">${r.date ? `<span>${y ? 'Published' : 'Reported'}</span><time>${r.about ? 'around ' : ''}${eDate(r.date)}</time>` : ''}${Object.entries(sumS.K).map(([k, [l, f]]) => `<span>${l}</span><time>${f(r[k])} ${yoy(r[k], r[k + '_ya'], f)}</time>`).join('')}</div>`;
 }
 // Opens a company's summary ('' closes it).
 function pickSum(tk, go) {
-  ST.sm = tk; save(); sumK = 'rev'; sumDraw();
+  ST[SM()] = tk; save(); sumK = 'rev'; sumDraw();
   if (go) $('sBox').scrollIntoView({block:'start', behavior: go === 'now' || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
 }
 $('sOut').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.sum) pickSum(b.dataset.sum);
   else if (b.id === 'sX') { pickSum(''); $('sQ').focus({preventScroll:true}); }
-  else if (b.dataset.k) { sumK = b.dataset.k; $('sC').innerHTML = sumBars(sumS.q, sumK); $('sC').setAttribute('aria-label', `${SK[sumK][0]} by quarter. The same figures are in the table below.`); $('sK').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
+  else if (b.dataset.k) { sumK = b.dataset.k; $('sC').innerHTML = sumBars(sumS.q, sumK); sumSay(); $('sK').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
 };
 // The picker: all companies, largest first, narrowed while typing.
 let sHits = [], sAt = -1;
@@ -1439,10 +1533,10 @@ function sRoom() {
 }
 function sOpen(on) { if (on && $('sRes').hidden) sRoom(); $('sRes').hidden = !on; $('sQ').setAttribute('aria-expanded', on); if (on) sMark(); }
 function sFind() {
-  const s = $('sQ').value.trim().toLowerCase(), rank = ([k, c]) => { const n = c.name.toLowerCase(), t = k.toLowerCase(); return !s ? 1 : t === s || n.startsWith(s) ? 4 : t.startsWith(s) ? 3 : n.includes(' ' + s) ? 2 : `${n} ${D.companies?.[k]?.name || ''}`.toLowerCase().includes(s) ? 1 : 0; };
-  sHits = Object.entries(D.earnings || {}).map((x, i) => [x[0], x[1].name, rank(x), i]).filter(x => x[2]).sort((a, b) => b[2] - a[2] || a[3] - b[3]); sAt = s && sHits.length ? 0 : -1;
-  const all = Object.keys(D.earnings || {}).length.toLocaleString('en-US');
-  $('sRes').innerHTML = (s ? '' : `<li class="no" role="presentation">${all} companies, largest first</li>`) + sHits.map(([k, n], i) => `<li role="option" id="sR${i}" data-i="${i}" aria-selected="${i === sAt}">${logo(k)}<b>${esc(n)}</b><em>${esc(k)}</em></li>`).join('') || `<li class="no">That company is not among the ${all} on this page.</li>`;
+  const y = Y(), P = CO(), s = $('sQ').value.trim().toLowerCase(), rank = ([k, c]) => { const n = c.name.toLowerCase(), t = sy(k).toLowerCase(); return !s ? 1 : t === s || n.startsWith(s) ? 4 : t.startsWith(s) ? 3 : n.includes(' ' + s) ? 2 : `${n} ${y ? c.country : D.companies?.[k]?.name || ''}`.toLowerCase().includes(s) ? 1 : 0; };
+  sHits = Object.entries(P).map((x, i) => [x[0], x[1].name, rank(x), i]).filter(x => x[2]).sort((a, b) => b[2] - a[2] || a[3] - b[3]); sAt = s && sHits.length ? 0 : -1;
+  const all = Object.keys(P).length.toLocaleString('en-US'), late = y && !D.reports && !moreReps.off;
+  $('sRes').innerHTML = late ? '<li class="no">Loading…</li>' : (s ? '' : `<li class="no" role="presentation">${all} companies, largest first</li>`) + sHits.map(([k, n], i) => `<li role="option" id="sR${i}" data-i="${i}" aria-selected="${i === sAt}">${logo(k)}<b>${esc(n)}</b><em>${y ? esc(P[k].country) : esc(k)}</em></li>`).join('') || `<li class="no">That company is not among the ${all} on this page.</li>`;
   $('sRes').scrollTop = 0; sOpen(true);
 }
 const sTake = h => { if (!h) return; $('sQ').value = ''; sOpen(false); $('sQ').blur(); pickSum(h[0], true); };
@@ -1460,34 +1554,38 @@ $('sRes').onclick = e => { const b = e.target.closest('[data-i]'); if (b) sTake(
 // A month, Monday to Sunday, always six weeks, so it keeps its size from month to month. Weekends are narrower: hardly anyone reports then.
 // Each day has its companies, the largest first, as many as fit. Picking a day or a company shows it in the list below.
 let EC = '';  // the month, 2027-01
-const ecLim = () => ERN.reduce(([a, b], r) => [r.date < a ? r.date : a, r.date > b ? r.date : b], ['9', '']).map(k => k.slice(0, 7));  // the first and last month with a report
+const ecLim = () => LIST().reduce(([a, b], r) => [r.date < a ? r.date : a, r.date > b ? r.date : b], ['9', '']).map(k => k.slice(0, 7));  // the first and last month with a report
 const ecStep = n => { const d = new Date(EC + '-15T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 7); };
 const ecCols = () => { const c = $('ecG').querySelector('.ecs'); return c ? Math.max(1, Math.floor((c.clientWidth + 4) / (NARROW.matches ? 44 : 70))) : 0; };
 function earnCal() {
-  const t0 = nyDay(), d = (EC ||= t0.slice(0, 7)) + '-01', w = new Date(d + 'T12:00:00Z').getUTCDay(), a = addDays(d, -((w + 6) % 7)), lim = ecLim();
+  const y = Y(), t0 = nyDay(), d = (EC ||= t0.slice(0, 7)) + '-01', w = new Date(d + 'T12:00:00Z').getUTCDay(), a = addDays(d, -((w + 6) % 7)), lim = ecLim();
   $('ecT').textContent = kFmt(d, {month:'long', year:'numeric'});
   $('ecP').disabled = EC <= lim[0]; $('ecN').disabled = EC >= lim[1]; $('ecNow').setAttribute('aria-pressed', EC === t0.slice(0, 7));
-  $('ecLeg').innerHTML = '<span><i class="pre"></i>Before the open</span><span><i class="post"></i>After the close</span><span><em class="up"></em>EPS up on the year</span><span><em class="dn"></em>Down</span><span title="The SEC doesn\'t publish coming dates, so these are Owlstreet\'s estimates"><em class="ex"></em>Expected</span>';
+  $('ecLeg').innerHTML = y ? '<span><em class="up"></em>Profit up on the year</span><span><em class="dn"></em>Down</span><span title="A year after the last report. These are Owlstreet\'s estimates"><em class="ex"></em>Expected</span>' : '<span><i class="pre"></i>Before the open</span><span><i class="post"></i>After the close</span><span><em class="up"></em>EPS up on the year</span><span><em class="dn"></em>Down</span><span title="The SEC doesn\'t publish coming dates, so these are Owlstreet\'s estimates"><em class="ex"></em>Expected</span>';
   $('ecW').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => `<span>${esc(kFmt(addDays(a, i), {weekday: NARROW.matches ? 'short' : 'long'}))}</span>`).join('');
   const days = Array.from({length:42}, (_, i) => addDays(a, i));
   if (!ecCols()) $('ecG').innerHTML = '<div class="ecd"><div class="ecs"></div></div>'.repeat(42);
-  const cols = earnCal.cols = ecCols(), by = {}; for (const r of ERN) (by[r.date] ||= []).push(r);
+  const cols = earnCal.cols = ecCols(), by = {}, A = y ? 'ni' : 'eps'; for (const r of LIST()) (by[r.date] ||= []).push(r);
   $('ecG').style.setProperty('--cols', cols);
   $('ecG').innerHTML = days.map((k, i) => {
-    const g = by[k] || [], n = g.length, end = i % 7 > 4, fit = end ? 3 : cols * 3, show = n > fit ? g.slice(0, fit - 1) : g, rest = g.slice(show.length), hol = NQ_SHUT[k];
+    const g = by[k] || [], n = g.length, end = i % 7 > 4, fit = end ? 3 : cols * 3, show = n > fit ? g.slice(0, fit - 1) : g, rest = g.slice(show.length), hol = !y && NQ_SHUT[k];
     return `<div class="ecd${k.slice(0, 7) !== EC ? ' out' : ''}${k === t0 ? ' td' : ''}${hol || end ? ' we' : ''}${n ? ' has' : ''}${k === EN.day ? ' sel' : ''}" data-day="${k}"><div class="ech">${n ? `<button type="button" class="dn" aria-pressed="${k === EN.day}" aria-label="${eDate(k, {weekday:'long', month:'long', day:'numeric'})}: ${n} ${n === 1 ? 'company' : 'companies'}">${+k.slice(8)}</button>` : `<span class="dn">${+k.slice(8)}</span>`}${hol ? `<small>${esc(hol)}</small>` : ''}</div>
-      <div class="ecs">${show.map(r => `<button type="button" class="ecc ${r.when} ${!r.done ? 'ex' : r.eps == null || r.eps_ya == null || r.eps === r.eps_ya ? '' : r.eps > r.eps_ya ? 'up' : 'dn'}" data-id="${esc(r.id)}" aria-label="${esc(r.name)}, ${r.done ? 'reported' : 'expected'} ${WHEN[r.when][0]}"><i></i>${logo(r.tk)}<span>${esc(r.tk)}</span></button>`).join('')}${rest.length ? `<button type="button" class="ecc more" title="${esc(rest.map(r => r.name).join(', '))}">+${rest.length}</button>` : ''}</div></div>`;
+      <div class="ecs">${show.map(r => `<button type="button" class="ecc ${r.when || ''} ${!r.done ? 'ex' : r[A] == null || r[A + '_ya'] == null || r[A] === r[A + '_ya'] ? '' : r[A] > r[A + '_ya'] ? 'up' : 'dn'}" data-id="${esc(r.id)}" aria-label="${esc(r.name)}, ${y ? r.done ? 'published' : 'expected' : `${r.done ? 'reported' : 'expected'} ${WHEN[r.when][0]}`}">${y ? '' : '<i></i>'}${logo(r.tk)}<span>${esc(sy(r.tk))}</span></button>`).join('')}${rest.length ? `<button type="button" class="ecc more" title="${esc(rest.map(r => r.name).join(', '))}">+${rest.length}</button>` : ''}</div></div>`;
   }).join('');
 }
 // a company in the calendar: its figures, or last year's while it is only expected
 function tipEarn(t) {
+  if (Y()) {
+    const r = REPS.find(x => x.id === t.dataset.id), {big:B} = money(r.cur), v = k => r.done ? `${B(r[k])} ${yoy(r[k], r[k + '_ya'], B)}` : B(r[k + '_ya']), w = KINDS[r.kind];
+    return `<h5><span class="nm">${logo(r.tk)}${esc(r.name)}</span><em>${r.done ? 'published' : 'our estimate'}</em></h5><div class="g two"><span>${r.done && !r.about ? 'Day' : 'Around'}</span><time>${tipDay(r.date)}</time><span>Year to</span><time>${eDate(r.end)}</time><span>${r.done ? 'Net profit' : 'Last net profit'}</span><time>${v('ni')}</time><span>${r.done ? w : 'Last ' + w.toLowerCase()}</span><time>${v('rev')}</time></div>`;
+  }
   const r = ERN.find(x => x.id === t.dataset.id), rows = r.done ? [['EPS', usd(r.eps) + ' ' + yoy(r.eps, r.eps_ya, usd)], ['Revenue', big(r.rev) + ' ' + yoy(r.rev, r.rev_ya, big)]] : [['EPS a year ago', usd(r.eps_ya)], ['Revenue a year ago', big(r.rev_ya)]];
   return `<h5><span class="nm">${logo(r.tk)}${esc(r.name)}</span><em>${r.done ? 'reported' : 'our estimate'}</em></h5><div class="g two"><span>${r.done ? 'Day' : 'Around'}</span><time>${tipDay(r.date)}</time><span>Time</span><time>${WHEN[r.when][0]}</time>${rows.map(([l, v]) => `<span>${l}</span><time>${v}</time>`).join('')}</div>`;
 }
 // Shows one day's companies in the list ('' for all of them), with one opened if it was the one picked.
 function pickDay(k, id) {
   EN = {...EN, day:k, n:60};
-  if (k) { const g = ERN.filter(r => r.date === k); EN.q = EN.one = $('eQ').value = ''; EN.tab = (id ? g.find(r => r.id === id) : g.find(r => r.done))?.done ? 'done' : 'up'; if (location.hash.includes('=')) history.replaceState(null, '', route.last = '#earnings'); }
+  if (k) { const g = LIST().filter(r => r.date === k); EN.q = EN.one = $('eQ').value = ''; EN.tab = (id ? g.find(r => r.id === id) : g.find(r => r.done))?.done ? 'done' : 'up'; if (location.hash.includes('=')) history.replaceState(null, '', route.last = HASH()); }
   if (id) eOpen.add(id);
   earn(); earnCal();
   if (k) (id && $('eList').querySelector(`.r.ev[data-id="${CSS.escape(id)}"]`) || $('eBox')).scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
@@ -1496,7 +1594,7 @@ $('ecG').onclick = e => { const c = e.target.closest('.ecd.has'); if (!c) return
 for (const [id, n] of [['ecP', -1], ['ecN', 1]]) $(id).onclick = () => { EC = ecStep(n); earnCal(); };
 $('ecNow').onclick = () => { EC = ''; earnCal(); };
 $('eDay').onclick = () => { pickDay(''); $('eQ').focus({preventScroll:true}); };
-addEventListener('resize', () => { if ($('v-earnings').classList.contains('on') && ecCols() !== earnCal.cols) earnCal(); });
+addEventListener('resize', () => { if ($('v-companies').classList.contains('on') && ecCols() !== earnCal.cols) earnCal(); });
 
 // ---------- stock indexes ----------
 // Their owners license the index values and no free source lets a public website show them, so these are TradingView's free
@@ -1926,8 +2024,9 @@ function one() {
   if (x.o) { $('mTv').innerHTML = $('mInfo').innerHTML = ''; one.key = ''; return own(x); }
   ownOff();
   const by = {OANDA:'OANDA', CAPITALCOM:'Capital.com', FOREXCOM:'FOREX.com'}[s.split(':')[0]];
-  $('mInfo').innerHTML = [nx && `Next earnings: ${nx.date < nyDay() ? 'any day now' : 'around ' + esc(kFmt(nx.date, {month:'long', day:'numeric'}))} (our estimate). <a href="#earnings=${esc(tk)}">See its earnings</a>`,
-    x.k === 'Index' ? `No free source lets us show this index ourselves, so this is TradingView's chart${by ? ` of ${by}'s price that follows it` : ''}.` : "No free source lets us show share prices ourselves, so this is TradingView's chart.", !s.includes(':') && !D.companies?.[tk] && 'If the chart says the symbol doesn’t exist, it may no longer trade in the US.'].filter(Boolean).join(' ');
+  const yr = D.reports?.[s.replace('.', '-')]?.next;
+  $('mInfo').innerHTML = [yr && `Next yearly report: ${yr.date < nyDay() ? 'any day now' : 'around ' + esc(kFmt(yr.date, {month:'long', day:'numeric'}))} (our estimate). <a href="#reports=${esc(tk)}">See its reports</a>`, nx && `Next earnings: ${nx.date < nyDay() ? 'any day now' : 'around ' + esc(kFmt(nx.date, {month:'long', day:'numeric'}))} (our estimate). <a href="#earnings=${esc(tk)}">See its earnings</a>`,
+    x.k === 'Index' ? `No free source lets us show this index ourselves, so this is TradingView's chart${by ? ` of ${by}'s price that follows it` : ''}.` : "No free source lets us show share prices ourselves, so this is TradingView's chart.", !s.includes(':') && !D.companies?.[tk] && !yr && 'If the chart says the symbol doesn’t exist, it may no longer trade in the US.'].filter(Boolean).join(' ');
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim(), key = [s, css('--bg'), css('--line'), TZ].join('|');
   if (one.key === key && $('mTv').firstChild) return;
   one.key = key;
@@ -1944,17 +2043,19 @@ $('mX').onclick = () => { location.hash = '#market'; };
 
 // ---------- pages ----------
 function route() {
-  const v = ['calendar', 'earnings', 'news', 'market', 'about'].find(x => location.hash.slice(1).startsWith(x)) || 'calendar';
+  const h = location.hash.slice(1), sub = /^(earnings|reports)/.exec(h)?.[1], v = sub ? 'companies' : ['calendar', 'companies', 'news', 'market', 'about'].find(x => h.startsWith(x)) || 'calendar';
+  if (sub && ST.cm !== (sub === 'reports' ? 'y' : 'q')) { ST.cm = sub === 'reports' ? 'y' : 'q'; save(); }
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   document.querySelectorAll('nav a[href^="#"]').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  ({calendar, earnings: () => { earn(); earnCal(); if (earn.lk && (D.earnings?.[earn.lk.toUpperCase()] || !MORE.on) && location.hash !== route.last) ST.sm = earn.lk.toUpperCase(); sumDraw(); }, news, market, about})[v](); tick();
+  ({calendar, companies: () => { cMode(); if (Y() && !D.reports) repIn(); earn(); earnCal(); const k = earn.lk?.toUpperCase(); if (k && (CO()[k] || !(Y() ? D.reports : MORE.on)) && location.hash !== route.last) ST[SM()] = k; sumDraw(); }, news, market, about})[v](); tick();
   $('foot').dataset.on = v;
-  if (location.hash !== route.last) { route.last = location.hash; scrollTo(0, 0); if (v === 'earnings' && earn.lk && ST.sm) pickSum(ST.sm, 'now'); if (location.hash === '#about=pictures') $('abPics').scrollIntoView({block:'center'}); }
+  if (location.hash !== route.last) { route.last = location.hash; scrollTo(0, 0); if (v === 'companies' && earn.lk && ST[SM()]) pickSum(ST[SM()], 'now'); if (location.hash === '#about=pictures') $('abPics').scrollIntoView({block:'center'}); }
 }
 addEventListener('hashchange', route);
-// The rest of the companies: right away for the Earnings page, else when the page has settled. Then what shows them is drawn again.
-const moreIn = () => moreCos().then(() => { if (MORE.on && !$('sRes').hidden) { const y = $('sRes').scrollTop; sFind(); $('sRes').scrollTop = y; } if (!MORE.on || !$('v-earnings').classList.contains('on')) return; earn(); earnCal(); });
-if (location.hash.startsWith('#earnings')) moreIn(); else addEventListener('load', () => (window.requestIdleCallback || setTimeout)(moreIn));
+// The rest of the companies: right away for the Companies page, else when the page has settled. Then what shows them is drawn again.
+const moreIn = () => moreCos().then(() => { if (MORE.on && !$('sRes').hidden) { const y = $('sRes').scrollTop; sFind(); $('sRes').scrollTop = y; } if (!MORE.on || Y() || !$('v-companies').classList.contains('on')) return; cMode(); earn(); earnCal(); });
+const repIn = () => moreReps().then(() => { if (!Y() || !$('v-companies').classList.contains('on')) return; cMode(); if (!$('sRes').hidden) sFind(); earn(); earnCal(); });
+if (/^#(companies|earnings)/.test(location.hash)) moreIn(); else addEventListener('load', () => (window.requestIdleCallback || setTimeout)(moreIn));
 // The logo and the name go home: the calendar on this week, from the top, with nothing searched or opened. The filters stay as picked.
 document.querySelector('.brand').onclick = e => {
   if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
