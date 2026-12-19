@@ -29,7 +29,7 @@ service cloud.firestore {
     // Everyone reads. Writing a topic or a reply also writes the writer's turn in the same go, which keeps the pace:
     // 20 seconds between two posts, and 60 points a day (a reply is 1 point, a topic 5).
     function turn(id, w) { let t = getAfter(at('turns', me())).data; return t.at == request.time && t.post == id && t.w == w; }
-    function writer(d) { return d.uid == me() && text(d.name, 1, 60) && d.pic is string && d.pic.size() < 30 && d.at == request.time && d.gone == 0; }
+    function writer(d) { return d.uid == me() && text(d.name, 1, 60) && (mod() || !d.name.lower().matches('.*(owlstreet|moderator|\\badmin\\b).*')) && d.pic is string && d.pic.size() < 30 && d.at == request.time && d.gone == 0; }
     // Removing a post empties it: 1 by its writer, 2 by the moderator, who gives a reason.
     function emptied(keys) {
       let d = request.resource.data;

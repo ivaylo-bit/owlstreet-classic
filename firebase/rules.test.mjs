@@ -2,7 +2,7 @@
 import {readFileSync} from 'node:fs';
 import {test, before, after, beforeEach} from 'node:test';
 import {initializeTestEnvironment as start, assertFails as no, assertSucceeds as yes} from '@firebase/rules-unit-testing';
-import {doc, getDoc, setDoc, deleteDoc, updateDoc, writeBatch, serverTimestamp as now, collection, query, where, orderBy, limit, getDocs, Timestamp} from 'firebase/firestore';
+import {doc, getDoc, setDoc, deleteDoc, updateDoc, writeBatch, serverTimestamp as now, increment, collection, query, where, orderBy, limit, getDocs, Timestamp} from 'firebase/firestore';
 const MOD = 'uHscQdbSUwNk4a0q51aFFCmg2GV2';
 let env; const who = (uid, g = 'g-' + uid) => env.authenticatedContext(uid, {firebase:{sign_in_provider:'google.com', identities:{'google.com':[g]}}}).firestore(), guest = () => env.unauthenticatedContext().firestore();
 before(async () => { env = await start({projectId:'demo-owl', firestore:{rules:readFileSync(new URL('firestore.rules', import.meta.url), 'utf8')}}); });
@@ -29,7 +29,7 @@ test('everyone reads the forum, at most 50 at a time', async () => {
 test('a topic', async () => {
   await yes(putTopic(who('ana'), 'ana'));
   await no(putTopic(guest(), 'bo', 't2')); await no(putTopic(who('bo'), 'ana', 't2')); const b = who('bo');
-  for (const x of [{title:'  a  '}, {title:'x'.repeat(101)}, {text:'   '}, {text:'x'.repeat(3001)}, {cat:'vip'}, {n:5}, {gone:1}, {name:''}, {name:'x'.repeat(61)}, {at:ago(0)}, {last:ago(-9999)}, {owner:true}, {pic:5}, {title:5}]) await no(putTopic(b, 'bo', 't2', x), JSON.stringify(x));
+  for (const x of [{title:'  a  '}, {title:'x'.repeat(101)}, {text:'   '}, {text:'x'.repeat(3001)}, {cat:'vip'}, {n:5}, {gone:1}, {name:''}, {name:'x'.repeat(61)}, {name:'OwlStreet team'}, {name:'The Moderator'}, {name:'admin'}, {at:ago(0)}, {last:ago(-9999)}, {owner:true}, {pic:5}, {title:5}]) await no(putTopic(b, 'bo', 't2', x), JSON.stringify(x));
   await no(setDoc(doc(b, 'topics/t2'), topic('bo')));  // without a turn
   await no(putTopic(b, 'bo', 't2', {}, {w:1, c:1})); await no(putTopic(b, 'bo', 't2', {}, {g:'someone'})); await no(putTopic(b, 'bo', 't2', {}, {c:0})); await no(putTopic(b, 'bo', 't2', {}, {post:'t9'}));
 });
@@ -69,5 +69,12 @@ test('blocking', async () => {
   await no(putTopic(c, 'cy', 't5')); await no(putReply(c, 'cy')); await no(setDoc(doc(c, 'reports/p0_cy'), {kind:'posts', doc:'p0', topic:'t1', why:'spam', note:'', uid:'cy', at:now()})); await yes(getDoc(doc(c, 'bans/g-cy'))); await no(getDoc(doc(c, 'bans/g-bo'))); await no(deleteDoc(doc(c, 'bans/g-cy')));
   const again = who('cy2', 'g-cy'); await no(putTopic(again, 'cy2', 't5', {}, {g:'g-cy'}));  // a new account of the same person
   await yes(setDoc(doc(c, 'users/cy'), {theme:'gold-ink', tz:'', h12:false, at:1})); await yes(deleteDoc(doc(m, 'bans/g-cy'))); await yes(putTopic(c, 'cy', 't5'));
+});
+test('as the page writes it', async () => {
+  const a = who('ana'), b = who('bo'), m = who(MOD); await yes(putTopic(m, MOD, 't7', {name:'Owlstreet'})); await yes(putTopic(a, 'ana', 't1', {name:'Vladminov'}));
+  const w = writeBatch(b); w.set(doc(b, 'posts/p1'), reply('bo', 't1')); w.update(doc(b, 'topics/t1'), {n:increment(1), last:now()}); w.set(doc(b, 'turns/bo'), turn('bo', 'p1', 1)); await yes(w.commit());
+  const g = (await getDoc(doc(m, 'turns/bo'))).data().g, x = writeBatch(m); x.update(doc(m, 'posts/p1'), {...EMPTY, gone:2, why:'scam'}); x.set(doc(m, 'bans', g), {name:'Bo', at:now()}); await yes(x.commit());
+  // an account that is being deleted empties its posts
+  const mine = await getDocs(query(collection(a, 'topics'), where('uid', '==', 'ana'), limit(50))), y = writeBatch(a); mine.docs.forEach(d => y.update(d.ref, {...EMPTY, title:'', gone:1})); await yes(y.commit());
 });
 test('nothing else', async () => { await no(getDoc(doc(who('ana'), 'other/x'))); await no(setDoc(doc(who(MOD), 'other/x'), {a:1})); });
