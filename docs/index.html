@@ -147,7 +147,6 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .ni:hover{background:color-mix(in srgb,var(--chip) 70%,transparent);text-decoration:none}
 .av{position:relative;width:80px;height:45px;border-radius:10px;display:grid;place-items:center;background:var(--chip);border:1px solid var(--line);font:500 11px "JetBrains Mono",monospace;color:var(--ink);letter-spacing:-.3px;overflow:hidden}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}  /* over the source's short name, which shows if the picture doesn't load */
-.cred{margin-top:8px}.cred summary{cursor:pointer;width:max-content}.cred summary:hover{color:var(--ink)}
 .ni b{display:block;font-weight:500;font-size:14.5px;line-height:1.35}
 .ni .m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:4px;font-size:12px;color:var(--mute)}
 .ni .go{display:grid;place-items:center;width:36px;height:34px;border:1px solid color-mix(in srgb,var(--amber) 40%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--amber) 9%,transparent);color:var(--at);transition:box-shadow .15s,border-color .15s}.ni:hover .go,.ni:focus-visible .go{border-color:var(--amber);box-shadow:0 0 14px color-mix(in srgb,var(--amber) 45%,transparent)}
@@ -173,7 +172,17 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .seg button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
 .up{color:var(--up)}.down{color:var(--down)}
 .scroll{overflow-x:auto}
-footer{color:var(--mute);font-size:12px;padding:0 0 30px}footer p{margin:6px 0}footer a{color:var(--mute);text-decoration:underline}
+#foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:12.5px;padding-top:16px;padding-bottom:30px}footer a{color:inherit}footer a:hover{color:var(--ink)}
+footer .abl{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 11px;border:1px solid color-mix(in srgb,var(--amber) 40%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--amber) 9%,transparent);color:var(--at);font-size:13px;font-weight:500;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+footer .abl:hover,footer .abl:focus-visible{color:var(--at);border-color:var(--amber);box-shadow:0 0 14px color-mix(in srgb,var(--amber) 45%,transparent)}footer[data-on=about] .abl,footer:not([data-on=news]) #fPic{display:none}
+/* about: what each page shows and its sources, in two columns */
+.abi{margin:0;padding:16px 16px 2px;max-width:78ch;font-size:15px}.abg{columns:2;column-gap:14px;padding:14px 16px 16px}
+.abg section{break-inside:avoid;padding:16px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--chip) 38%,transparent);font-size:13.5px;color:var(--mute)}
+.abg section+section{margin-top:14px}.abg h2{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--ink)}.abg h2 svg{color:var(--at)}.abg h3{margin:16px 0 8px;font:600 12px/1.2 Inter,sans-serif;color:var(--ink)}
+.abg ul{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}.abg li{position:relative;padding-left:15px}.abg li::before{content:"";position:absolute;left:1px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--amber)}
+.abg li b{color:var(--ink);font-weight:600}.abg li a,#nCred a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent)}.abg li a:hover,#nCred a:hover{color:var(--at)}#nCred{margin:12px 0 0}
+.src{display:flex;flex-wrap:wrap;gap:6px}.src a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s}.src a:hover,.src a:focus-visible{border-color:var(--amber);box-shadow:0 0 12px color-mix(in srgb,var(--amber) 30%,transparent)}
+@media(max-width:820px){.abg{columns:1}}
 /* settings, as on the main site */
 dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:min(580px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0}
 dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
@@ -403,7 +412,6 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
       </div>
       <div class="cal" id="cal"></div>
     </div>
-    <p class="note" id="calNote"></p>
   </section>
 
   <!-- NEWS -->
@@ -414,8 +422,6 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
       <div id="nFeat"></div>
       <div id="nList"></div>
     </div>
-    <p class="note">Headlines from the last 30 days, each linking to its source's own site: speeches, governments (US, UK and EU), central banks, statistics agencies, and the 8-K, 10-Q and 10-K filings of the companies on Owlstreet's earnings calendar (SEC EDGAR, public).</p>
-    <details class="note cred" id="nCred"></details>
   </section>
 
   <!-- EARNINGS -->
@@ -425,7 +431,6 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
         <div class="tools"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="eQ" placeholder="Company or ticker" aria-label="Search companies" autocomplete="off"></label></div></div>
       <div class="cal" id="eList" role="table" aria-label="Company earnings"></div>
     </div>
-    <p class="note">Results of 159 large US companies, from their own SEC filings. EPS is profit per share (diluted). The percentages compare with the same quarter a year earlier. A dash means the figure isn't in a filing yet. The SEC doesn't publish coming dates, so expected dates are Owlstreet's estimates from last year's: in a test on past reports, 55% were right to the day and 97% within a week. Check with the company before relying on one. Dates are US dates, and there are no analyst forecasts.</p>
   </section>
 
   <!-- MARKET -->
@@ -439,10 +444,47 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
       <div class="ix" id="ix"></div>
       <div class="scroll"><table class="mk" id="mk"></table></div>
     </div>
-    <p class="note">Daily closing prices from free official and open sources, not live quotes: ECB reference rates for currencies, with their last price, 1 day change and 1D line from CoinGecko (every 5 minutes, worked out from its Bitcoin price in each currency; within about 0.1% of traded rates); FRED (Federal Reserve Bank of St. Louis) for oil, gas, metals, indexes and US Treasury yields; CoinGecko for crypto (updated about hourly). The stock indexes are live prices from FOREX.com and OANDA that follow each index, shown through TradingView. Yields change in percentage points. 1 day is the last price against the trading day before it (the last 24 hours for crypto); prices published monthly have none. Trend shows the period picked in its header (1D, 1W, 1M or 1Y) in the colour of that period's change, with a dotted line where the period started. Crypto, gold, silver and currencies (CoinGecko) have a price every 5 minutes for 1D; crypto, gold and silver have one every hour for 1W. The other sources publish one price a day, so their 1D line runs straight from the day before to the last price; prices published monthly have no 1D or 1W line.</p>
+  </section>
+
+  <!-- ABOUT: how everything on the site is made, and where it comes from -->
+  <section class="view" id="v-about">
+    <div class="box">
+      <div class="bhead"><h1>About</h1><span class="note" style="margin:0" id="abAt"></span></div>
+      <p class="abi">Owlstreet is a plain, table-first economic calendar, with news and market prices. There are no forecasts and no broker data: release dates and figures come from the official sources below.</p>
+      <div class="abg">
+        <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>Calendar</h2><ul>
+          <li id="abTz"></li>
+          <li>Release dates come from each central bank's and statistics agency's own published calendar, and Actual and Previous are the figures they published.</li>
+          <li>There is no Forecast column, because official sources don't publish forecasts.</li>
+          <li>Bank holidays are the days banks close in each currency's country.</li></ul>
+          <h3>Releases</h3><div class="src" id="abCal"></div><h3>Bank holidays</h3><div class="src" id="abHol"></div></section>
+        <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16v-5m5 5V6m5 10v-7"/></svg>Earnings</h2><ul>
+          <li>Results of 159 large US companies, from their own SEC filings. Dates are US dates, and there are no analyst forecasts.</li>
+          <li>EPS is profit per share (diluted). The percentages compare with the same quarter a year earlier. A dash means the figure isn't in a filing yet.</li>
+          <li>The SEC doesn't publish coming dates, so expected dates are Owlstreet's estimates from last year's. In a test on past reports, 55% were right to the day and 97% within a week. Check with the company before relying on one.</li></ul>
+          <h3>Filings and earnings</h3><div class="src"><a href="https://www.sec.gov/" target="_blank" rel="noopener">SEC EDGAR</a></div></section>
+        <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5m-5 4h5"/></svg>News</h2><ul>
+          <li>Headlines from the last 30 days, each linking to its source's own site: speeches, governments (US, UK and EU), central banks and statistics agencies, and the 8-K, 10-Q and 10-K filings of the companies on the earnings calendar.</li>
+          <li>UK government headlines are public sector information under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>.</li></ul>
+          <h3>Headlines</h3><div class="src" id="abNews"></div></section>
+        <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-9m-6 0h6v6"/></svg>Market</h2><ul>
+          <li>Daily closing prices from free official and open sources, not live quotes.</li>
+          <li><b>Currencies:</b> ECB reference rates. Their last price, 1 day change and 1D line come from CoinGecko every 5 minutes, worked out from its Bitcoin price in each currency (within about 0.1% of traded rates).</li>
+          <li><b>Oil, gas, other metals, indexes and US Treasury yields:</b> FRED (Federal Reserve Bank of St. Louis). Yields change in percentage points.</li>
+          <li><b>Crypto, gold and silver:</b> CoinGecko, updated about hourly. Gold and silver are the prices of tokens that each stand for 1 oz of the metal (PAX Gold and Kinesis Silver).</li>
+          <li><b>Stock indexes at the top:</b> live prices from FOREX.com and OANDA that follow each index, shown through TradingView.</li>
+          <li><b>1 day:</b> the last price against the trading day before it, or the last 24 hours for crypto. Prices published monthly have none.</li>
+          <li><b>Trend:</b> the period picked in its header, in the colour of that period's change, with a dotted line where it started. Crypto, gold, silver and currencies have a price every 5 minutes for 1D, and crypto, gold and silver one every hour for 1W. The other sources publish one price a day, so their 1D line runs straight from the day before to the last price. Prices published monthly have no 1D or 1W line.</li></ul>
+          <h3>Prices</h3><div class="src"><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a><a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a><a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a><a href="https://www.tradingview.com/markets/indices/" target="_blank" rel="noopener">TradingView</a></div></section>
+        <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v3m0 8v4M17 5v4m0 6v4"/><rect x="4.5" y="7" width="5" height="8" rx="1"/><rect x="14.5" y="9" width="5" height="6" rx="1"/></svg>Charts and search</h2><ul>
+          <li>Our charts are drawn with Lightweight Charts™, copyright © 2025 <a style="white-space:nowrap" href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView, Inc.</a> Share and stock index charts are TradingView's own.</li>
+          <li>Company names in the search come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>.</li></ul></section>
+        <section id="abPics"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-4 3 2 4-4 5 5"/></svg>Picture credits</h2><p id="nCred"></p></section>
+      </div>
+    </div>
   </section>
 </main>
-<footer class="wrap" id="foot"></footer>
+<footer class="wrap" id="foot"><a class="abl" href="#about"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.1"/></svg>About and sources</a><a href="#about=pictures" id="fPic">Picture credits</a><span><a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a></span><span>Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span></footer>
 
 <dialog id="setDlg" aria-labelledby="setT">
   <div class="dh"><h2 id="setT">Settings</h2><button id="setX">Close</button></div>
@@ -641,8 +683,6 @@ function calendar() {
   }
   if (!rows.length) html += `<div class="empty">No events match your filters ${V.u === 'day' ? 'on this day' : V.u === 'week' ? 'this week' : 'this month'}.${ST.q || ST.cur.length || ST.imp.length < 4 ? ' <button class="lnk" id="clr">Clear the filters</button>' : ''}</div>`;
   $('cal').innerHTML = html;
-  $('calNote').innerHTML = `Times are ${esc(zName(TZ))} time (${esc(zOff(TZ))})${isLocal(TZ) ? ', your local time' : ''}. Release dates come from each central bank's and statistics agency's own published calendar, and Actual and Previous are the figures they published.
-    There is no Forecast column: official sources don't publish forecasts. Bank holidays are the days banks close in each currency's country.`;
   tick();
 }
 // The details under an event: where it comes from, and its earlier releases from our calendar.
@@ -1262,7 +1302,7 @@ if (SWR) {
 // ---------- our own chart ----------
 // Every market we have prices for gets our own chart, like on the main site: coins, gold and silver from CoinGecko,
 // currencies from CoinGecko's exchange rates (up to 3 months) and the ECB (longer), the rest from FRED's daily or
-// monthly prices. Drawn with the Lightweight Charts library (Apache 2.0; its notice is in the footer).
+// monthly prices. Drawn with the Lightweight Charts library (Apache 2.0; its notice is on the About page).
 // o, on a market in the search: cg: its CoinGecko id, or fx: its two currencies, or d: its prices [[day, price]], with
 // mo for one price a month and rate for yields, which change in points; by and unit say whose prices they are.
 const RG = {'1D':1, '1W':7, '1M':30, '3M':91, '6M':182, '1Y':365, '3Y':1096, 'All':1e5};
@@ -1531,11 +1571,12 @@ $('mX').onclick = () => { location.hash = '#market'; };
 
 // ---------- pages ----------
 function route() {
-  const v = ['calendar', 'earnings', 'news', 'market'].find(x => location.hash.slice(1).startsWith(x)) || 'calendar';
+  const v = ['calendar', 'earnings', 'news', 'market', 'about'].find(x => location.hash.slice(1).startsWith(x)) || 'calendar';
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   document.querySelectorAll('nav a[href^="#"]').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  ({calendar, earnings:earn, news, market})[v](); tick();
-  if (location.hash !== route.last) { route.last = location.hash; scrollTo(0, 0); }
+  ({calendar, earnings:earn, news, market, about})[v](); tick();
+  $('foot').dataset.on = v;
+  if (location.hash !== route.last) { route.last = location.hash; scrollTo(0, 0); if (location.hash === '#about=pictures') $('abPics').scrollIntoView({block:'center'}); }
 }
 addEventListener('hashchange', route);
 // The logo and the name go home: the calendar on this week, from the top, with nothing searched or opened. The filters stay as picked.
@@ -1546,11 +1587,14 @@ document.querySelector('.brand').onclick = e => {
   if (location.hash === '#calendar') calendar(); else location.hash = '#calendar';
   scrollTo(0, 0);
 };
-const srcs = list => [...new Set(list.map(e => e.src))].map(k => SRC[k]).filter(Boolean), used = srcs([...EV, ...HOL]), from = srcs(D.news || []);
-const links = (list, name) => list.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.credit || s.name)}">${esc(s[name])}</a>`).join(', ');
-$('foot').innerHTML = `<p>Owlstreet is a plain, table-first economic calendar, with news and market prices. Data built ${esc(ago(D.built))}. No forecasts, no broker data: release dates and figures come from the official sources below.</p>
-  <p>Calendar sources: ${links(used, 'short')}. News sources: ${links(from, 'name')}; UK government headlines are public sector information under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>. Currencies: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a>. Prices: <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>, <a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a>. Our charts are drawn with Lightweight Charts™, copyright © 2025 <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView, Inc.</a>; share and stock index charts are TradingView's own. Company names in the search: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>. Company filings and earnings: <a href="https://www.sec.gov/" target="_blank" rel="noopener">SEC EDGAR</a>.</p>`;
-$('nCred').innerHTML = `<summary>Picture credits</summary>Pictures of the president are from the White House's own videos, and UK ministers' portraits from GOV.UK (Open Government Licence v3.0). The others are cropped from Wikimedia Commons: ${(D.pics || [])
+// The texts about the data and its sources have a page of their own, opened from the foot of every page.
+function about() {
+  $('abTz').textContent = `Times are ${zName(TZ)} time (${zOff(TZ)})${isLocal(TZ) ? ', your local time' : ''}. You can change that in Settings.`;
+  $('abAt').textContent = `Data built ${ago(D.built)}`;
+}
+for (const [id, list, name] of [['abCal', EV, 'short'], ['abHol', HOL, 'short'], ['abNews', D.news || [], 'name']])
+  $(id).innerHTML = [...new Set(list.map(e => e.src))].map(k => SRC[k]).filter(Boolean).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.credit || s.name)}">${esc(s[name])}</a>`).join('');
+$('nCred').innerHTML = `Pictures of the president are from the White House's own videos, and UK ministers' portraits from GOV.UK (Open Government Licence v3.0). The others are cropped from Wikimedia Commons: ${(D.pics || [])
   .map(([what, by, lic, url, page]) => `<a href="${esc(page)}" target="_blank" rel="noopener">${esc(what)}</a> by ${esc(by)} (${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(lic)}</a>` : esc(lic.toLowerCase())})`).join(', ')}.`;
 // Browsers keep a copy of this page for ten minutes, so a visitor could still be looking at an old one after a change.
 // On opening it and on coming back to it, see if a newer one is live and load that, on the same dates.
