@@ -789,7 +789,7 @@ function sessions() {
   const side = (s, e) => { if (u === 'day') return Math.max(s, d0) + Math.min(e, d1) > d0 + d1; const i = edge.findLastIndex(x => x <= Math.max(s, d0)); return (s + e) / 2 - edge[i] > 432e5; };
   const put = (s, e) => `left:${pos(Math.max(s, d0))};width:${(pct(Math.min(e, d1)) - pct(Math.max(s, d0))).toFixed(3)}%${s < d0 ? ';border-top-left-radius:0;border-bottom-left-radius:0' : ''}${e > d1 ? ';border-top-right-radius:0;border-bottom-right-radius:0' : ''}`;
   const line = R.map((r, i) => r.segs.map(([s, e]) => `<div class="sbar${s <= now && now < e ? ' on' : e <= now ? ' past' : ''}${s < d0 ? ' cut' : ''}" style="--i:${i};${put(s, e)}" data-s="${s}" data-e="${e}">${u === 'month' ? '' : `<span class="lb${side(s, e) ? ' l' : ''}"><b>${esc(r.n)}</b>${u === 'day' ? both(s, e) : ''}</span>`}</div>`).join('')).join('')
-    + (u === 'month' ? '' : days.map((k, i) => shut(k) ? `<div class="scl" style="left:${at[i].toFixed(3)}%;width:${(wt[i] / sum * 100).toFixed(3)}%"><b>Market closed</b>${esc(shut(k))}</div>` : '').join(''));
+    + (u === 'month' ? '' : days.map((k, i) => shut(k) ? `<div class="scl" style="left:${at[i].toFixed(3)}%;width:${(wt[i] / sum * 100).toFixed(3)}%"><b>Bank holiday</b>${esc(shut(k))}</div>` : '').join(''));
 
   // the events in words: a week has each day's under it, a month has its days written out
   const onDay = k => `${kFmt(k, {weekday:'short', month:'short', day:'numeric'})}`;
