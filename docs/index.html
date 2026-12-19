@@ -175,6 +175,22 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 #foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:12.5px;padding-top:16px;padding-bottom:30px}footer a{color:inherit}footer a:hover{color:var(--ink)}
 footer .abl{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 11px;border:1px solid color-mix(in srgb,var(--amber) 40%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--amber) 9%,transparent);color:var(--at);font-size:13px;font-weight:500;text-decoration:none;transition:border-color .15s,box-shadow .15s}
 footer .abl:hover,footer .abl:focus-visible{color:var(--at);border-color:var(--amber);box-shadow:0 0 14px color-mix(in srgb,var(--amber) 45%,transparent)}footer[data-on=about] .abl,footer:not([data-on=news]) #fPic{display:none}
+/* earnings calendar: five weekdays by five weeks in one frame, like the trading sessions */
+.ecal{margin-bottom:14px}.ecal .shd .ti{flex:1 1 0;min-width:0}#ecT{min-width:136px;text-align:center}#eBox,#eList .r.ev{scroll-margin-top:80px}.ecal .tbtn:disabled{opacity:.35;pointer-events:none}
+.ecal .leg{flex-wrap:wrap;gap:5px 14px;color:var(--mute)}.leg .pre,.leg .post,.ecc i{flex:none;box-sizing:border-box;width:7px;height:7px;border:1.5px solid var(--amber);border-radius:50%;background:none}.leg .pre,.ecc.pre i{background:var(--amber)}.ecc.mid i{background:linear-gradient(90deg,var(--amber) 50%,transparent 50%)}
+.leg em,.ecc{--c:var(--mute);border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:6px;background:color-mix(in srgb,var(--c) 13%,var(--panel))}.leg em{width:13px;height:10px;border-radius:3px}.leg .up,.ecc.up{--c:var(--up)}.leg .dn,.ecc.dn{--c:var(--down)}.ecal .ex{border-style:dashed;background:none}
+.ecw,.ecg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 16px}.ecw{padding:4px 0 8px;text-align:center;font-size:12.5px;color:var(--mute)}
+.ecg{margin-bottom:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--chip) 38%,transparent)}
+.ecd{position:relative;height:104px;padding:6px;border:solid var(--line);border-width:0 1px 1px 0;transition:background .15s}.ecd:nth-child(5n){border-right:0}.ecd:nth-child(n+21){border-bottom:0}
+.ecd.has{cursor:pointer}.ecd.has:hover{background:color-mix(in srgb,var(--amber) 7%,transparent)}.ecd.sel{background:color-mix(in srgb,var(--amber) 12%,transparent);box-shadow:inset 0 0 0 1.5px var(--amber)}
+.ecd.we{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--line) 55%,transparent) 0 1px,transparent 1px 7px)}.ecd.out>*{opacity:.42}
+.ech{display:flex;align-items:center;gap:8px;height:20px;margin-bottom:5px}.ech small{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ech .dn{min-width:22px;height:20px;padding:0 5px;border:0;border-radius:999px;background:none;font:600 13px/20px "Space Grotesk",sans-serif;color:var(--mute);text-align:center}.ech button.dn{color:var(--ink);cursor:pointer}.ecd.td .ech .dn{background:var(--silver);color:var(--on)}
+.ecs{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:4px}
+.ecc{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;height:20px;padding:0;font:600 10.5px/1 "JetBrains Mono",monospace;color:var(--ink);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.ecc:hover,.ecc:focus-visible{border-color:var(--amber);box-shadow:0 0 10px color-mix(in srgb,var(--amber) 35%,transparent)}.ecc.more{border-color:transparent;background:none;color:var(--at)}#tip .two time small{margin-left:4px}
+@media(max-width:760px){.ecw,.ecg{margin-left:12px;margin-right:12px}.ecg{margin-bottom:12px}.ecd{height:100px;padding:4px 3px}.ech{margin-bottom:3px}.ecc{gap:3px;font-size:10px}.ech small{display:none}.ecal .shd .ti{flex:1 0 100%}.ecal .range{margin-right:auto}#ecT{min-width:124px}#eBox,#eList .r.ev{scroll-margin-top:118px}}
+@media(max-width:345px){#ecT{min-width:0;padding:0 4px;font-size:14px}.ecal .shd{gap:8px 4px}.ecal .range{gap:2px}#ecNow{padding:4px 9px;font-size:12px}}
 /* about: what each page shows and its sources, in two columns */
 .abi{margin:0;padding:16px 16px 2px;max-width:78ch;font-size:15px}.abg{columns:2;column-gap:14px;padding:14px 16px 16px}
 .abg section{break-inside:avoid;padding:16px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--chip) 38%,transparent);font-size:13.5px;color:var(--mute)}
@@ -426,8 +442,13 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
 
   <!-- EARNINGS -->
   <section class="view" id="v-earnings">
-    <div class="box">
-      <div class="bhead"><h1>Earnings</h1><div class="pill sm" id="eTabs"></div>
+    <div class="box ecal">
+      <div class="shd"><div class="ti"><div class="tt"><h2>Earnings calendar</h2></div><div class="leg" id="ecLeg"></div></div>
+        <div class="range"><button class="tbtn" id="ecP" aria-label="Earlier month">‹</button><span id="ecT" aria-live="polite"></span><button class="tbtn" id="ecN" aria-label="Later month">›</button></div><button class="tbtn" id="ecNow">This month</button></div>
+      <div class="ecw" id="ecW" aria-hidden="true"></div><div class="ecg" id="ecG"></div>
+    </div>
+    <div class="box" id="eBox">
+      <div class="bhead"><h1>Earnings</h1><div class="pill sm" id="eTabs"></div><button class="tbtn" id="eDay" aria-pressed="true" hidden></button>
         <div class="tools"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="eQ" placeholder="Company or ticker" aria-label="Search companies" autocomplete="off"></label></div></div>
       <div class="cal" id="eList" role="table" aria-label="Company earnings"></div>
     </div>
@@ -460,7 +481,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
           <h3>Releases</h3><div class="src" id="abCal"></div><h3>Bank holidays</h3><div class="src" id="abHol"></div></section>
         <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16v-5m5 5V6m5 10v-7"/></svg>Earnings</h2><ul>
           <li>Results of 159 large US companies, from their own SEC filings. Dates are US dates, and there are no analyst forecasts.</li>
-          <li>EPS is profit per share (diluted). The percentages compare with the same quarter a year earlier. A dash means the figure isn't in a filing yet.</li>
+          <li>EPS is profit per share (diluted). The percentages compare with the same quarter a year earlier. A dash means the figure isn't in a filing yet. In the earnings calendar, green means EPS rose from a year earlier and red means it fell.</li>
           <li>The SEC doesn't publish coming dates, so expected dates are Owlstreet's estimates from last year's. In a test on past reports, 55% were right to the day and 97% within a week. Check with the company before relying on one.</li></ul>
           <h3>Filings and earnings</h3><div class="src"><a href="https://www.sec.gov/" target="_blank" rel="noopener">SEC EDGAR</a></div></section>
         <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5m-5 4h5"/></svg>News</h2><ul>
@@ -742,10 +763,10 @@ function tipSession(t) {
 }
 document.addEventListener('pointerover', e => {
   if (e.pointerType !== 'mouse') return;
-  const t = e.target.closest?.('[title],[data-tip],.sev,.sbar,.nw[data-ev]'); if (t === tipFor) return;
+  const t = e.target.closest?.('[title],[data-tip],.sev,.sbar,.nw[data-ev],.ecc[data-id]'); if (t === tipFor) return;
   hideTip(); if (!t) return;
   if (t.title) { if (!t.hasAttribute('aria-label') && !t.textContent.trim()) t.setAttribute('aria-label', t.title); t.dataset.tip = t.title; t.removeAttribute('title'); }
-  const c = t.matches('.nw') && t.querySelector('.t'), rich = t.matches('.sev') ? tipEvents(t) : t.matches('.sbar') ? tipSession(t) : '';
+  const c = t.matches('.nw') && t.querySelector('.t'), rich = t.matches('.sev') ? tipEvents(t) : t.matches('.sbar') ? tipSession(t) : t.matches('.ecc[data-id]') ? tipEarn(t) : '';
   const html = rich || (c ? (c.scrollHeight > c.clientHeight + 1 ? esc(c.textContent) : '') : esc(t.dataset.tip || '').replace(/\n/g, '<br>'));
   if (!html) return;
   tipFor = t; tipWait = setTimeout(() => t.isConnected && showTip(t, html, !rich), rich ? 60 : 350);
@@ -766,7 +787,7 @@ for (const ev of ['pointerdown', 'scroll', 'keydown']) addEventListener(ev, hide
 // left out on purpose. Overnight trading started on Sunday 6 December 2026 and belongs to the date it ends on, so there is none on
 // the evening before a holiday; until then the trading day began at 4am in New York.
 // Once a year: add the next year's dates here.
-const NQ_SHUT = {
+const NQ_SHUT = {'2025-12-25':'Christmas Day',
   '2026-01-01':"New Year's Day", '2026-01-19':'Martin Luther King Jr. Day', '2026-02-16':'Presidents Day', '2026-04-03':'Good Friday', '2026-05-25':'Memorial Day',
   '2026-06-19':'Juneteenth', '2026-07-03':'Independence Day', '2026-09-07':'Labor Day', '2026-11-26':'Thanksgiving Day', '2026-12-25':'Christmas Day',
   '2027-01-01':"New Year's Day", '2027-01-18':'Martin Luther King Jr. Day', '2027-02-15':'Presidents Day', '2027-03-26':'Good Friday', '2027-05-31':'Memorial Day',
@@ -1073,15 +1094,16 @@ const usd = v => v == null ? '–' : (v < 0 ? '−$' : '$') + Math.abs(v).toFixe
 const big = v => { if (v == null) return '–'; const a = Math.abs(v), [d, u] = a >= 1e12 ? [1e12, 'T'] : a >= 1e9 ? [1e9, 'B'] : [1e6, 'M']; return `${v < 0 ? '−' : ''}$${(a / d).toFixed(a / d >= 100 ? 0 : a / d >= 10 ? 1 : 2)}${u}`; };
 // The change from a year ago. From zero or a loss a percentage says nothing, so that shows the old figure instead.
 const yoy = (v, ya, f) => v == null || ya == null ? '' : `<small class="${v > ya ? 'up' : v < ya ? 'down' : ''}">${ya > 0 ? (v >= ya ? '+' : '−') + Math.abs((v / ya - 1) * 100).toFixed(1) + '%' : `from ${f(ya)}`}</small>`;
-let EN = {tab:'up', q:'', n:60}; const eOpen = new Set();
+let EN = {tab:'up', q:'', n:60, day:''}; const eOpen = new Set();
 const eDate = (k, o = {month:'short', day:'numeric', year:'numeric'}) => esc(kFmt(k, o));
 function earn() {
   // #earnings=TICKER opens the page on one company.
   const lk = /^#earnings=([A-Z.-]{1,8})$/i.exec(location.hash)?.[1];
-  if (lk && earn.lk !== lk) { EN = {tab:'up', q:lk.toUpperCase(), n:60}; $('eQ').value = EN.q; }
+  if (lk && earn.lk !== lk) { EN = {tab:'up', q:lk.toUpperCase(), n:60, day:''}; $('eQ').value = EN.q; }
   earn.lk = lk;
   const q = EN.q.toLowerCase(), hit = r => !q || r.tk.toLowerCase().startsWith(q) || `${r.name} ${D.companies?.[r.tk]?.name || ''}`.toLowerCase().includes(q);
-  const all = ERN.filter(hit), t0 = nyDay(), up = EN.tab === 'up';
+  const all = ERN.filter(r => hit(r) && (!EN.day || r.date === EN.day)), t0 = nyDay(), up = EN.tab === 'up';
+  $('eDay').hidden = !EN.day; if (EN.day) $('eDay').innerHTML = `${eDate(EN.day, {weekday:'short', month:'short', day:'numeric', year:'numeric'})} <span aria-hidden="true">✕</span>`;
   $('eTabs').innerHTML = [['up', 'Upcoming'], ['done', 'Reported']].map(([k, l]) => `<button type="button" data-t="${k}" aria-pressed="${EN.tab === k}">${l} <span class="num">${all.filter(r => !!r.done === (k === 'done')).length}</span></button>`).join('');
   const rows = all.filter(r => !r.done === up).map(r => ({...r, k:up && r.date < t0 ? '' : r.date}))
     .sort((a, b) => (up ? a.k.localeCompare(b.k) : b.k.localeCompare(a.k)) || WHEN[a.when][1] - WHEN[b.when][1]);
@@ -1097,7 +1119,7 @@ function earn() {
       <div class="c-det"><button class="det" aria-expanded="${op}" aria-label="Details: ${esc(r.name)}" title="Details">${ICON}</button></div></div>`;
     if (op) html += eDetail(r, t0);
   }
-  if (!rows.length) html += `<div class="empty">${!ERN.length ? 'The earnings data has not loaded.' : `No company on this list matches “${esc(EN.q)}”.`}</div>`;
+  if (!rows.length) html += `<div class="empty">${!ERN.length ? 'The earnings data has not loaded.' : EN.q ? `No company on this list matches “${esc(EN.q)}”.` : 'No company on this list for that day.'}</div>`;
   if (rows.length > EN.n) html += `<div class="empty"><button class="lnk" id="eMore">Show more (${rows.length - EN.n} ${up ? 'later' : 'older'})</button></div>`;
   $('eList').innerHTML = html;
 }
@@ -1116,14 +1138,56 @@ function eDetail(r, t0) {
       <dt>Share price</dt><dd><a class="cbtn" href="#market=${esc(r.tk.replace('-', '.'))}" title="See the chart" aria-label="See the chart of ${esc(D.companies?.[r.tk]?.name || r.name)}">${CANDLES}</a></dd></dl></div>
     <div><h4>Last reports</h4><table><tr><th>Reported</th><th>Quarter to</th><th>EPS</th><th>Revenue</th></tr>${hist.map(x => `<tr><td>${x.url ? report(x.url, eDate(x.date)) : eDate(x.date)}</td><td>${eDate(x.end, {month:'short', day:'numeric'})}</td><td><b>${usd(x.eps)}</b></td><td>${big(x.rev)}</td></tr>`).join('')}</table></div></div>`;
 }
-$('eTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; EN.tab = b.dataset.t; EN.n = 60; earn(); $('eTabs').querySelector(`[data-t="${EN.tab}"]`)?.focus({preventScroll:true}); };
-$('eQ').oninput = () => { EN.q = $('eQ').value.trim(); EN.n = 60; if (location.hash.includes('=')) history.replaceState(null, '', route.last = '#earnings'); earn(); };
+$('eTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; EN.tab = b.dataset.t; EN.n = 60; if (EN.day && !ERN.some(r => r.date === EN.day && !!r.done === (EN.tab === 'done'))) pickDay(''); else earn(); $('eTabs').querySelector(`[data-t="${EN.tab}"]`)?.focus({preventScroll:true}); };
+$('eQ').oninput = () => { EN.q = $('eQ').value.trim(); EN.n = 60; if (EN.day) pickDay(''); if (location.hash.includes('=')) history.replaceState(null, '', route.last = '#earnings'); earn(); };
 $('eList').addEventListener('click', e => {
   if (e.target.closest('#eMore')) { EN.n += 60; return earn(); }
   const r = e.target.closest('.r.ev'); if (!r || e.target.closest('a')) return;
   eOpen.has(r.dataset.id) ? eOpen.delete(r.dataset.id) : eOpen.add(r.dataset.id); earn();
   $('eList').querySelector(`.r.ev[data-id="${CSS.escape(r.dataset.id)}"] .det`)?.focus({preventScroll:true});
 });
+
+// ---------- earnings calendar ----------
+// A month of weekdays (nobody on the list reports at a weekend), always five weeks, so it keeps its size from month to month.
+// Each day has its companies, the largest first, as many as fit. Picking a day or a company shows it in the list below.
+let EC = '';  // the month, 2027-01
+const EC_LIM = (d => [d[0], d.at(-1)].map(k => (k || '').slice(0, 7)))(ERN.map(r => r.date).sort());  // the first and last month with a report
+const ecStep = n => { const d = new Date(EC + '-15T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 7); };
+const ecCols = () => { const c = $('ecG').querySelector('.ecs'); return c ? Math.max(1, Math.floor((c.clientWidth + 4) / (NARROW.matches ? 44 : 54))) : 0; };
+function earnCal() {
+  const t0 = nyDay(), d = (EC ||= t0.slice(0, 7)) + '-01', w = new Date(d + 'T12:00:00Z').getUTCDay(), a = addDays(d, w === 6 ? 2 : 1 - w);
+  $('ecT').textContent = kFmt(d, {month:'long', year:'numeric'});
+  $('ecP').disabled = EC <= EC_LIM[0]; $('ecN').disabled = EC >= EC_LIM[1]; $('ecNow').setAttribute('aria-pressed', EC === t0.slice(0, 7));
+  $('ecLeg').innerHTML = '<span><i class="pre"></i>Before the open</span><span><i class="post"></i>After the close</span><span><em class="up"></em>EPS up on the year</span><span><em class="dn"></em>Down</span><span title="The SEC doesn\'t publish coming dates, so these are Owlstreet\'s estimates"><em class="ex"></em>Expected</span>';
+  $('ecW').innerHTML = [0, 1, 2, 3, 4].map(i => `<span>${esc(kFmt(addDays(a, i), {weekday: NARROW.matches ? 'short' : 'long'}))}</span>`).join('');
+  const days = Array.from({length:25}, (_, i) => addDays(a, Math.floor(i / 5) * 7 + i % 5));
+  if (!ecCols()) $('ecG').innerHTML = '<div class="ecd"><div class="ecs"></div></div>'.repeat(25);
+  const cols = earnCal.cols = ecCols(), fit = cols * 3;
+  $('ecG').style.setProperty('--cols', cols);
+  $('ecG').innerHTML = days.map(k => {
+    const g = ERN.filter(r => r.date === k), n = g.length, show = n > fit ? g.slice(0, fit - 1) : g, rest = g.slice(show.length), hol = NQ_SHUT[k];
+    return `<div class="ecd${k.slice(0, 7) !== EC ? ' out' : ''}${k === t0 ? ' td' : ''}${hol ? ' we' : ''}${n ? ' has' : ''}${k === EN.day ? ' sel' : ''}" data-day="${k}"><div class="ech">${n ? `<button type="button" class="dn" aria-pressed="${k === EN.day}" aria-label="${eDate(k, {weekday:'long', month:'long', day:'numeric'})}: ${n} ${n === 1 ? 'company' : 'companies'}">${+k.slice(8)}</button>` : `<span class="dn">${+k.slice(8)}</span>`}${hol ? `<small>${esc(hol)}</small>` : ''}</div>
+      <div class="ecs">${show.map(r => `<button type="button" class="ecc ${r.when} ${!r.done ? 'ex' : r.eps == null || r.eps_ya == null || r.eps === r.eps_ya ? '' : r.eps > r.eps_ya ? 'up' : 'dn'}" data-id="${esc(r.id)}" aria-label="${esc(r.name)}, ${r.done ? 'reported' : 'expected'} ${WHEN[r.when][0]}"><i></i>${esc(r.tk)}</button>`).join('')}${rest.length ? `<button type="button" class="ecc more" title="${esc(rest.map(r => r.name).join(', '))}">+${rest.length}</button>` : ''}</div></div>`;
+  }).join('');
+}
+// a company in the calendar: its figures, or last year's while it is only expected
+function tipEarn(t) {
+  const r = ERN.find(x => x.id === t.dataset.id), rows = r.done ? [['EPS', usd(r.eps) + ' ' + yoy(r.eps, r.eps_ya, usd)], ['Revenue', big(r.rev) + ' ' + yoy(r.rev, r.rev_ya, big)]] : [['EPS a year ago', usd(r.eps_ya)], ['Revenue a year ago', big(r.rev_ya)]];
+  return `<h5>${esc(r.name)}<em>${r.done ? 'reported' : 'our estimate'}</em></h5><div class="g two"><span>${r.done ? 'Day' : 'Around'}</span><time>${tipDay(r.date)}</time><span>Time</span><time>${WHEN[r.when][0]}</time>${rows.map(([l, v]) => `<span>${l}</span><time>${v}</time>`).join('')}</div>`;
+}
+// Shows one day's companies in the list ('' for all of them), with one opened if it was the one picked.
+function pickDay(k, id) {
+  EN = {...EN, day:k, n:60};
+  if (k) { const g = ERN.filter(r => r.date === k); EN.q = $('eQ').value = ''; EN.tab = (id ? g.find(r => r.id === id) : g.find(r => r.done))?.done ? 'done' : 'up'; if (location.hash.includes('=')) history.replaceState(null, '', route.last = '#earnings'); }
+  if (id) eOpen.add(id);
+  earn(); earnCal();
+  if (k) (id && $('eList').querySelector(`.r.ev[data-id="${CSS.escape(id)}"]`) || $('eBox')).scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+}
+$('ecG').onclick = e => { const c = e.target.closest('.ecd.has'); if (!c) return; const x = e.target.closest('[data-id]'), k = c.dataset.day; pickDay(!x && k === EN.day ? '' : k, x?.dataset.id); $('ecG').querySelector(x ? `[data-id="${CSS.escape(x.dataset.id)}"]` : `[data-day="${k}"] .dn`)?.focus({preventScroll:true}); };
+for (const [id, n] of [['ecP', -1], ['ecN', 1]]) $(id).onclick = () => { EC = ecStep(n); earnCal(); };
+$('ecNow').onclick = () => { EC = ''; earnCal(); };
+$('eDay').onclick = () => { pickDay(''); $('eQ').focus({preventScroll:true}); };
+addEventListener('resize', () => { if ($('v-earnings').classList.contains('on') && ecCols() !== earnCal.cols) earnCal(); });
 
 // ---------- stock indexes ----------
 // Their owners license the index values and no free source lets a public website show them, so these are TradingView's free
@@ -1574,7 +1638,7 @@ function route() {
   const v = ['calendar', 'earnings', 'news', 'market', 'about'].find(x => location.hash.slice(1).startsWith(x)) || 'calendar';
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   document.querySelectorAll('nav a[href^="#"]').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  ({calendar, earnings:earn, news, market, about})[v](); tick();
+  ({calendar, earnings: () => { earn(); earnCal(); }, news, market, about})[v](); tick();
   $('foot').dataset.on = v;
   if (location.hash !== route.last) { route.last = location.hash; scrollTo(0, 0); if (location.hash === '#about=pictures') $('abPics').scrollIntoView({block:'center'}); }
 }
