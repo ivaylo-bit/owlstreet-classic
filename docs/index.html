@@ -23,6 +23,13 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.1;margin:0}
 .num{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+/* scrollbars with a mouse: a slim bar in the theme's colour, without arrows. Phones keep their own, which fade away. */
+@media(hover:hover) and (pointer:fine){
+  ::-webkit-scrollbar{width:12px;height:12px}::-webkit-scrollbar-button{display:none}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+  ::-webkit-scrollbar-thumb{border:3px solid transparent;border-radius:99px;background:color-mix(in srgb,var(--amber) 42%,var(--panel)) padding-box}::-webkit-scrollbar-thumb:hover,::-webkit-scrollbar-thumb:active{background-color:var(--amber)}
+  nav::-webkit-scrollbar,.nfg::-webkit-scrollbar,.ix::-webkit-scrollbar{display:none}
+  @supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--amber) 42%,var(--panel)) transparent}}
+}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
 .mute{color:var(--mute)}
 /* header, as on the main site */
@@ -203,7 +210,6 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .sfx{display:flex;flex-direction:column;height:var(--T)}
 /* the page stays long enough for the calendar's buttons to keep their place on the screen on a day with no events */
 #v-calendar{min-height:calc(100vh + 460px)}
-.swk,.sevl,.sscr{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mute) 45%,transparent) transparent}
 .sess .sm{display:none}
 .shd{display:flex;align-items:center;gap:10px 14px;padding:14px 16px 10px}
 .shd .ti{flex:none;display:grid;gap:4px;margin-right:auto}
