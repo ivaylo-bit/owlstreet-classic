@@ -447,30 +447,6 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
 .tbtn:hover:not([aria-pressed=true]),.pill button:hover:not([aria-pressed=true]){color:var(--ink);border-color:color-mix(in srgb,var(--amber) 60%,var(--line));box-shadow:0 0 12px color-mix(in srgb,var(--amber) 30%,transparent)}
 .tbtn:hover:not([aria-pressed=true])::before,.pill button:hover:not([aria-pressed=true])::before{opacity:.22}
 .dx{border-color:color-mix(in srgb,var(--amber) 45%,var(--line))}
-/* currency cards under the calendar: the box and its cards keep one size, whatever is picked */
-.cur{margin-top:14px}
-.cur .shd{flex-wrap:wrap;padding-bottom:12px}.cur .shd .sub{min-height:20px}
-.ckg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:176px;gap:10px;padding:0 16px 16px;min-height:378px}
-.ck{position:relative;display:flex;flex-direction:column;min-width:0;padding:11px 13px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none;overflow:hidden;transition:border-color .15s,box-shadow .15s}
-a.ck:hover,a.ck:focus-visible{border-color:color-mix(in srgb,var(--amber) 60%,var(--line));box-shadow:0 0 14px color-mix(in srgb,var(--amber) 24%,transparent);text-decoration:none}
-a.ck:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
-.ckh,.ckp,.ckr{display:flex;align-items:baseline;justify-content:space-between;gap:8px;white-space:nowrap}
-.ckh b{font-size:13.5px;font-weight:600;letter-spacing:.2px}
-.ckh em{font-style:normal;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;padding:2px 8px;border-radius:999px;color:var(--k,var(--mute));background:color-mix(in srgb,var(--k,var(--mute)) 13%,transparent)}
-.ck.up,.cks .up{--k:var(--up);color:var(--ink)}.ck.down,.cks .down{--k:var(--down);color:var(--ink)}
-.ckp{margin-top:1px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}.ckp .num{font-size:19px;font-weight:600;color:var(--ink)}.ckp i{font-style:normal;color:var(--at)}
-.ck svg{flex:1;min-height:0;width:100%;margin:7px 0 6px;display:block}
-.ck svg path{vector-effect:non-scaling-stroke;stroke-width:1.1}.ck svg .u{stroke:var(--up);fill:var(--up)}.ck svg .d{stroke:var(--down);fill:none}
-.ck svg .b{stroke:var(--mute);stroke-opacity:.45;stroke-dasharray:2 3;vector-effect:non-scaling-stroke}
-.ckr{align-items:center;font-size:10.5px;color:var(--mute);font-variant-numeric:tabular-nums}
-.ckr u{position:relative;flex:1;height:3px;border-radius:3px;background:var(--line);text-decoration:none}.ckr s{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--silver);box-shadow:0 0 0 2px var(--bg)}
-.cks ol{flex:1;display:grid;grid-template-rows:repeat(8,1fr);list-style:none;margin:6px 0 0;padding:0}
-.cks li{display:grid;grid-template-columns:30px 1fr 50px;align-items:center;gap:8px;font-size:11px;font-variant-numeric:tabular-nums}.cks li b{font-weight:600}.cks li span{text-align:right;color:var(--k,var(--mute))}
-.cks u{position:relative;height:6px;border-radius:3px;background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat;text-decoration:none}.cks s{position:absolute;top:0;height:100%;border-radius:3px;background:var(--k,var(--mute))}
-.ck .empty{flex:1;display:grid;place-items:center;padding:0;font-size:12.5px;color:var(--mute)}
-@media(max-width:960px){.ckg{grid-template-columns:repeat(2,minmax(0,1fr));min-height:750px}}
-@media(max-width:520px){.ckg{gap:8px;padding:0 10px 12px;grid-auto-rows:168px;min-height:708px}.ck{padding:10px 10px 9px}.cur .shd{padding:12px}.ckp .num{font-size:16px}.ckp{font-size:11px}.ckh b{font-size:12.5px}.ckh em{font-size:11px;padding:2px 6px}.ckr{font-size:10px;gap:6px}.cks li{grid-template-columns:26px 1fr 44px;gap:5px;font-size:10.5px}}
-@media(max-width:345px){.ckg{padding:0 8px 10px}.ck{padding:10px 8px 9px}.ckp .num{font-size:15px}.ckp{font-size:10px}.ckp,.ckh{gap:4px}.ckh em{font-size:10px;padding:2px 5px}.cks .ckh b{font-size:11px;letter-spacing:0}.cks li{grid-template-columns:24px 1fr 40px;gap:4px;font-size:10px}.ckr{font-size:9px;gap:5px}}
 </style>
 </head>
 <body>
@@ -509,10 +485,6 @@ a.ck:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
         <div class="fbar"><span class="fsum" id="fSum" aria-live="polite"></span><button class="ftog" id="fTog" aria-expanded="true" aria-controls="fBody"><span>Hide filters</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
       </div>
       <div class="cal" id="cal"></div>
-    </div>
-    <div class="box cur" id="cur">
-      <div class="shd"><div class="ti"><div class="tt"><h2>Currencies</h2><div class="seg" id="cSet" role="group" aria-label="Pairs to show"></div></div><div class="sub" id="cAt" aria-live="polite">Loading the prices…</div></div><div class="seg" id="cPer" role="group" aria-label="Period"></div></div>
-      <div class="ckg" id="cGrid"></div>
     </div>
   </section>
 
@@ -589,7 +561,6 @@ a.ck:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
         <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-9m-6 0h6v6"/></svg>Market</h2><ul>
           <li>Daily closing prices from free official and open sources, not live quotes.</li>
           <li><b>Currencies:</b> ECB reference rates. Their last price, 1 day change and 1D line come from CoinGecko every 5 minutes, worked out from its Bitcoin price in each currency (within about 0.1% of traded rates).</li>
-          <li><b>Currency cards under the calendar:</b> the same CoinGecko prices, every hour for 30 days, and every 5 minutes for the last day. They are not a broker's bid prices. A candle is an hour on 1D, 4 hours on 1W and a day on 1M, and the changes are counted from where the first one opens. The market is closed at weekends, so the cards then show the last trading hours. A pip is 0.0001, or 0.01 for pairs with the yen. Strongest to weakest is each currency's average change against the seven others.</li>
           <li><b>Oil, gas, other metals and indexes:</b> FRED (Federal Reserve Bank of St. Louis).</li>
           <li><b>US Treasury yields:</b> the US Treasury's own daily tables. They change in percentage points.</li>
           <li><b>Crypto, gold and silver:</b> CoinGecko, updated about hourly. Gold and silver are the prices of tokens that each stand for 1 oz of the metal (PAX Gold and Kinesis Silver).</li>
@@ -2216,60 +2187,11 @@ function route() {
   if (sub && ST.cm !== (sub === 'reports' ? 'y' : 'q')) { ST.cm = sub === 'reports' ? 'y' : 'q'; save(); }
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   document.querySelectorAll('nav a[href^="#"]').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  ({calendar: () => { calendar(); cardsIn(); }, companies: () => { cMode(); if (Y() && !D.reports) repIn(); earn(); earnCal(); const k = earn.lk?.toUpperCase(); if (k && (CO()[k] || !(Y() ? D.reports : MORE.on)) && location.hash !== route.last) ST[SM()] = k; sumDraw(); }, news, market, about})[v](); tick();
+  ({calendar, companies: () => { cMode(); if (Y() && !D.reports) repIn(); earn(); earnCal(); const k = earn.lk?.toUpperCase(); if (k && (CO()[k] || !(Y() ? D.reports : MORE.on)) && location.hash !== route.last) ST[SM()] = k; sumDraw(); }, news, market, about})[v](); tick();
   $('foot').dataset.on = v;
   if (location.hash !== route.last) { route.last = location.hash; scrollTo(0, 0); if (v === 'companies' && earn.lk && ST[SM()]) pickSum(ST[SM()], 'now'); const at = {'#about=pictures':'abPics', '#about=account':'abMe'}[location.hash]; if (at) $(at).scrollIntoView({block:'center'}); }
 }
 addEventListener('hashchange', route);
-// ---------- currency cards ----------
-// Under the calendar: small candles of the main pairs for the last 24 hours, week or month of trading, from docs/fx.json (made by
-// fx_points in build_data.py, each currency's price in dollars). Loaded once the page is up, and the box keeps its size meanwhile.
-const CK = {d:['1D', 'last 24 hours', 'An hour'], w:['1W', 'last week', '4 hours'], m:['1M', 'last month', 'A day']}, CSET = {major:'Majors', cross:'Crosses'};
-const CPAIRS = {major:['EUR/USD', 'GBP/USD', 'USD/JPY', 'USD/CHF', 'AUD/USD', 'NZD/USD', 'USD/CAD'], cross:['EUR/GBP', 'EUR/JPY', 'GBP/JPY', 'AUD/JPY', 'EUR/AUD', 'GBP/AUD', 'AUD/CAD', 'CAD/CHF']};
-let CX = null;
-const nyDate = new Intl.DateTimeFormat('en-CA', {timeZone:'America/New_York'});
-// The candles of a pair. Every hour's price closes a candle or a part of one, and the 5-minute prices in between give it its highest and lowest.
-function cRows(pair, span) {
-  const [a, b] = pair.split('/'), col = (k, c) => c === 'USD' ? null : CX[k].v[CX.cur.indexOf(c)], at = k => { const A = col(k, a), B = col(k, b); return i => { const x = A ? A[i] : 1, y = B ? B[i] : 1; return x && y ? x / y : null; }; };
-  const H = at('h'), M = at('m'), hs = CX.h.t.map((t, i) => [t * 3600, H(i)]).filter(x => x[1]), five = new Map();
-  CX.m.t.forEach((t, i) => { const v = M(i), h = Math.ceil(t * 300 / 3600) * 3600; if (v) (five.get(h) || five.set(h, []).get(h)).push(v); });
-  const slot = {d:t => t, w:t => Math.floor((t - 1) / 14400), m:t => nyDate.format((t - 1 + 7 * 3600) * 1000)}[span], keep = {d:24, w:30, m:22}[span], out = [];
-  let last = null, key = null;
-  for (const [t, v] of hs) {
-    const k = slot(t), all = [v, ...(five.get(t) || [])];
-    if (k !== key) { out.push({o:last ?? v, h:last ?? v, l:last ?? v, t}); key = k; }
-    const c = out.at(-1); c.c = last = v; c.h = Math.max(c.h, ...all); c.l = Math.min(c.l, ...all); c.t = t;
-  }
-  return out.slice(1).slice(-keep);
-}
-function cSvg(cs) {
-  const W = 240, H = 64, n = cs.length, lo = Math.min(...cs.map(c => c.l)), hi = Math.max(...cs.map(c => c.h)), Y = v => 4 + (hi - v) / (hi - lo || 1) * (H - 8), s = W / n, w = Math.min(s * .62, 9);
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${W}" y1="${Y(cs[0].o).toFixed(1)}" y2="${Y(cs[0].o).toFixed(1)}" class="b"/>${cs.map((c, i) => {
-    const x = s * i + s / 2, t = Y(Math.max(c.o, c.c)), b = Math.max(Y(Math.min(c.o, c.c)), t + 1.2), f = v => v.toFixed(1);
-    return `<path class="${c.c >= c.o ? 'u' : 'd'}" d="M${f(x)} ${f(Y(c.h))}V${f(t)}M${f(x)} ${f(b)}V${f(Y(c.l))}M${f(x - w / 2)} ${f(t)}h${f(w)}V${f(b)}h${f(-w)}z"/>`; }).join('')}</svg>`;
-}
-function cards() {
-  const set = CSET[ST.cs] ? ST.cs : 'major', span = CK[ST.cp] ? ST.cp : 'd', seg = (id, o, on) => $(id).innerHTML = Object.entries(o).map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === on}"${Array.isArray(l) ? ` title="The ${l[1]} of trading" aria-label="The ${l[1]}"` : ''}>${Array.isArray(l) ? l[0] : l}</button>`).join('');
-  seg('cSet', CSET, set); seg('cPer', CK, span);
-  if (!CX) return;
-  const all = CPAIRS[set].map(p => [p, cRows(p, span)]), shut = !fxOpen(Date.now());
-  $('cAt').textContent = shut ? 'Market closed, last prices' : `Updated ${ago(CX.at)}`;
-  $('cGrid').innerHTML = all.map(([p, cs]) => {
-    if (cs.length < 3) return `<div class="ck"><div class="ckh"><b>${p}</b></div><div class="empty">No prices right now</div></div>`;
-    const pip = p.endsWith('JPY') ? .01 : .0001, o = cs[0].o, c = cs.at(-1).c, lo = Math.min(...cs.map(x => x.l)), hi = Math.max(...cs.map(x => x.h)), r = (c / o - 1) * 100, n = Math.round((c - o) / pip), dp = pip === .01 ? 2 : 4, f = v => v.toFixed(dp), P = f(c), k = r > 0 ? 'up' : r < 0 ? 'down' : '';
-    return `<a class="ck ${k}" href="#market=${p.replace('/', '')}" title="Open the ${p} chart"><span class="ckh"><b>${p}</b><em>${pct(r)}</em></span><span class="ckp"><span class="num">${P.slice(0, -2)}<i>${P.slice(-2)}</i></span><span>${n > 0 ? '+' : n < 0 ? '-' : ''}${Math.abs(n).toLocaleString('en-US')} ${Math.abs(n) === 1 ? 'pip' : 'pips'}</span></span>${cSvg(cs)}
-      <span class="ckr" title="Lowest and highest of the ${CK[span][1]}, and where the price is now"><span>${f(lo)}</span><u><s style="left:${((c - lo) / (hi - lo || 1) * 100).toFixed(1)}%"></s></u><span>${f(hi)}</span></span></a>`;
-  }).join('') + (set === 'major' ? strong(all) : '');
-}
-// The eighth card: how each currency did against the seven others on average.
-function strong(all) {
-  const v = {USD:0}; for (const [p, cs] of all) { if (cs.length < 3) return ''; const [a, b] = p.split('/'), r = Math.log(cs.at(-1).c / cs[0].o) * 100; v[a === 'USD' ? b : a] = a === 'USD' ? -r : r; }
-  const xs = Object.entries(v), m = xs.reduce((s, x) => s + x[1], 0) / xs.length, rows = xs.map(([c, r]) => [c, (r - m) * xs.length / (xs.length - 1)]).sort((a, b) => b[1] - a[1]), top = Math.max(...rows.map(x => Math.abs(x[1]))) || 1;
-  return `<div class="ck cks" title="Each currency's average change against the seven others"><span class="ckh"><b>Strongest to weakest</b></span><ol>${rows.map(([c, r]) => `<li class="${cls(r)}"><b>${c}</b><u><s style="${r < 0 ? 'right' : 'left'}:50%;width:${(Math.abs(r) / top * 50).toFixed(1)}%"></s></u><span>${pct(r)}</span></li>`).join('')}</ol></div>`;
-}
-for (const [id, k] of [['cSet', 'cs'], ['cPer', 'cp']]) $(id).onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; ST[k] = b.dataset.k; save(); cards(); $(id).querySelector(`[data-k="${ST[k]}"]`)?.focus({preventScroll:true}); };
-const cardsIn = () => cardsIn.p ||= getJson('fx.json').then(v => { CX = v; cards(); }, () => { cardsIn.p = null; $('cAt').textContent = 'The prices can’t be loaded right now'; });
-cards();
 // The rest of the companies: right away for the Companies page, else when the page has settled. Then what shows them is drawn again.
 const moreIn = () => moreCos().then(() => { if (MORE.on && !$('sRes').hidden) { const y = $('sRes').scrollTop; sFind(); $('sRes').scrollTop = y; } if (!MORE.on || Y() || !$('v-companies').classList.contains('on')) return; cMode(); earn(); earnCal(); });
 const repIn = () => moreReps().then(() => { if (!Y() || !$('v-companies').classList.contains('on')) return; cMode(); if (!$('sRes').hidden) sFind(); earn(); earnCal(); });
