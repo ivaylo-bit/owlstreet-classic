@@ -789,7 +789,7 @@ function sessions() {
   const side = (s, e) => { if (u === 'day') return Math.max(s, d0) + Math.min(e, d1) > d0 + d1; const i = edge.findLastIndex(x => x <= Math.max(s, d0)); return (s + e) / 2 - edge[i] > 432e5; };
   const put = (s, e) => `left:${pos(Math.max(s, d0))};width:${(pct(Math.min(e, d1)) - pct(Math.max(s, d0))).toFixed(3)}%${s < d0 ? ';border-top-left-radius:0;border-bottom-left-radius:0' : ''}${e > d1 ? ';border-top-right-radius:0;border-bottom-right-radius:0' : ''}`;
   const line = R.map((r, i) => r.segs.map(([s, e]) => `<div class="sbar${s <= now && now < e ? ' on' : e <= now ? ' past' : ''}${s < d0 ? ' cut' : ''}" style="--i:${i};${put(s, e)}" data-s="${s}" data-e="${e}">${u === 'month' ? '' : `<span class="lb${side(s, e) ? ' l' : ''}"><b>${esc(r.n)}</b>${u === 'day' ? both(s, e) : ''}</span>`}</div>`).join('')).join('')
-    + (u === 'month' ? '' : days.map((k, i) => shut(k) ? `<div class="scl" style="left:${at[i].toFixed(3)}%;width:${(wt[i] / sum * 100).toFixed(3)}%"><b>${isNq() ? 'US stocks' : 'Forex'} closed</b>${esc(shut(k))}</div>` : '').join(''));
+    + (u === 'month' ? '' : days.map((k, i) => shut(k) ? `<div class="scl" style="left:${at[i].toFixed(3)}%;width:${(wt[i] / sum * 100).toFixed(3)}%"><b>Market closed</b>${esc(shut(k))}</div>` : '').join(''));
 
   // the events in words: a week has each day's under it, a month has its days written out
   const onDay = k => `${kFmt(k, {weekday:'short', month:'short', day:'numeric'})}`;
@@ -817,7 +817,7 @@ function sessions() {
     : u === 'month' ? days.map(k => (holOn(k) ? holItem(holOn(k), onDay(k), k < t0) : '') + list.filter(e => e.k === k).map(e => item(e, `${onDay(k)}, ${tFmt(e.d)}`)).join('')).join('') : '';
   if (!list.length) {
     const later = EV.find(e => +e.d >= Math.max(now, d1) && big(e) && pass(e)), what = u === 'month' ? 'high-impact ' : '';
-    html += `<div class="none"><span>${all.length ? `The ${what}events ${name} are hidden by the calendar's filters.` : `${u !== 'day' || R.some(r => r.segs.length) ? '' : shut(a) ? `${isNq() ? 'The US stock market' : 'Forex'} is closed for ${shut(a)}. ` : `Weekend: ${isNq() ? 'the US stock market is' : 'all three sessions are'} closed. `}No ${what}news ${name}.`}${later ? ` Next: <b>${esc(later.title)}</b> (${esc(later.cur)}), ${esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(later.d))} at ${esc(tFmt(later.d))}.` : ''}</span></div>`;
+    html += `<div class="none"><span>${all.length ? `The ${what}events ${name} are hidden by the calendar's filters.` : `${u !== 'day' || R.some(r => r.segs.length) ? '' : shut(a) ? `Market closed for ${shut(a)}. ` : 'Market closed for the weekend. '}No ${what}news ${name}.`}${later ? ` Next: <b>${esc(later.title)}</b> (${esc(later.cur)}), ${esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(later.d))} at ${esc(tFmt(later.d))}.` : ''}</span></div>`;
   }
   const box2 = $('sesEv'), top = box2.scrollTop, up = () => [...box2.children].find(x => x.matches('.nw:not(.past)'));
   box2.innerHTML = html;
