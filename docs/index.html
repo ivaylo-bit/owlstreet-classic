@@ -196,7 +196,7 @@ footer .abl:hover,footer .abl:focus-visible{color:var(--at);border-color:var(--a
 @media(max-width:760px){.ecw,.ecg{margin-left:12px;margin-right:12px}.ecg{margin-bottom:12px}.ecd{height:100px;padding:4px 3px}.ech{margin-bottom:3px}.ecc{gap:2px;height:21px;font-size:9.5px}.ecc i{position:absolute;left:-2px;top:-2px;box-shadow:0 0 0 1.5px var(--panel)}.ecc.post i{background:var(--panel)}.ecc .lo{width:15px;height:15px}.ech small{display:none}.ecal .shd .ti{flex:1 0 100%}.ecal .range{margin-right:auto}#ecT{min-width:124px}#eBox,#eList .r.ev{scroll-margin-top:118px}}
 @media(max-width:345px){.ecc{gap:1px;font-size:8.5px;letter-spacing:-.3px}.ecc .lo{width:12px;height:12px;border-radius:3px;font-size:8px}#ecT{min-width:0;padding:0 4px;font-size:14px}.ecal .shd{gap:8px 4px}.ecal .range{gap:2px}#ecNow{padding:4px 9px;font-size:12px}}
 /* earnings summary: one company's reports together */
-#sBox{position:relative;z-index:3;overflow:visible;margin-bottom:14px;scroll-margin-top:80px}#sBox::before{margin:0 6px}#sRes li{grid-template-columns:28px minmax(0,1fr) auto}#sRes .lo{width:26px;height:26px;border-radius:7px;font-size:13px}#sRes{width:330px}
+#sBox{position:relative;z-index:3;overflow:visible;margin-bottom:14px;scroll-margin-top:80px}#sBox::before{margin:0 6px}#sRes li{grid-template-columns:28px minmax(0,1fr) auto}#sRes .lo{width:26px;height:26px;border-radius:7px;font-size:13px}#sRes{width:330px;overscroll-behavior:contain}#sRes.above{top:auto;bottom:calc(100% + 6px)}#sRes .no{padding:6px 10px;font-size:12px}
 .smq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:2px 16px 16px;font-size:13px;color:var(--mute)}.smq span:first-child{margin-right:4px}.smq button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 13px 4px 5px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--chip) 38%,transparent);color:var(--ink);font-size:13px;cursor:pointer;transition:border-color .15s,box-shadow .15s}.smq .lo{width:26px;height:26px;margin:0;border-radius:7px;font-size:13px}
 .smq button:hover,.smq button:focus-visible{border-color:var(--amber);box-shadow:0 0 12px color-mix(in srgb,var(--amber) 35%,transparent)}
 .smld{display:grid;place-items:center;min-height:640px;margin:0 16px;border-top:1px solid var(--line);color:var(--mute)}#sOut{transition:opacity .15s}#sOut.busy{opacity:.45;pointer-events:none}
@@ -707,8 +707,8 @@ const ACCENTS = [
 const BGROUPS = {pureblack:'Dark', white:'Light'}, AGROUPS = {silver:'Metals', sand:'Yellow and orange', terracotta:'Red and pink', magenta:'Purple', indigo:'Blue', turquoise:'Green', holo:'Blends'};  // the first one of each group: its title
 const lum = h => { const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4); return .2126*c[0]+.7152*c[1]+.0722*c[2]; };
 const contrast = (a,b) => { const x=lum(a), y=lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
-// Text on the theme's colour and its gradient: black or white, whichever is easier to read on the worst spot.
-const onTop = (a, g) => { const w = x => Math.min(...[a, g[1], g[2]].map(c => contrast(x, c))); return w('#0A0A0B') >= w('#FFFFFF') ? '#0A0A0B' : '#FFFFFF'; };
+// Text on the theme's colour and its gradient: black or white, whichever is easier to read on the worst spot (white when they are about equal).
+const onTop = (a, g) => { const w = x => Math.min(...[a, g[1], g[2]].map(c => contrast(x, c))); return w('#0A0A0B') >= 1.15 * w('#FFFFFF') ? '#0A0A0B' : '#FFFFFF'; };
 const THEMES = [];
 for (const [bid,bn,bg,panel,line,chip,ink,mute] of BASES)
   for (const [aid,an,acc,g] of ACCENTS)
@@ -1238,16 +1238,16 @@ const LOGO = new Map('AAPL apple.com MSFT microsoft.com NVDA nvidia.com AMZN ama
 const logo = tk => { const d = LOGO.get(tk), l = esc(tk[0]); return `<span class="lo" data-l="${l}" aria-hidden="true">${!d || LG.bad.has(d) ? l : LOGO_OK.has(d) ? `<img src="${LG.at}${d}" alt="" width="32" height="32" decoding="sync" data-d="${d}" data-l="${l}">` : `<img alt="" width="32" height="32" data-d="${d}" data-l="${l}" data-w>`}</span>`; };
 // The service allows 150 pictures in 10 seconds. So only logos that are (nearly) on screen are asked for, at most 90 in 10 seconds, the rest
 // showing their letter until it's their turn. After five refusals in a row nothing more is asked for half an hour.
-const LG = {at:'https://cdn.tickerlogos.com/', bad:new Set(), q:[], sent:[], no:0, off:() => { try { return +localStorage.getItem('owl.nologo') > Date.now(); } catch { return false; } }};
+const LG = {at:'https://cdn.tickerlogos.com/', bad:new Set(), q:new Set(), sent:[], no:0, off:() => { try { return +localStorage.getItem('owl.nologo') > Date.now(); } catch { return false; } }};
 LG.pump = () => {
-  clearTimeout(LG.t); const now = Date.now(); LG.sent = LG.sent.filter(t => now - t < 1e4);
-  if (LG.off()) { for (const i of LG.q.splice(0)) i.parentNode?.classList.add('w'); return; }
-  LG.q = LG.q.filter(i => i.isConnected);
-  while (LG.q.length) { const i = LG.q[0], d = i.dataset.d; if (!LOGO_OK.has(d)) { if (LG.sent.length >= 90) break; LG.sent.push(now); } LG.q.shift(); i.src = LG.at + d; }
-  for (const i of LG.q) i.parentNode.classList.add('w');
-  if (LG.q.length) LG.t = setTimeout(LG.pump, LG.sent[0] + 1e4 - now + 50);
+  clearTimeout(LG.t); clearTimeout(LG.s); LG.s = 0; const now = Date.now(), off = LG.off(); LG.sent = LG.sent.filter(t => now - t < 1e4);
+  for (const i of LG.q) { const d = i.dataset.d, ok = LOGO_OK.has(d);
+    if (i.isConnected && !ok) { if (off || LG.sent.length >= 90) { i.parentNode.classList.add('w'); continue; } LG.sent.push(now); }
+    LG.q.delete(i); if (i.isConnected) { lgSeen.unobserve(i.parentNode); i.src = LG.at + d; } }
+  if (LG.q.size && !off) LG.t = setTimeout(LG.pump, LG.sent[0] + 1e4 - now + 50);
 };
-const lgSeen = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { lgSeen.unobserve(e.target); const i = e.target.querySelector('img'); if (i) LG.q.push(i); } LG.pump(); }, {rootMargin:'200px'});
+// A logo that has left the screen by the time it would be asked for is skipped, so scrolling through a long list asks for few.
+const lgSeen = new IntersectionObserver(es => { for (const e of es) { const i = e.target.querySelector('img'); if (i) LG.q[e.isIntersecting ? 'add' : 'delete'](i); } LG.s ||= setTimeout(LG.pump, 120); }, {rootMargin:'200px'});
 new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) for (const i of n.matches('img[data-w]') ? [n] : n.querySelectorAll('img[data-w]')) lgSeen.observe(i.parentNode); }).observe(document.body, {childList:true, subtree:true});
 for (const ev of ['load', 'error']) document.addEventListener(ev, e => { const i = e.target; if (!i.dataset?.l) return;
   if (ev === 'load') { LOGO_OK.add(i.dataset.d); LG.no = 0; i.parentNode.classList.remove('w'); return; }
@@ -1431,13 +1431,18 @@ $('sOut').onclick = e => {
 };
 // The picker: all companies, largest first, narrowed while typing.
 let sHits = [], sAt = -1;
-const sMark = () => { $('sRes').querySelectorAll('[data-i]').forEach((x, i) => { x.setAttribute('aria-selected', i === sAt); if (i === sAt) x.scrollIntoView({block:'nearest'}); }); $('sQ').setAttribute('aria-activedescendant', sAt < 0 ? '' : 'sR' + sAt); };
-function sOpen(on) { $('sRes').hidden = !on; $('sQ').setAttribute('aria-expanded', on); if (on) sMark(); }
+const sMark = () => { for (const x of $('sRes').querySelectorAll('[aria-selected=true]')) x.setAttribute('aria-selected', false); const x = sAt < 0 ? null : $('sR' + sAt); if (x) { x.setAttribute('aria-selected', true); x.scrollIntoView({block:'nearest'}); } $('sQ').setAttribute('aria-activedescendant', sAt < 0 ? '' : 'sR' + sAt); };
+// It opens on the side of the box with more room and ends before the edge of the window.
+function sRoom() {
+  const r = $('sQ').closest('.srch').getBoundingClientRect(), top = document.querySelector('header').getBoundingClientRect().bottom, below = innerHeight - r.bottom - 14, above = r.top - top - 14, up = below < 260 && above > below;
+  $('sRes').classList.toggle('above', up); $('sRes').style.maxHeight = Math.max(200, Math.min(460, up ? above : below)) + 'px';
+}
+function sOpen(on) { if (on && $('sRes').hidden) sRoom(); $('sRes').hidden = !on; $('sQ').setAttribute('aria-expanded', on); if (on) sMark(); }
 function sFind() {
   const s = $('sQ').value.trim().toLowerCase(), rank = ([k, c]) => { const n = c.name.toLowerCase(), t = k.toLowerCase(); return !s ? 1 : t === s || n.startsWith(s) ? 4 : t.startsWith(s) ? 3 : n.includes(' ' + s) ? 2 : `${n} ${D.companies?.[k]?.name || ''}`.toLowerCase().includes(s) ? 1 : 0; };
   sHits = Object.entries(D.earnings || {}).map((x, i) => [x[0], x[1].name, rank(x), i]).filter(x => x[2]).sort((a, b) => b[2] - a[2] || a[3] - b[3]); sAt = s && sHits.length ? 0 : -1;
-  const more = sHits.length - 60; sHits = sHits.slice(0, 60);
-  $('sRes').innerHTML = sHits.map(([k, n], i) => `<li role="option" id="sR${i}" data-i="${i}" aria-selected="${i === sAt}">${logo(k)}<b>${esc(n)}</b><em>${esc(k)}</em></li>`).join('') + (more > 0 ? `<li class="no">and ${more} more: type a name or a ticker</li>` : '') || `<li class="no">That company is not among the ${Object.keys(D.earnings || {}).length} on this page.</li>`;
+  const all = Object.keys(D.earnings || {}).length.toLocaleString('en-US');
+  $('sRes').innerHTML = (s ? '' : `<li class="no" role="presentation">${all} companies, largest first</li>`) + sHits.map(([k, n], i) => `<li role="option" id="sR${i}" data-i="${i}" aria-selected="${i === sAt}">${logo(k)}<b>${esc(n)}</b><em>${esc(k)}</em></li>`).join('') || `<li class="no">That company is not among the ${all} on this page.</li>`;
   $('sRes').scrollTop = 0; sOpen(true);
 }
 const sTake = h => { if (!h) return; $('sQ').value = ''; sOpen(false); $('sQ').blur(); pickSum(h[0], true); };
@@ -1948,7 +1953,7 @@ function route() {
 }
 addEventListener('hashchange', route);
 // The rest of the companies: right away for the Earnings page, else when the page has settled. Then what shows them is drawn again.
-const moreIn = () => moreCos().then(() => { if (!MORE.on || !$('v-earnings').classList.contains('on')) return; earn(); earnCal(); });
+const moreIn = () => moreCos().then(() => { if (MORE.on && !$('sRes').hidden) { const y = $('sRes').scrollTop; sFind(); $('sRes').scrollTop = y; } if (!MORE.on || !$('v-earnings').classList.contains('on')) return; earn(); earnCal(); });
 if (location.hash.startsWith('#earnings')) moreIn(); else addEventListener('load', () => (window.requestIdleCallback || setTimeout)(moreIn));
 // The logo and the name go home: the calendar on this week, from the top, with nothing searched or opened. The filters stay as picked.
 document.querySelector('.brand').onclick = e => {
