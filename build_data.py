@@ -201,30 +201,111 @@ def after_split(rows):
     return sorted((v for v in last.values() if v["filed"] >= split), key=lambda v: v["filed"])
 
 
+def three_before(end, ends):
+    """The quarters that ended about 3, 6 and 9 months before a year did, or None if one is missing."""
+    day = lambda k: (dt.date.fromisoformat(end) - dt.date.fromisoformat(k)).days
+    out = [min((k for k in ends if abs(day(k) - n) <= 25), key=lambda k: abs(day(k) - n), default=None) for n in (91, 182, 273)]
+    return out if all(out) else None
+
+
 def periods(facts, tags, unit="USD"):
     """Merge all tags: single quarters and fiscal years, keyed by period end date.
     Fiscal Q4 is not filed on its own (it sits in the 10-K), so it is derived as
     full year minus the three reported quarters."""
     g = facts.get("facts", {}).get("us-gaap", {})
-    q, a = {}, {}
+    day, D = dt.timedelta(days=1), dt.date.fromisoformat
+    q, a, q1, a1 = {}, {}, {}, {}  # quarters and years as last filed, and as first filed
+    report, by = {}, {}  # the filing a year was first in, and the years each filing has
     for tag in reversed(tags):  # earlier tags in the list win
         rows = g.get(tag, {}).get("units", {}).get(unit, [])
+        new = {}, {}, {}, {}
         for v in rows if unit == "USD" else after_split(rows):
             if "start" not in v:
                 continue
-            days = (dt.date.fromisoformat(v["end"]) - dt.date.fromisoformat(v["start"])).days
-            if 80 <= days <= 100:
-                q[v["end"]] = v["val"]
-            elif 350 <= days <= 380:
-                a[v["end"]] = v["val"]
+            days = (D(v["end"]) - D(v["start"])).days
+            if 80 <= days <= 115 or 350 <= days <= 380:  # Kroger's first quarter has 16 weeks
+                k = days > 115
+                new[k][v["end"]] = v["val"]
+                new[k + 2].setdefault(v["end"], v["val"])
+                if k:
+                    by.setdefault(v["accn"], {})[v["end"]] = v["val"]
+                    report[v["end"]] = min(report.get(v["end"], ("9", "")), (v["filed"], v["accn"]))
+        for have, more in zip((q, a, q1, a1), new):
+            have.update(more)
     for end, total in a.items():
-        e = dt.date.fromisoformat(end)
         if end in q:
             continue
-        inside = [v for k, v in q.items() if e - dt.timedelta(days=360) < dt.date.fromisoformat(k) < e]
-        if len(inside) == 3:
-            q[end] = round(total - sum(inside), 4) if unit != "USD" else total - sum(inside)
+        inside = three_before(end, q)
+        if not inside:
+            continue
+        # After part of a business is sold, newer filings repeat older figures without it, but not all of them. So when a figure
+        # has changed, take the year and the quarters as first filed, or the quarters as last filed if that year's report
+        # already left the sold part out, which shows in its figure for the year before.
+        was = [a1[end] and total / a1[end]] + [q1[k] and q[k] / q1[k] for k in inside]
+        if unit == "USD" and max(was + [1]) - min(was + [1]) > .03:
+            then = [(v, a1[k]) for k, v in by[report[end][1]].items() if 350 <= (D(end) - D(k)).days <= 380 and k in a1]
+            sold = any(abs(v - w) > .02 * abs(w) for v, w in then)
+            q[end] = a1[end] - sum((q if sold else q1)[k] for k in inside)
+        else:
+            q[end] = total - sum(q[k] for k in inside)
+            if unit != "USD":
+                q[end] = round(q[end], 4)
+    # A company that moves its financial year files some quarters twice, a month or so apart: keep the newer run.
+    ends = []
+    for k in sorted(q, reverse=True):
+        if not ends or (D(ends[-1]) - D(k)).days >= 75:
+            ends.append(k)
+    q = {k: q[k] for k in ends}
     return sorted(q.items())[-12:], sorted(a.items())[-6:]
+
+
+def year_ago(tags, rows, unit, quarters, redone=None):
+    """The figure a year earlier for each of `quarters` ([end, value], oldest first), or None. It comes from the
+    company's own report on that quarter, which sets both side by side. A later split of the shares or of the
+    business changes one of the two in newer filings, so figures from different filings may not compare.
+    The fourth quarter is the full year minus the other three, for both years. If the quarter's own figure has
+    been restated since, the one a year earlier is scaled with it, so the change stays as reported.
+    Quarters restated by more than a tenth are added to `redone`."""
+    day, D = dt.timedelta(days=1), dt.date.fromisoformat
+    by = {}  # filing: ({quarter end: value}, {year end: value})
+    for tag in reversed(tags):  # earlier tags win
+        for v in rows.get(tag, []):
+            if "start" in v:
+                n = (D(v["end"]) - D(v["start"])).days
+                if 80 <= n <= 115 or 350 <= n <= 380:
+                    f = by.setdefault((v["filed"], v["accn"]), ({}, {}))
+                    f[n > 115][v["end"]] = v["val"]
+
+    def pair(end, k):
+        """Value and year-earlier value from the first filing that has both."""
+        for _, f in sorted(by.items(), key=lambda x: x[0]):
+            if end in f[k]:
+                old = [v for e, v in f[k].items() if abs((D(end) - D(e)).days - 364) <= 11]
+                if old:
+                    return f[k][end], old[0]
+        return None
+
+    ends, out = {e for f in by.values() for e in f[0]}, []
+    for end, val in quarters:
+        p = pair(end, 0)
+        if not p:
+            a, inside = pair(end, 1), three_before(end, ends)
+            three = [pair(e, 0) for e in inside or []]
+            if a and inside and all(three):
+                p = a[0] - sum(x[0] for x in three), a[1] - sum(x[1] for x in three)
+                if abs(val - p[0]) > .1 * abs(val):  # the year was restated and the quarters were not
+                    p = None
+        if not p:
+            out.append(None)
+            continue
+        new, old = p
+        if abs(val - new) > abs(new) * .02:  # restated or split since
+            r = val / new if new else 0
+            if redone is not None and abs(r - 1) > .1:
+                redone.append(end)
+            old = old * r if .01 < r < 100 else None
+        out.append(old if old is None else round(old, 4) if unit != "USD" else round(old))
+    return out
 
 
 # Large US companies in the earnings calendar. ticker:SEC number:name. Two numbers mean the company
@@ -241,7 +322,7 @@ LIN:1707925:Linde|MS:895421:Morgan Stanley|GS:886982:Goldman Sachs|MCD:63908:McD
 RTX:101829:RTX|ISRG:1035267:Intuitive Surgical|CRM:1108524:Salesforce|TXN:97476:Texas Instruments|UBER:1543151:Uber
 BKNG:1075531:Booking Holdings|VZ:732712:Verizon|CAT:18230:Caterpillar|PEP:77476:PepsiCo|LRCX:707549:Lam Research
 NOW:1373715:ServiceNow|ADI:6281:Analog Devices|DIS:1744489:Walt Disney|SPGI:64040:S&P Global|KLAC:319201:KLA
-BLK:2012383:BlackRock|BSX:885725:Boston Scientific|BA:12927:Boeing|SCHW:316709:Charles Schwab|C:831001:Citigroup
+BLK:2012383+1364742:BlackRock|BSX:885725:Boston Scientific|BA:12927:Boeing|SCHW:316709:Charles Schwab|C:831001:Citigroup
 PGR:80661:Progressive|DE:315189:Deere|TMO:97745:Thermo Fisher|AMGN:318154:Amgen|HON:773840:Honeywell|ADBE:796343:Adobe
 SYK:310764:Stryker|GEV:1996810:GE Vernova|NEE:753308:NextEra Energy|TJX:109198:TJX|ETN:1551182:Eaton|PFE:78003:Pfizer
 UNP:100885:Union Pacific|INTU:896878:Intuit|COF:927628:Capital One|QCOM:804328:Qualcomm|CMCSA:1166691:Comcast
@@ -284,8 +365,11 @@ CASH_TAGS = ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestri
 
 
 def concept(ciks, tag, unit="USD"):
-    return [v for c in ciks for v in ((sec(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{c}/us-gaap/{tag}.json") or {})
-                                      .get("units", {}).get(unit, []))]
+    """All the values of one figure, oldest filing first. Proxy statements (DEF 14A) are left out: many give the year's profit
+    in thousands or millions without saying so."""
+    rows = [v for c in ciks for v in ((sec(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{c}/us-gaap/{tag}.json") or {})
+                                      .get("units", {}).get(unit, [])) if "14A" not in v.get("form", "")]
+    return sorted(rows, key=lambda v: v["filed"])
 
 
 def facts_of(tag, rows, unit="USD"):
@@ -298,15 +382,38 @@ def recent_q(tag, rows, unit="USD", days=400):
     return bool(q) and q[-1][0] >= (dt.date.today() - dt.timedelta(days=days)).isoformat()
 
 
+def net_income(ciks):
+    """Net income for the shareholders: quarters, years and a year earlier. Some companies leave out the main tag in some
+    reports. Then profit including minority owners will do if it is nearly the same, or else net income for common shares fills the gaps."""
+    rows = {t: concept(ciks, t) for t in NI_TAGS}
+    since = (dt.date.today() - dt.timedelta(days=1150)).isoformat()
+    q = {t: {k: v for k, v in periods(facts_of(t, r), [t])[0] if k >= since} for t, r in rows.items()}
+    main, whole, common = NI_TAGS
+    both = [k for k in q[main] if k in q[whole]]
+    if len(q[main]) >= 11:
+        order = [main]
+    elif len(q[whole]) >= 11 and all(abs(q[whole][k] - q[main][k]) <= .03 * abs(q[main][k]) for k in both):
+        order = [whole]
+    else:
+        order = [main, common] if q[main] or q[common] else [whole]
+    got = periods({"facts": {"us-gaap": {t: {"units": {"USD": rows[t]}} for t in order}}}, order)
+    if order == [main] and both and all(abs(q[whole][k] - q[main][k]) <= .03 * abs(q[main][k]) for k in both):
+        order = [main, whole]  # the same figure: UPS used the other tag for it in some reports
+    return got[0], got[1], year_ago(order, rows, "USD", got[0])
+
+
 def first_recent(ciks, tags, unit="USD", days=400):
-    """Quarters and years from the first tag with a quarter in the last `days` days. Tags tried before it fill older periods."""
+    """Quarters and years from the first tag with a quarter in the last `days` days, and the quarters a year earlier.
+    Tags tried before it fill older periods."""
     got = []
     for tag in tags:
         got.append((tag, concept(ciks, tag, unit)))
         if recent_q(tag, got[-1][1], unit, days):
             got.insert(0, got.pop())  # periods() lets the first tag win
             break
-    return periods({"facts": {"us-gaap": {t: {"units": {unit: r}} for t, r in got}}}, [t for t, _ in got], unit)
+    order = [t for t, _ in got]
+    q, a = periods({"facts": {"us-gaap": {t: {"units": {unit: r}} for t, r in got}}}, order, unit)
+    return q, a, year_ago(order, dict(got), unit, q)
 
 
 PROFILE_AGE_H, PROFILES_PER_RUN = 12, 40
@@ -337,10 +444,12 @@ def companies():
                 best = max(recent, key=lambda t: (recent[t][1][-1][1] if recent[t][1] else 0, len(recent[t][0])), default=None)
             order = ([best] if best else []) + [t for t in REV_TAGS if t != best]
             rev = periods({"facts": {"us-gaap": {t: {"units": {"USD": rev_rows[t]}} for t in order}}}, order)
-            ni = first_recent(ciks, NI_TAGS)
+            redone = []  # a sign that part of the business was sold or split off
+            rev = rev[0], rev[1], year_ago(order, rev_rows, "USD", rev[0], redone)
+            ni = net_income(ciks)
             eps = first_recent(ciks, EPS_TAGS, "USD/shares")
             # A figure the company stopped filing in a form we can read would show as its latest: drop it.
-            rev, ni, eps = [x if x[0] and x[0][-1][0] >= soon else ([], []) for x in (rev, ni, eps)]
+            rev, ni, eps = [x if x[0] and x[0][-1][0] >= soon else ([], [], []) for x in (rev, ni, eps)]
             cash = None
             for tag in CASH_TAGS:
                 rows = sorted((v["end"], v["val"]) for v in concept(ciks, tag) if "start" not in v)
@@ -379,6 +488,8 @@ def companies():
             "hq": ", ".join(x for x in [addr.get("city"), addr.get("stateOrCountryDescription")] if x),
             "website": sub.get("website", ""),
             "rev_q": rev[0], "rev_a": rev[1], "ni_q": ni[0], "ni_a": ni[1], "eps_q": eps[0], "cash": cash,
+            "ya": {"rev": rev[2], "ni": ni[2], "eps": eps[2]},  # the same quarters a year earlier
+            "redone": redone,
             "rev_tag": best, "filings": filings, "ins": [len(ins), ins[-1], ins[0]] if ins else None,
             "at": now.isoformat(timespec="minutes"),
         }
@@ -418,7 +529,7 @@ def report_history(subs):
                 results.append({"date": t.date(), "when": "pre" if hm < 570 else "post" if hm >= 960 else "mid",
                                 "url": f"https://www.sec.gov/Archives/edgar/data/{int(sub['cik'])}/{rec['accessionNumber'][i].replace('-', '')}/{rec['primaryDocument'][i]}"})
     out = []
-    for end, filed in sorted(ends.items())[-9:]:
+    for end, filed in sorted(ends.items())[-13:]:
         end, filed = dt.date.fromisoformat(end), dt.date.fromisoformat(filed)
         hits = [r for r in results if end + 9 * day <= r["date"] <= filed + day]
         if hits:
@@ -447,8 +558,29 @@ def next_report(hist):
     return None
 
 
+def older_reports(ciks, ends, until):
+    """[quarter end, date, link] of the results for the quarters in `ends` announced before `until`, from the SEC's full-text
+    search. Banks file so many bond prospectuses that their latest 1,000 filings only go back a year."""
+    day, hits = dt.timedelta(days=1), []
+    for c in ciks:
+        j = sec(f"{EFTS}q=&forms=8-K&ciks={c}&dateRange=custom&startdt={min(ends)}&enddt={until}") or {}
+        for h in j.get("hits", {}).get("hits", []):
+            src = h["_source"]
+            if src.get("form") == "8-K" and "2.02" in (src.get("items") or []):
+                acc, doc = h["_id"].split(":")
+                hits.append((src["file_date"], f"https://www.sec.gov/Archives/edgar/data/{int(c)}/{acc.replace('-', '')}/{doc}"))
+    out = []
+    for end in ends:
+        e = dt.date.fromisoformat(end)
+        near = [h for h in hits if (e + 9 * day).isoformat() <= h[0] <= min((e + 50 * day).isoformat(), until)]
+        if near:
+            out.append([end, *max(near)])
+    return out
+
+
 def earnings():
-    """Per company: a year of past reports (oldest first) and the expected next one."""
+    """Per company: a year of past reports (oldest first), the expected next one, and the dates and links of older
+    reports for the company summary."""
     out, failed, today = {}, 0, dt.datetime.now(NY).date()
     since = today.replace(year=today.year - 1, day=1)
     for tk, ciks, name in earnings_list():
@@ -483,7 +615,15 @@ def earnings():
         def pack(r):
             return {"end": r["end"].isoformat(), "date": r["date"].isoformat(), "when": r["when"], "eps": eps_at(r["end"]),
                     "eps_ya": eps_at(r["end"] - dt.timedelta(days=364)), **({"url": r["url"]} if "url" in r else {})}
-        out[tk] = {"name": name, "past": [pack(r) for r in hist if r["date"] >= since], "next": nxt and pack(nxt)}
+        old = [[r["end"].isoformat(), r["date"].isoformat(), r["url"]] for r in hist if r["date"] < since and "url" in r]
+        if len(hist) < 11:
+            first = hist[0]["end"] - dt.timedelta(days=20)
+            ends = [d for d, _ in eps if d < first.isoformat()]
+            try:
+                old = (older_reports(ciks, ends, hist[0]["date"].isoformat()) if ends else []) + old
+            except Exception as e:  # only the links of old reports are missing then
+                print("  older reports", tk, e, file=sys.stderr)
+        out[tk] = {"name": name, "past": [pack(r) for r in hist if r["date"] >= since], "next": nxt and pack(nxt), "old": old}
     return out
 
 

@@ -124,6 +124,7 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .dx table{border-collapse:collapse;width:100%;font-size:13px}.dx th,.dx td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}
 .dx th:first-child,.dx td:first-child{text-align:left}.dx th{color:var(--mute);font-weight:500;font-size:12px}
 .dx .cr{grid-column:1/-1;color:var(--mute);font-size:12px}
+.dx .sgo{margin-top:14px;color:var(--at);border-color:color-mix(in srgb,var(--amber) 40%,var(--line));background:color-mix(in srgb,var(--amber) 9%,transparent)}.dx .sgo:hover,.dx .sgo:focus-visible{border-color:var(--amber);box-shadow:0 0 14px color-mix(in srgb,var(--amber) 45%,transparent)}
 .dx a{text-decoration:underline;text-underline-offset:3px}
 .dx .cbtn{display:inline-grid;place-items:center;width:44px;height:36px;border:1px solid color-mix(in srgb,var(--amber) 40%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--amber) 9%,transparent);color:var(--at);text-decoration:none;transition:box-shadow .15s,border-color .15s}.dx .cbtn:hover,.dx .cbtn:focus-visible{border-color:var(--amber);box-shadow:0 0 14px color-mix(in srgb,var(--amber) 45%,transparent)}.dx dt:has(+dd .cbtn){align-self:center}
 .dx .rep{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;white-space:nowrap}.rep i{flex:none;display:grid;place-items:center;width:30px;height:28px;border:1px solid color-mix(in srgb,var(--amber) 40%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--amber) 9%,transparent);color:var(--at);transition:box-shadow .15s,border-color .15s}.rep:hover i,.rep:focus-visible i{border-color:var(--amber);box-shadow:0 0 12px color-mix(in srgb,var(--amber) 45%,transparent)}.dx dt:has(+dd .rep){align-self:center}
@@ -194,6 +195,32 @@ footer .abl:hover,footer .abl:focus-visible{color:var(--at);border-color:var(--a
 .ecc:hover,.ecc:focus-visible{border-color:var(--amber);box-shadow:0 0 10px color-mix(in srgb,var(--amber) 35%,transparent)}.ecc.more{border-color:transparent;background:none;color:var(--at)}#tip .two time small{margin-left:4px}
 @media(max-width:760px){.ecw,.ecg{margin-left:12px;margin-right:12px}.ecg{margin-bottom:12px}.ecd{height:108px;padding:4px 3px}.ech{margin-bottom:3px}.ecc{gap:3px;height:23px;font-size:10px}.ecc i{position:absolute;left:-2px;top:-2px;box-shadow:0 0 0 1.5px var(--panel)}.ecc.post i{background:var(--panel)}.ecc .lo{width:15px;height:15px}.ech small{display:none}.ecal .shd .ti{flex:1 0 100%}.ecal .range{margin-right:auto}#ecT{min-width:124px}#eBox,#eList .r.ev{scroll-margin-top:118px}}
 @media(max-width:345px){.ecc{gap:2px;font-size:9px}.ecc .lo{width:12px;height:12px;border-radius:3px;font-size:8px}#ecT{min-width:0;padding:0 4px;font-size:14px}.ecal .shd{gap:8px 4px}.ecal .range{gap:2px}#ecNow{padding:4px 9px;font-size:12px}}
+/* earnings summary: one company's reports together */
+#sBox{position:relative;z-index:3;overflow:visible;margin-bottom:14px;scroll-margin-top:80px}#sBox::before{margin:0 6px}#sRes li{grid-template-columns:28px minmax(0,1fr) auto}#sRes .lo{width:26px;height:26px;border-radius:7px;font-size:13px}#sRes{width:330px}
+.smq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:2px 16px 16px;font-size:13px;color:var(--mute)}.smq span:first-child{margin-right:4px}.smq button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 13px 4px 5px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--chip) 38%,transparent);color:var(--ink);font-size:13px;cursor:pointer;transition:border-color .15s,box-shadow .15s}.smq .lo{width:26px;height:26px;margin:0;border-radius:7px;font-size:13px}
+.smq button:hover,.smq button:focus-visible{border-color:var(--amber);box-shadow:0 0 12px color-mix(in srgb,var(--amber) 35%,transparent)}
+.smh{display:flex;align-items:center;gap:10px 12px;margin:0 16px;padding:14px 0;border-top:1px solid var(--line)}.smh>.lo{width:46px;height:46px;border-radius:12px;font-size:21px}.smh>div{flex:1 1 0;min-width:0}.smh h3{margin:0 0 5px;font:600 19px/1.2 "Space Grotesk",sans-serif}.smh p{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0;font-size:13px;color:var(--mute)}
+#sBox .cbtn{flex:none;display:inline-grid;place-items:center;width:42px;height:36px;padding:0;border:1px solid color-mix(in srgb,var(--amber) 40%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--amber) 9%,transparent);color:var(--at);cursor:pointer;transition:box-shadow .15s,border-color .15s}#sBox .cbtn:hover,#sBox .cbtn:focus-visible{border-color:var(--amber);box-shadow:0 0 14px color-mix(in srgb,var(--amber) 45%,transparent)}
+#sOut h4{margin:0;font:600 11px/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--mute)}
+.ar{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;color:var(--mute);background:color-mix(in srgb,currentColor 14%,transparent)}.ar.up{color:var(--up)}.ar.down{color:var(--down)}
+.smv{display:flex;align-items:center;gap:10px;margin:0 16px 14px;font:600 17px/1.3 "Space Grotesk",sans-serif}.smv .ar{width:26px;height:26px}
+.smt4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 16px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--chip) 38%,transparent)}.smt4 h4{grid-column:1/-1;padding:11px 14px 0}.smt4 div{padding:8px 14px 12px}.smt4 div+div{border-left:1px solid var(--line)}.smt4 span{display:block;font-size:12.5px;color:var(--mute)}.smt4 b{font-size:21px;font-weight:600;margin-right:8px}.smt4 small{font:500 12.5px Inter,sans-serif;color:var(--mute);white-space:nowrap}
+#sBox small.up{color:var(--up)}#sBox small.down{color:var(--down)}
+.smg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px;padding:18px 16px}.sms{display:grid;gap:11px;margin:14px 0 0;padding:0;list-style:none}.sms li{display:flex;gap:10px;font-size:14px;line-height:1.5;color:var(--mute)}.sms b{font-weight:600;color:var(--ink)}
+.smg section{display:flex;flex-direction:column;min-width:0}.smk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-height:32px;margin-bottom:12px}.smk .pill button:disabled{opacity:.35;pointer-events:none}
+.smc{position:relative;flex:1 1 auto;display:flex;min-height:300px;padding:24px 0 36px}.smc .empty{margin:auto}.smy{position:relative;flex:none;width:48px}.smy span{position:absolute;right:8px;transform:translateY(50%);font:500 11px/1 "JetBrains Mono",monospace;color:var(--mute)}
+.smp{position:relative;flex:1 1 0;min-width:0;display:flex}.smp u{position:absolute;left:0;right:0;height:1px;background:color-mix(in srgb,var(--line) 70%,transparent)}.smp u.z{background:color-mix(in srgb,var(--mute) 60%,var(--line))}
+.smb{position:relative;flex:1 1 0;min-width:0}.smb b{position:absolute;left:50%;width:min(62%,34px);transform:translateX(-50%);border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--amber) 48%,var(--panel));transition:background .15s}.smb b.n{border-radius:0 0 4px 4px}.smb.on b,.smb:hover b{background:var(--amber)}.smb:hover{background:color-mix(in srgb,var(--amber) 7%,transparent)}
+.smb em{position:absolute;right:50%;transform:translate(50%,-5px);font:600 12px/1 "JetBrains Mono",monospace;color:var(--ink);white-space:nowrap}.smb:last-child em{right:0;transform:translateY(-5px)}.smb>span{position:absolute;top:calc(100% + 9px);left:0;right:0;text-align:center;font-size:11px;line-height:1.25;color:var(--mute)}.smb small{display:block;font-size:11px;color:var(--ink)}
+.smn{margin:0 16px 14px;padding:10px 14px;border-left:3px solid var(--amber);border-radius:4px 10px 10px 4px;background:color-mix(in srgb,var(--amber) 8%,transparent);font-size:13px;color:var(--mute)}
+.smw{margin:0 16px;padding:14px 0 12px;border-top:1px solid var(--line)}.sma{width:100%;margin-top:6px;border-collapse:collapse;font-size:14px}.sma tr{border-bottom:1px solid var(--line)}.sma tbody tr:last-child{border-bottom:0}.sma th,.sma td{padding:8px 6px;text-align:right;white-space:nowrap}.sma th:first-child,.sma td:first-child{padding-left:0}.sma .mg{padding-right:0}.sma th{font-size:12px;font-weight:500;color:var(--mute)}.sma th:nth-child(-n+2),.sma td:nth-child(-n+2){text-align:left}.sma td b{font-weight:500}.sma td.num small{display:inline-block;width:64px;margin-left:6px;font:500 12px Inter,sans-serif;color:var(--mute)}.sma.ls td:nth-child(n+4) small{width:84px}.sma .mg,.sma .rp{width:auto}i.nb{font-style:normal;white-space:nowrap}.sma tbody tr:hover{background:color-mix(in srgb,var(--amber) 5%,transparent)}
+.sma .rep{display:inline-flex;align-items:center;gap:9px;color:var(--ink)}.qd .rep,.qd small,.norep{display:none}
+@media(max-width:760px){#sBox{scroll-margin-top:118px}#sBox .shd .ti{flex:1 0 100%}#sBox .find{flex:1 1 100%}#sRes{width:auto}.smq{padding:0 12px 14px}.smq span:first-child:not(.lo){flex:1 0 100%}.smh,.smt4,.smw{margin-left:12px;margin-right:12px}.smv,.smn{margin-left:12px;margin-right:12px}.smt4{grid-template-columns:1fr 1fr}.smt4 div+div{border-left:0}.smt4 div:nth-of-type(even){border-left:1px solid var(--line)}.smt4 div:nth-of-type(n+3){border-top:1px solid var(--line)}
+  .smg{grid-template-columns:minmax(0,1fr);padding:16px 12px}.smc{min-height:270px}.smy{width:42px}.smb>span,.smb small{font-size:10px}.sma{font-size:13px}.sma th,.sma td{padding:8px 3px}.sma .mg{display:none}.sma td small,.sma td.num small,.sma.ls td:nth-child(n+4) small{display:block;width:auto;margin:2px 0 0;font-size:11.5px}.sma .rp{display:none}.sma .qd{display:flex;align-items:center;gap:8px}.qd .rep{display:inline-flex;gap:0}.qd small,.norep{display:block}.qd small{margin:2px 0 0;font-size:11.5px;color:var(--mute)}.norep{width:30px}.sma td:nth-last-child(2),.sma th:nth-last-child(2){padding-right:0}
+  .smh{display:grid;grid-template-columns:40px minmax(0,1fr) 42px 42px}.smh>.lo{width:40px;height:40px}.smh>div{display:contents}.smh h3{margin:0;font-size:18px}.smh p{grid-row:2;grid-column:1/-1}}
+@media(max-width:900px){.sma.ls .mg{display:none}.sma.ls td:nth-last-child(2),.sma.ls th:nth-last-child(2){padding-right:0}}
+@media(max-width:400px){.smt4 small{display:block;margin-top:2px}.sma td.num small{white-space:normal}}
+@media(max-width:345px){.sma{font-size:11.5px}.sma td small,.sma td.num small{font-size:10px;white-space:normal}.sma .qd{gap:4px}.sma .rep i{width:20px;height:22px}.norep{width:20px}.sma th,.sma td{padding:8px 1.5px}.sma th:first-child,.sma td:first-child{padding-left:0}.sma th{font-size:11px}.smb:not(.k)>span{visibility:hidden}}
 /* about: what each page shows and its sources, in two columns */
 .abi{margin:0;padding:16px 16px 2px;max-width:78ch;font-size:15px}.abg{columns:2;column-gap:14px;padding:14px 16px 16px}
 .abg section{break-inside:avoid;padding:16px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--chip) 38%,transparent);font-size:13.5px;color:var(--mute)}
@@ -356,10 +383,10 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
 .r.er{grid-template-columns:122px minmax(0,1fr) 130px 150px 46px}.er .c-act,.er .c-prev{line-height:1.35}.er:not(.h) .c-prev{color:var(--ink)}.er small{font:400 12px Inter,sans-serif}.er .c-act small,.er .c-prev small{display:block;color:var(--mute)}.er small.up{color:var(--up)!important}.er small.down{color:var(--down)!important}
 /* market search, and the market it opens */
 .find{position:relative;margin-left:auto}.find .srch input{width:230px}
-#mRes{position:absolute;z-index:4;top:calc(100% + 6px);right:0;width:420px;max-height:min(420px,60vh);overflow-y:auto;margin:0;padding:6px;list-style:none;background:var(--panel);border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
-#mRes li{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px;border-radius:9px;cursor:pointer;font-size:13px}#mRes li.no{display:block;cursor:default;color:var(--mute)}
-#mRes b{font-weight:600}#mRes b,#mRes span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mRes span{color:var(--mute)}#mRes em{font-style:normal;font-size:11px;color:var(--mute)}
-#mRes [aria-selected=true],#mRes [data-i]:hover{background:var(--chip)}
+.fres{position:absolute;z-index:4;top:calc(100% + 6px);right:0;width:420px;max-height:min(420px,60vh);overflow-y:auto;margin:0;padding:6px;list-style:none;background:var(--panel);border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.fres li{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px;border-radius:9px;cursor:pointer;font-size:13px}.fres li.no{display:block;cursor:default;color:var(--mute)}
+.fres b{font-weight:600}.fres b,.fres span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fres span{color:var(--mute)}.fres em{font-style:normal;font-size:11px;color:var(--mute)}
+.fres [aria-selected=true],.fres [data-i]:hover{background:var(--chip)}
 #mOne{padding:14px 16px 12px;border-bottom:1px solid var(--line)}.oh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px}.oh h2{font-size:20px}.oh span{color:var(--mute);font-size:13px}.oh .tbtn{margin-left:auto}
 #mTv>.tradingview-widget-container{height:500px!important;display:flex;flex-direction:column}#mTv iframe{flex:1;min-height:0;height:auto!important}.tvc{padding-top:6px;font-size:12px}.tvc a{color:var(--mute)}#mInfo{margin:8px 0 0;font-size:13px;color:var(--mute)}#mInfo:empty{display:none}
 #oSt{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:start;gap:6px 34px;min-height:42px;margin-bottom:12px}#oSt span{display:block;font-size:12px;color:var(--mute)}#oSt b{font:500 16px "JetBrains Mono",monospace;white-space:nowrap}#oSt b.up{color:var(--up)}#oSt b.down{color:var(--down)}
@@ -377,7 +404,7 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
 .ixc h3{font:600 13px/1.4 Inter,sans-serif}.ixc p{margin:0 0 6px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ix tv-tickers{display:block;height:284px}  /* room for four rows and TradingView's own link under them */
 @media(max-width:1180px){.ix tv-tickers{zoom:.86}}
 @media(max-width:760px){.r.er{grid-template-columns:66px minmax(0,1fr) auto 34px;grid-template-areas:"c e f d" "c e g d"}.er .c-cur{flex-direction:column;align-items:flex-start;gap:5px;padding-left:8px}.er .c-act{grid-area:f;align-self:end;padding-bottom:0}.er .c-prev{grid-area:g;align-self:start;padding-top:2px!important}.er .c-act,.er .c-prev{text-align:right;justify-self:end}.er .c-act::before,.er .c-prev::before{content:none!important}.er .c-act small,.er .c-prev small{display:inline;margin-left:5px}
-  .find{margin:0}.find .srch input{width:100%}#mRes{left:0;right:0;width:auto}#mRes li{grid-template-columns:88px minmax(0,1fr) auto}#mOne{padding:12px}#oSt{grid-template-columns:1fr 1fr;justify-content:stretch;gap:10px 16px}#oSt b{font-size:15px}.obar .pill{gap:4px}#oR button{padding:4px 9px}#oCh{height:330px}#mTv>.tradingview-widget-container{height:420px!important}
+  .find{margin:0}.find .srch input{width:100%}.fres{left:0;right:0;width:auto}.fres li{grid-template-columns:88px minmax(0,1fr) auto}#mOne{padding:12px}#oSt{grid-template-columns:1fr 1fr;justify-content:stretch;gap:10px 16px}#oSt b{font-size:15px}.obar .pill{gap:4px}#oR button{padding:4px 9px}#oCh{height:330px}#mTv>.tradingview-widget-container{height:420px!important}
   .ix{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:88%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 12px}.ixc{scroll-snap-align:start;scroll-margin-left:12px}.ixh{padding:12px 12px 0}}
 /* A few accents in the logo's colour. --amber is the logo's main colour and --silver its gradient, both from the chosen style;
    --at is that colour nudged toward the text colour, so text in it stays easy to read on light and dark styles. */
@@ -450,6 +477,11 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
         <div class="range"><button class="tbtn" id="ecP" aria-label="Earlier month">‹</button><span id="ecT" aria-live="polite"></span><button class="tbtn" id="ecN" aria-label="Later month">›</button></div><button class="tbtn" id="ecNow">This month</button></div>
       <div class="ecw" id="ecW" aria-hidden="true"></div><div class="ecg" id="ecG"></div>
     </div>
+    <div class="box" id="sBox">
+      <div class="shd"><div class="ti"><div class="tt"><h2>Earnings summary</h2></div><div class="sub">All the reports of one company in one place</div></div>
+        <div class="find"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="sQ" placeholder="Pick a company" aria-label="Pick a company to summarise" role="combobox" aria-expanded="false" aria-controls="sRes" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false"></label><ul class="fres" id="sRes" role="listbox" aria-label="Companies" hidden></ul></div></div>
+      <div id="sOut"></div>
+    </div>
     <div class="box" id="eBox">
       <div class="bhead"><h1>Earnings</h1><div class="pill sm" id="eTabs"></div><button class="tbtn" id="eDay" aria-pressed="true" hidden></button>
         <div class="tools"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="eQ" placeholder="Company or ticker" aria-label="Search companies" autocomplete="off"></label></div></div>
@@ -461,7 +493,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
   <section class="view" id="v-market">
     <div class="box">
       <div class="bhead"><h1>Market</h1><span class="note" style="margin:0" id="mkAt"></span>
-        <div class="tools find"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="mQ" placeholder="Stock, pair, index, coin…" aria-label="Find a market" role="combobox" aria-expanded="false" aria-controls="mRes" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false"></label><ul id="mRes" role="listbox" aria-label="Markets found" hidden></ul></div></div>
+        <div class="tools find"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="mQ" placeholder="Stock, pair, index, coin…" aria-label="Find a market" role="combobox" aria-expanded="false" aria-controls="mRes" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false"></label><ul class="fres" id="mRes" role="listbox" aria-label="Markets found" hidden></ul></div></div>
       <div id="mOne" hidden><div class="oh"><h2 id="mNm"></h2><span id="mSub"></span><button class="tbtn" id="mX">Close chart</button></div><div id="mOwn" hidden><div id="oSt"></div><div class="obar"><div class="pill sm" id="oR" role="group" aria-label="Period"></div><div class="pill sm" id="oS" role="group" aria-label="Chart style"></div></div>
         <div class="obox"><div id="oCh"></div><div id="oLg" class="num"></div><div id="oMsg" hidden></div></div><p id="oNote"></p></div><div id="mTv"></div><p id="mInfo"></p></div>
       <div class="ixh"><h2>Stock indexes</h2><span class="note" style="margin:0">Live, from <a href="https://www.tradingview.com/markets/indices/" target="_blank" rel="noopener nofollow">TradingView</a></span></div>
@@ -486,6 +518,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
           <li>Results of 159 large US companies, from their own SEC filings. Dates are US dates, and there are no analyst forecasts.</li>
           <li>EPS is profit per share (diluted). The percentages compare with the same quarter a year earlier. A dash means the figure isn't in a filing yet. In the earnings calendar, green means EPS rose from a year earlier and red means it fell.</li>
           <li>The SEC doesn't publish coming dates, so expected dates are Owlstreet's estimates from last year's. In a test on past reports, 55% were right to the day and 97% within a week. Check with the company before relying on one.</li>
+          <li>The earnings summary covers about three years of reports. Its sentences are put together automatically from the figures in the filings, and each change is the one the company's own report shows. It is not investment advice.</li>
           <li>Company logos are trademarks of their owners and are only there to show which company is meant. Owlstreet is not connected to any of them.</li></ul>
           <h3>Filings, earnings and logos</h3><div class="src"><a href="https://www.sec.gov/" target="_blank" rel="noopener">SEC EDGAR</a><a href="https://www.allinvestview.com/tools/ticker-logos/" target="_blank" rel="noopener">Logos by AllInvestView</a></div></section>
         <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5m-5 4h5"/></svg>News</h2><ul>
@@ -539,7 +572,7 @@ const D = window.OWL || {};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Settings: the style, time zone and clock ('owlc.set'); the calendar filters and trend period are in 'owl.classic'.
-const ST = {imp:['High','Medium','Low','Holiday'], cur:[], q:'', fold:false, tr:'d', ses:true, sk:'fx', or:'1M', os:'candles'};  // fold: the filter bar is folded away (open by default); tr: the Market page's trend period; ses: the sessions card is shown; sk: which sessions, fx for forex or nq for US stocks; or and os: our own chart's period and style
+const ST = {imp:['High','Medium','Low','Holiday'], cur:[], q:'', fold:false, tr:'d', ses:true, sk:'fx', or:'1M', os:'candles', sm:''};  // fold: the filter bar is folded away (open by default); tr: the Market page's trend period; ses: the sessions card is shown; sk: which sessions, fx for forex or nq for US stocks; or and os: our own chart's period and style
 try { const o = JSON.parse(localStorage.getItem('owl.classic') || '{}'); for (const k in ST) if (k in o) ST[k] = o[k]; ST.cur = ST.cur.filter(c => c !== '-'); if (!ST.imp.length) ST.imp = ['High']; } catch {}
 const save = () => { try { localStorage.setItem('owl.classic', JSON.stringify(ST)); } catch {} };
 const DEF = {theme:'silver-black', tz:'', h12:false, al:0};  // al: alert this many minutes before a high-impact event, 0 for off
@@ -767,10 +800,10 @@ function tipSession(t) {
 }
 document.addEventListener('pointerover', e => {
   if (e.pointerType !== 'mouse') return;
-  const t = e.target.closest?.('[title],[data-tip],.sev,.sbar,.nw[data-ev],.ecc[data-id]'); if (t === tipFor) return;
+  const t = e.target.closest?.('[title],[data-tip],.sev,.sbar,.nw[data-ev],.ecc[data-id],.smb'); if (t === tipFor) return;
   hideTip(); if (!t) return;
   if (t.title) { if (!t.hasAttribute('aria-label') && !t.textContent.trim()) t.setAttribute('aria-label', t.title); t.dataset.tip = t.title; t.removeAttribute('title'); }
-  const c = t.matches('.nw') && t.querySelector('.t'), rich = t.matches('.sev') ? tipEvents(t) : t.matches('.sbar') ? tipSession(t) : t.matches('.ecc[data-id]') ? tipEarn(t) : '';
+  const c = t.matches('.nw') && t.querySelector('.t'), rich = t.matches('.sev') ? tipEvents(t) : t.matches('.sbar') ? tipSession(t) : t.matches('.ecc[data-id]') ? tipEarn(t) : t.matches('.smb') ? tipSum(t) : '';
   const html = rich || (c ? (c.scrollHeight > c.clientHeight + 1 ? esc(c.textContent) : '') : esc(t.dataset.tip || '').replace(/\n/g, '<br>'));
   if (!html) return;
   tipFor = t; tipWait = setTimeout(() => t.isConnected && showTip(t, html, !rich), rich ? 60 : 350);
@@ -1088,16 +1121,17 @@ $('nList').addEventListener('click', e => { if (e.target.closest('#nMore')) { nS
 // those are build_data.py's estimates and are always shown as expected.
 const nyDay = () => new Intl.DateTimeFormat('en-CA', {timeZone:'America/New_York'}).format(new Date());
 const revAt = (tk, end, back = 0) => { const t = Date.parse(end) - back * 864e5, x = (D.companies?.[tk]?.rev_q || []).find(x => Math.abs(Date.parse(x[0]) - t) < 11 * 864e5); return x ? x[1] : null; };
+const yaAt = (tk, end) => { const c = D.companies?.[tk], i = (c?.rev_q || []).findIndex(x => Math.abs(Date.parse(x[0]) - Date.parse(end)) < 11 * 864e5); return c?.ya?.rev?.[i] ?? null; };
 const WHEN = {pre:['before the US open', 0], mid:['during the US day', 1], post:['after the US close', 2]}, cap = s => s[0].toUpperCase() + s.slice(1);
 // The coming quarter's end is 52 weeks after last year's; for a company whose quarters end with a month, that's a day early.
 const qEnd = (c, end) => { const t = Date.parse(end), ya = c.past.find(x => Math.abs(Date.parse(x.end) - t + 364 * 864e5) < 11 * 864e5); if (!ya || new Date(Date.parse(ya.end) + 864e5).getUTCDate() !== 1) return end;
   const d = new Date(ya.end); return new Date(Date.UTC(d.getUTCFullYear() + 1, d.getUTCMonth() + 1, 0)).toISOString().slice(0, 10); };
 const ERN = Object.entries(D.earnings || {}).flatMap(([tk, c]) => [...c.past.map(r => ({...r, done:true})), ...(c.next ? [{...c.next, end:qEnd(c, c.next.end)}] : [])]
-  .map(r => ({...r, tk, name:c.name, id:tk + r.end, rev:r.done ? revAt(tk, r.end) : null, rev_ya:revAt(tk, r.end, 364)})));
+  .map(r => ({...r, tk, name:c.name, id:tk + r.end, rev:r.done ? revAt(tk, r.end) : null, rev_ya:(r.done && yaAt(tk, r.end)) ?? revAt(tk, r.end, 364)})));
 const usd = v => v == null ? '–' : (v < 0 ? '−$' : '$') + Math.abs(v).toFixed(2);
 const big = v => { if (v == null) return '–'; const a = Math.abs(v), [d, u] = a >= 1e12 ? [1e12, 'T'] : a >= 1e9 ? [1e9, 'B'] : [1e6, 'M']; return `${v < 0 ? '−' : ''}$${(a / d).toFixed(a / d >= 100 ? 0 : a / d >= 10 ? 1 : 2)}${u}`; };
-// The change from a year ago. From zero or a loss a percentage says nothing, so that shows the old figure instead.
-const yoy = (v, ya, f) => v == null || ya == null ? '' : `<small class="${v > ya ? 'up' : v < ya ? 'down' : ''}">${ya > 0 ? (v >= ya ? '+' : '−') + Math.abs((v / ya - 1) * 100).toFixed(1) + '%' : `from ${f(ya)}`}</small>`;
+// The change from a year ago. From zero or a loss, or into a loss, a percentage says nothing, so that shows the old figure instead.
+const yoy = (v, ya, f) => v == null || ya == null ? '' : `<small class="${v > ya ? 'up' : v < ya ? 'down' : ''}">${ya > 0 && v >= 0 ? (v >= ya ? '+' : '−') + (p => p >= 100 ? Math.round(p).toLocaleString('en-US') : p.toFixed(1))(Math.abs((v / ya - 1) * 100)) + '%' : `from <i class="nb">${f(ya)}</i>`}</small>`;
 // Company logos, by the company's own address, from a free service without an account. Its terms: the images stay on its server, are not
 // changed, and every page that shows them has a visible link to it (in the footer): https://www.allinvestview.com/tools/ticker-logos/terms/
 // Capital One has none there, and the ones for RTX, Zoom and Philip Morris are wrong. Those, and any that don't load, show a letter.
@@ -1145,17 +1179,145 @@ function eDetail(r, t0) {
       <dt>Quarter to</dt><dd>${eDate(r.end)}</dd>
       ${r.done && nx ? `<dt>Next report</dt><dd>${nx.date < t0 ? 'Any day now' : 'Around ' + eDate(nx.date)} (our estimate)</dd>` : ''}
       ${r.url ? `<dt>Source</dt><dd>${report(r.url, 'The results at the SEC')}</dd>` : ''}
-      <dt>Share price</dt><dd><a class="cbtn" href="#market=${esc(r.tk.replace('-', '.'))}" title="See the chart" aria-label="See the chart of ${esc(D.companies?.[r.tk]?.name || r.name)}">${CANDLES}</a></dd></dl></div>
+      <dt>Share price</dt><dd><a class="cbtn" href="#market=${esc(r.tk.replace('-', '.'))}" title="See the chart" aria-label="See the chart of ${esc(D.companies?.[r.tk]?.name || r.name)}">${CANDLES}</a></dd></dl>
+      <button type="button" class="tbtn sgo" data-sum="${esc(r.tk)}">Summary of all its reports</button></div>
     <div><h4>Last reports</h4><table><tr><th>Reported</th><th>Quarter to</th><th>EPS</th><th>Revenue</th></tr>${hist.map(x => `<tr><td>${x.url ? report(x.url, eDate(x.date)) : eDate(x.date)}</td><td>${eDate(x.end, {month:'short', day:'numeric'})}</td><td><b>${usd(x.eps)}</b></td><td>${big(x.rev)}</td></tr>`).join('')}</table></div></div>`;
 }
 $('eTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; EN.tab = b.dataset.t; EN.n = 60; if (EN.day && !ERN.some(r => r.date === EN.day && !!r.done === (EN.tab === 'done'))) pickDay(''); else earn(); $('eTabs').querySelector(`[data-t="${EN.tab}"]`)?.focus({preventScroll:true}); };
 $('eQ').oninput = () => { EN.q = $('eQ').value.trim(); EN.n = 60; if (EN.day) pickDay(''); if (location.hash.includes('=')) history.replaceState(null, '', route.last = '#earnings'); earn(); };
 $('eList').addEventListener('click', e => {
   if (e.target.closest('#eMore')) { EN.n += 60; return earn(); }
+  const go = e.target.closest('[data-sum]'); if (go) return pickSum(go.dataset.sum, true);
   const r = e.target.closest('.r.ev'); if (!r || e.target.closest('a')) return;
   eOpen.has(r.dataset.id) ? eOpen.delete(r.dataset.id) : eOpen.add(r.dataset.id); earn();
   $('eList').querySelector(`.r.ev[data-id="${CSS.escape(r.dataset.id)}"] .det`)?.focus({preventScroll:true});
 });
+
+// ---------- earnings summary ----------
+// Every report of one company in one place: the quarters in its SEC filings (three years) and what they add up to. The sentences are
+// put together here from those figures, so they cost nothing and can't say more than the filings do.
+const near = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) < 11 * 864e5;
+function sumRows(tk) {
+  const c = D.companies?.[tk] || {}, e = D.earnings?.[tk], out = []; if (!e) return out;
+  const at = end => { let r = out.find(x => near(x.end, end)); if (!r) out.push(r = {end}); return r; };
+  for (const k of ['rev', 'ni', 'eps']) (c[k + '_q'] || []).forEach(([end, v], i) => { if (k === 'rev' && v <= 0) return; const r = at(end); r[k] = v; r[k + '_ya'] = c.ya?.[k]?.[i] ?? null; });
+  for (const p of [...(e.old || []).map(([end, date, url]) => ({end, date, url})), ...e.past]) { const r = at(p.end); r.date = p.date; r.url = p.url; if (r.eps == null && p.eps != null) { r.eps = p.eps; r.eps_ya = p.eps_ya; } }
+  out.sort((a, b) => a.end.localeCompare(b.end));
+  return out.slice(Math.max(0, out.findIndex(r => r.rev != null || r.ni != null)));
+}
+const add = (rows, k) => rows.length === 4 && rows.every(r => r[k] != null) ? rows.reduce((s, r) => s + r[k], 0) : null;
+const pc = x => `${Math.abs(x * 100).toFixed(Math.abs(x) < .1 ? 1 : 0)}%`;
+// "12% more than a year earlier", for two figures above zero.
+const vsYa = (v, ya) => ya == null ? '' : v / ya >= 3 ? `${(v / ya).toFixed(1)} times as much as a year earlier` : Math.abs(v / ya - 1) < .005 ? 'about the same as a year earlier' : `${pc(v / ya - 1)} ${v > ya ? 'more' : 'less'} than a year earlier`;
+function sumUp(tk) {
+  const c = D.companies?.[tk] || {}, q = sumRows(tk), f = q.filter(r => r.rev != null), L = f.at(-1), out = [], say = (d, t) => out.push([d, t]);
+  const day = k => eDate(k), last4 = f.slice(-4), prev4 = f.slice(-8, -4), whole = (rows) => rows.length === 4 && Date.parse(rows[3].end) - Date.parse(rows[0].end) < 290 * 864e5;
+  const t = {}; for (const k of ['rev', 'ni', 'eps']) { t[k] = whole(last4) ? add(last4, k) : null; t[k + '_ya'] = t[k] == null ? null : add(last4, k + '_ya'); }
+  const R = t.rev, Ry = t.rev_ya, N = t.ni, Ny = t.ni_ya, way = (v, ya) => Math.abs(v - ya) < Math.abs(ya) * .01 ? 0 : v > ya ? 1 : -1;
+  let head = '', tone = 0;
+  // without a figure for one of the four quarters a year earlier, the latest quarter alone decides the headline
+  const said = (R, Ry, N, Ny) => {
+    if (R == null || Ry == null) return;
+    const r = way(R, Ry), rt = ['falling', 'about flat', 'growing'][r + 1];
+    if (N == null || Ny == null) head = `Revenue is ${rt}`;
+    else if (N < 0) head = `Revenue is ${rt}, ${Ny >= 0 ? (r < 0 ? 'and' : 'but') + ' the profit has turned into a loss' : N > Ny ? 'and the losses are getting smaller' : 'and the losses are getting bigger'}`;
+    else if (Ny <= 0) head = `Revenue is ${rt}, and the losses have turned into a profit`;
+    else { const n = way(N, Ny), nt = ['falling', 'about flat', 'growing'][n + 1]; head = r === n ? `Revenue and profit are both ${rt}` : `Revenue is ${rt}, ${r * n < 0 ? 'but' : 'and'} profit is ${nt}`; tone = r + n; }
+    if (N != null && N < 0) tone = Ny < N ? 0 : -1; else if (Ny != null && Ny <= 0) tone = 1; else if (N == null || Ny == null) tone = r;
+  };
+  if (Ry != null) said(R, Ry, N, Ny); else if (L) said(L.rev, L.rev_ya, L.ni, L.ni_ya);
+  if (!L) return {q, t, head, tone, out};
+  // the latest quarter
+  const ni = r => r.ni == null ? '' : r.ni >= 0 ? `the net profit was ${big(r.ni)}${r.ni_ya == null ? '' : r.ni_ya > 0 ? `, ${vsYa(r.ni, r.ni_ya).replace(' than a year earlier', '').replace(' as a year earlier', ' as then')}` : `, after a loss of ${big(-r.ni_ya)} a year earlier`}`
+    : `it lost ${big(-r.ni)}${r.ni_ya == null ? '' : r.ni_ya >= 0 ? `, after a profit of ${big(r.ni_ya)} a year earlier` : `, ${r.ni > r.ni_ya ? 'less' : 'more'} than the ${big(-r.ni_ya)} of a year earlier`}`;
+  say(L.rev_ya == null ? 0 : way(L.rev, L.rev_ya), `<b>Latest quarter, to ${day(L.end)}:</b> revenue was ${big(L.rev)}${L.rev_ya ? `, ${vsYa(L.rev, L.rev_ya)}` : ''}${L.ni == null ? '' : `, and ${ni(L)}`}.`);
+  // how often they grew
+  const often = (k, up, down) => {
+    const g = f.filter(r => r[k] != null && r[k + '_ya'] != null); if (g.length < 4) return;
+    const ups = g.filter(r => r[k] > r[k + '_ya']).length, s = g.at(-1)[k] > g.at(-1)[k + '_ya']; let n = 0; while (n < g.length && g.at(-1 - n)[k] > g.at(-1 - n)[k + '_ya'] === s) n++;
+    return ups === g.length || !ups ? [ups ? 1 : -1, `${ups ? up : down} in all ${g.length} quarters`] : n >= 4 ? [s ? 1 : -1, `${s ? up : down} in each of the last ${n} quarters`] : [ups / g.length >= .7 ? 1 : ups / g.length <= .3 ? -1 : 0, `${up} in ${ups} of the last ${g.length} quarters`];
+  };
+  const a = often('rev', 'higher than a year earlier', 'lower than a year earlier'); if (a) say(a[0], `<b>Revenue</b> was ${a[1]}.`);
+  const P = f.filter(r => r.ni != null), loss = P.filter(r => r.ni < 0).length, b = often('ni', 'better than a year earlier', 'worse than a year earlier');
+  if (b) say(b[0], `<b>The net result</b> was ${b[1]}. ${!loss ? 'No quarter made a loss' : loss === P.length ? `All ${loss} made a loss` : `${loss} of ${P.length} made a loss`}.`);
+  // the last four quarters against the four before
+  const o = whole(prev4) ? add(prev4, 'rev') : null, oy = o == null ? null : add(prev4, 'rev_ya');
+  if (R != null && Ry && oy) { const g = R / Ry - 1, h = o / oy - 1, w = x => `${x >= 0 ? 'grew' : 'fell'} ${pc(x)}`;
+    say(way(R, Ry), `<b>Pace:</b> over the last 4 quarters revenue ${w(g)}, ${g * h > 0 ? (Math.abs(g - h) < .01 ? 'about as much as in the 4 before' : `${Math.abs(g) > Math.abs(h) ? 'more' : 'less'} than the ${pc(h)} of the 4 before`) : `after it ${w(h)} in the 4 before`}.`); }
+  if (R && N != null && Math.abs(N / R) < 1) { const m = N / R * 100, my = Ry && Ny != null ? Ny / Ry * 100 : null, d = x => `$${Math.abs(x).toFixed(2)}`;
+    say(my == null ? 0 : Math.abs(m - my) < .3 ? 0 : m > my ? 1 : -1, `<b>Out of every $100 of revenue</b> it ${m >= 0 ? `kept ${d(m)} as profit` : `lost ${d(m)}`}${my == null || Math.abs(my) >= 100 ? '' : Math.abs(m - my) < .3 ? ', about the same as a year before' : m >= 0 && my >= 0 ? `, ${m > my ? 'up' : 'down'} from ${d(my)} a year before` : `, after ${my >= 0 ? 'keeping' : 'losing'} ${d(my)} a year before`}.`); }
+  if (!c.redone?.length) {
+    const top = f.reduce((x, r) => r.rev > x.rev ? r : x), yrs = [0, 1, 2].map(i => f.slice(f.length - 4 * (i + 1), f.length - 4 * i || undefined)).filter(g => whole(g)), peak = yrs.map(g => g.indexOf(g.reduce((x, r) => r.rev > x.rev ? r : x)));
+    const season = yrs.length === 3 && peak.every(p => p === peak[0]) && peak[0] !== 3;
+    say(top === L ? 1 : 0, season ? `<b>Biggest quarter:</b> the one that ends in ${eDate(top.end, {month:'long'})}, every year. The last one brought ${big(yrs[0][peak[0]].rev)} of revenue.` : top === L ? `<b>Biggest quarter:</b> the latest one had the highest revenue of all ${f.length}.` : `<b>Biggest quarter:</b> the one to ${day(top.end)}, with ${big(top.rev)} of revenue.`);
+    const A = (c.rev_a || []).filter(x => x[1] > 0), z = A.at(-1), y = A[0], n = z && y ? Math.round((Date.parse(z[0]) - Date.parse(y[0])) / 864e5 / 365.25) : 0, my = {month:'short', year:'numeric'};
+    if (n >= 3 && n === A.length - 1) say(way(z[1], y[1]), `<b>Full years:</b> revenue went from ${big(y[1])} in the year to ${eDate(y[0], my)} to ${big(z[1])} in the year to ${eDate(z[0], my)}${z[1] / y[1] >= 3 ? `, ${(z[1] / y[1]).toFixed(1)} times as much` : `, ${pc(z[1] / y[1] - 1)} ${z[1] >= y[1] ? 'more' : 'less'}`}.`);
+  }
+  return {q, t, head, tone, out, L};
+}
+const SK = {rev:['Revenue', big], ni:['Net profit', big], eps:['EPS', usd]};
+const ARR = d => `<i class="ar ${d > 0 ? 'up' : d < 0 ? 'down' : ''}" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d > 0 ? 'M6 18 18 6M9 6h9v9' : d < 0 ? 'M6 6l12 12M18 9v9H9' : 'M5 12h14'}"/></svg></i>`;
+// One bar a quarter, the latest one in the full colour. Losses hang below the zero line.
+function sumBars(q, k) {
+  const f = SK[k][1], rows = q.filter(r => r.rev != null || r.ni != null), v = rows.map(r => r[k]), have = v.filter(x => x != null); if (!have.length) return '<div class="empty">The filings don’t give one figure for all of its shares.</div>';
+  let hi = Math.max(0, ...have), lo = Math.min(0, ...have); const raw = (hi - lo || 1) / 3.2, p = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 2.5, 5, 10].map(x => x * p).find(x => x >= raw);
+  hi = Math.ceil(hi / st - 1e-9) * st; lo = Math.floor(lo / st + 1e-9) * st; const y = x => (x - lo) / (hi - lo) * 100, ticks = []; for (let x = lo; x <= hi + st / 2; x += st) ticks.push(Math.abs(x) < st / 1e6 ? 0 : x);
+  const tf = x => k === 'eps' ? (x < 0 ? '−$' : '$') + +Math.abs(x).toFixed(2) : x === 0 ? '$0' : big(x).replace(/\.?0+(?=[A-Z]$)/, m => m.startsWith('.') ? '' : m), end = v.findLastIndex(x => x != null), turn = rows.findIndex((r, i) => i && r.end.slice(0, 4) !== rows[i - 1].end.slice(0, 4)) % 2; let yr = '';
+  return `<div class="smy" aria-hidden="true">${ticks.map(x => `<span style="bottom:${y(x)}%">${tf(x)}</span>`).join('')}</div><div class="smp">${ticks.map(x => `<u class="${x === 0 ? 'z' : ''}" style="bottom:${y(x)}%"></u>`).join('')}${rows.map((r, i) => { const x = v[i], Y = r.end.slice(0, 4), nw = Y !== yr && (i || rows[1]?.end.slice(0, 4) === Y); yr = Y;
+    return `<div class="smb${i === end ? ' on' : ''}${i % 2 === turn ? ' k' : ''}" data-q="${esc(r.end)}">${x == null ? '' : `<b class="${x < 0 ? 'n' : ''}" style="bottom:${y(Math.min(x, 0))}%;height:${Math.max(y(Math.max(x, 0)) - y(Math.min(x, 0)), .6)}%"></b>${i === end ? `<em style="bottom:${y(Math.max(x, 0))}%">${f(x)}</em>` : ''}`}<span>${eDate(r.end, {month:'short'})}${nw ? `<small>${Y}</small>` : ''}</span></div>`; }).join('')}</div>`;
+}
+let sumK = 'rev', sumS = null;
+function sumDraw() {
+  const tk = D.earnings?.[ST.sm] ? ST.sm : '', box = $('sOut'); sumS = null;
+  if (!tk) { box.innerHTML = `<div class="smq"><span>Or start with one of these</span>${Object.keys(D.earnings || {}).slice(0, 8).map(k => `<button type="button" data-sum="${esc(k)}">${logo(k)}${esc(D.earnings[k].name.replace(/ \(.*/, '').replace(' Platforms', ''))}</button>`).join('')}</div>`; return; }
+  const c = D.companies?.[tk] || {}, nx = D.earnings[tk].next, t0 = nyDay(); sumS = {tk, ...sumUp(tk)}; const {q, t, head, tone, out, L} = sumS, n = q.length, late = L ? q.filter(r => r.end > L.end) : [];
+  if (!q.some(r => r[sumK] != null)) sumK = 'rev';
+  const tile = (l, v, s) => `<div><span>${l}</span><b class="num">${v}</b>${s || '<small>&nbsp;</small>'}</div>`, m = (a, b) => a != null && b ? a / b * 100 : null, mg = m(t.ni, t.rev), mgY = m(t.ni_ya, t.rev_ya), pct = x => x == null || Math.abs(x) >= 1000 ? '–' : `${x <= -.05 ? '−' : ''}${Math.abs(x).toFixed(1)}%`;
+  const cell = (r, k) => `<td class="num"><b>${SK[k][1](r[k])}</b>${yoy(r[k], r[k + '_ya'], SK[k][1])}</td>`;
+  box.innerHTML = `<div class="smh">${logo(tk)}<div><h3>${esc(c.name && c.name !== c.name.toUpperCase() ? c.name : D.earnings[tk].name)}</h3><p><span class="cc">${esc(tk)}</span><span class="nx">${nx ? `Next report ${nx.date < t0 ? 'any day now' : 'around ' + eDate(nx.date, {month:'long', day:'numeric'})} (our estimate)` : ''}</span></p></div>
+      <a class="cbtn" href="#market=${esc(tk.replace('-', '.'))}" title="See the chart" aria-label="See the share price chart of ${esc(D.earnings[tk].name)}">${CANDLES}</a><button type="button" class="cbtn" id="sX" title="Close" aria-label="Close the summary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    ${head ? `<p class="smv">${ARR(tone)}<b>${head}</b></p>` : ''}
+    <div class="smt4"><h4>Last 4 quarters${L ? `, to ${eDate(L.end)}` : ''}, against the 4 before</h4>${tile('Revenue', big(t.rev), yoy(t.rev, t.rev_ya, big))}${tile('Net profit', big(t.ni), yoy(t.ni, t.ni_ya, big))}${tile('EPS', usd(t.eps), yoy(t.eps, t.eps_ya, usd))}${tile('Kept as profit', pct(mg), mg == null || mgY == null || Math.abs(mg) >= 1000 || Math.abs(mgY) >= 1000 ? '' : `<small>from ${pct(mgY)}</small>`)}</div>
+    <div class="smg"><section><h4>In short</h4><ul class="sms">${out.map(([d, x]) => `<li>${ARR(d)}<span>${x}</span></li>`).join('')}</ul></section>
+      <section><div class="smk"><h4>Quarter by quarter</h4><div class="pill sm" id="sK">${Object.entries(SK).map(([k, [l]]) => `<button type="button" data-k="${k}" aria-pressed="${k === sumK}" ${q.some(r => r[k] != null) ? '' : 'disabled title="Not in its filings as one figure"'}>${l}</button>`).join('')}</div></div><div class="smc" id="sC" role="img" aria-label="${SK[sumK][0]} by quarter. The same figures are in the table below.">${sumBars(q, sumK)}</div></section></div>
+    ${late.length ? `<p class="smn">${late.length === 1 ? `The report from ${eDate(late[0].date || late[0].end)} is out, but not all of its figures are` : `The last ${late.length} reports are out, but their figures are not`} in the SEC’s data yet.</p>` : ''}${c.redone?.length ? '<p class="smn">This company restated some of these quarters later, which often happens after it sells or splits off a part of the business. Compare them with a year earlier, not with the quarter before.</p>' : ''}
+    <div class="smw"><h4>All ${n} reports</h4><table class="sma${q.some(r => r.ni < 0 || r.ni_ya < 0) ? ' ls' : ''}"><thead><tr><th>Quarter to</th><th class="rp">Reported</th><th>Revenue</th><th>Net profit</th><th>EPS</th><th class="mg">Kept as profit</th></tr></thead><tbody>${q.slice().reverse().map(r => `<tr><td><div class="qd">${r.url ? report(r.url, '').replace('title=', `aria-label="The report at the SEC" title=`) : '<i class="norep"></i>'}<span>${eDate(r.end)}${r.date ? `<small>out ${eDate(r.date, {month:'short', day:'numeric'})}</small>` : ''}</span></div></td><td class="rp">${r.url ? report(r.url, eDate(r.date)) : '–'}</td>${cell(r, 'rev')}${cell(r, 'ni')}${cell(r, 'eps')}<td class="num mg">${pct(m(r.ni, r.rev))}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function tipSum(t) {
+  const r = sumS.q.find(x => x.end === t.dataset.q);
+  return `<h5>Quarter to ${eDate(r.end)}</h5><div class="g two">${r.date ? `<span>Reported</span><time>${eDate(r.date)}</time>` : ''}${Object.entries(SK).map(([k, [l, f]]) => `<span>${l}</span><time>${f(r[k])} ${yoy(r[k], r[k + '_ya'], f)}</time>`).join('')}</div>`;
+}
+// Opens a company's summary ('' closes it).
+function pickSum(tk, go) {
+  ST.sm = tk; save(); sumK = 'rev'; sumDraw();
+  if (go) $('sBox').scrollIntoView({block:'start', behavior: go === 'now' || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+}
+$('sOut').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.sum) pickSum(b.dataset.sum);
+  else if (b.id === 'sX') { pickSum(''); $('sQ').focus({preventScroll:true}); }
+  else if (b.dataset.k) { sumK = b.dataset.k; $('sC').innerHTML = sumBars(sumS.q, sumK); $('sC').setAttribute('aria-label', `${SK[sumK][0]} by quarter. The same figures are in the table below.`); $('sK').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
+};
+// The picker: all companies, largest first, narrowed while typing.
+let sHits = [], sAt = -1;
+const sMark = () => { $('sRes').querySelectorAll('[data-i]').forEach((x, i) => { x.setAttribute('aria-selected', i === sAt); if (i === sAt) x.scrollIntoView({block:'nearest'}); }); $('sQ').setAttribute('aria-activedescendant', sAt < 0 ? '' : 'sR' + sAt); };
+function sOpen(on) { $('sRes').hidden = !on; $('sQ').setAttribute('aria-expanded', on); if (on) sMark(); }
+function sFind() {
+  const s = $('sQ').value.trim().toLowerCase(), rank = ([k, c]) => { const n = c.name.toLowerCase(), t = k.toLowerCase(); return !s ? 1 : t === s || n.startsWith(s) ? 4 : t.startsWith(s) ? 3 : n.includes(' ' + s) ? 2 : `${n} ${D.companies?.[k]?.name || ''}`.toLowerCase().includes(s) ? 1 : 0; };
+  sHits = Object.entries(D.earnings || {}).map((x, i) => [x[0], x[1].name, rank(x), i]).filter(x => x[2]).sort((a, b) => b[2] - a[2] || a[3] - b[3]); sAt = s && sHits.length ? 0 : -1;
+  $('sRes').innerHTML = sHits.map(([k, n], i) => `<li role="option" id="sR${i}" data-i="${i}" aria-selected="${i === sAt}">${logo(k)}<b>${esc(n)}</b><em>${esc(k)}</em></li>`).join('') || `<li class="no">That company is not among the ${Object.keys(D.earnings || {}).length} on this page.</li>`;
+  $('sRes').scrollTop = 0; sOpen(true);
+}
+const sTake = h => { if (!h) return; $('sQ').value = ''; sOpen(false); $('sQ').blur(); pickSum(h[0], true); };
+$('sQ').onfocus = $('sQ').oninput = sFind;
+$('sQ').onblur = () => setTimeout(() => sOpen(false), 150);
+$('sQ').onkeydown = e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if ($('sRes').hidden) return sFind(); if (sHits.length) { sAt = (sAt + (e.key === 'ArrowDown' ? 1 : sAt < 0 ? 0 : -1) + sHits.length) % sHits.length; sMark(); } }
+  else if (e.key === 'Enter') { e.preventDefault(); sTake(sHits[Math.max(sAt, 0)]); }
+  else if (e.key === 'Escape') { if (!$('sRes').hidden) e.preventDefault(); sOpen(false); }
+};
+$('sRes').onmousedown = e => e.preventDefault();  // the box keeps the keyboard until the click is done
+$('sRes').onclick = e => { const b = e.target.closest('[data-i]'); if (b) sTake(sHits[+b.dataset.i]); };
 
 // ---------- earnings calendar ----------
 // A month of weekdays (nobody on the list reports at a weekend), always five weeks, so it keeps its size from month to month.
@@ -1648,9 +1810,9 @@ function route() {
   const v = ['calendar', 'earnings', 'news', 'market', 'about'].find(x => location.hash.slice(1).startsWith(x)) || 'calendar';
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   document.querySelectorAll('nav a[href^="#"]').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  ({calendar, earnings: () => { earn(); earnCal(); }, news, market, about})[v](); tick();
+  ({calendar, earnings: () => { earn(); earnCal(); if (earn.lk && D.earnings?.[earn.lk.toUpperCase()] && location.hash !== route.last) ST.sm = earn.lk.toUpperCase(); sumDraw(); }, news, market, about})[v](); tick();
   $('foot').dataset.on = v;
-  if (location.hash !== route.last) { route.last = location.hash; scrollTo(0, 0); if (location.hash === '#about=pictures') $('abPics').scrollIntoView({block:'center'}); }
+  if (location.hash !== route.last) { route.last = location.hash; scrollTo(0, 0); if (v === 'earnings' && earn.lk && ST.sm) pickSum(ST.sm, 'now'); if (location.hash === '#about=pictures') $('abPics').scrollIntoView({block:'center'}); }
 }
 addEventListener('hashchange', route);
 // The logo and the name go home: the calendar on this week, from the top, with nothing searched or opened. The filters stay as picked.
