@@ -335,6 +335,7 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
 #oSt{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:start;gap:6px 34px;min-height:42px;margin-bottom:12px}#oSt span{display:block;font-size:12px;color:var(--mute)}#oSt b{font:500 16px "JetBrains Mono",monospace;white-space:nowrap}#oSt b.up{color:var(--up)}#oSt b.down{color:var(--down)}
 .obar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-bottom:10px}.obox{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden}#oCh{height:440px}
 #oLg{position:absolute;z-index:3;left:12px;top:10px;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--mute);pointer-events:none}#oLg b{font-weight:500;color:var(--ink)}
+@media(max-width:760px){#oLg{left:8px;gap:2px 8px;font-size:10.5px}}
 #oMsg{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:12px;padding:20px;text-align:center;color:var(--mute)}#oMsg[hidden]{display:none}#oMsg p{margin:0;max-width:460px}
 #oNote{margin:10px 0 0;font-size:13px;color:var(--mute)}#oNote a{text-decoration:underline;text-underline-offset:3px}
 /* the app: the line shown without a connection, and the install steps */
@@ -1327,6 +1328,26 @@ const utc = (t, o) => new Intl.DateTimeFormat('en-US', {timeZone:'UTC', ...o}).f
 const oDp = (v, o) => { const a = Math.abs(v); return o.rate ? 2 : o.fx ? (a >= 100 ? 2 : a >= 20 ? 3 : 4) : a >= 1e4 ? 0 : a >= 10 ? 2 : a >= 1 ? (o.cg ? 3 : 2) : a ? Math.min(10, 3 - Math.floor(Math.log10(a))) : 2; };
 let OC = null;  // the chart on the page
 const ownOff = () => { own.tok = null; OC?.c.remove(); OC = null; $('oSt').innerHTML = $('oLg').innerHTML = $('oNote').innerHTML = ''; };
+// Candles in the colour theme: one that rose has a filled body, one that fell an empty one. Both have an outline that
+// stands out from the body, thicker when there is room. The library's own candles only have a thin one, so we draw them.
+const mixHex = (a, b, n) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * n + parseInt(b.slice(i, i + 2), 16) * (1 - n)).toString(16).padStart(2, '0')).join('');
+function owlCandles(a, panel, ink) {
+  const body = mixHex(a, panel, .68), edge = mixHex(a, ink, .72); let d;
+  const draw = (t, y) => t.useBitmapCoordinateSpace(({context:g, horizontalPixelRatio:hr, verticalPixelRatio:vr}) => {
+    if (!d?.visibleRange) return;
+    const sp = d.barSpacing, k = Math.max(1, Math.round((sp >= 13 ? 1.5 : 1) * hr)), o = Math.max(1, Math.round((sp >= 13 ? 2 : sp >= 8 ? 1.5 : 1) * hr));
+    let w = Math.max(k, Math.floor(sp * .76 * hr)); if ((w - k) % 2 && w > k) w--;  // so that the wick is in the middle
+    for (let i = d.visibleRange.from; i < d.visibleRange.to; i++) {
+      const {x, originalData:b} = d.bars[i], [hi, lo, op, cl] = [b.high, b.low, b.open, b.close].map(v => Math.round(y(v) * vr));
+      const l = Math.round(x * hr) - (w - k) / 2 - Math.floor(k / 2), top = Math.min(op, cl), h = Math.max(Math.abs(op - cl), o), wx = l + (w - k) / 2;
+      g.fillStyle = edge; g.fillRect(wx, hi, k, top - hi); g.fillRect(wx, top + h, k, Math.max(0, lo - top - h));
+      if (w <= 2 * o || h <= 2 * o) { g.fillRect(l, top, w, h); continue; }
+      g.fillRect(l, top, w, o); g.fillRect(l, top + h - o, w, o); g.fillRect(l, top + o, o, h - 2 * o); g.fillRect(l + w - o, top + o, o, h - 2 * o);
+      if (b.close >= b.open) { g.fillStyle = body; g.fillRect(l + o, top + o, w - 2 * o, h - 2 * o); }
+    }
+  });
+  return {renderer:() => ({draw}), update:x => { d = x; }, priceValueBuilder:b => [b.high, b.low, b.close], isWhitespace:b => b.close == null, defaultOptions:() => window.LightweightCharts.customSeriesDefaultOptions};
+}
 async function own(x, again) {
   const o = x.o, tok = own.tok = {}, rs = oRanges(o), r = rs.includes(ST.or) ? ST.or : rs.find(k => RG[k] >= RG[ST.or]) || rs.at(-1), can = ST.os === 'candles';
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim(), key = [x.s, r, ST.os, css('--bg'), css('--amber'), TZ, S.h12].join('|');
@@ -1362,8 +1383,7 @@ async function own(x, again) {
       rightPriceScale:{borderColor:css('--line'), scaleMargins:{top:.12, bottom:.08}}, crosshair:{mode:0}, handleScroll:{vertTouchDrag:false},
       timeScale:{borderColor:css('--line'), timeVisible:!!d.in, secondsVisible:false, ...(d.in ? {tickMarkFormatter:(t, y) => y >= 3 ? clock(t) : utc(t, y === 2 ? {day:'numeric', month:'short'} : y === 1 ? {month:'short'} : {year:'numeric'})} : {})},
       localization:{locale:'en-US', ...(d.in ? {timeFormatter:t => `${utc(t, {weekday:'short', month:'short', day:'numeric'})}, ${clock(t)}`} : {dateFormat:'MMM dd, yyyy'})}});
-    // Candles in the colour theme, as on the main site: one that rose is hollow, one that fell is filled.
-    const s = can ? c.addCandlestickSeries({upColor:no, downColor:a, borderUpColor:a, borderDownColor:a, wickUpColor:a, wickDownColor:a, priceLineColor:a, ...fmt})
+    const s = can ? c.addCustomSeries(owlCandles(a, css('--panel'), css('--ink')), {...LC.customSeriesDefaultOptions, color:a, priceLineColor:a, ...fmt})
       : ST.os === 'line' ? c.addLineSeries({color:a, lineWidth:2, ...fmt}) : c.addAreaSeries({lineColor:a, topColor:a + '55', bottomColor:a + '00', lineWidth:2, ...fmt});
     const me = OC = {c, s, key, net:!!net};
     me.leg = p => { const b = (p?.time != null && p.seriesData?.get(s)) || me.last; $('oLg').innerHTML = b ? (b.open == null ? `<span>Price <b>${f(b.value)}</b></span>` : [['O', b.open], ['H', b.high], ['L', b.low], ['C', b.close]].map(([l, n]) => `<span>${l} <b>${f(n)}</b></span>`).join('')) : ''; };
@@ -1375,7 +1395,7 @@ async function own(x, again) {
   $('oNote').innerHTML = [
     !d.at ? `${o.mo ? 'Monthly' : 'Daily'} prices: ${o.fx ? "the ECB's reference rates" : esc(o.by || 'CoinGecko')}, latest ${esc(kFmt(d.day, o.mo ? {month:'long', year:'numeric'} : {month:'short', day:'numeric'}))}.${o.fx ? ' Pick 3M or shorter for prices through the day.' : ` ${o.mo ? 'Once a month' : 'Once a day'} is the finest this free source gives.`}`
       : o.fx ? `Worked out from CoinGecko's exchange rates, within about 0.1% of traded rates, up to ${when}.` : `${o.by ? esc(o.by) + ', u' : 'CoinGecko, u'}p to ${when}.`,
-    can ? `One candle covers ${/^\d/.test(d.per) ? d.per : 'a ' + d.per}. Hollow candles rose, filled candles fell.` : d.at ? `One price every ${d.per}.` : '',
+    can ? `One candle covers ${/^\d/.test(d.per) ? d.per : 'a ' + d.per}. Filled candles rose, hollow candles fell.` : d.at ? `One price every ${d.per}.` : '',
     d.in ? `Times are ${esc(zName(TZ))} time.` : '', d.at ? cgLink + '.' : ''].filter(Boolean).join(' ');
 }
 $('oR').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { ST.or = b.dataset.v; save(); own(own.x); $('oR').querySelector(`[data-v="${ST.or}"]`)?.focus({preventScroll:true}); } };
