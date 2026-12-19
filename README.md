@@ -21,5 +21,5 @@ Live at https://ivaylo-bit.github.io/owlstreet-classic/
   currency lines. Charts are our own, drawn with `docs/lightweight-charts.js` (Apache 2.0). Shares and the stock indexes we have no prices for are TradingView's free widgets,
   with its logo and links kept on it. No forecasts and no broker data in the calendar. The data needs no API keys.
 - Signing in is optional. It uses Google Firebase's free plan (project `owlstreet-8d328`): Google sign-in, and one Firestore record for each
-  person with their colours, time zone and clock. `FB` in `docs/index.html` has its public web settings. The access rules are in
+  person with their colours, time zone, clock, chosen name and picture colours. `FB` in `docs/index.html` has its public web settings. The access rules are in
   `firebase/firestore.rules`; after a change, run `npx firebase-tools deploy --only firestore --project owlstreet-8d328` in that folder.

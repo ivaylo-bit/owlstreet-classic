@@ -56,6 +56,14 @@ nav a[aria-current]{color:var(--ink);background:var(--chip)}
 .gbtn:hover{background:#1E1F20}.gbtn:disabled{opacity:.6;cursor:default}.gbtn svg{width:20px;height:20px;flex:none}
 .lt .gbtn{background:#FFF;border-color:#747775;color:#1F1F1F}.lt .gbtn:hover{background:#F7F8F8}
 .who{display:flex;align-items:center;gap:12px;margin-bottom:14px}.who div{min-width:0}.who .avt{display:flex;font-size:17px;color:var(--on)}.who b{display:block;font-size:16px;overflow-wrap:anywhere}.who div span{display:block;font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+#acEd{margin-left:auto;flex:none;display:flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:13.5px;cursor:pointer}#acEd:hover{border-color:var(--amber)}#acEd svg{width:15px;height:15px}
+.who label{flex:1;min-width:0;font-size:13px;color:var(--mute)}#acNm{display:block;width:100%;min-height:44px;margin-top:4px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}#acNm:focus-visible{outline:0;border-color:var(--amber)}
+.pch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px;font-size:13px;color:var(--mute)}.pch button{min-height:34px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:13px;cursor:pointer}
+.pcs{display:grid;grid-template-columns:repeat(auto-fill,30px);justify-content:space-between;gap:9px 8px}.pcs button{width:30px;height:30px;padding:0;border:0;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(128,128,128,.4)}
+.pch button[aria-pressed=true]{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}.pcs button[aria-pressed=true],.pcs button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#acF{position:sticky;bottom:0;background:var(--panel)}
+@media(min-width:451px){.pcs{grid-template-columns:repeat(9,30px)}}
+@media(max-width:450px){#acEd{width:38px;padding:0;justify-content:center}#acEd span{display:none}}
 .kept{display:flex;gap:9px;align-items:flex-start}.kept svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--up)}.kept.no svg{color:var(--md)}
 #acMsg:empty{display:none}#acDlg .sg #acMsg{margin:12px 0 0;color:var(--ink)}
 #acDlg .sg p:last-child{margin-bottom:0}#acDlg .sg .fine{font-size:13px;margin-top:14px}
@@ -564,7 +572,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
           <li>Company names in the search come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>.</li></ul></section>
         <section id="abMe" hidden><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>Accounts and privacy</h2><ul>
           <li>Signing in is optional. Every page works without an account.</li>
-          <li><b>What is kept:</b> your name, email address and picture from your Google account, when you signed in, and your colours, time zone and clock.</li>
+          <li><b>What is kept:</b> your name, email address and picture from your Google account, when you signed in, the name and picture colours you choose here, and your colours, time zone and clock.</li>
           <li><b>What it is for:</b> only to bring your settings back on your other devices. It is not used for ads and not passed on to anyone else.</li>
           <li><b>Where:</b> with Google Firebase. Your settings are stored in the European Union. The sign-in itself is handled in the United States, where Google also keeps the internet address of sign-ins for a few weeks.</li>
           <li><b>Deleting it:</b> sign in, then <button class="lnk" id="abDel">delete your account</button>. Your settings and sign-in are removed right away, and from Google's backups within 180 days.</li>
@@ -1180,11 +1188,14 @@ $('sReset').onclick = () => { S = {...S, ...DEF}; changed(); };
 // (Firestore), so they come back on any device. Nothing is asked from Google until someone opens the Sign in window or has signed in before.
 const FB = {apiKey:'AIzaSyDDxf9d2hmVM802ID8Vo6-GNv1OyqNel6Q', authDomain:'owlstreet-8d328.firebaseapp.com', projectId:'owlstreet-8d328', appId:'1:697253505611:web:8a94022601103fb176bbce'};  // the Firebase project's public web settings, not a secret: firebase/firestore.rules decides who can read what
 const FBJS = 'https://www.gstatic.com/firebasejs/13.5.1/firebase-';
-const ME = 'owlc.me';  // in this browser: n, the name; at, when the copy we have was saved; v, what it says
+const ME = 'owlc.me';  // in this browser: n, Google's name; nm, the name they chose; pc, their picture's colour (one of ACCENTS); at, when the copy we have was saved; v, what it says
 const readMe = () => { try { return FB && JSON.parse(localStorage.getItem(ME)) || null; } catch { return null; } };
 const PERSON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>', GLOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
-let me = readMe(), mail = '', fbOn = null, fbUp = null, keepT = 0, pullAt = 0, sure = false;
-const mine = () => ({theme:S.theme, tz:S.tz, h12:S.h12}), says = () => JSON.stringify(mine());
+let me = readMe(), mail = '', fbOn = null, fbUp = null, keepT = 0, pullAt = 0, sure = false, ed = false;
+const mine = () => ({theme:S.theme, tz:S.tz, h12:S.h12, name:me?.nm || '', pic:me?.pc || ''}), says = () => JSON.stringify(mine());
+const kept = () => { try { const a = JSON.parse(me.v), b = mine(); return Object.keys(b).every(k => (a[k] ?? '') === b[k]); } catch { return false; } };  // is all of it in the account?
+const cleanN = v => [...String(v ?? '').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim()].slice(0, 30).join('');
+const picBg = g => `linear-gradient(135deg,${g[0]} 0%,${g[1]} 45%,${g[2]} 55%,${g[3]} 100%)`;
 const setMe = m => { me = m; try { m ? localStorage.setItem(ME, JSON.stringify(m)) : localStorage.removeItem(ME); } catch {} drawMe(); };
 // Google's code, about 110 KB, fetched once when it is first needed.
 const fb = () => fbUp ||= (async () => {
@@ -1210,8 +1221,9 @@ async function pull() {
     const {fs, auth, rec} = await fb(), u = auth.currentUser; if (!u) return setMe(null);
     mail = u.email || '';
     const d = (await fs.getDoc(rec())).data(); if (!me) return;
-    if (!d || me.v && me.v !== says()) return push();
+    if (!d || me.v && !kept()) return push();
     if (d.at !== me.at) {
+      me.nm = cleanN(d.name); me.pc = ACCENTS.some(a => a[0] === d.pic) ? d.pic : '';
       if (THEMES.some(t => t[0] === d.theme)) S.theme = d.theme;
       if (d.tz === '' || okTz(d.tz)) S.tz = d.tz;
       S.h12 = d.h12 === true;
@@ -1233,7 +1245,7 @@ async function signIn(b) {
   b.disabled = false;
 }
 async function signOut() {
-  clearTimeout(keepT); if (me?.v !== says()) await push();
+  clearTimeout(keepT); if (me && !kept()) await push();
   try { const {au, auth} = await fb(); await au.signOut(auth); mail = ''; setMe(null); $('acDlg').close(); } catch (e) { oops(e); }
 }
 // Google asks who you are again when the sign-in is more than a few minutes old.
@@ -1246,20 +1258,29 @@ async function erase(b) {
   } catch (e) { oops(e); b.disabled = false; }
 }
 function drawMe() {
-  const b = $('me'), l = me && esc(([...me.n][0] || 'O').toUpperCase()), ok = me && me.v === says(); b.hidden = $('abMe').hidden = !FB; if (!FB) return;
-  b.className = me ? 'in' : ''; b.innerHTML = me ? l : PERSON + '<span>Sign in</span>'; b.title = me ? `Your account: ${me.n}` : 'Sign in'; b.setAttribute('aria-label', b.title);
+  const b = $('me'), nm = me && (me.nm || me.n), l = me && esc(([...nm][0] || 'O').toUpperCase()), ok = me && kept(); b.hidden = $('abMe').hidden = !FB; if (!FB) return;
+  const a = me && ACCENTS.find(a => a[0] === me.pc), look = a ? `background:${picBg(a[3])};color:${onTop(a[2], a[3])};border-color:${a[2]}` : '';  // no colour chosen: the site's own
+  b.className = me ? 'in' : ''; b.style.cssText = look; b.innerHTML = me ? l : PERSON + '<span>Sign in</span>'; b.title = me ? `Your account: ${nm}` : 'Sign in'; b.setAttribute('aria-label', b.title);
   $('sKept').innerHTML = me ? 'Your choice is saved to your account.' : 'Your choice is saved in this browser. <button class="lnk" id="sIn">Sign in</button> to have it on all your devices.';
-  $('acT').textContent = !me ? 'Sign in' : sure ? 'Delete account' : 'Your account';
+  ed = ed && !!me;
+  if (ed && $('acNm')) {  // while someone is typing, only what changes is drawn again
+    const p = $('acB').querySelector('.avt'), n = $('acNm'); p.innerHTML = l; p.style.cssText = look; if (document.activeElement !== n) n.value = me.nm || '';
+    return $('acB').querySelectorAll('[data-p]').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === (me.pc || '')));
+  }
+  $('acT').textContent = !me ? 'Sign in' : ed ? 'Your profile' : sure ? 'Delete account' : 'Your account';
   $('acB').innerHTML = !me ? `<p>Your colours, time zone and clock come back on every phone and computer where you sign in. It’s optional, and everything on Owlstreet works without it.</p>
       <button class="gbtn" id="acG">${GLOGO}<span>Continue with Google</span></button><p class="fine">Owlstreet gets your name, email address and picture from Google. <a href="#about=account">What is kept, and how to delete it</a></p>`
     : sure ? '<p>This deletes your account and the settings saved in it, for good. Your colours stay in this browser, and you can sign in again at any time.</p>'
-    : `<div class="who"><span class="avt" aria-hidden="true">${l}</span><div><b>${esc(me.n)}</b><span>${esc(mail)}</span></div></div>
-      <p class="kept${ok ? '' : ' no'}">${ok ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'}<span>${ok ? 'Your colours, time zone and clock are saved to your account.' : navigator.onLine ? 'Saving your settings…' : 'Not saved yet. They will be when you’re back online.'}</span></p>
+    : ed ? `<div class="who"><span class="avt" style="${look}" aria-hidden="true">${l}</span><label>Name<input id="acNm" maxlength="30" autocomplete="off" spellcheck="false" placeholder="${esc(me.n)}" value="${esc(me.nm || '')}"></label></div>
+      <div class="pch"><span>Picture colours</span><button data-p="" aria-pressed="${!a}">Same as the site</button></div>
+      <div class="pcs">${ACCENTS.map(x => `<button data-p="${x[0]}" aria-pressed="${x === a}" title="${esc(x[1])}" aria-label="${esc(x[1])}" style="background:${picBg(x[3])}"></button>`).join('')}</div>`
+    : `<div class="who"><span class="avt" style="${look}" aria-hidden="true">${l}</span><div><b>${esc(nm)}</b><span>${esc(mail)}</span></div><button id="acEd" aria-label="Change your name and picture" title="Change your name and picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span>Edit</span></button></div>
+      <p class="kept${ok ? '' : ' no'}">${ok ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'}<span>${ok ? 'Your name, colours, time zone and clock are saved to your account.' : navigator.onLine ? 'Saving your settings…' : 'Not saved yet. They will be when you’re back online.'}</span></p>
       <p class="fine"><button class="lnk" id="acSet">Change colours</button> · <a href="#about=account">What is kept, and how to delete it</a></p>`;
   $('acF').hidden = !me;
-  $('acF').innerHTML = !me ? '' : sure ? '<button id="acNo">Cancel</button><button class="pri" id="acYes">Delete for good</button>' : '<button id="acOut">Sign out</button><button class="pri" id="acGo">Continue</button>';
+  $('acF').innerHTML = !me ? '' : ed ? '<button id="acRe">Reset</button><button class="pri" id="acDn">Done</button>' : sure ? '<button id="acNo">Cancel</button><button class="pri" id="acYes">Delete for good</button>' : '<button id="acOut">Sign out</button><button class="pri" id="acGo">Continue</button>';
 }
-const openMe = del => { sure = del; $('acMsg').textContent = ''; drawMe(); closeDlg(); $('acDlg').showModal(); fb().then(() => { if (me) pull(); }, () => {}); };
+const openMe = del => { sure = del; ed = false; $('acMsg').textContent = ''; drawMe(); closeDlg(); $('acDlg').showModal(); fb().then(() => { if (me) pull(); }, () => {}); };
 $('me').onclick = () => openMe(false);
 $('abDel').onclick = () => openMe(!!me);  // signed out: the sign-in window, to show whose account it is
 $('acX').onclick = () => $('acDlg').close();
@@ -1267,8 +1288,13 @@ $('acDlg').addEventListener('click', e => {
   const b = e.target.closest('button'), is = b?.id;
   if (e.target === $('acDlg') || e.target.closest('a') || is === 'acGo' || is === 'acNo') $('acDlg').close();
   else if (is === 'acG') signIn(b); else if (is === 'acOut') signOut(); else if (is === 'acYes') erase(b);
+  else if (is === 'acEd' || is === 'acDn') { ed = is === 'acEd'; drawMe(); $(!ed ? 'acGo' : matchMedia('(pointer:fine)').matches ? 'acNm' : 'acDn').focus({preventScroll:true}); $('acDlg').scrollTop = 0; }
+  else if (is === 'acRe') { $('acNm').value = ''; setMe({...me, nm:'', pc:''}); keepS(); }
+  else if (b?.dataset.p !== undefined) { setMe({...me, pc:b.dataset.p}); keepS(); }
   else if (is === 'acSet') { $('acDlg').close(); openSet(); }
 });
+$('acDlg').addEventListener('input', e => { if (me && e.target.id === 'acNm') { setMe({...me, nm:cleanN(e.target.value)}); keepS(); } });
+$('acDlg').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'acNm' && !e.isComposing) { e.preventDefault(); $('acDn').click(); } });
 $('sKept').onclick = e => { if (e.target.id === 'sIn') $('me').click(); };
 drawMe();
 if (me) { if (document.readyState === 'complete') pull(); else addEventListener('load', () => setTimeout(pull, 300)); }
