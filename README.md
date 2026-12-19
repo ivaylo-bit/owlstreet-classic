@@ -19,4 +19,7 @@ Live at https://ivaylo-bit.github.io/owlstreet-classic/
   for news (headlines that link to the source); SEC EDGAR for company filings and earnings (coming report dates are our own estimates), filings.xbrl.org for European yearly reports, the ECB and
   FRED for daily prices, the US Treasury for its yields, and CoinGecko (credited on the page) for crypto, gold, silver and the 5-minute
   currency lines. Charts are our own, drawn with `docs/lightweight-charts.js` (Apache 2.0). Shares and the stock indexes we have no prices for are TradingView's free widgets,
-  with its logo and links kept on it. No forecasts and no broker data in the calendar. No API keys are used.
+  with its logo and links kept on it. No forecasts and no broker data in the calendar. The data needs no API keys.
+- Signing in is optional. It uses Google Firebase's free plan (project `owlstreet-8d328`): Google sign-in, and one Firestore record for each
+  person with their colours, time zone and clock. `FB` in `docs/index.html` has its public web settings. The access rules are in
+  `firebase/firestore.rules`; after a change, run `npx firebase-tools deploy --only firestore --project owlstreet-8d328` in that folder.

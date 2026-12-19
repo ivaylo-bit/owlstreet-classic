@@ -422,14 +422,8 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
 /* the app: the line shown without a connection, and the install steps */
 #off{padding:6px 18px;text-align:center;font-size:13px;background:var(--chip);color:var(--ink);border-top:1px solid var(--line)}
 .sr.al{flex-wrap:wrap}#appB p{font-size:14px;color:var(--ink)}#appB ol{margin:0;padding-left:22px}#appB li{padding:5px 0;font-size:15px}#appB li::marker{color:var(--amber);font-weight:600}#appB svg{width:18px;height:18px;vertical-align:-3px}#appB .mute{margin:12px 0 0;font-size:13px;color:var(--mute)}
-/* stock indexes on the Market page: TradingView's list in the site's colours */
-.ixh{display:flex;align-items:baseline;gap:12px;padding:14px 16px 0}.ixh h2{font-size:17px}
-.ix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;padding:10px 16px 14px;border-bottom:1px solid var(--line);--tv-widget-font-family:Inter,system-ui,sans-serif;--tv-widget-background-color:transparent;--tv-widget-text-color:var(--ink);--tv-widget-price-text-color:var(--ink);--tv-widget-positive-color:var(--up);--tv-widget-negative-color:var(--down);--tv-widget-accent-color:var(--amber)}
-.ixc h3{font:600 13px/1.4 Inter,sans-serif}.ixc p{margin:0 0 6px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ix tv-tickers{display:block;height:284px}  /* room for four rows and TradingView's own link under them */
-@media(max-width:1180px){.ix tv-tickers{zoom:.86}}
 @media(max-width:760px){.r.er{grid-template-columns:66px minmax(0,1fr) auto 34px;grid-template-areas:"c e f d" "c e g d"}.er .c-cur{flex-direction:column;align-items:flex-start;gap:5px;padding-left:8px}.er .c-act{grid-area:f;align-self:end;padding-bottom:0}.er .c-prev{grid-area:g;align-self:start;padding-top:2px!important}.er .c-act,.er .c-prev{text-align:right;justify-self:end}.er .c-act::before,.er .c-prev::before{content:none!important}.er .c-act small,.er .c-prev small{display:inline;margin-left:5px}
-  .find{margin:0}.find .srch input{width:100%}.fres{left:0;right:0;width:auto}.fres li{grid-template-columns:88px minmax(0,1fr) auto}#mOne{padding:12px}#oSt{grid-template-columns:1fr 1fr;justify-content:stretch;gap:10px 16px}#oSt b{font-size:15px}.obar .pill{gap:4px}#oR button{padding:4px 9px}#oCh{height:330px}#mTv>.tradingview-widget-container{height:420px!important}
-  .ix{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:88%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 12px}.ixc{scroll-snap-align:start;scroll-margin-left:12px}.ixh{padding:12px 12px 0}}
+  .find{margin:0}.find .srch input{width:100%}.fres{left:0;right:0;width:auto}.fres li{grid-template-columns:88px minmax(0,1fr) auto}#mOne{padding:12px}#oSt{grid-template-columns:1fr 1fr;justify-content:stretch;gap:10px 16px}#oSt b{font-size:15px}.obar .pill{gap:4px}#oR button{padding:4px 9px}#oCh{height:330px}#mTv>.tradingview-widget-container{height:420px!important}}
 /* A few accents in the logo's colour. --amber is the logo's main colour and --silver its gradient, both from the chosen style;
    --at is that colour nudged toward the text colour, so text in it stays easy to read on light and dark styles. */
 :root{--at:color-mix(in srgb,var(--amber) 78%,var(--ink))}
@@ -523,8 +517,6 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
         <div class="tools find"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="mQ" placeholder="Stock, pair, index, coin…" aria-label="Find a market" role="combobox" aria-expanded="false" aria-controls="mRes" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false"></label><ul class="fres" id="mRes" role="listbox" aria-label="Markets found" hidden></ul></div></div>
       <div id="mOne" hidden><div class="oh"><h2 id="mNm"></h2><span id="mSub"></span><button class="tbtn" id="mX">Close chart</button></div><div id="mOwn" hidden><div id="oSt"></div><div class="obar"><div class="pill sm" id="oR" role="group" aria-label="Period"></div><div class="pill sm" id="oS" role="group" aria-label="Chart style"></div></div>
         <div class="obox"><div id="oCh"></div><div id="oLg" class="num"></div><div id="oMsg" hidden></div></div><p id="oNote"></p></div><div id="mTv"></div><p id="mInfo"></p></div>
-      <div class="ixh"><h2>Stock indexes</h2><span class="note" style="margin:0">Live, from <a href="https://www.tradingview.com/markets/indices/" target="_blank" rel="noopener nofollow">TradingView</a></span></div>
-      <div class="ix" id="ix"></div>
       <div class="scroll"><table class="mk" id="mk"></table></div>
     </div>
   </section>
@@ -564,10 +556,9 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
           <li><b>Oil, gas, other metals and indexes:</b> FRED (Federal Reserve Bank of St. Louis).</li>
           <li><b>US Treasury yields:</b> the US Treasury's own daily tables. They change in percentage points.</li>
           <li><b>Crypto, gold and silver:</b> CoinGecko, updated about hourly. Gold and silver are the prices of tokens that each stand for 1 oz of the metal (PAX Gold and Kinesis Silver).</li>
-          <li><b>Stock indexes at the top:</b> live prices from FOREX.com and OANDA that follow each index, shown through TradingView.</li>
           <li><b>1 day:</b> the last price against the trading day before it, or the last 24 hours for crypto. Prices published monthly have none.</li>
           <li><b>Trend:</b> the period picked in its header, in the colour of that period's change, with a dotted line where it started. Crypto, gold, silver and currencies have a price every 5 minutes for 1D, and crypto, gold and silver one every hour for 1W. The other sources publish one price a day, so their 1D line runs straight from the day before to the last price. Prices published monthly have no 1D or 1W line.</li></ul>
-          <h3>Prices</h3><div class="src"><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a><a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener">US Treasury</a><a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a><a href="https://www.tradingview.com/markets/indices/" target="_blank" rel="noopener">TradingView</a></div></section>
+          <h3>Prices</h3><div class="src"><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a><a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener">US Treasury</a><a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a></div></section>
         <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v3m0 8v4M17 5v4m0 6v4"/><rect x="4.5" y="7" width="5" height="8" rx="1"/><rect x="14.5" y="9" width="5" height="6" rx="1"/></svg>Charts and search</h2><ul>
           <li>Our charts are drawn with Lightweight Charts™, copyright © 2025 <a style="white-space:nowrap" href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView, Inc.</a> Share and stock index charts are TradingView's own.</li>
           <li>Company names in the search come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>.</li></ul></section>
@@ -1187,7 +1178,7 @@ $('sReset').onclick = () => { S = {...S, ...DEF}; changed(); };
 // ---------- account ----------
 // Optional. Signing in with Google (Firebase Authentication) keeps the style, time zone and clock in a record of the visitor's own
 // (Firestore), so they come back on any device. Nothing is asked from Google until someone opens the Sign in window or has signed in before.
-const FB = null;  // the Firebase project's public web settings
+const FB = {apiKey:'AIzaSyDDxf9d2hmVM802ID8Vo6-GNv1OyqNel6Q', authDomain:'owlstreet-8d328.firebaseapp.com', projectId:'owlstreet-8d328', appId:'1:697253505611:web:8a94022601103fb176bbce'};  // the Firebase project's public web settings, not a secret: firebase/firestore.rules decides who can read what
 const FBJS = 'https://www.gstatic.com/firebasejs/13.5.1/firebase-';
 const ME = 'owlc.me';  // in this browser: n, the name; at, when the copy we have was saved; v, what it says
 const readMe = () => { try { return FB && JSON.parse(localStorage.getItem(ME)) || null; } catch { return null; } };
@@ -1733,21 +1724,6 @@ $('ecNow').onclick = () => { EC = ''; earnCal(); };
 $('eDay').onclick = () => { pickDay(''); $('eQ').focus({preventScroll:true}); };
 addEventListener('resize', () => { if ($('v-companies').classList.contains('on') && ecCols() !== earnCal.cols) earnCal(); });
 
-// ---------- stock indexes ----------
-// Their owners license the index values and no free source lets a public website show them, so these are TradingView's free
-// widget, with its logo and links kept on it as its terms ask. The widget refuses the official index feeds, so the prices
-// are FOREX.com's and OANDA's, which follow each index. It's loaded the first time the Market page is opened.
-const IX = [['United States', 'FOREXCOM:SPXUSD|S&P 500,FOREXCOM:NSXUSD|Nasdaq 100,FOREXCOM:DJI|Dow 30,FOREXCOM:US2000|Russell 2000'],
-  ['Europe', 'FOREXCOM:GER40|DAX,FOREXCOM:UKXGBP|FTSE 100,FOREXCOM:FRA40|CAC 40,FOREXCOM:EU50|Euro Stoxx 50'],
-  ['Asia and Pacific', 'OANDA:JP225USD|Nikkei 225,OANDA:HK33HKD|Hang Seng,FOREXCOM:CHN50|China A50,FOREXCOM:AUS200|ASX 200']];
-function indexes() {
-  if (indexes.on) return;
-  indexes.on = true;
-  $('ix').innerHTML = IX.map(([g, l]) => `<div class="ixc"><h3>${g}</h3><p>${esc(l.split(',').map(x => x.split('|')[1]).join(', '))}</p><tv-tickers symbols="${esc(l.split(',').map(x => x.split('|')[0]).join(','))}" direction="vertical" item-size="compact" hide-chart transparent></tv-tickers></div>`).join('');
-  const no = () => { if (!customElements.get('tv-tickers')) { $('ix').innerHTML = '<p class="mute">The live index prices come from TradingView and could not be loaded. Check your connection or ad blocker.</p>'; indexes.on = false; } };
-  const x = document.createElement('script'); x.type = 'module'; x.src = 'https://widgets.tradingview-widget.com/w/en/tv-tickers.js'; x.onerror = no; document.head.append(x); setTimeout(no, 15000);
-}
-
 // ---------- market ----------
 // Daily prices: currencies from the ECB's reference rates (1 EUR = x), metals, energy, indexes and yields from FRED, coins from CoinGecko.
 // Currencies' last 24 hours, every 5 minutes, worked out from CoinGecko's Bitcoin price in each currency (fx_1d); the ECB's rate is daily.
@@ -1789,7 +1765,7 @@ const back = (s, days) => { const i = backAt(s, days); return i < 0 ? null : s[i
 const since = (s, days) => { const i = backAt(s, days); return i < 0 ? null : s.slice(i).map(x => x[1]); };
 const hc = v => v?.length > 1 ? (v.at(-1) / v[0] - 1) * 100 : null;
 function market() {
-  one(); indexes();
+  one();
   const T = TRS.some(t => t[0] === ST.tr) ? ST.tr : 'd';
   let html = `<thead><tr><th>Market</th><th>Last</th>${TRS.map(([k, , n]) => `<th${k === T ? ' class="on"' : ''}>${n}</th>`).join('')}`
     + `<th><span class="trh">Trend<span class="seg" role="group" aria-label="Trend period">${TRS.map(([k, a, n]) => `<button type="button" data-tr="${k}" aria-pressed="${k === T}" aria-label="${n} trend" title="${n}">${a}</button>`).join('')}</span></span></th><th>As of</th></tr></thead><tbody>`;
