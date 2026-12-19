@@ -124,6 +124,7 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .dx th:first-child,.dx td:first-child{text-align:left}.dx th{color:var(--mute);font-weight:500;font-size:12px}
 .dx .cr{grid-column:1/-1;color:var(--mute);font-size:12px}
 .dx a{text-decoration:underline;text-underline-offset:3px}
+.dx .cbtn{display:inline-grid;place-items:center;width:44px;height:36px;border:1px solid color-mix(in srgb,var(--amber) 40%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--amber) 9%,transparent);color:var(--at);text-decoration:none;transition:box-shadow .15s,border-color .15s}.dx .cbtn:hover,.dx .cbtn:focus-visible{border-color:var(--amber);box-shadow:0 0 14px color-mix(in srgb,var(--amber) 45%,transparent)}.dx dt:has(+dd .cbtn){align-self:center}
 /* news: the latest speech, government and central bank headlines as cards, then every headline by day */
 .nfeat{padding:16px;border-bottom:1px solid var(--line)}
 .nfeat h2{font-size:15px;font-weight:500;color:var(--mute);margin:0 0 10px}
@@ -1053,6 +1054,8 @@ function earn() {
   $('eList').innerHTML = html;
 }
 // The details under a company: this report, and its last ones.
+// Three candles like the ones in our charts: one that fell, then two that rose.
+const CANDLES = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v3m0 8v3M12 8v3m0 7v3M19 2v3m0 8v3"/><rect x="2.7" y="8" width="4.6" height="8" rx=".8"/><rect x="9.7" y="11" width="4.6" height="7" rx=".8" fill="currentColor"/><rect x="16.7" y="5" width="4.6" height="8" rx=".8" fill="currentColor"/></svg>';
 function eDetail(r, t0) {
   const nx = D.earnings[r.tk].next, hist = ERN.filter(x => x.tk === r.tk && x.done).reverse();
   return `<div class="dx"><div><h4>${esc(D.companies?.[r.tk]?.name || r.name)}</h4><dl>
@@ -1060,7 +1063,7 @@ function eDetail(r, t0) {
       <dt>Quarter to</dt><dd>${eDate(r.end)}</dd>
       ${r.done && nx ? `<dt>Next report</dt><dd>${nx.date < t0 ? 'Any day now' : 'Around ' + eDate(nx.date)} (our estimate)</dd>` : ''}
       ${r.url ? `<dt>Source</dt><dd><a href="${esc(r.url)}" target="_blank" rel="noopener">The results at the SEC</a></dd>` : ''}
-      <dt>Share price</dt><dd><a href="#market=${esc(r.tk.replace('-', '.'))}">See the chart</a></dd></dl></div>
+      <dt>Share price</dt><dd><a class="cbtn" href="#market=${esc(r.tk.replace('-', '.'))}" title="See the chart" aria-label="See the chart of ${esc(D.companies?.[r.tk]?.name || r.name)}">${CANDLES}</a></dd></dl></div>
     <div><h4>Last reports</h4><table><tr><th>Reported</th><th>Quarter to</th><th>EPS</th><th>Revenue</th></tr>${hist.map(x => `<tr><td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${eDate(x.date)}</a>` : eDate(x.date)}</td><td>${eDate(x.end, {month:'short', day:'numeric'})}</td><td><b>${usd(x.eps)}</b></td><td>${big(x.rev)}</td></tr>`).join('')}</table></div></div>`;
 }
 $('eTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; EN.tab = b.dataset.t; EN.n = 60; earn(); $('eTabs').querySelector(`[data-t="${EN.tab}"]`)?.focus({preventScroll:true}); };
