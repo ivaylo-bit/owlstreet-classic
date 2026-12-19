@@ -1422,7 +1422,24 @@ def section(name, fn, max_age_h=0):
     return val
 
 
+def seed():
+    """Without a cache (a first run, or one that GitHub has cleared) the snapshot that came with the site's files stands in for it."""
+    if not os.path.exists(OUT):
+        return
+    text = open(OUT, encoding="utf-8").read()
+    d = json.loads(text[text.index("=") + 1:].rstrip().rstrip(";"))
+    had = {"economic": {"events": d.get("calendar") or []}, "profiles": d.get("companies"),
+           "crypto": [d.get(k) for k in ("coins", "coin_hist", "coin_7d", "coin_1d", "fx_1d")],
+           **{k: d.get(k) for k in ("fx", "fred", "holidays", "earnings", "ipos", "news")}}
+    os.makedirs(CACHE, exist_ok=True)
+    for name, v in had.items():
+        path, at = os.path.join(CACHE, name + ".json"), d["at"].get("companies" if name == "profiles" else name)
+        if v and at and not os.path.exists(path):
+            json.dump({"at": at, "v": v}, open(path, "w"))
+
+
 def main():
+    seed()
     # Events from the earlier third-party calendar feed may still sit in a restored cache. Nothing reads
     # that file any more, and it is removed so it can't come back.
     if os.path.exists(os.path.join(CACHE, "calendar.json")):

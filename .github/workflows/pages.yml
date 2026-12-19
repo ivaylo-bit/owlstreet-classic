@@ -1,0 +1,71 @@
+# Rebuilds the market data snapshot and publishes the site to GitHub Pages.
+# Runs on every push to main, every hour, and on demand (Actions tab > Run workflow).
+# No API keys are used. If a keyed source is added later, store the key as a
+# repository secret and read it here: never put it in docs/.
+name: Build data and deploy site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Keep the last good copy of each data source between runs,
+      # so one failing source (for example a CoinGecko rate limit) doesn't blank it.
+      - name: Restore data cache
+        uses: actions/cache/restore@v4
+        with:
+          path: cache
+          key: data-cache-${{ github.run_id }}
+          restore-keys: data-cache-
+
+      # Makes the news pictures small. Without it the site still builds, with photos of the sources only.
+      - name: Install Pillow
+        run: pip install pillow
+
+      - name: Fetch market data
+        run: python3 build_data.py
+
+      - name: Save data cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: cache
+          key: data-cache-${{ github.run_id }}
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

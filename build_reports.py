@@ -170,7 +170,7 @@ def main_figures(j):
         d = f["dimensions"]
         if set(d) - {"concept", "entity", "period", "unit", "language"} or "unit" not in d or "/" not in d["period"] or f["value"] is None:
             continue
-        if d["concept"].startswith("ifrs-full:") and KEEP.search(d["concept"]):
+        if d["concept"].startswith("ifrs-full:") and KEEP.search(d["concept"]) and re.fullmatch(r"-?[\d.]+([eE][-+]?\d+)?", str(f["value"])):  # some hold an error message
             unit = d["unit"].replace("iso4217:", "").replace("xbrli:", "")
             out.setdefault(d["concept"][10:], {}).setdefault(unit, []).append([*(p[:10] for p in d["period"].split("/")), float(f["value"])])
     return out
