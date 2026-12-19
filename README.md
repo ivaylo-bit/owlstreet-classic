@@ -5,6 +5,8 @@ Live at https://ivaylo-bit.github.io/owlstreet-classic/
 
 - `docs/index.html` is the whole site (one page: Calendar, Earnings, News, Market and Settings).
 - `docs/data.js` is the data snapshot, rebuilt by `build_data.py` (with `calendar_sources.py`).
+- `docs/earnings.json` and `docs/co/` hold the rest of the 1,000 companies on the Earnings page, from SEC filings. The page loads the first after it has opened, and a company's own file when it is picked. `build_data.py` refreshes the ones with new filings, up to 150 a run.
+- `logos.txt` has the websites of those companies, which their logos are found by.
 - `docs/stocks.json` is the list of stocks the Market page's search knows by name, from Wikidata (CC0), also built by `build_data.py`.
 - The site installs as an app: `docs/manifest.webmanifest` (name, icons in `docs/app/`) and `docs/sw.js` (the saved copy
   for opening without a connection, and clicks on alerts). Alerts come from the page, so only while it is open.

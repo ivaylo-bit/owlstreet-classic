@@ -12,7 +12,8 @@ Sources (all free, no API key):
 
 Run:  python3 build_data.py   (writes site/data.js next to index.html)
 """
-import csv, email.utils, hashlib, html, io, json, os, re, shutil, subprocess, sys, time, zipfile, datetime as dt
+import concurrent.futures, csv, email.utils, gzip, hashlib, html, io, json, os, re, shutil, subprocess, sys, threading, time, zipfile
+import datetime as dt
 import urllib.error, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
@@ -241,11 +242,11 @@ def periods(facts, tags, unit="USD"):
         # After part of a business is sold, newer filings repeat older figures without it, but not all of them. So when a figure
         # has changed, take the year and the quarters as first filed, or the quarters as last filed if that year's report
         # already left the sold part out, which shows in its figure for the year before.
-        was = [a1[end] and total / a1[end]] + [q1[k] and q[k] / q1[k] for k in inside]
+        was = [v / w for v, w in [(total, a1[end]), *((q[k], q1.get(k)) for k in inside)] if w]
         if unit == "USD" and max(was + [1]) - min(was + [1]) > .03:
             then = [(v, a1[k]) for k, v in by[report[end][1]].items() if 350 <= (D(end) - D(k)).days <= 380 and k in a1]
             sold = any(abs(v - w) > .02 * abs(w) for v, w in then)
-            q[end] = a1[end] - sum((q if sold else q1)[k] for k in inside)
+            q[end] = a1[end] - sum(q[k] if sold else q1.get(k, q[k]) for k in inside)
         else:
             q[end] = total - sum(q[k] for k in inside)
             if unit != "USD":
@@ -324,7 +325,7 @@ BKNG:1075531:Booking Holdings|VZ:732712:Verizon|CAT:18230:Caterpillar|PEP:77476:
 NOW:1373715:ServiceNow|ADI:6281:Analog Devices|DIS:1744489:Walt Disney|SPGI:64040:S&P Global|KLAC:319201:KLA
 BLK:2012383+1364742:BlackRock|BSX:885725:Boston Scientific|BA:12927:Boeing|SCHW:316709:Charles Schwab|C:831001:Citigroup
 PGR:80661:Progressive|DE:315189:Deere|TMO:97745:Thermo Fisher|AMGN:318154:Amgen|HON:773840:Honeywell|ADBE:796343:Adobe
-SYK:310764:Stryker|GEV:1996810:GE Vernova|NEE:753308:NextEra Energy|TJX:109198:TJX|ETN:1551182:Eaton|PFE:78003:Pfizer
+SYK:310764:Stryker|GEV:1996810:GE Vernova|NEE:753308+37634:NextEra Energy|TJX:109198:TJX|ETN:1551182:Eaton|PFE:78003:Pfizer
 UNP:100885:Union Pacific|INTU:896878:Intuit|COF:927628:Capital One|QCOM:804328:Qualcomm|CMCSA:1166691:Comcast
 ACN:1467373:Accenture|LOW:60667:Lowe's|DHR:313616:Danaher|PANW:1327567:Palo Alto Networks|MDT:1613103:Medtronic
 CB:896159:Chubb|VRTX:875320:Vertex|TMUS:1283699:T-Mobile US|COP:1163165:ConocoPhillips|CRWD:1535527:CrowdStrike
@@ -360,16 +361,26 @@ def earnings_list():
 REV_TAGS = ["RevenuesNetOfInterestExpense", "RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet",
             "RevenueFromContractWithCustomerIncludingAssessedTax", "RegulatedAndUnregulatedOperatingRevenue"]
 NI_TAGS = ["NetIncomeLoss", "ProfitLoss", "NetIncomeLossAvailableToCommonStockholdersBasic"]
+MORE_REV_TAGS = ["RealEstateRevenueNet", "OperatingLeaseLeaseIncome", "GrossInvestmentIncomeOperating", "InterestAndDividendIncomeOperating",
+                 "OilAndGasRevenue", "ElectricUtilityRevenue", "InvestmentBankingRevenue", "InterestIncomeExpenseNet"]  # landlords, lenders and a few others without one of the tags above
 EPS_TAGS = ["EarningsPerShareDiluted", "IncomeLossFromContinuingOperationsPerDilutedShare"]
 CASH_TAGS = ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents", "CashAndDueFromBanks", "Cash"]
 
 
+FACTS = {}  # SEC number: all the figures of a company, while more_companies() works on it
+
+
 def concept(ciks, tag, unit="USD"):
     """All the values of one figure, oldest filing first. Proxy statements (DEF 14A) are left out: many give the year's profit
-    in thousands or millions without saying so."""
-    rows = [v for c in ciks for v in ((sec(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{c}/us-gaap/{tag}.json") or {})
-                                      .get("units", {}).get(unit, [])) if "14A" not in v.get("form", "")]
-    return sorted(rows, key=lambda v: v["filed"])
+    in thousands or millions without saying so. So are whole years filed as if they were the last quarter (HF Sinclair, L3Harris)."""
+    days = lambda v: (dt.date.fromisoformat(v["end"]) - dt.date.fromisoformat(v["start"])).days if "start" in v else 0
+    def units(c):
+        if c in FACTS:
+            return FACTS[c].get(tag, {}).get("units", {})
+        return (sec(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{c}/us-gaap/{tag}.json") or {}).get("units", {})
+    rows = [v for c in ciks for v in units(c).get(unit, []) if "14A" not in v.get("form", "")]
+    years = {(v["accn"], v["end"], v["val"]) for v in rows if days(v) > 300 and v["val"]}
+    return sorted((v for v in rows if not (80 <= days(v) <= 115 and (v["accn"], v["end"], v["val"]) in years)), key=lambda v: v["filed"])
 
 
 def facts_of(tag, rows, unit="USD"):
@@ -419,6 +430,59 @@ def first_recent(ciks, tags, unit="USD", days=400):
 PROFILE_AGE_H, PROFILES_PER_RUN = 12, 40
 
 
+def figures(ciks, bank=False, landlord=False):
+    """Revenue, net income and EPS (each: quarters, years, the quarters a year earlier), cash, the revenue tag and the quarters that
+    were restated."""
+    # Revenue: the tag with the biggest latest full year among those with recent figures.
+    rev_rows = {t: concept(ciks, t) for t in REV_TAGS}
+    # A few filings have the same figure twice, once in thousands by mistake: the bigger one counts.
+    top = {}
+    for v in (v for r in rev_rows.values() for v in r if "start" in v):
+        k = v["accn"], v["start"], v["end"]
+        top[k] = max(top.get(k, 0), abs(v["val"]))
+    rev_rows = {t: [v for v in r if "start" not in v or abs(v["val"]) * 100 >= top[v["accn"], v["start"], v["end"]]] for t, r in rev_rows.items()}
+
+    def summed(one, two):  # two figures of the same filing and period, put together
+        more = {(v["accn"], v["start"], v["end"]): v["val"] for v in concept(ciks, two) if "start" in v}
+        return [{**v, "val": v["val"] + more[v["accn"], v["start"], v["end"]]} for v in concept(ciks, one) if "start" in v and (v["accn"], v["start"], v["end"]) in more]
+    found = lambda rows: {t: periods(facts_of(t, r), [t]) for t, r in rows.items() if recent_q(t, r)}
+    net = lambda: {"RevenuesNetOfInterestExpense": summed("InterestIncomeExpenseNet", "NoninterestIncome")}
+    recent = found(rev_rows)
+    # What a bank earns in interest after paying its own, and its fees: a total called revenue is rarely filed. And rents, which
+    # some landlords only file next to a small figure for everything else.
+    if bank and "RevenuesNetOfInterestExpense" not in recent and found(net()):
+        rev_rows = net()
+    elif landlord and "Revenues" not in recent and found({"OperatingLeaseLeaseIncome": concept(ciks, "OperatingLeaseLeaseIncome")}):
+        rents = summed("OperatingLeaseLeaseIncome", "RevenueFromContractWithCustomerExcludingAssessedTax")
+        rev_rows = {"OperatingLeaseLeaseIncome": rents if recent_q("x", rents) else concept(ciks, "OperatingLeaseLeaseIncome")}
+    elif not recent:
+        rev_rows = net() if found(net()) else {t: concept(ciks, t) for t in MORE_REV_TAGS}
+    recent = found(rev_rows)
+    if "RevenuesNetOfInterestExpense" in recent:
+        best = "RevenuesNetOfInterestExpense"
+    else:
+        best = max(recent, key=lambda t: (recent[t][1][-1][1] if recent[t][1] else 0, len(recent[t][0])), default=None)
+    order = ([best] if best else []) + [t for t in rev_rows if t != best]
+    rev = periods({"facts": {"us-gaap": {t: {"units": {"USD": rev_rows[t]}} for t in order}}}, order)
+    redone = []  # a sign that part of the business was sold or split off
+    rev = rev[0], rev[1], year_ago(order, rev_rows, "USD", rev[0], redone)
+    ni = net_income(ciks)
+    eps = first_recent(ciks, EPS_TAGS, "USD/shares")
+    # Three years. With a gap in the filings there could be a much older quarter among the last 12.
+    since = (dt.date.today() - dt.timedelta(days=1190)).isoformat()
+    rev, ni, eps = [([x for x in q if x[0] >= since], a, [y for x, y in zip(q, ya) if x[0] >= since]) for q, a, ya in (rev, ni, eps)]
+    # A figure the company stopped filing in a form we can read would show as its latest: drop it.
+    soon = (dt.date.today() - dt.timedelta(days=400)).isoformat()
+    rev, ni, eps = [x if x[0] and x[0][-1][0] >= soon else ([], [], []) for x in (rev, ni, eps)]
+    cash = None
+    for tag in CASH_TAGS:
+        rows = sorted((v["end"], v["val"]) for v in concept(ciks, tag) if "start" not in v)
+        if rows and rows[-1][0] >= soon:
+            cash = rows[-1]
+            break
+    return rev, ni, eps, cash, best, redone
+
+
 def companies():
     """Refreshes at most PROFILES_PER_RUN companies a run, oldest first, each when its copy is PROFILE_AGE_H hours old.
     All 159 at once take about ten minutes, which with the other steps could pass the workflow's 20-minute limit."""
@@ -429,33 +493,12 @@ def companies():
     todo = sorted((r for r in earnings_list() if due(r[0])), key=lambda r: prev.get(r[0], {}).get("at") or "")[:PROFILES_PER_RUN]
     keep = {r[0] for r in earnings_list()}
     out, failed = {tk: v for tk, v in prev.items() if tk in keep}, 0
-    soon = (dt.date.today() - dt.timedelta(days=400)).isoformat()
     for tk, ciks, short in todo:
         try:
             sub = sec(f"https://data.sec.gov/submissions/CIK{ciks[0]}.json")
             if not sub:
                 raise RuntimeError("no filing list")
-            # Revenue: the tag with the biggest latest full year among those with recent figures.
-            rev_rows = {t: concept(ciks, t) for t in REV_TAGS}
-            recent = {t: periods(facts_of(t, r), [t]) for t, r in rev_rows.items() if recent_q(t, r)}
-            if "RevenuesNetOfInterestExpense" in recent:
-                best = "RevenuesNetOfInterestExpense"
-            else:
-                best = max(recent, key=lambda t: (recent[t][1][-1][1] if recent[t][1] else 0, len(recent[t][0])), default=None)
-            order = ([best] if best else []) + [t for t in REV_TAGS if t != best]
-            rev = periods({"facts": {"us-gaap": {t: {"units": {"USD": rev_rows[t]}} for t in order}}}, order)
-            redone = []  # a sign that part of the business was sold or split off
-            rev = rev[0], rev[1], year_ago(order, rev_rows, "USD", rev[0], redone)
-            ni = net_income(ciks)
-            eps = first_recent(ciks, EPS_TAGS, "USD/shares")
-            # A figure the company stopped filing in a form we can read would show as its latest: drop it.
-            rev, ni, eps = [x if x[0] and x[0][-1][0] >= soon else ([], [], []) for x in (rev, ni, eps)]
-            cash = None
-            for tag in CASH_TAGS:
-                rows = sorted((v["end"], v["val"]) for v in concept(ciks, tag) if "start" not in v)
-                if rows and rows[-1][0] >= soon:
-                    cash = rows[-1]
-                    break
+            rev, ni, eps, cash, best, redone = figures(ciks)
         except Exception as e:
             print("  skip", tk, e, file=sys.stderr)
             failed += 1
@@ -497,43 +540,60 @@ def companies():
     return out
 
 
+SEC_LOCK, SEC_AT = threading.Lock(), [0.0]
+
+
 def sec(url):
     """One SEC request. None if the page doesn't exist, so a missing figure doesn't wait for retries."""
-    time.sleep(0.12)  # SEC allows 10 requests a second
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "identity"})
+    with SEC_LOCK:  # the SEC allows 10 requests a second
+        wait = SEC_AT[0] + .125 - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        SEC_AT[0] = time.monotonic()
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
-            return json.loads(r.read())
+            body = r.read()
+            return json.loads(gzip.decompress(body) if r.headers.get("Content-Encoding") == "gzip" else body)
     except urllib.error.HTTPError as e:
         if e.code == 404:
             return None
         raise
 
 
-def report_history(subs):
+def report_history(subs, filing_too=False):
     """Earnings announcements, oldest first, plus results announced since the last 10-Q or 10-K.
     Results are 8-K filings with item 2.02. Some companies use that item for other news too (Tesla's
     delivery numbers), so take the last one before the quarter's 10-Q or 10-K that is at least
-    9 days after the quarter ended."""
+    9 days after the quarter ended. With filing_too, a quarter without one counts as reported on the day of its
+    10-Q or 10-K, unless other news came out before that (some give their results in an 8-K of another kind)."""
     day = dt.timedelta(days=1)
-    ends, results = {}, []
+    ends, results, filings, other = {}, [], {}, []
     for sub in subs:
         rec = sub["filings"]["recent"]
         for i, form in enumerate(rec["form"]):
             if form in ("10-Q", "10-K") and rec["reportDate"][i]:
                 end = rec["reportDate"][i]
                 ends[end] = min(ends.get(end, "9999"), rec["filingDate"][i])
-            elif form == "8-K" and "2.02" in rec["items"][i]:
+            elif form == "8-K" and re.search(r"[78]\.01", rec["items"][i]):
+                other.append(dt.date.fromisoformat(rec["filingDate"][i]))
+            if form in ("10-Q", "10-K") or form == "8-K" and "2.02" in rec["items"][i]:
                 t = dt.datetime.fromisoformat(rec["acceptanceDateTime"][i].replace("Z", "+00:00")).astimezone(NY)
                 hm = t.hour * 60 + t.minute
-                results.append({"date": t.date(), "when": "pre" if hm < 570 else "post" if hm >= 960 else "mid",
-                                "url": f"https://www.sec.gov/Archives/edgar/data/{int(sub['cik'])}/{rec['accessionNumber'][i].replace('-', '')}/{rec['primaryDocument'][i]}"})
+                r = {"date": t.date(), "when": "pre" if hm < 570 else "post" if hm >= 960 else "mid",
+                     "url": f"https://www.sec.gov/Archives/edgar/data/{int(sub['cik'])}/{rec['accessionNumber'][i].replace('-', '')}/{rec['primaryDocument'][i]}"}
+                if form == "8-K":
+                    results.append(r)
+                else:
+                    filings[rec["reportDate"][i], rec["filingDate"][i]] = r
     out = []
     for end, filed in sorted(ends.items())[-13:]:
         end, filed = dt.date.fromisoformat(end), dt.date.fromisoformat(filed)
         hits = [r for r in results if end + 9 * day <= r["date"] <= filed + day]
         if hits:
             out.append({"end": end, **max(hits, key=lambda r: r["date"])})
+        elif filing_too and not any(end + 9 * day <= d < filed - day for d in other):
+            out += [{"end": end, **r} for r in [filings.get((end.isoformat(), filed.isoformat()))] if r]
     last_filed = dt.date.fromisoformat(max(ends.values()))
     return out, sorted((r for r in results if r["date"] > last_filed + day), key=lambda r: r["date"])
 
@@ -578,52 +638,53 @@ def older_reports(ciks, ends, until):
     return out
 
 
-def earnings():
-    """Per company: a year of past reports (oldest first), the expected next one, and the dates and links of older
-    reports for the company summary."""
-    out, failed, today = {}, 0, dt.datetime.now(NY).date()
+def reports(ciks, subs, eps, today, filing_too=False):
+    """A year of past reports (oldest first), the expected next one, and the dates and links of older reports for the company summary."""
     since = today.replace(year=today.year - 1, day=1)
+    hist, fresh = report_history(subs, filing_too)
+    nxt = next_report(hist) if hist else None
+    if nxt:  # results already out, but the 10-Q isn't filed yet
+        done = [r for r in fresh if r["date"] >= nxt["end"] + dt.timedelta(days=9)]
+        if done:
+            hist.append({**done[-1], "end": nxt["end"]})
+            nxt = next_report(hist)
+        if nxt and (today - nxt["date"]).days > 21:  # the estimate was wrong, so show nothing
+            nxt = None
+
+    def eps_at(end):
+        near = [v for d, v in eps if abs((dt.date.fromisoformat(d) - end).days) <= 10]
+        return near[0] if near else None
+
+    def pack(r):
+        return {"end": r["end"].isoformat(), "date": r["date"].isoformat(), "when": r["when"], "eps": eps_at(r["end"]),
+                "eps_ya": eps_at(r["end"] - dt.timedelta(days=364)), **({"url": r["url"]} if "url" in r else {})}
+    old = [[r["end"].isoformat(), r["date"].isoformat(), r["url"]] for r in hist if r["date"] < since and "url" in r]
+    if 0 < len(hist) < 11 and not filing_too:
+        first = hist[0]["end"] - dt.timedelta(days=20)
+        ends = [d for d, _ in eps if d < first.isoformat()]
+        try:
+            old = (older_reports(ciks, ends, hist[0]["date"].isoformat()) if ends else []) + old
+        except Exception as e:  # only the links of old reports are missing then
+            print("  older reports", ciks[0], e, file=sys.stderr)
+    return {"past": [pack(r) for r in hist if r["date"] >= since], "next": nxt and pack(nxt), "old": old}
+
+
+def earnings():
+    out, failed, today = {}, 0, dt.datetime.now(NY).date()
     for tk, ciks, name in earnings_list():
         try:
-            hist, fresh = report_history([sec(f"https://data.sec.gov/submissions/CIK{c}.json") for c in ciks])
-            nxt = next_report(hist)
-            if nxt:  # results already out, but the 10-Q isn't filed yet
-                done = [r for r in fresh if r["date"] >= nxt["end"] + dt.timedelta(days=9)]
-                if done:
-                    hist.append({**done[-1], "end": nxt["end"]})
-                    nxt = next_report(hist)
-                if nxt and (today - nxt["date"]).days > 21:  # the estimate was wrong, so show nothing
-                    nxt = None
+            subs = [sec(f"https://data.sec.gov/submissions/CIK{c}.json") for c in ciks]
             # A few companies (Airbnb, General Dynamics) only file the second figure.
-            for tag in ("EarningsPerShareDiluted", "IncomeLossFromContinuingOperationsPerDilutedShare"):
-                rows = [v for c in ciks for v in ((sec(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{c}/us-gaap/{tag}.json") or {})
-                                                  .get("units", {}).get("USD/shares", []))]
-                eps = periods({"facts": {"us-gaap": {tag: {"units": {"USD/shares": rows}}}}}, [tag], "USD/shares")[0]
+            for tag in EPS_TAGS:
+                eps = periods(facts_of(tag, concept(ciks, tag, "USD/shares"), "USD/shares"), [tag], "USD/shares")[0]
                 if eps and eps[-1][0] > (today - dt.timedelta(days=270)).isoformat():
                     break
+            out[tk] = {"name": name, **reports(ciks, subs, eps, today)}
         except Exception as e:
             print("  skip", tk, e, file=sys.stderr)
             failed += 1
             if failed > 10:
                 raise RuntimeError("too many SEC failures")
-            continue
-
-        def eps_at(end):
-            near = [v for d, v in eps if abs((dt.date.fromisoformat(d) - end).days) <= 10]
-            return near[0] if near else None
-
-        def pack(r):
-            return {"end": r["end"].isoformat(), "date": r["date"].isoformat(), "when": r["when"], "eps": eps_at(r["end"]),
-                    "eps_ya": eps_at(r["end"] - dt.timedelta(days=364)), **({"url": r["url"]} if "url" in r else {})}
-        old = [[r["end"].isoformat(), r["date"].isoformat(), r["url"]] for r in hist if r["date"] < since and "url" in r]
-        if len(hist) < 11:
-            first = hist[0]["end"] - dt.timedelta(days=20)
-            ends = [d for d, _ in eps if d < first.isoformat()]
-            try:
-                old = (older_reports(ciks, ends, hist[0]["date"].isoformat()) if ends else []) + old
-            except Exception as e:  # only the links of old reports are missing then
-                print("  older reports", tk, e, file=sys.stderr)
-        out[tk] = {"name": name, "past": [pack(r) for r in hist if r["date"] >= since], "next": nxt and pack(nxt), "old": old}
     return out
 
 
@@ -1083,6 +1144,262 @@ def stocks():
     return [[t, n] for t, n in own.items()] + [[t, v[0]] for t, v in sorted(best.items(), key=lambda x: -x[1][1]) if t not in own]
 
 
+# More companies on the Earnings page: the largest ones after those in EARNINGS, up to LARGEST in all. The page loads them
+# on their own (docs/earnings.json for the calendar and the list, docs/co/TICKER.json when one is opened), so it stays quick.
+# Size is the market value of the freely traded shares, which each company puts on the cover of its yearly report.
+LARGEST = 1000
+MORE_PER_RUN = 150  # about two minutes
+BANKS = {"6021", "6022", "6029", "6035", "6036", "6712"}
+CO = os.path.join(HERE, "docs", "co")
+
+
+def largest():
+    """[SEC number, name, size in dollars] of the largest companies, largest first, the ones in EARNINGS included."""
+    y, q, size = dt.date.today().year, (dt.date.today().month - 1) // 3 + 1, {}
+    frame = lambda what, per: (sec(f"https://data.sec.gov/api/xbrl/frames/{what}/USD/{per}.json") or {}).get("data", [])
+    for n in range(8, -1, -1):  # two years of quarters, the newest last
+        k = y * 4 + q - 1 - n
+        for r in frame("dei/EntityPublicFloat", f"CY{k // 4}Q{k % 4 + 1}I"):
+            size[r["cik"]] = [r["entityName"], r["val"]]
+    if len(size) < 3000:
+        raise RuntimeError("too few company sizes: %d" % len(size))
+    top, base = {int(c) for _, ciks, _ in earnings_list() for c in ciks}, {}
+    for what, per in [("us-gaap/Assets", f"CY{y - 1}Q4I"), ("us-gaap/Assets", f"CY{y - (q == 1)}Q{(q - 2) % 4 + 1}I"), ("us-gaap/Revenues", f"CY{y - 1}"),
+                      ("us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax", f"CY{y - 1}")]:
+        for r in frame(what, per):
+            base[r["cik"]] = max(base.get(r["cik"], 0), r["val"])
+    for cik, x in size.items():
+        if cik not in top and (x[1] > 150e9 or x[1] > 60 * max(base.get(cik, 0), 5e7)):  # a wrong number of zeros
+            x[1] /= 1e6 if x[1] > 1e15 else 1e3
+    # Newly listed ones don't have a yearly report with a value yet. Profit says enough about the size of those.
+    for r in [*frame("us-gaap/NetIncomeLoss", f"CY{y - 1}"), *frame("us-gaap/NetIncomeLoss", f"CY{y - 2}")]:
+        if size.get(r["cik"], ["", 0])[1] < 1e6 and r["val"] > 1.5e8:
+            size[r["cik"]] = [r["entityName"], r["val"] * 15]
+    rows = sorted(([c, n, round(v)] for c, (n, v) in size.items()), key=lambda r: -r[2])
+    return rows[:LARGEST * 2]
+
+
+SUFFIX = re.compile(r"[,\s]+(the|inc|incorporated|corp|corporation|co|company|companies|ltd|limited|plc|n\.?v|s\.?a|s\.?e|ag|l\.?p|llc|lp|trust|"
+                    r"/[a-z]{2,3}/?|\(the\)|& co|and company)\.?$", re.I)
+
+
+def short_name(name):
+    """Apple Inc. -> Apple. Names the SEC has in capitals get small letters, apart from short ones that read as initials."""
+    name = re.sub(r"\s+", " ", re.sub(r"[\u00a0\ufffd\u0092]+", lambda m: "'" if m[0] in "\u0092" else " ", name)).strip()
+    name = re.sub(r"\s*/[A-Za-z]{2,4}/?$", "", name)
+    full = name
+    while True:
+        cut = SUFFIX.sub("", name).rstrip(" ,&.")
+        if cut == name or len(cut) < 2:
+            break
+        name = cut
+    if re.fullmatch(r"(?i)the \S+( \S+)?", full) or len(name) < 3:
+        name = re.sub(r"(?i)^the ", "", name)
+    letters = re.sub(r"[^A-Za-z]", "", name)
+    if letters and letters == letters.upper() and len(letters) > 4:
+        small = {"of", "and", "the", "for", "in", "de", "a", "at", "on"}
+        name = " ".join(w if len(w) <= 3 and w.lower() not in small and not re.search(r"[AEIOUY]", w) else
+                        w.lower() if i and w.lower() in small else re.sub(r"[A-Za-z']+", lambda m: m[0][0].upper() + m[0][1:].lower(), w)
+                        for i, w in enumerate(name.split(" ")))
+    return name
+
+
+# Names the rules above get wrong, or that people know better by another one
+NAMES = dict(x.split("|") for x in """MRSH|Marsh;BILL|BILL;BROS|Dutch Bros;FNB|F.N.B.;MCK|McKesson;MCO|Moody's;CRH|CRH;TROW|T. Rowe Price;USFD|US Foods;VICI|VICI Properties;CNP|CenterPoint Energy;UMBF|UMB Financial
+OGE|OGE Energy;LEA|Lear;MOG-A|Moog;MKC|McCormick;NSC|Norfolk Southern;NTRS|Northern Trust;ET|Energy Transfer;EPD|Enterprise Products Partners;COO|CooperCompanies
+LITE|Lumentum;FHN|First Horizon;J|Jacobs;CART|Instacart;VFC|VF Corporation;BNY|BNY;NWSA|News Corp;FOXA|Fox Corporation;CI|Cigna;SO|Southern Company
+WMB|Williams Companies;ROST|Ross Stores;FWONA|Formula One (Liberty Media);BJ|BJ's Wholesale Club;DKNG|DraftKings;SN|SharkNinja;TKO|TKO Group;FTAI|FTAI Aviation
+ONC|BeOne Medicines;MARA|MARA Holdings;UFPI|UFP Industries;STAG|STAG Industrial;OMF|OneMain;HQY|HealthEquity;EXLS|ExlService;SSB|SouthState;FCFS|FirstCash
+WSC|WillScot;IDA|IDACORP;EGP|EastGroup Properties;NNN|NNN REIT;SBRA|Sabra Health Care REIT;STEP|StepStone Group;AGNC|AGNC Investment;CG|Carlyle;LH|Labcorp
+ESS|Essex Property Trust;CPT|Camden Property Trust;WAB|Wabtec;SW|Smurfit Westrock;STWD|Starwood Property Trust;CRDO|Credo Technology;AMTM|Amentum
+CCC|CCC Intelligent Solutions;ST|Sensata Technologies;MTSI|MACOM;MTD|Mettler-Toledo;CHRW|C.H. Robinson;RJF|Raymond James;EL|Estée Lauder;FERG|Ferguson
+VMRK|Vivmark Residential;POOL|Pool Corporation;IONQ|IonQ;GRMN|Garmin;BAM|Brookfield Asset Management;FICO|FICO (Fair Isaac);OBDC|Blue Owl Capital Corporation
+NEU|NewMarket;LAMR|Lamar Advertising;MELI|MercadoLibre;RCL|Royal Caribbean;TDG|TransDigm;HLT|Hilton;MSGS|Madison Square Garden Sports;KKR|KKR;CME|CME Group
+BDX|BD (Becton Dickinson);IBKR|Interactive Brokers;RPRX|Royalty Pharma;TW|Tradeweb;BAH|Booz Allen Hamilton;HIMS|Hims & Hers;BBWI|Bath & Body Works
+GEN|Gen Digital;WTW|WTW;PCG|PG&E;FIS|FIS;PEG|PSEG;GWW|Grainger;LNC|Lincoln Financial;CAG|Conagra Brands;SIRI|SiriusXM;CPB|Campbell's;SLM|Sallie Mae
+WRB|W. R. Berkley;RDN|Radian Group;ELF|e.l.f. Beauty;HRB|H&R Block;CHD|Church & Dwight;FIX|Comfort Systems USA;ALAB|Astera Labs;RBRK|Rubrik
+VRT|Vertiv;CRBG|Corebridge Financial;EQH|Equitable;VOYA|Voya Financial;TMDX|TransMedics;IRTC|iRhythm;WTRG|Essential Utilities;GPN|Global Payments""".replace("\n", ";").split(";"))
+NOT_SHARES = {823277, 1376986, 1527469}  # CHS, the Tennessee Valley Authority and Athene list only preferred shares or bonds
+
+
+def filed_under():
+    """Filing -> SEC number its figures are kept under. A report that a company files together with its own subsidiaries (Southern
+    Company with Georgia Power) has the group's figures under the number of one of them, and which one changes."""
+    y, q, out = dt.date.today().year, (dt.date.today().month - 1) // 3 + 1, {}
+    per = [f"CY{k // 4}Q{k % 4 + 1}" for k in range(y * 4 + q - 1 - 12, y * 4 + q)] + [f"CY{y - n}" for n in (3, 2, 1)]
+    for what in ("NetIncomeLoss", "ProfitLoss", "Revenues"):
+        for k in per:
+            for r in (sec(f"https://data.sec.gov/api/xbrl/frames/us-gaap/{what}/USD/{k}.json") or {}).get("data", []):
+                out.setdefault(r["accn"], set()).add(r["cik"])
+    return {a: sorted(c) for a, c in out.items()}
+
+
+def one_company(cik, cover, names, today, under):
+    """A record for docs/co/, or why this company can't have one."""
+    c = f"{cik:010d}"
+    sub = sec(f"https://data.sec.gov/submissions/CIK{c}.json") or {}
+    tks = [t for t, ex in zip(sub.get("tickers") or [], sub.get("exchanges") or []) if ex in ("NYSE", "Nasdaq", "CBOE", "TXSE") and "-P" not in t]
+    if not tks:
+        return "not on a US exchange"
+    if cik in NOT_SHARES or sub.get("sic") == "6221" or re.search(r"\b(ETF|ETFs|Bitcoin|Ether|ProShares)\b", sub["name"], re.I):
+        return "not a company with shares"
+    rec = sub["filings"]["recent"]
+    if "10-Q" not in rec["form"]:
+        return "no quarterly results at the SEC"
+    facts = (sec(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c}.json") or {}).get("facts", {}).get("us-gaap")
+    if not facts:
+        return "no figures"
+    mine = {a for a, f in zip(rec["accessionNumber"], rec["form"]) if f in ("10-Q", "10-K", "10-Q/A", "10-K/A")}
+    for other in {c for a in mine for c in under.get(a, [])} - {cik}:
+        more = (sec(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{other:010d}.json") or {}).get("facts", {}).get("us-gaap", {})
+        for tag, t in more.items():
+            for unit, rows in t["units"].items():
+                have = facts.setdefault(tag, {"units": {}})["units"].setdefault(unit, [])
+                seen = {(v["accn"], v.get("start"), v["end"]) for v in have}
+                have += [v for v in rows if v["accn"] in mine and (v["accn"], v.get("start"), v["end"]) not in seen]
+    return sub, tks, facts
+
+
+def record(cik, got, cover, names, today):
+    sub, tks, facts = got
+    c = f"{cik:010d}"
+    FACTS[c] = facts
+    try:
+        rev, ni, eps, _, _, redone = figures([c], sub.get("sic") in BANKS, (sub.get("sic") or "")[:2] == "65" or sub.get("sic") == "6798")
+        e = reports([c], [sub], eps[0], today, True)
+    finally:
+        del FACTS[c]
+    if not e["past"] or e["past"][-1]["date"] < (today - dt.timedelta(days=200)).isoformat():
+        return "no results lately"
+    if len(ni[0]) < 2 and len(rev[0]) < 2:
+        return "no quarterly figures"
+    tk = min(tks, key=len) if len(tks[0]) > 4 else tks[0]
+    short, known = short_name(cover or sub["name"]), names.get(tk.replace("-", "."), "")
+    first = lambda n: re.sub(r"[^a-z0-9]", "", re.sub(r"^the ", "", n.lower()))[:4]
+    if known and first(known) == first(short) and len(known) <= len(short) + 8:
+        short = SUFFIX.sub("", known).rstrip(" ,&.") or known  # Wikidata's, as people write it
+    short = NAMES.get(tk, short)
+    return {"tk": tk, "cik": cik, "e": {"name": short, **e},
+            "c": {"name": sub["name"], "short": short, "rev_q": rev[0], "rev_a": rev[1], "ni_q": ni[0], "ni_a": ni[1], "eps_q": eps[0],
+                  "ya": {"rev": rev[2], "ni": ni[2], "eps": eps[2]}, "redone": redone}}
+
+
+def new_results(since):
+    """SEC numbers of the companies that filed results or a quarterly or yearly report since a day."""
+    out = {}
+    for form in ("8-K", "10-Q", "10-K"):
+        for frm in range(0, 9900, 100):
+            j = sec(EFTS + urllib.parse.urlencode({"q": "", "forms": form, "dateRange": "custom", "startdt": since, "enddt": dt.date.today().isoformat(), "from": frm}))
+            hits = j["hits"]["hits"]
+            for h in hits:
+                x = h["_source"]
+                if form != "8-K" or "2.02" in (x.get("items") or []):
+                    for c in x["ciks"]:
+                        out[int(c)] = max(out.get(int(c), ""), x["file_date"])
+            if len(hits) < 100:
+                break
+    return out
+
+
+def more_companies(limit=MORE_PER_RUN):
+    """Brings docs/co/ up to date: companies not read yet (largest first), then those with new filings, then the oldest copies."""
+    keep = os.path.join(CACHE, "co")  # what earlier runs read, next to the copies that came with the site's files
+    os.makedirs(CO, exist_ok=True)
+    os.makedirs(keep, exist_ok=True)
+    have = {}
+    for d in (CO, keep):
+        for f in os.listdir(d):
+            r = json.load(open(os.path.join(d, f), encoding="utf-8"))
+            if r["at"] >= have.get(r["cik"], {"at": ""})["at"]:
+                have[r["cik"]] = r
+    nopath = os.path.join(CACHE, "co-no.json")
+    no = {int(k): v for k, v in json.load(open(nopath)).items()} if os.path.exists(nopath) else {}
+    size = section("largest", largest, 24 * 7)["v"] or []
+    own = {int(c) for _, ciks, _ in earnings_list() for c in ciks}
+    room, now = LARGEST - len(list(earnings_list())), dt.datetime.now(SOFIA)
+    age = lambda at: (now - dt.datetime.fromisoformat(at)).total_seconds() / 3600
+    cand = [r for r in size if r[0] not in own and not (r[0] in no and age(no[r[0]][1]) < 24 * 30)]
+    cover = {r[0]: r[1] for r in cand}
+    try:
+        filed = new_results((now - dt.timedelta(days=3)).date().isoformat())
+    except Exception as e:
+        print("  new results", e, file=sys.stderr)
+        filed = {}
+    path = os.path.join(HERE, "docs", "stocks.json")
+    names = dict(json.load(open(path, encoding="utf-8"))) if os.path.exists(path) else {}
+    under = section("filed-under", filed_under, 20)["v"] or {}
+    done = 0
+    with concurrent.futures.ThreadPoolExecutor(6) as pool:
+        tried = set()
+        while done < limit:
+            good = [r[0] for r in cand if r[0] not in no or age(no[r[0]][1]) >= 24 * 30][:room]
+            new = [c for c in good if c not in have]
+            late = [c for c in good if c in have and have[c]["at"][:10] <= filed.get(c, "") and age(have[c]["at"]) > 5]
+            old = sorted((c for c in good if c in have and age(have[c]["at"]) > 24 * 14), key=lambda c: have[c]["at"])[:20]
+            todo = [c for c in dict.fromkeys(new + late + old) if c not in tried][:min(48, limit - done)]
+            if not todo:
+                break
+            tried.update(todo)
+            done += len(todo)
+            for c, job in [(c, pool.submit(one_company, c, cover[c], names, now.date(), under)) for c in todo]:
+                try:
+                    got = job.result()
+                    r = got if isinstance(got, str) else record(c, got, cover[c], names, now.date())
+                except Exception as e:
+                    print("  skip", c, cover[c], repr(e), file=sys.stderr)
+                    continue
+                at = now.isoformat(timespec="minutes")
+                if isinstance(r, str):
+                    no[c] = [r, at]
+                    have.pop(c, None)
+                else:
+                    no.pop(c, None)
+                    have[c] = {**r, "at": at}
+            print("  companies read:", done, file=sys.stderr)
+    json.dump(no, open(nopath, "w"))
+    tks, rows = {r[0] for r in earnings_list()}, []
+    for c in [r[0] for r in size if r[0] in have and r[0] not in own]:
+        if len(rows) < room and have[c]["tk"] not in tks:
+            tks.add(have[c]["tk"])
+            rows.append(have[c])
+    if len(rows) < 100:
+        raise RuntimeError("too few companies: %d" % len(rows))
+    for f in os.listdir(CO):
+        if f[:-5] not in tks:
+            os.remove(os.path.join(CO, f))
+    for r in rows:
+        for d in (CO, keep):
+            with open(os.path.join(d, r["tk"] + ".json"), "w", encoding="utf-8") as f:
+                json.dump(r, f, ensure_ascii=False, separators=(",", ":"))
+    # the order by size, for all of them
+    val, mine = {r[0]: r[2] for r in size}, {}
+    last = 4e12
+    for tk, ciks, _ in earnings_list():  # already largest first; one without a value goes after the one before it
+        last = mine[tk] = max([val.get(int(c), 0) for c in ciks] + [0]) or last - 1
+    order = sorted([*mine.items(), *((r["tk"], val[r["cik"]]) for r in rows)], key=lambda x: -x[1])
+    with open(os.path.join(HERE, "logos.txt")) as f:
+        logos = dict(x.split() for x in f if x.strip() and x[0] != "#")
+    return {"order": [tk for tk, _ in order], "co": {r["tk"]: [*brief(r), logos.get(r["tk"], "")] for r in rows}}
+
+
+def brief(r):
+    """[name, [reports: [quarter end, date, 0 before the open, 1 in the day, 2 after the close, EPS, a year earlier, revenue, a year earlier]], next]"""
+    c, e = r["c"], r["e"]
+    off = lambda a, b: abs((dt.date.fromisoformat(a) - dt.date.fromisoformat(b)).days)
+
+    def rev(end, back=0):
+        return next((v for d, v in c["rev_q"] if abs((dt.date.fromisoformat(end) - dt.date.fromisoformat(d)).days - back) < 11), None)
+
+    def ya(end):
+        i = next((i for i, (d, _) in enumerate(c["rev_q"]) if off(d, end) < 11), None)
+        v = None if i is None else c["ya"]["rev"][i]
+        return rev(end, 364) if v is None else v
+    w = {"pre": 0, "mid": 1, "post": 2}
+    n = e["next"]
+    return [e["name"], [[p["end"], p["date"], w[p["when"]], p["eps"], p["eps_ya"], rev(p["end"]), ya(p["end"])] for p in e["past"]],
+            n and [n["end"], n["date"], w[n["when"]], n["eps_ya"], rev(n["end"], 364)]]
+
+
 CACHE = os.path.join(HERE, "cache")
 
 
@@ -1137,6 +1454,10 @@ def main():
     if names:  # a file of its own: the page only loads it when its search is used
         with open(os.path.join(HERE, "docs", "stocks.json"), "w", encoding="utf-8") as f:
             json.dump(names, f, ensure_ascii=False, separators=(",", ":"))
+    more = section("more", more_companies)["v"]
+    if more:  # the page loads this one after it has opened
+        with open(os.path.join(HERE, "docs", "earnings.json"), "w", encoding="utf-8") as f:
+            json.dump(more, f, ensure_ascii=False, separators=(",", ":"))
     print("wrote", OUT, os.path.getsize(OUT), "bytes", file=sys.stderr)
 
 

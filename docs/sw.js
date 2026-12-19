@@ -21,15 +21,15 @@ async function page(e) {
   const r = await Promise.race([net.catch(() => null), new Promise(f => setTimeout(f, 4000))]);
   return r?.ok ? r : old;
 }
-// The data: its address has the page's version in it. Only the newest one is kept, for use with any saved page.
-async function data(e) {
+// The data: its address has a version in it. Only the newest one is kept, for use with any saved page.
+async function data(e, f) {
   const c = await caches.open(C), hit = await c.match(e.request);
   const net = fetch(e.request).then(async r => {
-    if (r.ok) { await c.put(e.request, r.clone()); for (const k of await c.keys()) if (k.url.startsWith(HOME + 'data.js') && k.url !== e.request.url) await c.delete(k); }
+    if (r.ok) { await c.put(e.request, r.clone()); for (const k of await c.keys()) if (k.url.startsWith(HOME + f + '?') && k.url !== e.request.url) await c.delete(k); }
     return r;
   });
   if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
-  const old = await c.match(HOME + 'data.js', {ignoreSearch:true});
+  const old = await c.match(HOME + f, {ignoreSearch:true});
   return old ? net.then(r => r.ok ? r : old, () => old) : net;
 }
 // Pictures, icons and fonts: the saved copy at once, renewed in the background. The newest 200 news pictures are kept.
@@ -52,7 +52,7 @@ addEventListener('fetch', e => {
   if (u.origin !== location.origin || !u.pathname.startsWith(ROOT)) return;
   const f = u.pathname.slice(ROOT.length);
   if (r.mode === 'navigate') { if (!f || f === 'index.html') e.respondWith(page(e)); }
-  else if (f === 'data.js') e.respondWith(data(e));
+  else if (/^(data\.js|earnings\.json|co\/[A-Z-]+\.json)$/.test(f)) e.respondWith(data(e, f));
   else if (/^(pics|app)\/|^(logo\.svg|manifest\.webmanifest|stocks\.json|lightweight-charts\.js)$/.test(f)) e.respondWith(rest(e));
 });
 
