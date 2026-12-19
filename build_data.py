@@ -104,17 +104,21 @@ def crypto():
         hist[cid] = sorted(seen.items())
     # The last 24 hours, one price every 5 minutes (CoinGecko's 1-day chart), for the coins Owlstreet Classic lists
     # (the first 8 that are not stablecoins or wrapped tokens) and the gold and silver tokens: the 1D trend line.
-    # When CoinGecko turns a call away, the rest keep their hourly line.
+    # When CoinGecko turns two calls in a row away, the rest keep the line of the run before.
     STABLE = {"USDT", "USDC", "USDS", "USDE", "DAI", "FDUSD", "PYUSD", "USD1", "BUIDL", "LEO", "WBTC", "STETH", "WSTETH",
               "WEETH", "WBETH", "FIGR_HELOC", "BSC-USD", "USDT0", "SUSDE", "CBBTC"}
-    five, btc = {}, {}
+    five, btc, no = {}, {}, 0
     for cid in [c["id"] for c in coins if c["sym"] not in STABLE][:8] + ["pax-gold", "kinesis-silver"]:
         time.sleep(12)  # CoinGecko's free API turns away quicker calls
         try:
             d = json.loads(get(f"https://api.coingecko.com/api/v3/coins/{cid}/market_chart?vs_currency=usd&days=1", tries=2))
         except Exception as e:
             print("  skip 5-minute prices from", cid, e, file=sys.stderr)
-            break
+            no += 1
+            if no > 1:
+                break
+            continue
+        no = 0
         prices = [p for _, p in d.get("prices") or [] if p]
         if len(prices) >= 100:
             five[cid] = [float(f"{p:.6g}") for p in prices]
@@ -138,7 +142,25 @@ def crypto():
             ts = sorted(set(btc[base]) & set(btc[quote]))
             if len(ts) >= 100:
                 fx[pair] = [float(f"{btc[quote][t] / btc[base][t]:.6g}") for t in ts]
-    return coins, hist, hourly7, five, fx
+    return keep_coins(coins, hist, hourly7, five, fx)
+
+
+def keep_coins(coins, hist, hourly7, five, fx):
+    """Fills what CoinGecko refused this time from earlier runs: the year of daily prices, and lines of the day that are under 3 hours old."""
+    path, now = os.path.join(CACHE, "crypto.json"), dt.datetime.now(SOFIA)
+    read = {k: now.isoformat(timespec="minutes") for k in [*five, *fx]}  # when each line of the day was read
+    old = json.load(open(path)) if os.path.exists(path) else {}
+    if old.get("v") and old.get("at"):
+        _, h, _, f, x, was = [*old["v"], *[None] * 6][:6]
+        was = was or {}
+        age = lambda k: now - dt.datetime.fromisoformat(was.get(k, old["at"]))
+        shown = {c["id"] for c in coins} | {"pax-gold", "kinesis-silver"}
+        hist = {**{k: v for k, v in (h or {}).items() if v and (now.date() - dt.date.fromisoformat(v[-1][0])).days < 3}, **hist}
+        for new, had in ((five, f or {}), (fx, x or {})):
+            for k, v in had.items():
+                if k not in new and (k in shown or "/" in k) and age(k) < dt.timedelta(hours=3):
+                    new[k], read[k] = v, was.get(k, old["at"])
+    return coins, hist, hourly7, five, fx, read
 
 
 # FRED (St. Louis Fed) public CSVs, no key. id: (name, group, unit, source). The source is named next to each
