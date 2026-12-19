@@ -141,7 +141,7 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .ccy{font:500 11px "JetBrains Mono",monospace;padding:1px 6px;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
 .nday{display:flex;align-items:baseline;gap:10px;padding:16px 16px 8px;font:500 15px "Space Grotesk",sans-serif;color:var(--ink)}
 .nday span{font:400 12px Inter,sans-serif;color:var(--mute)}
-.ni{display:grid;grid-template-columns:80px minmax(0,1fr) 18px;gap:14px;align-items:center;padding:10px 16px;border-top:1px solid var(--line);color:var(--ink)}
+.ni{display:grid;grid-template-columns:80px minmax(0,1fr) 36px;gap:14px;align-items:center;padding:10px 16px;border-top:1px solid var(--line);color:var(--ink)}
 .nday+.ni{border-top:0}
 .ni:hover{background:color-mix(in srgb,var(--chip) 70%,transparent);text-decoration:none}
 .av{position:relative;width:80px;height:45px;border-radius:10px;display:grid;place-items:center;background:var(--chip);border:1px solid var(--line);font:500 11px "JetBrains Mono",monospace;color:var(--ink);letter-spacing:-.3px;overflow:hidden}
@@ -149,7 +149,7 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .cred{margin-top:8px}.cred summary{cursor:pointer;width:max-content}.cred summary:hover{color:var(--ink)}
 .ni b{display:block;font-weight:500;font-size:14.5px;line-height:1.35}
 .ni .m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:4px;font-size:12px;color:var(--mute)}
-.ni .go{color:var(--mute);opacity:0;transition:opacity .15s}.ni:hover .go,.ni:focus-visible .go{opacity:1}
+.ni .go{display:grid;place-items:center;width:36px;height:34px;border:1px solid color-mix(in srgb,var(--amber) 40%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--amber) 9%,transparent);color:var(--at);transition:box-shadow .15s,border-color .15s}.ni:hover .go,.ni:focus-visible .go{border-color:var(--amber);box-shadow:0 0 14px color-mix(in srgb,var(--amber) 45%,transparent)}
 .nmore{display:block;width:100%;padding:12px;border:0;border-top:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}.nmore:hover{color:var(--ink)}
 #v-news .srch input{width:200px}
 #nTabs button[aria-pressed=true] .mute{color:inherit;opacity:.65}
@@ -982,7 +982,7 @@ const KIND = {talk:'Speech', gov:'Government', bank:'Central bank', stats:'Stati
 const NTOP = {all:'Latest', talk:'Latest speeches', gov:'Latest from governments', bank:'Latest from central banks'};
 let nTab = 'all', nShow = 60;
 const nDay = (d, long) => { const t0 = today(); return d === t0 ? 'Today' : d === addDays(t0, -1) ? 'Yesterday' : kFmt(d, long ? {weekday:'long', month:'long', day:'numeric'} : {month:'short', day:'numeric'}); };
-const ARROW = '<svg class="go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const ARROW = '<span class="go" title="Open at the source" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>';
 function news() {
   newsItems();
   const q = $('nQ').value.trim().toLowerCase();
