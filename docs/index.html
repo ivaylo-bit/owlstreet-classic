@@ -1236,13 +1236,13 @@ const oneCo = tk => MORE.got[tk] ||= getJson(`co/${encodeURIComponent(tk)}.json`
 // A company's full name. The SEC has some only in capitals.
 const fullName = tk => { const n = D.companies?.[tk]?.name; return n && n !== n.toUpperCase() ? n.replace(/ \/[A-Z]{2,3}\/?$/, '') : D.earnings[tk].name; };
 // Amounts, in dollars or with another currency's sign before them.
-const perIn = s => v => v == null ? '–' : (v < 0 ? '−' : '') + s + (a => s === '$' ? a.toFixed(2) : a >= 1000 ? Math.round(a).toLocaleString('en-US') : a.toFixed(a && a < .1 ? 3 : 2))(Math.abs(v));
-const bigIn = s => v => { if (v == null) return '–'; const a = Math.abs(v), [d, u] = a >= 1e12 ? [1e12, 'T'] : a >= 1e9 ? [1e9, 'B'] : [1e6, 'M']; return `${v < 0 ? '−' : ''}${s}${(a / d).toFixed(a / d >= 100 ? 0 : a / d >= 10 ? 1 : 2)}${u}`; };
+const perIn = s => v => v == null ? '–' : (v < 0 ? '−' : '') + s + (a => s === '$' ? a.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) : a >= 1000 ? Math.round(a).toLocaleString('en-US') : a.toFixed(a && a < .1 ? 3 : 2))(Math.abs(v));
+const bigIn = s => v => { if (!v) return v === 0 ? s + '0' : '–'; const a = Math.abs(v), [d, u] = a >= 1e12 ? [1e12, 'T'] : a >= 1e9 ? [1e9, 'B'] : [1e6, 'M']; return `${v < 0 ? '−' : ''}${s}${(a / d).toFixed(a / d >= 100 ? 0 : a / d >= 10 ? 1 : 2)}${u}`; };
 const usd = perIn('$'), big = bigIn('$');
 const SIGN = {USD:'$', EUR:'€', GBP:'£', JPY:'¥', CNY:'CN¥', CAD:'C$', AUD:'A$', HKD:'HK$', SGD:'S$', TWD:'NT$', KRW:'₩', INR:'₹', BRL:'R$', MXN:'MX$', PHP:'₱', ILS:'₪', TRY:'₺'}, MON = {};
 const money = cur => MON[cur] ||= (s => ({s, big:bigIn(s), per:perIn(s)}))(SIGN[cur] || cur + '\u00a0');
 // The change from a year ago. From zero or a loss, or into a loss, a percentage says nothing, so that shows the old figure instead.
-const yoy = (v, ya, f) => v == null || ya == null ? '' : `<small class="${v > ya ? 'up' : v < ya ? 'down' : ''}">${ya > 0 && v >= 0 ? (v >= ya ? '+' : '−') + (p => p >= 100 ? Math.round(p).toLocaleString('en-US') : p.toFixed(1))(Math.abs((v / ya - 1) * 100)) + '%' : `from <i class="nb">${f(ya)}</i>`}</small>`;
+const yoy = (v, ya, f) => v == null || ya == null ? '' : `<small class="${v > ya ? 'up' : v < ya ? 'down' : ''}">${ya > 0 && v / ya >= 11 ? `×${Math.round(v / ya).toLocaleString('en-US')}` : ya > 0 && v >= 0 ? (v >= ya ? '+' : '−') + (p => p >= 100 ? Math.round(p).toLocaleString('en-US') : p.toFixed(1))(Math.abs((v / ya - 1) * 100)) + '%' : `from <i class="nb">${f(ya)}</i>`}</small>`;
 // Company logos, by the company's own address, from a free service without an account. Its terms: the images stay on its server, are not
 // changed, and every page that shows them has a visible link to it (in the footer): https://www.allinvestview.com/tools/ticker-logos/terms/
 // Capital One has none there, and the ones for RTX, Zoom and Philip Morris are wrong. Those, and any that don't load, show a letter.

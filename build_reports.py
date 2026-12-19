@@ -42,6 +42,10 @@ KEEP = re.compile(r"Revenue|ProfitLoss|NetIncomeLoss|EarningsLoss|EarningsPerSha
 
 
 # ---------- reading ----------
+def at_sec(number):
+    return number.isdigit() and len(number) < 11  # a Spanish identifier can be all digits too, but has 20 of them
+
+
 def get(url, ua, pause=2):
     for i in range(4):
         try:
@@ -120,6 +124,28 @@ def index():
     return out
 
 
+def facts_at(lei, e, a):
+    def facts():
+        time.sleep(.5)
+        j = get(ESEF + urllib.parse.quote(a["json_url"]), ESEF_UA, 10)
+        return j and {"f": main_figures(j)}
+    return (cached(f"esef/facts/{lei}_{e}.json", facts) or {}).get("f") or {}
+
+
+def yearly(lei, filings):
+    """Companies in Denmark file their quarterly reports as well. This leaves only the ones for a whole year."""
+    ends = sorted({a["period_end"] for a in filings if a["period_end"] <= TODAY})
+    if not any((D(b) - D(a)).days < 200 for a, b in zip(ends, ends[1:])):
+        return filings
+    new = max((a for a in filings if a["json_url"] and a["period_end"] <= TODAY), key=lambda a: a["period_end"], default=None)
+    spans = [(D(end) - D(start), start) for units in (facts_at(lei, new["period_end"], new) if new else {}).values() for r in units.values()
+             for start, end, _ in r if (D(end) - D(start)).days <= 385]
+    if not spans:
+        return filings
+    month = (D(max(spans)[1]) - dt.timedelta(days=1)).month  # the longest period in it starts where the last year ended
+    return [a for a in filings if int(a["period_end"][5:7]) == month]
+
+
 def choose(filings):
     """One filing for each year, and the three to read: each has two years of figures."""
     by = {}
@@ -140,19 +166,16 @@ def choose(filings):
 
 
 def from_esef(lei, filings):
-    by, read = choose(filings)
+    by, read = choose(yearly(lei, filings))
     out, rows = {}, []
     for e, a in reversed(read):
-        def facts():
-            time.sleep(.5)
-            j = get(ESEF + urllib.parse.quote(a["json_url"]), ESEF_UA, 10)
-            return j and {"f": main_figures(j)}
-        j = cached(f"esef/facts/{lei}_{e}.json", facts)
-        for tag, units in ((j or {}).get("f") or {}).items():
+        f = facts_at(lei, e, a)
+        days = {(D(end) - D(start)).days for units in f.values() for r in units.values() for start, end, _ in r}
+        for tag, units in f.items():
             for unit, r in units.items():
                 for start, end, v in r:
                     n = (D(end) - D(start)).days  # an end there is the day after
-                    if 340 <= n <= 385:
+                    if 340 <= n <= 385 or days == {1}:  # a few give the last day of the year instead of the whole year
                         out.setdefault(tag, {}).setdefault(unit, []).append([(D(end) - dt.timedelta(days=1)).isoformat(), v, e])
     for e, (_, a) in by.items():
         day, sure = (a["published"] or "")[:10], 0
@@ -235,6 +258,10 @@ def figures(facts):
             both = [(a, at(p, e)) for a, e in zip(out, ends) if a and at(p, e)]
             if p is not o and both and all(abs(b / a - 1) < .02 for a, b in both):
                 out = [at(p, e) if a is None else a for a, e in zip(out, ends)]
+        for p in S:  # or where the name changed from one report to the next and the figure stayed about as large
+            i = next((i for i, v in enumerate(out) if v), 0)
+            if i and p is not o and not any(at(p, e) for e in ends[i:]) and (v := at(p, ends[i - 1])) and .4 < v / out[i] < 2.5:
+                out = [at(p, e) if n < i else a for n, (a, e) in enumerate(zip(out, ends))]
         return out
     largest = lambda have: max(have, key=lambda x: x[0])[1]
     # What stands for its revenue (see KINDS in index.html): 0 revenue, 1 net interest income, 2 insurance revenue, 3 sales, 4 rental income
@@ -312,19 +339,55 @@ def coming(filed, end):
     return [e.isoformat(), day.isoformat()]
 
 
+def tidy(g, few):
+    """Nobody checks the numbers in the European filings. This leaves out the ones that can't be right."""
+    years = g["years"]
+    edges = [i for i in range(len(years) - 1, 0, -1) if (len(years) - i) % 2 == 0]  # where the next filing starts: each has two years
+    for i in edges:
+        a, b = years[i - 1][1], years[i][1]
+        if a and b and 300 < a / b < 3000:  # thousands instead of millions
+            for y in years[i:]:
+                y[1:3] = [v and v * 1000 for v in y[1:3]]
+    n = sorted(abs(y[2] / y[3]) for y in years if y[2] and y[3])
+    for y in years:  # one year in cents, or a loss written as a profit: the number of shares shows it
+        if y[2] and y[3] and y[2] > 0 > y[3] and abs(abs(y[2] / y[3]) * 100 / n[len(n) // 2] - 1) < .1:
+            y[2], y[3] = -y[2], y[3] / 100
+    for y in years:
+        _, rev, ni, eps = y
+        if g["kind"] == 0 and rev and ni and 0 < rev < ni * .02:  # sales in the wrong unit
+            y[1] = None
+        if ni and eps and abs(ni / eps) < 2.5e6 and not few:  # so few shares: the profit per share is in the wrong unit
+            y[3] = None
+    split, ref = 1, None
+    for y in reversed(years):  # a share split that no filing shows both ways, but the number of shares does
+        n = y[2] / y[3] if y[2] and y[3] and y[2] / y[3] > 0 else None
+        if n and ref:
+            s = next((s for s, t in ((1 / 3, .03), (1 / 4, .03), (1 / 5, .03), (1 / 10, .03), (1 / 20, .03), (5, .06), (10, .06)) if abs(math.log(n / ref / s)) < t), 1)
+            split *= s
+        ref = n or ref
+        y[3] = y[3] and y[3] * split
+    for i in edges:  # after such a jump the older figures count something else
+        a, b = years[i - 1][1], years[i][1]
+        if a and b and not 1 / 8 < a / b < 8:
+            for y in years[:i]:
+                y[1] = None
+
+
 def company(line, idx):
     key, name, site, country, number = line.split("|")
-    facts, filings = from_sec(int(number)) if number.isdigit() else from_esef(number, idx.get(number, []))
+    facts, filings = from_sec(int(number)) if at_sec(number) else from_esef(number, idx.get(number, []))
     g = figures(facts)
     if not g or not filings:
         return key, None, "no figures" if not g else "no filings"
     out, used = [], set()
+    if not at_sec(number):
+        tidy(g, key == "LOTB.BR")  # Lotus Bakeries really has only 0.8 million shares
     ends = [y[0] for y in g["years"]]
     for e, rev, ni, eps in g["years"]:
         r = next((r for r in filings if abs((D(r[0]) - D(e)).days) <= 16), None)
         out.append([e, *(r[1:] if r else ["", 0, ""]), short(rev and rev / 1e6), short(ni and ni / 1e6), short(eps)])
     out += [[r[0], *r[1:], None, None, None] for r in filings if r[0] > ends[0] and all(abs((D(r[0]) - D(e)).days) > 300 for e in ends)]  # out, but without figures
-    return key, entry([name, site, country, g["cur"], g["kind"], int(number.isdigit()), sorted(out, key=lambda r: r[0])[-YEARS:], None]), ""
+    return key, entry([name, site, country, g["cur"], g["kind"], int(at_sec(number)), sorted(out, key=lambda r: r[0])[-YEARS:], None]), ""
 
 
 def entry(v):
@@ -340,17 +403,17 @@ def size(v):
 
 def main():
     lines = [l.strip() for l in open(os.path.join(HERE, "reports.txt"), encoding="utf8") if "|" in l and not l.startswith("#")]
-    at_sec = lambda l: l.rsplit("|", 1)[1].isdigit()
+    num = lambda l: l.rsplit("|", 1)[1]
     old = json.load(open(OUT, encoding="utf8"))["co"] if ONLY_SEC else {}
     idx = {} if ONLY_SEC else index()
     if not OFFLINE:  # both sources side by side, the slow one with two files at a time
-        a, b = [l for l in lines if at_sec(l)], [l for l in lines if not at_sec(l) and not ONLY_SEC]
+        a, b = [num(l) for l in lines if at_sec(num(l))], [num(l) for l in lines if not at_sec(num(l)) and not ONLY_SEC]
         with concurrent.futures.ThreadPoolExecutor(6) as x, concurrent.futures.ThreadPoolExecutor(2) as y:
-            list(x.map(lambda l: from_sec(int(l.rsplit("|", 1)[1])), a)), list(y.map(lambda l: from_esef(l.rsplit("|", 1)[1], idx.get(l.rsplit("|", 1)[1], [])), b))
+            list(x.map(lambda n: from_sec(int(n)), a)), list(y.map(lambda n: from_esef(n, idx.get(n, [])), b))
     got, no = {}, []
     for l in lines:
         k = l.split("|", 1)[0]
-        if ONLY_SEC and not at_sec(l):
+        if ONLY_SEC and not at_sec(num(l)):
             v, why = (entry(old[k]), "") if k in old else (None, "not read yet")
         else:
             _, v, why = company(l, idx)
