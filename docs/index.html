@@ -46,6 +46,20 @@ nav a[aria-current]{color:var(--ink);background:var(--chip)}
 .clock{text-align:right;font-size:12px;color:var(--mute);line-height:1.3;background:none;border:0;padding:0;cursor:pointer}.clock b{color:var(--ink);font-size:15px;font-weight:500}
 #gear,#get{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--mute)}
 #gear:hover,#get:hover{color:var(--ink);border-color:var(--mute)}
+/* the account: a Sign in button, or the first letter of the name once signed in */
+#me{height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--amber);background:var(--silver);color:var(--on);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px}
+#me[hidden]{display:none}#me:hover{filter:brightness(1.08)}#me svg{display:none}
+#me.in,.avt{width:44px;padding:0;justify-content:center;border-radius:50%;font:700 17px "Space Grotesk",sans-serif}
+.avt{height:44px;flex:none;display:flex;align-items:center;background:var(--silver);color:var(--on)}
+#acDlg{width:min(440px,calc(100% - 24px))}#acDlg .sg p{font-size:14px;line-height:1.5}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid #8E918F;background:#131314;color:#E3E3E3;font:500 15px/20px "Google Sans",Roboto,Inter,Arial,sans-serif;cursor:pointer}
+.gbtn:hover{background:#1E1F20}.gbtn:disabled{opacity:.6;cursor:default}.gbtn svg{width:20px;height:20px;flex:none}
+.lt .gbtn{background:#FFF;border-color:#747775;color:#1F1F1F}.lt .gbtn:hover{background:#F7F8F8}
+.who{display:flex;align-items:center;gap:12px;margin-bottom:14px}.who div{min-width:0}.who .avt{display:flex;font-size:17px;color:var(--on)}.who b{display:block;font-size:16px;overflow-wrap:anywhere}.who div span{display:block;font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.kept{display:flex;gap:9px;align-items:flex-start}.kept svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--up)}.kept.no svg{color:var(--md)}
+#acMsg:empty{display:none}#acDlg .sg #acMsg{margin:12px 0 0;color:var(--ink)}
+#acDlg .sg p:last-child{margin-bottom:0}#acDlg .sg .fine{font-size:13px;margin-top:14px}
+.lnk{border:0;background:none;padding:0;font:inherit;color:var(--amber);cursor:pointer}.lnk:hover{text-decoration:underline}
 main{padding:24px 0 40px}
 /* cards and controls */
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -350,7 +364,7 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
 .sevl .none{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;color:var(--mute);font-size:13px}.sevl .none b{color:var(--ink);font-weight:600}
 .sevl:has(>.none:only-child){align-content:center}.sevl .none:only-child{justify-content:center;text-align:center}
 /* no room beside the name: the market goes under it */
-@media(max-width:980px){
+@media(max-width:1140px){
   .bar{gap:12px}nav a{padding:10px}.brand{font-size:20px}.brand>svg{width:34px;height:34px}.brand>span{transform:translateY(-8px)}
   .mst,.mst.on{position:absolute;left:44px;bottom:-3px;gap:6px;min-height:0;padding:0;border:0;background:none;font-size:11.5px;line-height:15px;font-weight:500;color:var(--mute);pointer-events:none}.mst i{width:7px;height:7px}
 }
@@ -360,7 +374,7 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
   .sax span.o3{display:none}.sess .lg{display:none}.sess .sm{display:inline}.lb{gap:6px}.sbar{font-size:10px}
   .sevl{padding:0 12px 12px;grid-template-columns:1fr;gap:6px}
   .bar{gap:0 10px;min-height:0;padding-top:6px}
-  .clock{order:2;margin-left:auto}#gear,#get{order:2}
+  .clock{order:2;margin-left:auto}#gear,#get,#me{order:2}
   nav{order:3;flex:1 0 100%;margin:2px -10px 0;flex-wrap:nowrap;overflow-x:auto}
   nav a{flex:none;padding:11px 10px;white-space:nowrap}nav a.main{margin-left:auto}
   main{padding-top:14px}.wrap{padding:0 12px}
@@ -379,8 +393,15 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
   .nday{padding:14px 12px 6px}#v-news .srch input{width:100%}
   .filt{gap:10px;padding:12px;flex-direction:column;align-items:stretch}.fbar{justify-content:flex-end}.filt.fold{flex-direction:row;padding:8px 12px}.tools,.srch{width:100%}.srch input{width:100%}
 }
-@media(max-width:400px){nav a{padding:11px 7px;font-size:14px}.clock span{display:none}}
-@media(max-width:345px){.bar{gap:0 6px}#gear,#get{width:40px}}
+@media(max-width:840px){#me:not(.in){width:44px;padding:0;justify-content:center}#me:not(.in) span{display:none}#me svg{display:block}}
+@media(min-width:761px) and (max-width:840px){nav a{padding:10px 8px}.clock span{display:none}}
+@media(max-width:520px){.clock span{display:none}}
+@media(max-width:450px){.bar{gap:0 8px}}
+@media(max-width:400px){nav a{padding:11px 7px;font-size:14px}}
+@media(max-width:374px){.bar{gap:0 6px}#gear,#get,#me,#me.in,#me:not(.in){width:40px;height:40px}}
+/* the app can also be installed from Settings; a 12-hour clock is wider */
+@media(max-width:345px){#get{display:none}.ap .clock b{font-size:13px}}
+@media(max-width:390px){.ap #get{display:none}}
 @media(max-width:370px){.dx dl{grid-template-columns:80px 1fr}.dx th,.dx td{padding:4px 3px}.dx .rep{gap:5px}.rep i{width:24px;height:24px}.dx table{font-size:12px}}
 /* earnings: the calendar's table with its own columns */
 .r.er{grid-template-columns:122px minmax(0,1fr) 130px 150px 46px}.er .c-act,.er .c-prev{line-height:1.35}.er:not(.h) .c-prev{color:var(--ink)}.er small{font:400 12px Inter,sans-serif}.er .c-act small,.er .c-prev small{display:block;color:var(--mute)}.er small.up{color:var(--up)!important}.er small.down{color:var(--down)!important}
@@ -435,6 +456,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
     <button class="clock num" id="clock" title="Time zone and clock (Settings)"></button>
     <button id="get" aria-label="Get the app" title="Get the app" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg></button>
     <button id="gear" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    <button id="me" aria-haspopup="dialog" hidden></button>
   </div>
   <div id="off" role="status" hidden></div>
 </header>
@@ -549,6 +571,14 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
         <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v3m0 8v4M17 5v4m0 6v4"/><rect x="4.5" y="7" width="5" height="8" rx="1"/><rect x="14.5" y="9" width="5" height="6" rx="1"/></svg>Charts and search</h2><ul>
           <li>Our charts are drawn with Lightweight Charts™, copyright © 2025 <a style="white-space:nowrap" href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView, Inc.</a> Share and stock index charts are TradingView's own.</li>
           <li>Company names in the search come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>.</li></ul></section>
+        <section id="abMe" hidden><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>Accounts and privacy</h2><ul>
+          <li>Signing in is optional. Every page works without an account.</li>
+          <li><b>What is kept:</b> your name, email address and picture from your Google account, when you signed in, and your colours, time zone and clock.</li>
+          <li><b>What it is for:</b> only to bring your settings back on your other devices. It is not used for ads and not passed on to anyone else.</li>
+          <li><b>Where:</b> with Google Firebase. Your settings are stored in the European Union. The sign-in itself is handled in the United States, where Google also keeps the internet address of sign-ins for a few weeks.</li>
+          <li><b>Deleting it:</b> press your letter at the top right, then Delete account. Your settings and sign-in are removed right away, and from Google's backups within 180 days.</li>
+          <li>Without an account, your settings stay in your own browser and are not sent anywhere.</li></ul>
+          <h3>More</h3><div class="src"><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase's privacy information</a><a href="https://github.com/ivaylo-bit/owlstreet-classic/issues" target="_blank" rel="noopener">Ask a question</a></div></section>
         <section id="abPics"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-4 3 2 4-4 5 5"/></svg>Picture credits</h2><p id="nCred"></p></section>
       </div>
     </div>
@@ -565,9 +595,15 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
     <div class="sr" id="sAppR"><span>Owlstreet as an app on this device</span><button class="tbtn" id="sApp">Install</button></div>
     <div class="sr al"><span>Alert before high-impact events</span><div class="pill sm" id="sAl"></div></div>
     <p id="sAlT" role="status" style="margin:6px 0 0"></p></div>
-  <div class="sg"><h3>Logo and colours <span class="mute" style="font:400 13px Inter,sans-serif" id="sCount"></span></h3><p>Pick a background, then a logo colour. Your choice is saved in this browser.</p>
+  <div class="sg"><h3>Logo and colours <span class="mute" style="font:400 13px Inter,sans-serif" id="sCount"></span></h3><p>Pick a background, then a logo colour. <span id="sKept">Your choice is saved in this browser.</span></p>
     <div id="sTheme"></div></div>
   <div class="df"><button id="sReset">Reset to defaults</button><button class="pri" id="sDone">Done</button></div>
+</dialog>
+
+<dialog id="acDlg" aria-labelledby="acT">
+  <div class="dh"><h2 id="acT"></h2><button id="acX">Close</button></div>
+  <div class="sg"><div id="acB"></div><p id="acMsg" role="status"></p></div>
+  <div class="df" id="acF"></div>
 </dialog>
 
 <dialog id="appDlg" aria-labelledby="appT">
@@ -733,6 +769,7 @@ function applyTheme(){
   document.documentElement.classList.toggle('red', /^(ruby|crimson|coral|scarlet|cherry|terracotta|lava)-/.test(t[0]));
   r.colorScheme = lum(bg) > .5 ? 'light' : 'dark';
   document.documentElement.classList.toggle('lt', lum(bg) > .5);
+  document.documentElement.classList.toggle('ap', S.h12);
   document.querySelector('meta[name=theme-color]').content = bg;  // the app's title bar
 }
 applyTheme();
@@ -1133,7 +1170,7 @@ function drawSettings() {
   $('sCount').textContent = `${THEMES.length.toLocaleString('en-US')} styles`;
   drawApp();
 }
-function changed() { TZ = pickTz(); saveS(); applyTheme(); drawSettings(); route(); }
+function changed() { TZ = pickTz(); saveS(); applyTheme(); drawSettings(); route(); keepS(); }
 const openSet = () => { drawSettings(); dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); };
 const closeDlg = () => dlg.close ? dlg.close() : dlg.removeAttribute('open');
 $('gear').onclick = openSet; $('clock').onclick = openSet;
@@ -1147,6 +1184,105 @@ $('sTheme').onclick = e => { const b = e.target.closest('button'); if (!b) retur
     S.theme = (THEMES.find(t => t[0] === `${acc}-${b.dataset.b}`) || THEMES.find(t => t[11] === b.dataset.b))[0]; }
   changed(); };
 $('sReset').onclick = () => { S = {...S, ...DEF}; changed(); };
+// ---------- account ----------
+// Optional. Signing in with Google (Firebase Authentication) keeps the style, time zone and clock in a record of the visitor's own
+// (Firestore), so they come back on any device. Nothing is asked from Google until someone opens the Sign in window or has signed in before.
+const FB = null;  // the Firebase project's public web settings
+const FBJS = 'https://www.gstatic.com/firebasejs/13.5.1/firebase-';
+const ME = 'owlc.me';  // in this browser: n, the name; at, when the copy we have was saved; v, what it says
+const readMe = () => { try { return FB && JSON.parse(localStorage.getItem(ME)) || null; } catch { return null; } };
+const PERSON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>', GLOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+let me = readMe(), mail = '', fbOn = null, fbUp = null, keepT = 0, pullAt = 0, sure = false;
+const mine = () => ({theme:S.theme, tz:S.tz, h12:S.h12}), says = () => JSON.stringify(mine());
+const setMe = m => { me = m; try { m ? localStorage.setItem(ME, JSON.stringify(m)) : localStorage.removeItem(ME); } catch {} drawMe(); };
+// Google's code, about 110 KB, fetched once when it is first needed.
+const fb = () => fbUp ||= (async () => {
+  const [app, au, fs] = await Promise.all(['app', 'auth', 'firestore-lite'].map(x => import(`${FBJS}${x}.js`)));
+  const a = app.initializeApp(FB), auth = au.getAuth(a), db = fs.getFirestore(a);
+  await auth.authStateReady();
+  return fbOn = {au, fs, auth, rec:() => fs.doc(db, 'users', auth.currentUser.uid)};
+})().catch(e => { fbUp = null; throw e; });
+// Saves the settings a moment after the last change. What doesn't get through (no connection) goes up the next time.
+function keepS() { if (me) { clearTimeout(keepT); drawMe(); keepT = setTimeout(push, 700); } }
+async function push() {
+  try {
+    const {fs, auth, rec} = await fb(); if (!auth.currentUser) return setMe(null);
+    const v = says(), at = Date.now();
+    await fs.setDoc(rec(), {...mine(), at});
+    if (me) setMe({...me, at, v});
+  } catch { drawMe(); }
+}
+// Takes over what was saved on another device. A change made here that isn't saved yet goes first.
+async function pull() {
+  pullAt = Date.now();
+  try {
+    const {fs, auth, rec} = await fb(), u = auth.currentUser; if (!u) return setMe(null);
+    mail = u.email || '';
+    const d = (await fs.getDoc(rec())).data(); if (!me) return;
+    if (!d || me.v && me.v !== says()) return push();
+    if (d.at !== me.at) {
+      if (THEMES.some(t => t[0] === d.theme)) S.theme = d.theme;
+      if (d.tz === '' || okTz(d.tz)) S.tz = d.tz;
+      S.h12 = d.h12 === true;
+      TZ = pickTz(); saveS(); applyTheme(); if (dlg.open) drawSettings(); route();
+    }
+    setMe({...me, at:d.at, v:says()});
+  } catch { drawMe(); }
+}
+const WHY = {'auth/popup-blocked':'Your browser blocked Google’s window. Allow pop-ups for this site, then try again.', 'auth/network-request-failed':'There is no connection. Try again when you’re back online.', 'auth/popup-closed-by-user':'', 'auth/cancelled-popup-request':''};
+const oops = e => { $('acMsg').textContent = WHY[e?.code] ?? (navigator.onLine ? 'That didn’t work. Try again in a moment.' : WHY['auth/network-request-failed']); };
+const gWin = au => { const p = new au.GoogleAuthProvider(); p.setCustomParameters({prompt:'select_account'}); return p; };
+async function signIn(b) {
+  b.disabled = true; $('acMsg').textContent = '';
+  try {
+    const {au, auth} = fbOn || await fb(), {user} = await au.signInWithPopup(auth, gWin(au));
+    mail = user.email || ''; setMe({n:user.displayName || mail || 'Your account', at:0, v:''});
+    await pull();
+  } catch (e) { oops(e); }
+  b.disabled = false;
+}
+async function signOut() {
+  clearTimeout(keepT); if (me?.v !== says()) await push();
+  try { const {au, auth} = await fb(); await au.signOut(auth); mail = ''; setMe(null); $('acDlg').close(); } catch (e) { oops(e); }
+}
+// Google asks who you are again when the sign-in is more than a few minutes old.
+async function erase(b) {
+  b.disabled = true; clearTimeout(keepT);
+  try {
+    const {au, fs, auth, rec} = await fb(), u = auth.currentUser;
+    if (u) { if (Date.now() - Date.parse(u.metadata.lastSignInTime) > 18e4) await au.reauthenticateWithPopup(u, gWin(au)); await fs.deleteDoc(rec()); await au.deleteUser(u); }
+    mail = ''; sure = false; setMe(null); $('acMsg').textContent = 'Your account and its saved settings are deleted. Your colours stay in this browser.';
+  } catch (e) { oops(e); b.disabled = false; }
+}
+function drawMe() {
+  const b = $('me'), l = me && esc(([...me.n][0] || 'O').toUpperCase()), ok = me && me.v === says(); b.hidden = $('abMe').hidden = !FB; if (!FB) return;
+  b.className = me ? 'in' : ''; b.innerHTML = me ? l : PERSON + '<span>Sign in</span>'; b.title = me ? `Your account: ${me.n}` : 'Sign in'; b.setAttribute('aria-label', b.title);
+  $('sKept').innerHTML = me ? 'Your choice is saved to your account.' : 'Your choice is saved in this browser. <button class="lnk" id="sIn">Sign in</button> to have it on all your devices.';
+  $('acT').textContent = me ? 'Your account' : 'Sign in';
+  $('acB').innerHTML = !me ? `<p>Your colours, time zone and clock come back on every phone and computer where you sign in. It’s optional, and everything on Owlstreet works without it.</p>
+      <button class="gbtn" id="acG">${GLOGO}<span>Continue with Google</span></button><p class="fine">Owlstreet gets your name, email address and picture from Google. <a href="#about=account">What is kept, and how to delete it</a></p>`
+    : sure ? '<p>This deletes your account and the settings saved in it, for good. Your colours stay in this browser, and you can sign in again at any time.</p>'
+    : `<div class="who"><span class="avt" aria-hidden="true">${l}</span><div><b>${esc(me.n)}</b><span>${esc(mail)}</span></div></div>
+      <p class="kept${ok ? '' : ' no'}">${ok ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'}<span>${ok ? 'Your colours, time zone and clock are saved to your account.' : navigator.onLine ? 'Saving your settings…' : 'Not saved yet. They will be when you’re back online.'}</span></p>
+      <p class="fine"><button class="lnk" id="acSet">Change colours</button> · <a href="#about=account">What is kept</a></p>`;
+  $('acF').hidden = !me;
+  $('acF').innerHTML = !me ? '' : sure ? '<button id="acNo">Cancel</button><button class="pri" id="acYes">Delete for good</button>' : '<button id="acDel">Delete account</button><button class="pri" id="acOut">Sign out</button>';
+}
+$('me').onclick = () => { sure = false; $('acMsg').textContent = ''; drawMe(); closeDlg(); $('acDlg').showModal(); fb().then(() => { if (me) pull(); }, () => {}); };
+$('acX').onclick = () => $('acDlg').close();
+$('acDlg').addEventListener('click', e => {
+  const b = e.target.closest('button'), is = b?.id;
+  if (e.target === $('acDlg') || e.target.closest('a')) $('acDlg').close();
+  else if (is === 'acG') signIn(b); else if (is === 'acOut') signOut(); else if (is === 'acYes') erase(b);
+  else if (is === 'acDel' || is === 'acNo') { sure = is === 'acDel'; $('acMsg').textContent = ''; drawMe(); }
+  else if (is === 'acSet') { $('acDlg').close(); openSet(); }
+});
+$('sKept').onclick = e => { if (e.target.id === 'sIn') $('me').click(); };
+drawMe();
+if (me) { if (document.readyState === 'complete') pull(); else addEventListener('load', () => setTimeout(pull, 300)); }
+addEventListener('online', () => { if (me) pull(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && me && Date.now() - pullAt > 6e5) pull(); });
+addEventListener('storage', e => { if (e.key === ME) { me = readMe(); drawMe(); } });
 // A style picked in another tab shows here too.
 addEventListener('storage', e => { if (e.key === 'owlc.set') { try { S = {...DEF, ...JSON.parse(e.newValue || '{}')}; } catch {} applyTheme(); TZ = pickTz(); route(); } });
 
@@ -2050,7 +2186,7 @@ function route() {
   document.querySelectorAll('nav a[href^="#"]').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   ({calendar, companies: () => { cMode(); if (Y() && !D.reports) repIn(); earn(); earnCal(); const k = earn.lk?.toUpperCase(); if (k && (CO()[k] || !(Y() ? D.reports : MORE.on)) && location.hash !== route.last) ST[SM()] = k; sumDraw(); }, news, market, about})[v](); tick();
   $('foot').dataset.on = v;
-  if (location.hash !== route.last) { route.last = location.hash; scrollTo(0, 0); if (v === 'companies' && earn.lk && ST[SM()]) pickSum(ST[SM()], 'now'); if (location.hash === '#about=pictures') $('abPics').scrollIntoView({block:'center'}); }
+  if (location.hash !== route.last) { route.last = location.hash; scrollTo(0, 0); if (v === 'companies' && earn.lk && ST[SM()]) pickSum(ST[SM()], 'now'); const at = {'#about=pictures':'abPics', '#about=account':'abMe'}[location.hash]; if (at) $(at).scrollIntoView({block:'center'}); }
 }
 addEventListener('hashchange', route);
 // The rest of the companies: right away for the Companies page, else when the page has settled. Then what shows them is drawn again.

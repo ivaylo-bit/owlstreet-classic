@@ -1,0 +1,12 @@
+{
+  "firestore": {"database": "(default)", "location": "eur3", "rules": "firestore.rules"},
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Owlstreet",
+        "supportEmail": "",
+        "authorizedRedirectUris": ["https://ivaylo-bit.github.io"]
+      }
+    }
+  }
+}

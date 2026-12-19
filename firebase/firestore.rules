@@ -1,0 +1,17 @@
+rules_version = '2';
+// Each signed-in visitor has one record, users/<their id>, that only they can read, change or delete.
+// It holds the colour style, time zone and clock, and nothing else fits in it.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow get, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['theme', 'tz', 'h12', 'at'])
+        && request.resource.data.keys().hasAll(['theme', 'tz', 'h12', 'at'])
+        && request.resource.data.theme is string && request.resource.data.theme.size() < 60
+        && request.resource.data.tz is string && request.resource.data.tz.size() < 60
+        && request.resource.data.h12 is bool
+        && request.resource.data.at is number;
+    }
+  }
+}
