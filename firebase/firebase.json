@@ -1,27 +1,12 @@
 {
-  "firestore": {
-    "database": "(default)",
-    "location": "eur3",
-    "rules": "firestore.rules",
-    "indexes": "firestore.indexes.json"
-  },
+  "firestore": {"database": "(default)", "location": "eur3", "rules": "firestore.rules"},
   "auth": {
     "providers": {
       "googleSignIn": {
         "oAuthBrandDisplayName": "Owlstreet",
         "supportEmail": "",
-        "authorizedRedirectUris": [
-          "https://ivaylo-bit.github.io"
-        ]
+        "authorizedRedirectUris": ["https://ivaylo-bit.github.io"]
       }
-    }
-  },
-  "emulators": {
-    "firestore": {
-      "port": 8080
-    },
-    "ui": {
-      "enabled": false
     }
   }
 }

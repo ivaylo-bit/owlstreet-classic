@@ -3,5 +3,3 @@ __pycache__/
 cache/
 .DS_Store
 Thumbs.db
-node_modules/
-*-debug.log

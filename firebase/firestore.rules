@@ -1,20 +1,11 @@
 rules_version = '2';
-// Who can read and write what. The tests are in rules.test.mjs, and GitHub runs them after every change here.
+// Each signed-in visitor has one record, users/<their id>, that only they can read, change or delete.
+// It holds the colour style, time zone and clock, the name they chose and their picture's colour, and nothing else fits in it.
 service cloud.firestore {
   match /databases/{database}/documents {
-    function at(c, id) { return /databases/$(database)/documents/$(c)/$(id); }
-    function signed() { return request.auth != null; }
-    function me() { return request.auth.uid; }
-    function gid() { return request.auth.token.firebase.identities['google.com'][0]; }  // stays the same when someone deletes their account and signs in again
-    function mod() { return signed() && me() in ['uHscQdbSUwNk4a0q51aFFCmg2GV2']; }
-    function free() { return signed() && !exists(at('bans', gid())); }
-    function text(v, min, max) { return v is string && v.size() <= max && v.trim().size() >= min; }
-
-    // Each signed-in visitor has one record, users/<their id>, that only they can read, change or delete.
-    // It holds the colour style, time zone and clock, the name they chose and their picture's colour, and nothing else fits in it.
     match /users/{uid} {
-      allow get, delete: if signed() && me() == uid;
-      allow create, update: if signed() && me() == uid
+      allow get, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['theme', 'tz', 'h12', 'at', 'name', 'pic'])
         && request.resource.data.keys().hasAll(['theme', 'tz', 'h12', 'at'])
         && request.resource.data.theme is string && request.resource.data.theme.size() < 60
@@ -23,91 +14,6 @@ service cloud.firestore {
         && request.resource.data.at is number
         && request.resource.data.get('name', '') is string && request.resource.data.get('name', '').size() < 80
         && request.resource.data.get('pic', '') is string && request.resource.data.get('pic', '').size() < 30;
-    }
-
-    // ---------- the forum ----------
-    // Everyone reads. Writing a topic or a reply also writes the writer's turn in the same go, which keeps the pace:
-    // 20 seconds between two posts, and 60 points a day (a reply is 1 point, a topic 5).
-    function turn(id, w) { let t = getAfter(at('turns', me())).data; return t.at == request.time && t.post == id && t.w == w; }
-    function writer(d) { return d.uid == me() && text(d.name, 1, 60) && (mod() || !d.name.lower().matches('.*(owlstreet|moderator|\\badmin\\b).*')) && d.pic is string && d.pic.size() < 30 && d.at == request.time && d.gone == 0; }
-    // Removing a post empties it: 1 by its writer, 2 by the moderator, who gives a reason.
-    function emptied(keys) {
-      let d = request.resource.data;
-      return resource.data.gone == 0 && d.diff(resource.data).affectedKeys().hasOnly(keys.concat(['uid', 'name', 'pic', 'text', 'gone', 'why']))
-        && d.uid == '' && d.name == '' && d.pic == '' && d.text == ''
-        && ((signed() && resource.data.uid == me() && d.gone == 1 && !('why' in d))
-          || (mod() && d.gone == 2 && d.why in ['spam', 'abuse', 'illegal', 'scam', 'other']));
-    }
-
-    match /topics/{id} {
-      allow get: if true;
-      allow list: if request.query.limit <= 50;
-      allow create: if free() && writer(request.resource.data) && turn(id, 5)
-        && request.resource.data.keys().hasOnly(['uid', 'name', 'pic', 'title', 'text', 'cat', 'at', 'last', 'n', 'gone'])
-        && text(request.resource.data.title, 3, 100) && text(request.resource.data.text, 1, 3000)
-        && request.resource.data.cat in ['forex', 'stocks', 'crypto', 'news', 'general']
-        && request.resource.data.last == request.time && request.resource.data.n == 0;
-      allow update: if (emptied(['title']) && request.resource.data.title == '') || counted(id);
-      allow delete: if mod();
-      // a reply moves its topic up and counts itself
-      function counted(id) {
-        let d = request.resource.data;
-        return signed() && resource.data.gone == 0 && d.diff(resource.data).affectedKeys().hasOnly(['n', 'last'])
-          && d.n == resource.data.n + 1 && d.last == request.time
-          && getAfter(at('turns', me())).data.at == request.time
-          && getAfter(at('posts', getAfter(at('turns', me())).data.post)).data.topic == id;
-      }
-    }
-
-    match /posts/{id} {
-      allow get: if true;
-      allow list: if request.query.limit <= 50;
-      allow create: if free() && writer(request.resource.data) && turn(id, 1)
-        && request.resource.data.keys().hasOnly(['topic', 'uid', 'name', 'pic', 'text', 'at', 'gone'])
-        && text(request.resource.data.text, 1, 3000)
-        && request.resource.data.topic is string
-        && get(at('topics', request.resource.data.topic)).data.gone == 0
-        && getAfter(at('topics', request.resource.data.topic)).data.last == request.time;
-      allow update: if emptied([]);
-      allow delete: if mod();
-    }
-
-    // Read only by its owner and the moderator, who needs the Google number in it to block someone.
-    match /turns/{uid} {
-      function kept() {
-        let d = request.resource.data;
-        return signed() && me() == uid && d.keys().hasOnly(['at', 'post', 'w', 't0', 'c', 'g']) && d.at == request.time && d.g == gid()
-          && d.post is string && d.post.size() < 40 && d.w in [1, 5] && d.c <= 60;
-      }
-      allow get: if signed() && me() == uid || mod();
-      allow list: if mod();
-      allow create: if kept() && request.resource.data.t0 == request.time && request.resource.data.c == request.resource.data.w;
-      allow update: if kept() && request.time > resource.data.at + duration.value(20, 's')
-        && (request.time < resource.data.t0 + duration.value(1, 'd')
-          ? request.resource.data.t0 == resource.data.t0 && request.resource.data.c == resource.data.c + request.resource.data.w
-          : request.resource.data.t0 == request.time && request.resource.data.c == request.resource.data.w);
-      // not sooner, or deleting it would reset the limits
-      allow delete: if (signed() && me() == uid || mod()) && request.time > resource.data.at + duration.value(1, 'd');
-    }
-
-    // One report of a post for each person. Only the moderator sees them.
-    match /reports/{id} {
-      allow read, delete: if mod();
-      allow create: if free() && id == request.resource.data.doc + '_' + me()
-        && request.resource.data.keys().hasOnly(['kind', 'doc', 'topic', 'why', 'note', 'uid', 'at'])
-        && request.resource.data.kind in ['topics', 'posts'] && exists(at(request.resource.data.kind, request.resource.data.doc))
-        && request.resource.data.topic is string && request.resource.data.topic.size() < 40
-        && request.resource.data.why in ['spam', 'abuse', 'illegal', 'scam', 'other']
-        && request.resource.data.note is string && request.resource.data.note.size() <= 500
-        && request.resource.data.uid == me() && request.resource.data.at == request.time;
-    }
-
-    // Blocked from writing, by Google number.
-    match /bans/{g} {
-      allow get: if signed() && gid() == g || mod();
-      allow list, delete: if mod();
-      allow create, update: if mod() && request.resource.data.keys().hasOnly(['name', 'at'])
-        && request.resource.data.name is string && request.resource.data.name.size() < 80 && request.resource.data.at == request.time;
     }
   }
 }
