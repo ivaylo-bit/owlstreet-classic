@@ -302,9 +302,14 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .shd .sub{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;font-size:13px;color:var(--mute)}
 .leg{display:flex;gap:12px;font-size:12px}.leg span{display:flex;align-items:center;gap:6px}
 .leg i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.spl{display:flex;gap:6px;min-width:0;overflow-x:auto}
+.spl{display:flex;gap:6px;min-width:0;overflow-x:auto;padding:10px;margin:-10px}  /* room for the glow, which takes up no space */
 .spl span{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:3px 12px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--mute);white-space:nowrap}
 .spl b{color:var(--ink);font-weight:600}
+/* the session that opens next glows softly; only its light changes, never its size */
+.spl .nxo{position:relative;border-color:var(--amber);color:var(--ink)}
+.spl .nxo::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;box-shadow:0 0 9px 1px color-mix(in srgb,var(--amber) 75%,transparent),inset 0 0 8px color-mix(in srgb,var(--amber) 35%,transparent);animation:glow 2.4s ease-in-out var(--gd,0s) infinite}
+@keyframes glow{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.spl .nxo::after{animation:none;opacity:.8}}
 .cdn{font-variant-numeric:tabular-nums}
 .sess .ftog svg{transition:transform .15s}.sess.fold .ftog svg{transform:rotate(180deg)}
 .sess.fold .sfx{display:none}
@@ -387,7 +392,7 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
   .mst,.mst.on{position:absolute;left:44px;bottom:-3px;gap:6px;min-height:0;padding:0;border:0;background:none;font-size:11.5px;line-height:15px;font-weight:500;color:var(--mute);pointer-events:none}.mst i{width:7px;height:7px}
 }
 @media(max-width:760px){
-  .sess{--T:372px}.shd{flex-wrap:wrap;padding:12px;gap:8px}.shd .ti{flex:1 1 0;min-width:0}.shd #sesPer{flex-basis:100%}.spl{order:3;flex-basis:100%}
+  .sess{--T:372px}.shd{flex-wrap:wrap;padding:12px;gap:8px}.shd .ti{flex:1 1 0;min-width:0}.shd #sesPer{flex-basis:100%}.spl{order:3;flex-basis:calc(100% + 20px)}
   .sx{--ev:34px;--bh:25px;padding:0 12px 12px}.sx.month{--ev:88px}.week .strk{min-width:900px}.week.nq .strk{min-width:1100px}.week .sscr,.month .sscr{padding-bottom:8px}
   .sax span.o3{display:none}.sess .lg{display:none}.sess .sm{display:inline}.lb{gap:6px}.sbar{font-size:10px}
   .sevl{padding:0 12px 12px;grid-template-columns:1fr;gap:6px}
@@ -1031,7 +1036,7 @@ function sessions() {
   $('sesLeg').innerHTML = (u === 'month' ? ['High', 'Holiday'] : ['High', 'Medium', 'Low']).map(x => `<span><i style="--c:${VAR[x]}"></i>${x === 'Holiday' ? 'Bank holiday' : x}</span>`).join('');
   mktNow();
   $('sesNow').innerHTML = on.map(r => `<span><b>${esc(r.full)}</b>${until('closes ', r.open, now)}</span>`).join('')
-    + (nx && on.length < (isNq() ? 1 : 2) ? `<span><b>${esc(nx.full)}</b>${until('opens ', nx.next, now)}</span>` : '');
+    + (nx && on.length < (isNq() ? 1 : 2) ? `<span class="nxo" style="--gd:${-(now % 2400)}ms"><b>${esc(nx.full)}</b>${until('opens ', nx.next, now)}</span>` : '');
   if (!ST.ses) { sessions.key = ''; return; }
 
   // the period's events and bank holidays; a month keeps to the high-impact ones
