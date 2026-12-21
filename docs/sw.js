@@ -53,7 +53,7 @@ addEventListener('fetch', e => {
   const f = u.pathname.slice(ROOT.length);
   if (r.mode === 'navigate') { if (!f || f === 'index.html') e.respondWith(page(e)); }
   else if (/^(data\.js|earnings\.json|reports\.json|co\/[A-Z-]+\.json)$/.test(f)) e.respondWith(data(e, f));
-  else if (/^(pics|app)\/|^(logo\.svg|manifest\.webmanifest|world\.json)$/.test(f)) e.respondWith(rest(e));
+  else if (/^(pics|app|logos)\/|^(logo\.svg|manifest\.webmanifest|world\.json)$/.test(f)) e.respondWith(rest(e));
 });
 
 // A click on an alert opens the calendar, in the window that is already open if there is one.
