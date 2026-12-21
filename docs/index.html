@@ -594,8 +594,8 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
           <li><b>Trend:</b> the period picked in its header, in the colour of that period's change, with a dotted line where it started. Crypto, gold, silver and currencies have a price every 5 minutes for 1D, and crypto, gold and silver one every hour for 1W. The other sources publish one price a day, so their 1D line runs straight from the day before to the last price. Prices published monthly have no 1D or 1W line.</li></ul>
           <h3>Prices</h3><div class="src"><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a><a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener">US Treasury</a><a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a></div></section>
         <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v3m0 8v4M17 5v4m0 6v4"/><rect x="4.5" y="7" width="5" height="8" rx="1"/><rect x="14.5" y="9" width="5" height="6" rx="1"/></svg>Charts and search</h2><ul>
-          <li>Our charts are drawn with Lightweight Charts™, copyright © 2025 <a style="white-space:nowrap" href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView, Inc.</a> Share and stock index charts are TradingView's own.</li>
-          <li>Company names in the search come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>.</li></ul></section>
+          <li>Our charts are drawn with Lightweight Charts™, copyright © 2025 <a style="white-space:nowrap" href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView, Inc.</a> <span id="abTv">Share and stock index charts are</span> TradingView's own.</li>
+          <li id="abWd">Company names in the search come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>.</li></ul></section>
         <section id="abMe" hidden><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>Accounts and privacy</h2><ul>
           <li>Signing in is optional. Every page works without an account.</li>
           <li><b>What is kept:</b> your name, email address and picture from your Google account, when you signed in, the name and picture colours you choose here, and your colours, time zone and clock.</li>
@@ -1561,6 +1561,9 @@ function earn() {
 }
 // The details under a company: this report, and its last ones.
 // Three candles like the ones in our charts: one that fell, then two that rose.
+// Share price charts (TradingView's, one company or fund at a time) are hidden for now, as Ivaylo asked on 21 December 2026. true brings back
+// their buttons in the companies' details and summaries, the stocks in the Market search, and their addresses (#market=NVDA).
+const STOCK_CHARTS = false;
 const CANDLES = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v3m0 8v3M12 8v3m0 7v3M19 2v3m0 8v3"/><rect x="2.7" y="8" width="4.6" height="8" rx=".8"/><rect x="9.7" y="11" width="4.6" height="7" rx=".8" fill="currentColor"/><rect x="16.7" y="5" width="4.6" height="8" rx=".8" fill="currentColor"/></svg>';
 // A report at the SEC: a document icon with its date beside it.
 const report = (url, text) => `<a class="rep" href="${esc(url)}" target="_blank" rel="noopener" title="Open the report at ${url.includes('sec.gov') ? 'the SEC' : 'filings.xbrl.org'}"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg></i>${text}</a>`;
@@ -1571,7 +1574,7 @@ function eDetail(r, t0) {
       <dt>Quarter to</dt><dd>${eDate(r.end)}</dd>
       ${r.done && nx ? `<dt>Next report</dt><dd>${nx.date < t0 ? 'Any day now' : 'Around ' + eDate(nx.date)} (our estimate)</dd>` : ''}
       ${r.url ? `<dt>Source</dt><dd>${report(r.url, 'The results at the SEC')}</dd>` : ''}
-      <dt>Share price</dt><dd><a class="cbtn" href="#market=${esc(r.tk.replace('-', '.'))}" title="See the chart" aria-label="See the chart of ${esc(fullName(r.tk))}">${CANDLES}</a></dd></dl>
+      ${STOCK_CHARTS ? `<dt>Share price</dt><dd><a class="cbtn" href="#market=${esc(r.tk.replace('-', '.'))}" title="See the chart" aria-label="See the chart of ${esc(fullName(r.tk))}">${CANDLES}</a></dd>` : ''}</dl>
       <button type="button" class="tbtn sgo" data-sum="${esc(r.tk)}">Summary of all its reports</button></div>
     <div><h4>Last reports</h4><table><tr><th>Reported</th><th>Quarter to</th><th>EPS</th><th>Revenue</th></tr>${hist.map(x => `<tr><td>${x.url ? report(x.url, eDate(x.date)) : eDate(x.date)}</td><td>${eDate(x.end, {month:'short', day:'numeric'})}</td><td><b>${usd(x.eps)}</b></td><td>${big(x.rev)}</td></tr>`).join('')}</table></div></div>`;
 }
@@ -1583,7 +1586,7 @@ function rDetail(r, t0) {
       <dt>Year to</dt><dd>${eDate(r.end)}</dd>
       ${r.done && nx ? `<dt>Next report</dt><dd>${nx.date < t0 ? 'Any day now' : 'Around ' + eDate(nx.date)} (our estimate)</dd>` : ''}
       ${r.url ? `<dt>Source</dt><dd>${report(r.url, 'The whole report')}</dd>` : ''}
-      ${c.sec ? `<dt>Share price</dt><dd><a class="cbtn" href="#market=${esc(r.tk.replace('-', '.'))}" title="See the chart" aria-label="See the chart of ${esc(c.name)}">${CANDLES}</a></dd>` : ''}</dl>
+      ${STOCK_CHARTS && c.sec ? `<dt>Share price</dt><dd><a class="cbtn" href="#market=${esc(r.tk.replace('-', '.'))}" title="See the chart" aria-label="See the chart of ${esc(c.name)}">${CANDLES}</a></dd>` : ''}</dl>
       <button type="button" class="tbtn sgo" data-sum="${esc(r.tk)}">Summary of all its reports</button></div>
     <div><h4>Last reports</h4><table><tr><th>Published</th><th>Year to</th><th>Net profit</th><th>${KINDS[c.kind]}</th></tr>${hist.map(x => `<tr><td>${!x.date ? '–' : x.url ? report(x.url, around(x)) : around(x)}</td><td>${eDate(x.end, {month:'short', year:'numeric'})}</td><td><b>${B(x.ni)}</b></td><td>${B(x.rev)}</td></tr>`).join('')}</table></div></div>`;
 }
@@ -1612,7 +1615,7 @@ const IPT = {done:'Priced', up:'Cleared', new:'Filed'}, ipoSoon = r => apart(r.e
 const ipoSays = r => r.done ? 'Priced' : r.st === 'new' ? 'Waiting for the SEC' : ipoSoon(r) ? 'Cleared, expected to price any day' : 'Cleared, but no price filed since';
 const ipoSteps = r => [['Filed', r.filed, r.filed_url, `The registration, form ${r.form}`], ['Last amended', r.amended, r.amended_url, 'The newest version of it'], ['Cleared', r.effect, r.effect_url, 'The SEC declared it effective, so shares can be sold'], ['Priced', r.priced, r.priced_url, 'The final prospectus, with the price']];
 const ipoAt = ([, d, u]) => !d ? '–' : u ? report(u, eDate(d)) : eDate(d);
-const ipoChart = r => r.done && r.sym && /nasdaq|nyse/i.test(r.exch) ? `<a class="cbtn" href="#market=${esc(r.sym.replace('-', '.'))}" title="See the chart" aria-label="See the share price chart of ${esc(r.name)}">${CANDLES}</a>` : '';
+const ipoChart = r => STOCK_CHARTS && r.done && r.sym && /nasdaq|nyse/i.test(r.exch) ? `<a class="cbtn" href="#market=${esc(r.sym.replace('-', '.'))}" title="See the chart" aria-label="See the share price chart of ${esc(r.name)}">${CANDLES}</a>` : '';
 function ipoRows() {
   const lk = /^#ipos=([A-Z0-9.-]{1,12})$/i.exec(location.hash)?.[1]?.toUpperCase(), one = IPO[lk];
   if (one && earn.lk !== lk) { EN = {tab:one.st, q:lk, one:lk, n:60, day:''}; $('eQ').value = lk; }
@@ -1781,7 +1784,7 @@ function sumDraw() {
     : [late.length && `${late.length === 1 ? `The report from ${eDate(late[0].date || late[0].end)} is out, but not all of its figures are` : `The last ${late.length} reports are out, but their figures are not`} in the SEC’s data yet.`, c.redone?.length && 'This company restated some of these quarters later, which often happens after it sells or splits off a part of the business. Compare them with a year earlier, not with the quarter before.'];
   const outOn = r => (r.about ? 'around ' : '') + eDate(r.date, {month:'short', day:'numeric', ...(y ? {year:'numeric'} : {})});
   box.innerHTML = `<div class="smh">${logo(tk)}<div><h3>${esc(full)}</h3><p><span class="cc">${esc(sy(tk))}</span>${y ? `<span>${esc(P[tk].country)}</span>` : ''}<span class="nx">${nx ? `Next report ${nx.date < t0 ? 'any day now' : 'around ' + eDate(nx.date, {month:'long', day:'numeric'})} (our estimate)` : ''}</span></p></div>
-      ${!y || P[tk].sec ? `<a class="cbtn" href="#market=${esc(tk.replace('-', '.'))}" title="See the chart" aria-label="See the share price chart of ${esc(P[tk].name)}">${CANDLES}</a>` : ''}<button type="button" class="cbtn" id="sX" title="Close" aria-label="Close the summary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      ${STOCK_CHARTS && (!y || P[tk].sec) ? `<a class="cbtn" href="#market=${esc(tk.replace('-', '.'))}" title="See the chart" aria-label="See the share price chart of ${esc(P[tk].name)}">${CANDLES}</a>` : ''}<button type="button" class="cbtn" id="sX" title="Close" aria-label="Close the summary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     ${head ? `<p class="smv">${ARR(tone)}<b>${head}</b></p>` : ''}
     <div class="smt4"><h4>${y ? L ? `Year to ${eDate(L.end)}, against the year before` : 'No figures yet' : `Last 4 quarters${L ? `, to ${eDate(L.end)}` : ''}, against the 4 before`}</h4>${tile(K.rev[0], fig('rev'), chg('rev'), KIND_TIP[kind])}${tile('Net profit', fig('ni'), chg('ni'))}${tile('EPS', fig('eps'), chg('eps'))}${tile('Kept as profit', pct(mg), mg == null || mgY == null || Math.abs(mg) >= 1000 || Math.abs(mgY) >= 1000 ? '' : `<small>from ${pct(mgY)}</small>`)}</div>
     <div class="smg"><section><h4>In short</h4><ul class="sms">${out.map(([d, x]) => `<li>${ARR(d)}<span>${x}</span></li>`).join('')}</ul></section>
@@ -2239,7 +2242,8 @@ let list = null, stk = null;
 const loadStk = () => loadStk.p ||= fetch('stocks.json').then(r => r.ok ? r.json() : Promise.reject()).then(v => { stk = v; list = null; }, () => { loadStk.p = null; });
 function markets() {
   if (list) return list;
-  const mine = Object.entries(D.companies || {}).map(([tk, c]) => ({s:tk.replace('-', '.'), c:tk.replace('-', '.'), n:c.short || c.name, k:'Stock', a:'', full:c.name})), has = new Set(mine.map(x => x.s));
+  if (!STOCK_CHARTS) stk = [];
+  const mine = Object.entries(STOCK_CHARTS && D.companies || {}).map(([tk, c]) => ({s:tk.replace('-', '.'), c:tk.replace('-', '.'), n:c.short || c.name, k:'Stock', a:'', full:c.name})), has = new Set(mine.map(x => x.s));
   list = [...KNOWN, ...mine, ...(stk || []).filter(([t]) => !has.has(t)).map(([t, n]) => ({s:t, c:t, n, k:/\bETF$|\bFund$|^ProShares/.test(n) ? 'Fund' : 'Stock', a:''}))];
   for (const x of list) { x.q = sqz(x.c); x.f = nrm(x.n); x.al = nrm(x.a).split(' '); x.w = `${nrm(x.c)} ${x.f} ${nrm(x.a)} ${nrm(x.full || '')}`.split(' '); }
   return list;
@@ -2255,13 +2259,13 @@ function find(text) {
   });
   out.sort((a, b) => b[0] - a[0]);
   const top = out[0]?.[0] || 0, r = out.filter(x => top < 45 || x[0] > 45).slice(0, 8).map(x => x[1]), tk = text.trim().toUpperCase();
-  if (top < 78 && /^[A-Z]{1,5}(\.[A-Z])?$/.test(tk) && !r.some(x => x.c === tk)) { r.splice(7); r.push({s:tk, c:tk, n:'Look it up as a ticker', k:'TradingView'}); }
+  if (STOCK_CHARTS && top < 78 && /^[A-Z]{1,5}(\.[A-Z])?$/.test(tk) && !r.some(x => x.c === tk)) { r.splice(7); r.push({s:tk, c:tk, n:'Look it up as a ticker', k:'TradingView'}); }
   return r;
 }
 let mHits = [], mAt = -1;
 function drawFind() {
   mHits = find($('mQ').value); mAt = $('mQ').value.trim() && mHits.length ? 0 : -1;
-  $('mRes').innerHTML = mHits.map((x, i) => `<li role="option" id="mR${i}" data-i="${i}" aria-selected="${i === mAt}"><b>${esc(x.c)}</b><span>${esc(x.n)}</span><em>${esc(x.k)}</em></li>`).join('') || '<li class="no">Nothing found. Try a ticker, like MSFT.</li>';
+  $('mRes').innerHTML = mHits.map((x, i) => `<li role="option" id="mR${i}" data-i="${i}" aria-selected="${i === mAt}"><b>${esc(x.c)}</b><span>${esc(x.n)}</span><em>${esc(x.k)}</em></li>`).join('') || `<li class="no">Nothing found. Try ${STOCK_CHARTS ? 'a ticker, like MSFT' : 'EUR/USD, gold or Bitcoin'}.</li>`;
   openFind(true);
 }
 const markFind = () => { $('mRes').querySelectorAll('[data-i]').forEach((x, i) => { x.setAttribute('aria-selected', i === mAt); if (i === mAt) x.scrollIntoView({block:'nearest'}); }); $('mQ').setAttribute('aria-activedescendant', mAt < 0 ? '' : 'mR' + mAt); };
@@ -2271,6 +2275,7 @@ function pick(x) {
   $('mQ').value = ''; openFind(false); $('mQ').blur();
   location.hash = '#market=' + x.s;
 }
+if (!STOCK_CHARTS) { $('mQ').placeholder = 'Pair, index, coin…'; $('abTv').textContent = 'Stock index charts are'; $('abWd').hidden = true; }
 $('mQ').onfocus = () => { drawFind(); if (!stk) loadStk().then(() => { if (document.activeElement === $('mQ')) drawFind(); }); };
 $('mQ').oninput = drawFind;
 $('mQ').onblur = () => setTimeout(() => openFind(false), 150);
@@ -2288,6 +2293,7 @@ const TV_NO = new Set(['ROKU']);  // TradingView's free chart only has these fro
 function one() {
   let s = ''; try { s = decodeURIComponent(/^#market=(.+)$/.exec(location.hash)?.[1] || '').toUpperCase(); } catch {}
   if (!/^[A-Z0-9.:-]{1,40}$/.test(s)) s = '';
+  if (s && !STOCK_CHARTS && !markets().some(x => x.s === s)) { s = ''; history.replaceState(null, '', '#market'); }
   $('mOne').hidden = !s;
   if (!s) { $('mTv').innerHTML = ''; one.key = ''; ownOff(); return; }
   const known = markets().find(x => x.s === s), x = known || {s, c:s.split(':').pop(), n:'', k:''}, tk = s.replace('.', '-'), nx = D.earnings?.[tk]?.next;
