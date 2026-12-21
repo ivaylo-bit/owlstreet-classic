@@ -299,7 +299,7 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 /* traders registered: beside the calendar on wide screens, under it on the others */
 .tgd{margin-top:14px}.tgd[hidden]{display:none}.tgh{padding:14px 16px 0}.tgh h2{margin:0;font:600 17px/1.2 "Space Grotesk",sans-serif}.tgh p{display:flex;align-items:baseline;gap:8px;margin:8px 0 0;font-size:13px;color:var(--mute)}.tgh p b{font:600 28px/1 "Space Grotesk",sans-serif;color:var(--ink)}
 #trMap{display:block;width:100%;height:auto;aspect-ratio:1600/705}#trMap path{fill:color-mix(in srgb,var(--amber) var(--s,0%),color-mix(in srgb,var(--ink) 13%,var(--panel)));stroke:var(--panel);stroke-width:2.5;stroke-linejoin:round}#trMap circle{fill:var(--amber);stroke:var(--panel);stroke-width:4}
-#trMap [data-tip]:hover{stroke:var(--amber);stroke-width:4}.tgm{padding:10px 8px 8px}
+#trLine{display:none;stroke:var(--line);stroke-width:3}#trMap.rows #trLine{display:inline}#trMap [data-tip]:hover{stroke:var(--amber);stroke-width:4}.tgm{padding:10px 8px 8px}
 /* in the empty margin left of the page where it is wide enough (small below 1820px), else at the end of the page: it never moves anything */
 @media(min-width:1530px){#v-calendar{position:relative}.tgd{position:absolute;top:0;right:calc(100% + 10px);width:calc(50vw - 626px);margin:0}
   /* as tall as the Market clock beside it (--sh, set below), the map taking what is left; with the clock folded, only the total */
@@ -1430,8 +1430,26 @@ function drawTr() {
   $('trd').hidden = false;
   if (!WORLD) return world().then(drawTr, () => {});
   const s = c => trNow[c] > 0 ? ` style="--s:${Math.round(35 + 65 * Math.log1p(trNow[c]) / Math.log1p(top))}%"` : '', dot = (c, x, y) => trNow[c] > 0 ? `<circle cx="${x}" cy="${y}" r="13" data-tip="${tip(c)}"/>` : '';
-  $('trMap').innerHTML = WORLD.m.map(([c, d]) => `<path d="${d}"${c ? s(c) + ` data-tip="${tip(c)}"` : ''}/>`).join('') + WORLD.m.map(([c, , x, y]) => x ? dot(c, x, y) : '').join('') + Object.entries(WORLD.d).map(([c, [x, y]]) => dot(c, x, y)).join('');
+  // Two groups: the Americas (with Greenland and French Guiana) and the rest, so the card beside the clock can stack them.
+  const g = [[], []], put = (c, d) => g[AMER.has(c) || (c === 'FR' && +d.slice(1).split(/[ l]/)[0] < 700) ? 0 : 1].push(`<path d="${d}"${c ? s(c) + ` data-tip="${tip(c)}"` : ''}/>`);
+  for (const [c, d] of WORLD.m) { const parts = c === 'FR' ? d.split(/(?=M)/) : [d]; parts.forEach(p => put(c, p)); }
+  for (const [c, , x, y] of WORLD.m) if (x) g[AMER.has(c) ? 0 : 1].push(dot(c, x, y));
+  for (const [c, [x, y]] of Object.entries(WORLD.d)) g[AMER.has(c) ? 0 : 1].push(dot(c, x, y));
+  $('trMap').innerHTML = `<clipPath id="trClip"><rect x="300" y="0" width="1300" height="720"/></clipPath><line id="trLine" x1="0" x2="903" y1="700" y2="700"/><g id="trA">${g[0].join('')}</g><g id="trB">${g[1].join('')}</g>`;
+  rowsTr();
 }
+// Beside the Market clock the world is shown in two rows, the Americas over the rest, at one scale, to make it bigger.
+// Bounds in map units: Americas x 106-764, y 27-715; the rest x 694-1597, y 35-686 (Pacific bits west of x 300 left out).
+const AMER = new Set('US CA MX GL GT BZ SV HN NI CR PA CU JM HT DO PR BS TT BB AG DM LC VC GD KN AI AW CW BQ SX MF BL VG VI KY TC BM MS GP MQ PM CO VE GY SR GF EC PE BO BR PY UY AR CL FK GS'.split(' '));
+const SIDE = matchMedia('(min-width:1530px)');
+function rowsTr() {
+  const m = $('trMap'), a = $('trA'), b = $('trB'); if (!a) return;
+  const two = SIDE.matches;
+  m.setAttribute('viewBox', two ? '-8 -8 919 1379' : '0 20 1600 705'); m.classList.toggle('rows', two);
+  a.setAttribute('transform', two ? `translate(${(903 - 658) / 2 - 106} -27)` : '');
+  b.setAttribute('transform', two ? 'translate(-694 677)' : ''); b.setAttribute('clip-path', two ? 'url(#trClip)' : '');
+}
+SIDE.addEventListener('change', rowsTr);
 // The card beside the Market clock is as tall as it, also when the clock is folded or changes height.
 // Measured only while the page is shown (a hidden one measures 0), and again whenever the clock or the page changes.
 const fitTr = () => { const h = $('sess').offsetHeight; if (!h) return; $('trd').style.setProperty('--sh', h + 'px'); $('trd').classList.toggle('fold', $('sess').classList.contains('fold')); };
