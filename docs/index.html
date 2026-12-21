@@ -299,14 +299,12 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 /* traders registered: beside the calendar on wide screens, under it on the others */
 .tgd{margin-top:14px}.tgd[hidden]{display:none}.tgh{padding:14px 16px 0}.tgh h2{margin:0;font:600 17px/1.2 "Space Grotesk",sans-serif}.tgh p{display:flex;align-items:baseline;gap:8px;margin:8px 0 0;font-size:13px;color:var(--mute)}.tgh p b{font:600 28px/1 "Space Grotesk",sans-serif;color:var(--ink)}
 #trMap{display:block;width:100%;height:auto;aspect-ratio:1600/705}#trMap path{fill:color-mix(in srgb,var(--amber) var(--s,0%),color-mix(in srgb,var(--ink) 13%,var(--panel)));stroke:var(--panel);stroke-width:2.5;stroke-linejoin:round}#trMap circle{fill:var(--amber);stroke:var(--panel);stroke-width:4}
-#trMap [data-tip]:hover{stroke:var(--amber);stroke-width:4}.tgm{padding:12px 12px 4px}
-.tgl{list-style:none;margin:0;min-height:115px;padding:4px 16px 14px;font-size:13px}.tgl li{display:grid;grid-template-columns:minmax(0,1fr) 72px 44px;align-items:center;gap:10px;padding:6px 0}.tgl li+li{border-top:1px solid var(--line)}.tgl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tgl i{height:4px;border-radius:2px;background:linear-gradient(var(--amber),var(--amber)) 0/var(--s) 100% no-repeat var(--chip)}.tgl b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+#trMap [data-tip]:hover{stroke:var(--amber);stroke-width:4}.tgm{padding:10px 8px 8px}
 /* in the empty margin left of the page where it is wide enough (small below 1820px), else at the end of the page: it never moves anything */
 @media(min-width:1530px){#v-calendar{position:relative}.tgd{position:absolute;top:0;right:calc(100% + 10px);width:calc(50vw - 626px);margin:0}
   /* as tall as the Market clock beside it (--sh, set below), the map taking what is left; with the clock folded, only the total */
-  .tgd:not([hidden]){display:flex;flex-direction:column;height:var(--sh,auto)}.tgm{flex:1 1 0;min-height:0}#trMap{height:100%;aspect-ratio:auto}.tgd.fold .tgm,.tgd.fold .tgl{display:none}}@media(min-width:1820px){.tgd{right:calc(100% + 14px);width:min(290px,calc(50vw - 634px))}}
-@media(min-width:1530px) and (max-width:1819px){.tgh{padding:12px 10px 0}.tgh h2{font-size:13px;white-space:nowrap}.tgh p{display:block;margin-top:8px;font-size:11px;white-space:nowrap}.tgh p b{display:block;margin-bottom:3px;font-size:24px}.tgm{padding:8px 6px 2px}.tgl{min-height:99px;padding:2px 10px 10px;font-size:12px}.tgl li{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:5px 0}.tgl i{display:none}}
-@media(min-width:700px) and (max-width:1529px){.tgd:not([hidden]){display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto 1fr;column-gap:10px}.tgd::before{grid-column:1/-1}.tgm{grid-row:2/4}.tgl{padding-top:10px}}
+  .tgd:not([hidden]){display:flex;flex-direction:column;height:var(--sh,auto)}.tgm{flex:1 1 0;min-height:0}#trMap{height:100%;aspect-ratio:auto}.tgd.fold .tgm{display:none}}@media(min-width:1820px){.tgd{right:calc(100% + 14px);width:min(330px,calc(50vw - 634px))}}
+@media(min-width:1530px) and (max-width:1819px){.tgh{padding:12px 10px 0}.tgh h2{font-size:13px;white-space:nowrap}.tgh p{display:block;margin-top:8px;font-size:11px;white-space:nowrap}.tgh p b{display:block;margin-bottom:3px;font-size:24px}.tgm{padding:8px 4px 6px}}
 .sess .sm{display:none}
 .shd{display:flex;align-items:center;gap:10px 14px;padding:14px 16px 10px}
 .shd .ti{flex:none;display:grid;gap:4px;margin-right:auto}
@@ -519,7 +517,6 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
     <aside class="box tgd" id="trd" aria-labelledby="trT" hidden>
       <div class="tgh"><h2 id="trT">Traders registered</h2><p id="trN"></p></div>
       <div class="tgm"><svg id="trMap" viewBox="0 20 1600 705" aria-hidden="true"></svg></div>
-      <ul class="tgl" id="trL"></ul>
     </aside>
   </section>
 
@@ -1430,7 +1427,6 @@ function drawTr() {
   const f = n => n.toLocaleString('en-US'), many = (n, one, more) => n === 1 ? one : more, tip = c => esc(`${landN(c)}: ${trNow[c] > 0 ? f(trNow[c]) + many(trNow[c], ' trader', ' traders') : 'nobody yet'}`);
   const lands = all.filter(x => x[0] !== 'ZZ').length;
   $('trN').innerHTML = `<b>${f(sum)}</b>${many(sum, 'trader', 'traders')}${lands ? ` in ${f(lands)} ${many(lands, 'country', 'countries')}` : ''}`;
-  $('trL').innerHTML = all.filter(x => x[0] !== 'ZZ').slice(0, 3).map(([c, n]) => `<li><span>${esc(landN(c))}</span><i style="--s:${n / top * 100}%"></i><b>${f(n)}</b></li>`).join('');  // the three with the most; the map has them all
   $('trd').hidden = false;
   if (!WORLD) return world().then(drawTr, () => {});
   const s = c => trNow[c] > 0 ? ` style="--s:${Math.round(35 + 65 * Math.log1p(trNow[c]) / Math.log1p(top))}%"` : '', dot = (c, x, y) => trNow[c] > 0 ? `<circle cx="${x}" cy="${y}" r="13" data-tip="${tip(c)}"/>` : '';
