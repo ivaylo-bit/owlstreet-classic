@@ -11,7 +11,7 @@ Live at https://ivaylo-bit.github.io/owlstreet-classic/
   [filings.xbrl.org](https://filings.xbrl.org/) (European yearly reports, XBRL International). The page loads it when Reports is opened.
 - The IPOs on the Companies page are in `docs/data.js`. `ipos()` in `build_data.py` finds them in SEC filings (S-1 and F-1 registrations of the last 180 days, no key) and refreshes them every 6 hours.
 - `logos.txt` has the websites of those companies, which their logos are found by.
-- `docs/stocks.json` is the list of stocks the Market page's search knows by name, from Wikidata (CC0), also built by `build_data.py`.
+- `docs/stocks.json` is a list of stocks and their names from Wikidata (CC0). `build_data.py` makes it and takes company names from it. The page doesn't load it.
 - The site installs as an app: `docs/manifest.webmanifest` (name, icons in `docs/app/`) and `docs/sw.js` (the saved copy
   for opening without a connection, and clicks on alerts). Alerts come from the page, so only while it is open.
 - `docs/pics/` has the news pictures: photos of the sources and speakers (credited on the page, list in `PICS` in
@@ -19,8 +19,7 @@ Live at https://ivaylo-bit.github.io/owlstreet-classic/
 - Sources: central banks and statistics offices for the calendar; those and the US, UK and EU governments' own feeds
   for news (headlines that link to the source); hedge funds' and prop firms' own posts (`FIRMS` in `build_data.py`, last 60 days); SEC EDGAR for company filings and earnings (coming report dates are our own estimates), filings.xbrl.org for European yearly reports, the ECB and
   FRED for daily prices, the US Treasury for its yields, and CoinGecko (credited on the page) for crypto, gold, silver and the 5-minute
-  currency lines. Charts are our own, drawn with `docs/lightweight-charts.js` (Apache 2.0). Shares and the stock indexes we have no prices for are TradingView's free widgets,
-  with its logo and links kept on it. No forecasts and no broker data in the calendar. The data needs no API keys.
+  currency lines. Charts are our own (`owlChart` in `docs/index.html`), with no chart library or widget. No forecasts and no broker data in the calendar. The data needs no API keys.
 - Signing in is optional. It uses Google Firebase's free plan (project `owlstreet-8d328`): Google sign-in, and one Firestore record for each
   person with their colours, time zone, clock, chosen name and picture colours. `FB` in `docs/index.html` has its public web settings. The access rules are in
   `firebase/firestore.rules`; after a change, run `npx firebase-tools deploy --only firestore --project owlstreet-8d328` in that folder.

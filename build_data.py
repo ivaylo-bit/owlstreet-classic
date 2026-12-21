@@ -170,9 +170,6 @@ def keep_coins(coins, hist, hourly7, five, fx):
 FRED = {
     "DCOILWTICO": ("WTI crude oil", "Energy", "$/barrel", "EIA"), "DCOILBRENTEU": ("Brent crude oil", "Energy", "$/barrel", "EIA"),
     "DHHNGSP": ("Natural gas (Henry Hub)", "Energy", "$/MMBtu", "EIA"), "PURANUSDM": ("Uranium", "Energy", "$/lb, monthly", "IMF"),
-    "PWHEAMTUSDM": ("Wheat", "Agriculture", "$/tonne, monthly", "IMF"), "PMAIZMTUSDM": ("Corn", "Agriculture", "$/tonne, monthly", "IMF"),
-    "PCOFFOTMUSDM": ("Coffee", "Agriculture", "cents/lb, monthly", "IMF"), "PSUGAISAUSDM": ("Sugar", "Agriculture", "cents/lb, monthly", "IMF"),
-    "PCOCOUSDM": ("Cocoa", "Agriculture", "$/tonne, monthly", "IMF"),
 }
 
 
@@ -1614,7 +1611,7 @@ def main():
     with open(OUT, "w") as f:
         f.write("window.OWL=" + json.dumps(data, separators=(",", ":")) + ";\n")
     names = section("stocks", stocks, 24 * 7)["v"]
-    if names:  # a file of its own: the page only loads it when its search is used
+    if names:  # the names more_companies() uses
         with open(os.path.join(HERE, "docs", "stocks.json"), "w", encoding="utf-8") as f:
             json.dump(names, f, ensure_ascii=False, separators=(",", ":"))
     more = section("more", more_companies)["v"]
