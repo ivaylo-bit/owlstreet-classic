@@ -66,7 +66,8 @@ nav a[aria-current]{color:var(--ink);background:var(--chip)}
 @media(max-width:450px){#acEd{width:38px;padding:0;justify-content:center}#acEd span{display:none}}
 .kept{display:flex;gap:9px;align-items:flex-start}.kept svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--up)}.kept.no svg{color:var(--md)}
 #acMsg:empty{display:none}#acDlg .sg #acMsg{margin:12px 0 0;color:var(--ink)}
-#acDlg .sg p:last-child{margin-bottom:0}#acDlg .sg .fine{font-size:13px;margin-top:14px}
+/* Delete account: like the other buttons at rest, bright red (the same in every theme) on hover, focus and press */
+#acDel{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;transition:background-color .12s,border-color .12s,color .12s}#acDel svg{width:16px;height:16px}#acDel:hover,#acDel:focus-visible,#acDel:active{background:#E8202A;border-color:#E8202A;color:#fff}.fill.red{color:color-mix(in srgb,#E8202A 85%,transparent)}#acDlg .sg p:last-child{margin-bottom:0}#acDlg .sg .fine{font-size:13px;margin-top:14px}
 .lnk{border:0;background:none;padding:0;font:inherit;color:var(--amber);cursor:pointer}.lnk:hover{text-decoration:underline}
 main{padding:24px 0 40px}
 /* cards and controls */
@@ -1253,7 +1254,7 @@ document.addEventListener('pointerdown', e => {
     const n = b?.getBoundingClientRect();
     if (!n || Math.abs(n.width - r.width) > 2 || Math.abs(n.height - r.height) > 2) return end();
     f.style.left = n.left + 'px'; f.style.top = n.top + 'px'; f.style.width = n.width + 'px'; f.style.height = n.height + 'px';
-    f.style.borderRadius = getComputedStyle(b).borderRadius; f.classList.toggle('on', isFull(b));
+    f.style.borderRadius = getComputedStyle(b).borderRadius; f.classList.toggle('on', isFull(b)); f.classList.toggle('red', b.id === 'acDel');
     return true;
   };
   if (!follow()) return;
@@ -1357,7 +1358,8 @@ function drawMe() {
       <div class="pcs">${ACCENTS.map(x => `<button data-p="${x[0]}" aria-pressed="${x === a}" title="${esc(x[1])}" aria-label="${esc(x[1])}" style="background:${picBg(x[3])}"></button>`).join('')}</div>`
     : `<div class="who"><span class="avt" style="${look}" aria-hidden="true">${l}</span><div><b>${esc(nm)}</b><span>${esc(mail)}</span></div><button id="acEd" aria-label="Change your name and picture" title="Change your name and picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span>Edit</span></button></div>
       <p class="kept${ok ? '' : ' no'}">${ok ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'}<span>${ok ? 'Your name, colours, time zone and clock are saved to your account.' : navigator.onLine ? 'Saving your settings…' : 'Not saved yet. They will be when you’re back online.'}</span></p>
-      <p class="fine"><button class="lnk" id="acSet">Change colours</button> · <a href="#about=account">What is kept, and how to delete it</a></p>`;
+      <p class="fine"><button class="lnk" id="acSet">Change colours</button> · <a href="#about=account">What is kept, and how to delete it</a></p>
+      <button id="acDel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/></svg>Delete account</button>`;
   $('acF').hidden = !me;
   $('acF').innerHTML = !me ? '' : ed ? '<button id="acRe">Reset</button><button class="pri" id="acDn">Done</button>' : sure ? '<button id="acNo">Cancel</button><button class="pri" id="acYes">Delete for good</button>' : '<button id="acOut">Sign out</button><button class="pri" id="acGo">Continue</button>';
 }
@@ -1368,6 +1370,7 @@ $('acX').onclick = () => $('acDlg').close();
 $('acDlg').addEventListener('click', e => {
   const b = e.target.closest('button'), is = b?.id;
   if (e.target === $('acDlg') || e.target.closest('a') || is === 'acGo' || is === 'acNo') $('acDlg').close();
+  else if (is === 'acDel') { sure = true; drawMe(); $('acNo').focus({preventScroll:true}); }
   else if (is === 'acG') signIn(b); else if (is === 'acOut') signOut(); else if (is === 'acYes') erase(b);
   else if (is === 'acEd' || is === 'acDn') { ed = is === 'acEd'; drawMe(); $(!ed ? 'acGo' : matchMedia('(pointer:fine)').matches ? 'acNm' : 'acDn').focus({preventScroll:true}); $('acDlg').scrollTop = 0; }
   else if (is === 'acRe') { $('acNm').value = ''; setMe({...me, nm:'', pc:''}); keepS(); }
