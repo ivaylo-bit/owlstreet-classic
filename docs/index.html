@@ -244,6 +244,13 @@ footer .abl:hover,footer .abl:focus-visible{color:var(--at);border-color:var(--a
 @media(max-width:900px){.sma.ls .mg{display:none}.sma.ls td:nth-last-child(2),.sma.ls th:nth-last-child(2){padding-right:0}}
 @media(max-width:400px){.smh h3{font-size:16px}.sma{font-size:12.5px}.sma th,.sma td{padding:8px 2px}.smt4 small{display:block;margin-top:2px}.sma td.num small{white-space:normal}}
 @media(max-width:345px){.smh h3{font-size:14px}.sma{font-size:11px}.sma td small,.sma td.num small{font-size:10px;white-space:normal}.sma .qd{gap:4px}.sma .rep i{width:20px;height:22px}.norep{width:20px}.sma th,.sma td{padding:8px 1.5px}.sma th:first-child,.sma td:first-child{padding-left:0}.sma th{font-size:11px}.smb:not(.k)>span{visibility:hidden}}
+/* IPOs: the dates of one offering as four steps, and the switch for blank-check companies */
+.leg .ip,.ecc.ip{--c:var(--amber)}.ecc>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cSpac{margin:-7px 0 -7px auto}#cSpac[aria-pressed=true]{color:var(--on)}
+.smt4.ipf b{display:block;margin:3px 0 0;font:500 14px/1.4 Inter,sans-serif;overflow-wrap:anywhere}
+.ips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:20px 16px 18px;list-style:none}.ips li{position:relative;padding:22px 12px 0 0;font-size:13px;color:var(--mute)}.ips li::before{content:"";position:absolute;z-index:1;left:0;top:0;width:12px;height:12px;box-sizing:border-box;border:2px solid var(--line);border-radius:50%;background:var(--panel)}
+.ips li::after{content:"";position:absolute;left:12px;right:0;top:5px;height:2px;background:var(--line)}.ips li:last-child::after{display:none}.ips li.y::before{border-color:var(--amber);background:var(--amber)}.ips li.y:has(~li.y)::after{background:var(--amber)}
+.ips b{display:block;font:600 15px/1.3 "Space Grotesk",sans-serif;color:var(--ink)}.ips li>span{display:block;min-height:40px;margin-bottom:8px}.ips .rep{display:inline-flex;align-items:center;gap:9px;color:var(--ink);white-space:nowrap}.ips li:not(.y) b{color:var(--mute)}
+@media(max-width:760px){.ips{grid-template-columns:minmax(0,1fr);padding:16px 12px 6px}.ips li{padding:0 0 16px 26px}.ips li>span{min-height:0}.ips li::before{top:3px}.ips li::after{left:5px;right:auto;top:15px;bottom:-3px;width:2px;height:auto}}
 /* about: what each page shows and its sources, in two columns */
 .abi{margin:0;padding:16px 16px 2px;max-width:78ch;font-size:15px}.abg{columns:2;column-gap:14px;padding:14px 16px 16px}
 .abg section{break-inside:avoid;padding:16px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--chip) 38%,transparent);font-size:13.5px;color:var(--mute)}
@@ -501,16 +508,16 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
     </div>
   </section>
 
-  <!-- COMPANIES: quarterly earnings of US companies, or yearly reports of companies from elsewhere -->
+  <!-- COMPANIES: quarterly earnings of US companies, yearly reports of companies from elsewhere, or companies going public in the US -->
   <section class="view" id="v-companies">
-    <div class="box coh"><div class="bhead"><h1>Companies</h1><div class="pill sm" id="cTabs" role="group" aria-label="Show"></div><span class="note" id="cSub"></span></div></div>
+    <div class="box coh"><div class="bhead"><h1>Companies</h1><div class="pill sm" id="cTabs" role="group" aria-label="Show"></div><span class="note" id="cSub"></span><button type="button" class="tbtn" id="cSpac" title="Blank-check companies: shells that raise money first, to buy a business later" hidden>SPACs</button></div></div>
     <div class="box ecal">
       <div class="shd"><div class="ti"><div class="tt"><h2 id="ecH">Earnings calendar</h2></div><div class="leg" id="ecLeg"></div></div>
         <div class="range"><button class="tbtn" id="ecP" aria-label="Earlier month">‹</button><span id="ecT" aria-live="polite"></span><button class="tbtn" id="ecN" aria-label="Later month">›</button></div><button class="tbtn" id="ecNow">This month</button></div>
       <div class="ecw" id="ecW" aria-hidden="true"></div><div class="ecg" id="ecG"></div>
     </div>
     <div class="box" id="sBox">
-      <div class="shd"><div class="ti"><div class="tt"><h2 id="sH">Earnings summary</h2></div><div class="sub">All the reports of one company in one place</div></div>
+      <div class="shd"><div class="ti"><div class="tt"><h2 id="sH">Earnings summary</h2></div><div class="sub" id="sSub"></div></div>
         <div class="find"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="sQ" placeholder="Pick a company" aria-label="Pick a company to summarise" role="combobox" aria-expanded="false" aria-controls="sRes" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false"></label><ul class="fres" id="sRes" role="listbox" aria-label="Companies" hidden></ul></div></div>
       <div id="sOut"></div>
     </div>
@@ -554,6 +561,10 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
           <li>The dates are those of the full yearly report. Many of these companies give their first results some weeks before it. "Around" marks a date that is only roughly known, and the next date is our estimate, a year after the last one.</li>
           <li>Amounts are in the currency each company reports in, and EPS is for one ordinary share, which is not always the share that trades in the US. Banks and insurers often have no one revenue figure, so theirs shows net interest income or insurance revenue instead.</li>
           <li>The index has no reports filed in Germany, Ireland or Switzerland, so most companies from there are only here if they are listed in the US. For some companies the newest report is missing.</li>
+          </ul><h3>IPOs</h3><ul>
+          <li>Companies going public in the US in the last six months, from the SEC filings in which they say they are applying to list on a stock exchange. All dates are filing dates.</li>
+          <li>A company first files a registration (S-1, or F-1 from abroad) and usually amends it a few times. Once the SEC clears it, the shares can be sold, and the price is usually set within a day or two. The final prospectus with the price is filed on that day or just after.</li>
+          <li>Nobody publishes the day in advance in these filings, so an IPO has no date here until the SEC has cleared it. Some never go ahead. SPACs, shells that raise money to buy a business later, are hidden until you switch them on.</li>
           </ul><h3>Logos</h3><ul>
           <li>Company logos are trademarks of their owners and are only there to show which company is meant. Owlstreet is not connected to any of them.</li></ul>
           <h3>Filings and logos</h3><div class="src"><a href="https://www.sec.gov/" target="_blank" rel="noopener">SEC EDGAR</a><a href="https://filings.xbrl.org/" target="_blank" rel="noopener">filings.xbrl.org</a><a href="https://www.allinvestview.com/tools/ticker-logos/" target="_blank" rel="noopener">Logos by AllInvestView</a></div></section>
@@ -1458,9 +1469,9 @@ for (const ev of ['load', 'error']) document.addEventListener(ev, e => { const i
 // ---------- yearly reports ----------
 // Most large companies outside the US publish their figures once a year. Those are in reports.json (made by build_reports.py), which is
 // loaded the first time Reports is picked. The same calendar, summary and list then show years in place of quarters.
-const Y = () => ST.cm === 'y', CO = () => (Y() ? D.reports : D.earnings) || {}, LIST = () => Y() ? REPS : ERN, SM = () => Y() ? 'sy' : 'sm', HASH = () => Y() ? '#reports' : '#earnings';
+const Y = () => ST.cm === 'y', IP = () => ST.cm === 'i', CO = () => (IP() ? IPO : Y() ? D.reports : D.earnings) || {}, LIST = () => IP() ? ipoList().filter(r => r.date) : Y() ? REPS : ERN, SM = () => IP() ? 'si' : Y() ? 'sy' : 'sm', HASH = () => IP() ? '#ipos' : Y() ? '#reports' : '#earnings';
 let REPS = [];
-const sy = tk => D.reports?.[tk] ? tk.split('.')[0] : tk;  // MC.PA is LVMH in Paris: MC
+const sy = tk => IP() ? IPO[tk]?.sym || '' : D.reports?.[tk] ? tk.split('.')[0] : tk;  // MC.PA is LVMH in Paris: MC
 // What stands for revenue in a company's reports.
 const KINDS = ['Revenue', 'Net interest income', 'Insurance revenue', 'Product revenue', 'Rental income'], KIND_TIP = ['', 'This bank’s reports have no one figure for its whole revenue, so this is what it earned in interest minus what it paid', 'What it earned from insurance contracts', 'What it earned from selling its products', 'What it earned in rent'];
 const apart = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
@@ -1478,17 +1489,21 @@ const moreReps = () => moreReps.p ||= getJson('reports.json').then(v => {
 }).catch(() => { moreReps.p = null; moreReps.off = true; });
 // The switch at the top, and the words that go with it.
 function cMode() {
-  const y = Y(), n = Object.keys(CO()).length.toLocaleString('en-US');
-  $('cTabs').innerHTML = [['q', 'Earnings'], ['y', 'Reports']].map(([k, l]) => `<button type="button" data-m="${k}" aria-pressed="${ST.cm === k}">${l}</button>`).join('');
-  $('cSub').textContent = y ? `Once a year, ${D.reports ? n + ' ' : ''}companies outside the US` : `Every quarter, ${MORE.on ? n + ' ' : ''}US companies`;
-  $('ecH').textContent = y ? 'Reports calendar' : 'Earnings calendar'; $('sH').textContent = y ? 'Reports summary' : 'Earnings summary'; $('eH').textContent = y ? 'Reports' : 'Earnings';
-  $('eList').setAttribute('aria-label', y ? 'Yearly reports' : 'Company earnings');
-  if (cMode.on !== ST.cm) { if (cMode.on) { EN = {tab:'up', q:'', n:60, day:''}; $('eQ').value = $('sQ').value = ''; EC = ''; eOpen.clear(); sumK = 'rev'; } cMode.on = ST.cm; }
+  const y = Y(), ip = IP(), n = Object.keys(CO()).length.toLocaleString('en-US');
+  $('cTabs').innerHTML = [['q', 'Earnings'], ['y', 'Reports'], ['i', 'IPOs']].map(([k, l]) => `<button type="button" data-m="${k}" aria-pressed="${ST.cm === k}">${l}</button>`).join('');
+  $('cSub').textContent = ip ? 'Going public in the US, from SEC filings' : y ? `Once a year, ${D.reports ? n + ' ' : ''}companies outside the US` : `Every quarter, ${MORE.on ? n + ' ' : ''}US companies`;
+  const w = ip ? 'IPO' : y ? 'Reports' : 'Earnings'; $('ecH').textContent = `${w} calendar`; $('sH').textContent = `${w} summary`; $('eH').textContent = ip ? 'IPOs' : w;
+  $('sSub').textContent = ip ? 'How far one company has come' : 'All the reports of one company in one place'; $('cSpac').hidden = !ip; $('cSpac').setAttribute('aria-pressed', !!ST.sp);
+  $('eList').setAttribute('aria-label', ip ? 'Companies going public' : y ? 'Yearly reports' : 'Company earnings');
+  if (cMode.on !== ST.cm) { if (cMode.on) { EN = {tab:'', q:'', n:60, day:''}; $('eQ').value = $('sQ').value = ''; EC = ''; eOpen.clear(); sumK = 'rev'; } cMode.on = ST.cm; }
 }
-$('cTabs').onclick = e => { const b = e.target.closest('[data-m]'); if (!b || b.dataset.m === ST.cm) return; location.hash = b.dataset.m === 'y' ? '#reports' : '#earnings'; };
-let EN = {tab:'up', q:'', n:60, day:''}; const eOpen = new Set();
+$('cTabs').onclick = e => { const b = e.target.closest('[data-m]'); if (!b || b.dataset.m === ST.cm) return; location.hash = {q:'#earnings', y:'#reports', i:'#ipos'}[b.dataset.m]; };
+$('cSpac').onclick = () => { ST.sp = !ST.sp; save(); if (EN.day && !LIST().some(r => r.date === EN.day)) EN.day = ''; cMode(); earn(); earnCal(); };
+let EN = {tab:'', q:'', n:60, day:''}; const eOpen = new Set();
 const eDate = (k, o = {month:'short', day:'numeric', year:'numeric'}) => esc(kFmt(k, o));
 function earn() {
+  if (IP()) return ipoRows();
+  EN.tab = EN.tab === 'done' ? 'done' : 'up';
   // #earnings=TICKER or #reports=TICKER opens the page on one company.
   const lk = /^#(?:earnings|reports)=([A-Z0-9.-]{1,12})$/i.exec(location.hash)?.[1], y = Y();
   if (lk && earn.lk !== lk) { EN = {tab:'up', q:lk.toUpperCase(), one:lk.toUpperCase(), n:60, day:''}; $('eQ').value = EN.q; }
@@ -1544,15 +1559,66 @@ function rDetail(r, t0) {
       <button type="button" class="tbtn sgo" data-sum="${esc(r.tk)}">Summary of all its reports</button></div>
     <div><h4>Last reports</h4><table><tr><th>Published</th><th>Year to</th><th>Net profit</th><th>${KINDS[c.kind]}</th></tr>${hist.map(x => `<tr><td>${!x.date ? '–' : x.url ? report(x.url, around(x)) : around(x)}</td><td>${eDate(x.end, {month:'short', year:'numeric'})}</td><td><b>${B(x.ni)}</b></td><td>${B(x.rev)}</td></tr>`).join('')}</table></div></div>`;
 }
-$('eTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; EN.tab = b.dataset.t; EN.n = 60; if (EN.day && !LIST().some(r => r.date === EN.day && !!r.done === (EN.tab === 'done'))) pickDay(''); else earn(); $('eTabs').querySelector(`[data-t="${EN.tab}"]`)?.focus({preventScroll:true}); };
+$('eTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; EN.tab = b.dataset.t; EN.n = 60; if (EN.day && (EN.tab === 'new' || !LIST().some(r => r.date === EN.day && !!r.done === (EN.tab === 'done')))) pickDay(''); else earn(); $('eTabs').querySelector(`[data-t="${EN.tab}"]`)?.focus({preventScroll:true}); };
 $('eQ').oninput = () => { EN.q = $('eQ').value.trim(); EN.one = ''; EN.n = 60; if (EN.day) pickDay(''); if (location.hash.includes('=')) history.replaceState(null, '', route.last = HASH()); earn(); };
 $('eList').addEventListener('click', e => {
   if (e.target.closest('#eMore')) { EN.n += 60; return earn(); }
   const go = e.target.closest('[data-sum]'); if (go) return pickSum(go.dataset.sum, true);
   const r = e.target.closest('.r.ev'); if (!r || e.target.closest('a')) return;
   const id = r.dataset.id, flip = () => { eOpen.has(id) ? eOpen.delete(id) : eOpen.add(id); earn(); $('eList').querySelector(`.r.ev[data-id="${CSS.escape(id)}"] .det`)?.focus({preventScroll:true}); };
-  const tk = LIST().find(x => x.id === id)?.tk; Y() || whole(tk) ? flip() : oneCo(tk).then(flip);
+  const tk = LIST().find(x => x.id === id)?.tk; Y() || IP() || whole(tk) ? flip() : oneCo(tk).then(flip);
 });
+
+// ---------- IPOs ----------
+// Companies going public in the US, from their filings at the SEC (ipos() in build_data.py). A registration has four dates: filed, amended
+// (the last time), cleared by the SEC, and priced. The calendar has the priced ones, and on the day they were cleared the ones without a price.
+const IPO = {}, CAPS = /^(?:the|and|of|for|co|inc|ltd|corp|bio|plc|new|one)$/i;
+const ipoName = n => { n = n.replace(/\s*\/[A-Z]{2,3}\/?$/, ''); return n !== n.toUpperCase() ? n : n.replace(/[A-Z]+(?:'[A-Z]+)?/g, w => w.length > 3 || CAPS.test(w) ? w[0] + w.slice(1).toLowerCase() : w); };
+for (const x of D.ipos || []) {
+  const k = x.tk && !IPO[x.tk] ? x.tk : String(+x.cik), st = x.priced ? 'done' : x.effect ? 'up' : 'new';
+  IPO[k] = {...x, tk:k, sym:x.tk, id:'i' + k, name:ipoName(x.name), ind:(x.ind || '').replace(/^Services-/, ''), st, done:st === 'done', date:x.priced || x.effect, k:x.priced || x.effect || x.amended || x.filed};
+}
+const ipoList = () => Object.values(IPO).filter(r => ST.sp || !r.spac);
+const badge = r => `<span class="lo" aria-hidden="true">${esc((/[a-z0-9]/i.exec(r.name)?.[0] || '?').toUpperCase())}</span>`, pic = k => IP() ? badge(IPO[k]) : logo(k);
+const IPT = {done:'Priced', up:'Cleared', new:'Filed'}, ipoSoon = r => apart(r.effect, nyDay()) < 8;  // a price usually follows within days
+const ipoSays = r => r.done ? 'Priced' : r.st === 'new' ? 'Waiting for the SEC' : ipoSoon(r) ? 'Cleared, expected to price any day' : 'Cleared, but no price filed since';
+const ipoSteps = r => [['Filed', r.filed, r.filed_url, `The registration, form ${r.form}`], ['Last amended', r.amended, r.amended_url, 'The newest version of it'], ['Cleared', r.effect, r.effect_url, 'The SEC declared it effective, so shares can be sold'], ['Priced', r.priced, r.priced_url, 'The final prospectus, with the price']];
+const ipoAt = ([, d, u]) => !d ? '–' : u ? report(u, eDate(d)) : eDate(d);
+const ipoChart = r => r.done && r.sym && /nasdaq|nyse/i.test(r.exch) ? `<a class="cbtn" href="#market=${esc(r.sym.replace('-', '.'))}" title="See the chart" aria-label="See the share price chart of ${esc(r.name)}">${CANDLES}</a>` : '';
+function ipoRows() {
+  const lk = /^#ipos=([A-Z0-9.-]{1,12})$/i.exec(location.hash)?.[1]?.toUpperCase(), one = IPO[lk];
+  if (one && earn.lk !== lk) { EN = {tab:one.st, q:lk, one:lk, n:60, day:''}; $('eQ').value = lk; }
+  earn.lk = lk; if (!IPT[EN.tab]) EN.tab = 'done';
+  const q = EN.q.toLowerCase(), t0 = nyDay(), all = (EN.one ? [IPO[EN.one]] : ipoList()).filter(r => (EN.one || !q || r.sym.toLowerCase().startsWith(q) || `${r.name} ${r.ind} ${r.loc}`.toLowerCase().includes(q)) && (!EN.day || r.date === EN.day));
+  $('eDay').hidden = !EN.day; if (EN.day) $('eDay').innerHTML = `${eDate(EN.day, {weekday:'short', month:'short', day:'numeric', year:'numeric'})} <span aria-hidden="true">✕</span>`;
+  $('eTabs').innerHTML = Object.entries(IPT).map(([k, l]) => `<button type="button" data-t="${k}" aria-pressed="${EN.tab === k}">${l} <span class="num">${all.filter(r => r.st === k).length}</span></button>`).join('');
+  const rows = all.filter(r => r.st === EN.tab).sort((a, b) => b.k.localeCompare(a.k) || a.name.localeCompare(b.name)), n = {}; rows.forEach(r => n[r.k] = (n[r.k] || 0) + 1);
+  let html = `<div class="r er h" role="row"><div>Ticker</div><div>Company</div><div class="c-act">Exchange</div><div class="c-prev">Filed</div><div></div></div>`, last = null;
+  for (const r of rows.slice(0, EN.n)) {
+    if (r.k !== last) html += `<div class="dband ${r.k === t0 ? 'td' : ''}" role="row"><b>${eDate(r.k, {weekday:'long'})}</b><span>${eDate(r.k, {month:'long', day:'numeric', ...(r.k.slice(0, 4) !== t0.slice(0, 4) ? {year:'numeric'} : {})})}${r.k === t0 ? ' · Today' : ''}</span><em>${n[r.k]} ${n[r.k] === 1 ? 'company' : 'companies'}</em></div>`;
+    last = r.k; const op = eOpen.has(r.id);
+    html += `<div class="r er ev ${op ? 'open' : ''}" data-id="${esc(r.id)}" role="row"><div class="c-cur">${badge(r)}${r.sym ? `<span class="cc">${esc(r.sym)}</span>` : ''}</div>
+      <div class="c-ev"><b>${esc(r.name)}</b><small>${r.st === 'new' ? r.amended ? 'Amended' : 'First filed' : ipoSays(r)} · ${esc(r.spac ? 'SPAC' : r.ind || r.loc)}</small></div>
+      <div class="c-act">${esc(r.exch || '–')}</div><div class="c-prev">${eDate(r.filed)}</div>
+      <div class="c-det"><button class="det" aria-expanded="${op}" aria-label="Details: ${esc(r.name)}" title="Details">${ICON}</button></div></div>`;
+    if (op) html += `<div class="dx"><div><h4>${esc(r.name)}</h4><dl><dt>Status</dt><dd>${ipoSays(r)}</dd><dt>Business</dt><dd>${esc(r.spac ? 'SPAC, a blank-check company' : r.ind || '–')}</dd><dt>Based in</dt><dd>${esc(r.loc || '–')}</dd><dt>Exchange</dt><dd>${esc(r.exch || 'Not in the SEC’s data yet')}</dd>${ipoChart(r) ? `<dt>Share price</dt><dd>${ipoChart(r)}</dd>` : ''}</dl>
+      <button type="button" class="tbtn sgo" data-sum="${esc(r.tk)}">Open its summary</button></div>
+      <div><h4>Filings at the SEC</h4><table><tr><th>Step</th><th>Date</th></tr>${ipoSteps(r).map(s => `<tr><td>${s[0]}</td><td>${ipoAt(s)}</td></tr>`).join('')}</table></div></div>`;
+  }
+  if (!rows.length) html += `<div class="empty">${!D.ipos?.length ? 'The IPO data did not load.' : EN.q ? `No company on this list matches “${esc(EN.q)}”.` : EN.day ? 'No company on this list for that day.' : 'No company on this list right now.'}</div>`;
+  if (rows.length > EN.n) html += `<div class="empty"><button class="lnk" id="eMore">Show more (${rows.length - EN.n} older)</button></div>`;
+  $('eList').innerHTML = html;
+}
+function ipoSum() {
+  const r = IPO[ST.si], box = $('sOut'); box.classList.remove('busy'); sumS = null;
+  if (!r) { const hot = Object.values(IPO).filter(x => x.done && !x.spac).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8); box.innerHTML = hot.length ? `<div class="smq"><span>Or start with one of these</span>${hot.map(x => `<button type="button" data-sum="${esc(x.tk)}">${badge(x)}${esc(x.name.replace(/,? (?:Inc|Ltd|Corp|PBC|plc|AG)\.?$/i, ''))}</button>`).join('')}</div>` : ''; return; }
+  const days = Math.round(apart(r.filed, r.priced || nyDay())), span = days > 1 ? `${days} days` : days === 1 ? '1 day' : 'less than a day';
+  box.innerHTML = `<div class="smh">${badge(r)}<div><h3>${esc(r.name)}</h3><p>${r.sym ? `<span class="cc">${esc(r.sym)}</span>` : ''}<span class="nx">${r.done ? `From the first filing to the price in ${span}` : `First filed ${span} ago`}</span></p></div>
+      ${ipoChart(r)}<button type="button" class="cbtn" id="sX" title="Close" aria-label="Close the summary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="smv">${ARR(r.done ? 1 : 0)}<b>${r.done ? `Priced on ${eDate(r.priced)}` : ipoSays(r)}</b></p>
+    <div class="smt4 ipf">${[['Exchange', r.exch || 'Not in the SEC’s data yet'], ['Business', r.spac ? 'None yet' : r.ind || '–'], ['Based in', r.loc || '–'], ['Kind', r.spac ? 'SPAC, a blank-check company' : 'Company']].map(([l, v]) => `<div><span>${l}</span><b>${esc(v)}</b></div>`).join('')}</div>
+    <ol class="ips">${ipoSteps(r).map(s => `<li${s[1] ? ' class="y"' : ''}><b>${s[0]}</b><span>${s[1] ? s[3] : s[0] === 'Last amended' ? 'No changes filed' : 'Not yet'}</span>${s[1] ? ipoAt(s) : ''}</li>`).join('')}</ol>`;
+}
 
 // ---------- earnings summary ----------
 // Every report of one company in one place: the quarters in its SEC filings (three years) and what they add up to. The sentences are
@@ -1670,10 +1736,11 @@ function sumBars(q, k) {
 }
 let sumK = 'rev', sumS = null; const HOT8 = Object.keys(D.earnings || {}).slice(0, 8), HOT8Y = ['TM', 'TSM', 'AIR.PA', 'SHEL', 'SAP', 'NVO', 'BABA', 'SPOT'];
 function sumDraw() {
+  if (IP()) return ipoSum();
   const y = Y(), box = $('sOut'), P = CO(), k0 = ST[SM()], on = y ? D.reports : MORE.on, wait = (y || k0 && !P[k0]) && !on && !(y ? moreReps.off : MORE.off), tk = P[k0] || wait ? k0 : ''; sumS = null;
   if (wait || !y && tk && !whole(tk) && MORE.got[tk] !== null) {  // a moment, until the rest of it is here
     if (!box.querySelector('.smh') || y) box.innerHTML = k0 ? '<div class="smld">Loading…</div>' : ''; else box.classList.add('busy');
-    return void (y ? moreReps() : wait ? moreCos() : oneCo(tk)).then(() => { if (Y() === y && ST[SM()] === k0) sumDraw(); });
+    return void (y ? moreReps() : wait ? moreCos() : oneCo(tk)).then(() => { if (!IP() && Y() === y && ST[SM()] === k0) sumDraw(); });
   }
   box.classList.remove('busy');
   if (!tk) { const hot = (y ? HOT8Y : HOT8).filter(k => P[k]); box.innerHTML = hot.length ? `<div class="smq"><span>Or start with one of these</span>${hot.map(k => `<button type="button" data-sum="${esc(k)}">${logo(k)}${esc(P[k].name.replace(/ \(.*/, '').replace(' Platforms', ''))}</button>`).join('')}</div>` : ''; return; }
@@ -1721,10 +1788,10 @@ function sRoom() {
 }
 function sOpen(on) { if (on && $('sRes').hidden) sRoom(); $('sRes').hidden = !on; $('sQ').setAttribute('aria-expanded', on); if (on) sMark(); }
 function sFind() {
-  const y = Y(), P = CO(), s = $('sQ').value.trim().toLowerCase(), rank = ([k, c]) => { const n = c.name.toLowerCase(), t = sy(k).toLowerCase(); return !s ? 1 : t === s || n.startsWith(s) ? 4 : t.startsWith(s) ? 3 : n.includes(' ' + s) ? 2 : `${n} ${y ? c.country : D.companies?.[k]?.name || ''}`.toLowerCase().includes(s) ? 1 : 0; };
+  const y = Y(), P = CO(), s = $('sQ').value.trim().toLowerCase(), rank = ([k, c]) => { const n = c.name.toLowerCase(), t = sy(k).toLowerCase(); return !s ? 1 : t === s || n.startsWith(s) ? 4 : t.startsWith(s) ? 3 : n.includes(' ' + s) ? 2 : `${n} ${IP() ? c.ind : y ? c.country : D.companies?.[k]?.name || ''}`.toLowerCase().includes(s) ? 1 : 0; };
   sHits = Object.entries(P).map((x, i) => [x[0], x[1].name, rank(x), i]).filter(x => x[2]).sort((a, b) => b[2] - a[2] || a[3] - b[3]); sAt = s && sHits.length ? 0 : -1;
   const all = Object.keys(P).length.toLocaleString('en-US'), late = y && !D.reports && !moreReps.off;
-  $('sRes').innerHTML = late ? '<li class="no">Loading…</li>' : (s ? '' : `<li class="no" role="presentation">${all} companies, largest first</li>`) + sHits.map(([k, n], i) => `<li role="option" id="sR${i}" data-i="${i}" aria-selected="${i === sAt}">${logo(k)}<b>${esc(n)}</b><em>${y ? esc(P[k].country) : esc(k)}</em></li>`).join('') || `<li class="no">That company is not among the ${all} on this page.</li>`;
+  $('sRes').innerHTML = late ? '<li class="no">Loading…</li>' : (s ? '' : `<li class="no" role="presentation">${all} companies, ${IP() ? 'latest' : 'largest'} first</li>`) + sHits.map(([k, n], i) => `<li role="option" id="sR${i}" data-i="${i}" aria-selected="${i === sAt}">${pic(k)}<b>${esc(n)}</b><em>${IP() ? P[k].spac ? 'SPAC' : esc(sy(k)) : y ? esc(P[k].country) : esc(k)}</em></li>`).join('') || `<li class="no">That company is not among the ${all} on this page.</li>`;
   $('sRes').scrollTop = 0; sOpen(true);
 }
 const sTake = h => { if (!h) return; $('sQ').value = ''; sOpen(false); $('sQ').blur(); pickSum(h[0], true); };
@@ -1749,7 +1816,7 @@ function earnCal() {
   const y = Y(), t0 = nyDay(), d = (EC ||= t0.slice(0, 7)) + '-01', w = new Date(d + 'T12:00:00Z').getUTCDay(), a = addDays(d, -((w + 6) % 7)), lim = ecLim();
   $('ecT').textContent = kFmt(d, {month:'long', year:'numeric'});
   $('ecP').disabled = EC <= lim[0]; $('ecN').disabled = EC >= lim[1]; $('ecNow').setAttribute('aria-pressed', EC === t0.slice(0, 7));
-  $('ecLeg').innerHTML = y ? '<span><em class="up"></em>Profit up on the year</span><span><em class="dn"></em>Down</span><span title="A year after the last report. These are Owlstreet\'s estimates"><em class="ex"></em>Expected</span>' : '<span><i class="pre"></i>Before the open</span><span><i class="post"></i>After the close</span><span><em class="up"></em>EPS up on the year</span><span><em class="dn"></em>Down</span><span title="The SEC doesn\'t publish coming dates, so these are Owlstreet\'s estimates"><em class="ex"></em>Expected</span>';
+  $('ecLeg').innerHTML = IP() ? '<span title="The day the final prospectus, with the price, was filed"><em class="ip"></em>Priced</span><span title="Shown on the day the SEC cleared it. The price usually follows within a day or two"><em class="ex"></em>Cleared, no price yet</span>' : y ? '<span><em class="up"></em>Profit up on the year</span><span><em class="dn"></em>Down</span><span title="A year after the last report. These are Owlstreet\'s estimates"><em class="ex"></em>Expected</span>' : '<span><i class="pre"></i>Before the open</span><span><i class="post"></i>After the close</span><span><em class="up"></em>EPS up on the year</span><span><em class="dn"></em>Down</span><span title="The SEC doesn\'t publish coming dates, so these are Owlstreet\'s estimates"><em class="ex"></em>Expected</span>';
   $('ecW').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => `<span>${esc(kFmt(addDays(a, i), {weekday: NARROW.matches ? 'short' : 'long'}))}</span>`).join('');
   const days = Array.from({length:42}, (_, i) => addDays(a, i));
   if (!ecCols()) $('ecG').innerHTML = '<div class="ecd"><div class="ecs"></div></div>'.repeat(42);
@@ -1758,11 +1825,15 @@ function earnCal() {
   $('ecG').innerHTML = days.map((k, i) => {
     const g = by[k] || [], n = g.length, end = i % 7 > 4, fit = end ? 3 : cols * 3, show = n > fit ? g.slice(0, fit - 1) : g, rest = g.slice(show.length), hol = !y && NQ_SHUT[k];
     return `<div class="ecd${k.slice(0, 7) !== EC ? ' out' : ''}${k === t0 ? ' td' : ''}${hol || end ? ' we' : ''}${n ? ' has' : ''}${k === EN.day ? ' sel' : ''}" data-day="${k}"><div class="ech">${n ? `<button type="button" class="dn" aria-pressed="${k === EN.day}" aria-label="${eDate(k, {weekday:'long', month:'long', day:'numeric'})}: ${n} ${n === 1 ? 'company' : 'companies'}">${+k.slice(8)}</button>` : `<span class="dn">${+k.slice(8)}</span>`}${hol ? `<small>${esc(hol)}</small>` : ''}</div>
-      <div class="ecs">${show.map(r => `<button type="button" class="ecc ${r.when || ''} ${!r.done ? 'ex' : r[A] == null || r[A + '_ya'] == null || r[A] === r[A + '_ya'] ? '' : r[A] > r[A + '_ya'] ? 'up' : 'dn'}" data-id="${esc(r.id)}" aria-label="${esc(r.name)}, ${y ? r.done ? 'published' : 'expected' : `${r.done ? 'reported' : 'expected'} ${WHEN[r.when][0]}`}">${y ? '' : '<i></i>'}${logo(r.tk)}<span>${esc(sy(r.tk))}</span></button>`).join('')}${rest.length ? `<button type="button" class="ecc more" title="${esc(rest.map(r => r.name).join(', '))}">+${rest.length}</button>` : ''}</div></div>`;
+      <div class="ecs">${show.map(r => `<button type="button" class="ecc ${r.when || ''} ${!r.done ? 'ex' : IP() ? 'ip' : r[A] == null || r[A + '_ya'] == null || r[A] === r[A + '_ya'] ? '' : r[A] > r[A + '_ya'] ? 'up' : 'dn'}" data-id="${esc(r.id)}" aria-label="${esc(r.name)}, ${IP() ? ipoSays(r).toLowerCase() : y ? r.done ? 'published' : 'expected' : `${r.done ? 'reported' : 'expected'} ${WHEN[r.when][0]}`}">${y || IP() ? '' : '<i></i>'}${pic(r.tk)}<span>${esc(sy(r.tk) || r.name)}</span></button>`).join('')}${rest.length ? `<button type="button" class="ecc more" title="${esc(rest.map(r => r.name).join(', '))}">+${rest.length}</button>` : ''}</div></div>`;
   }).join('');
 }
 // a company in the calendar: its figures, or last year's while it is only expected
 function tipEarn(t) {
+  if (IP()) {
+    const r = IPO[t.dataset.id.slice(1)];
+    return `<h5><span class="nm">${badge(r)}${esc(r.name)}</span><em>${r.done ? 'priced' : 'cleared'}</em></h5><div class="g two">${ipoSteps(r).filter(s => s[1]).map(s => `<span>${s[0]}</span><time>${eDate(s[1])}</time>`).join('')}<span>Exchange</span><time>${esc(r.exch || '–')}</time></div>`;
+  }
   if (Y()) {
     const r = REPS.find(x => x.id === t.dataset.id), {big:B} = money(r.cur), v = k => r.done ? `${B(r[k])} ${yoy(r[k], r[k + '_ya'], B)}` : B(r[k + '_ya']), w = KINDS[r.kind];
     return `<h5><span class="nm">${logo(r.tk)}${esc(r.name)}</span><em>${r.done ? 'published' : 'our estimate'}</em></h5><div class="g two"><span>${r.done && !r.about ? 'Day' : 'Around'}</span><time>${tipDay(r.date)}</time><span>Year to</span><time>${eDate(r.end)}</time><span>${r.done ? 'Net profit' : 'Last net profit'}</span><time>${v('ni')}</time><span>${r.done ? w : 'Last ' + w.toLowerCase()}</span><time>${v('rev')}</time></div>`;
@@ -2216,17 +2287,17 @@ $('mX').onclick = () => { location.hash = '#market'; };
 
 // ---------- pages ----------
 function route() {
-  const h = location.hash.slice(1), sub = /^(earnings|reports)/.exec(h)?.[1], v = sub ? 'companies' : ['calendar', 'companies', 'news', 'market', 'about'].find(x => h.startsWith(x)) || 'calendar';
-  if (sub && ST.cm !== (sub === 'reports' ? 'y' : 'q')) { ST.cm = sub === 'reports' ? 'y' : 'q'; save(); }
+  const h = location.hash.slice(1), sub = /^(earnings|reports|ipos)/.exec(h)?.[1], v = sub ? 'companies' : ['calendar', 'companies', 'news', 'market', 'about'].find(x => h.startsWith(x)) || 'calendar';
+  const cm = {earnings:'q', reports:'y', ipos:'i'}[sub]; if (cm && ST.cm !== cm) { ST.cm = cm; save(); }
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   document.querySelectorAll('nav a[href^="#"]').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  ({calendar, companies: () => { cMode(); if (Y() && !D.reports) repIn(); earn(); earnCal(); const k = earn.lk?.toUpperCase(); if (k && (CO()[k] || !(Y() ? D.reports : MORE.on)) && location.hash !== route.last) ST[SM()] = k; sumDraw(); }, news, market, about})[v](); tick();
+  ({calendar, companies: () => { cMode(); if (Y() && !D.reports) repIn(); earn(); earnCal(); const k = earn.lk?.toUpperCase(); if (k && (CO()[k] || !IP() && !(Y() ? D.reports : MORE.on)) && location.hash !== route.last) ST[SM()] = k; sumDraw(); }, news, market, about})[v](); tick();
   $('foot').dataset.on = v;
   if (location.hash !== route.last) { route.last = location.hash; scrollTo(0, 0); if (v === 'companies' && earn.lk && ST[SM()]) pickSum(ST[SM()], 'now'); const at = {'#about=pictures':'abPics', '#about=account':'abMe'}[location.hash]; if (at) $(at).scrollIntoView({block:'center'}); }
 }
 addEventListener('hashchange', route);
 // The rest of the companies: right away for the Companies page, else when the page has settled. Then what shows them is drawn again.
-const moreIn = () => moreCos().then(() => { if (MORE.on && !$('sRes').hidden) { const y = $('sRes').scrollTop; sFind(); $('sRes').scrollTop = y; } if (!MORE.on || Y() || !$('v-companies').classList.contains('on')) return; cMode(); earn(); earnCal(); });
+const moreIn = () => moreCos().then(() => { if (MORE.on && !$('sRes').hidden) { const y = $('sRes').scrollTop; sFind(); $('sRes').scrollTop = y; } if (!MORE.on || ST.cm !== 'q' || !$('v-companies').classList.contains('on')) return; cMode(); earn(); earnCal(); });
 const repIn = () => moreReps().then(() => { if (!Y() || !$('v-companies').classList.contains('on')) return; cMode(); if (!$('sRes').hidden) sFind(); earn(); earnCal(); });
 if (/^#(companies|earnings)/.test(location.hash)) moreIn(); else addEventListener('load', () => (window.requestIdleCallback || setTimeout)(moreIn));
 // The logo and the name go home: the calendar on this week, from the top, with nothing searched or opened. The filters stay as picked.

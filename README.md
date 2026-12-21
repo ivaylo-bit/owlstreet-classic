@@ -9,6 +9,7 @@ Live at https://ivaylo-bit.github.io/owlstreet-classic/
 - `docs/reports.json` holds the yearly reports of large companies from outside the US (Companies page, Reports). It is made by
   `build_reports.py` from the list in `reports.txt`, with figures from the SEC (20-F and 40-F filings) and
   [filings.xbrl.org](https://filings.xbrl.org/) (European yearly reports, XBRL International). The page loads it when Reports is opened.
+- The IPOs on the Companies page are in `docs/data.js`. `ipos()` in `build_data.py` finds them in SEC filings (S-1 and F-1 registrations of the last 180 days, no key) and refreshes them every 6 hours.
 - `logos.txt` has the websites of those companies, which their logos are found by.
 - `docs/stocks.json` is the list of stocks the Market page's search knows by name, from Wikidata (CC0), also built by `build_data.py`.
 - The site installs as an app: `docs/manifest.webmanifest` (name, icons in `docs/app/`) and `docs/sw.js` (the saved copy

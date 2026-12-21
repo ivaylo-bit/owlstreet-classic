@@ -756,8 +756,12 @@ def ipos():
     start = (today - dt.timedelta(days=IPO_DAYS)).isoformat()
     ciks = {}
     for frm in range(0, 3000, 100):
-        j = sec(EFTS + urllib.parse.urlencode({"q": '"applied to list" OR "apply to list" OR "approved for listing"',
-                                                "forms": "S-1,F-1", "startdt": start, "enddt": today.isoformat(), "from": frm}))
+        for i in range(4):  # the search sometimes answers with an error in place of results
+            j = sec(EFTS + urllib.parse.urlencode({"q": '"applied to list" OR "apply to list" OR "approved for listing"',
+                                                    "forms": "S-1,F-1", "startdt": start, "enddt": today.isoformat(), "from": frm}))
+            if j and "hits" in j:
+                break
+            time.sleep(3 * (i + 1))
         hits = j["hits"]["hits"]
         for h in hits:
             ciks.setdefault(h["_source"]["ciks"][0], 1)
@@ -772,7 +776,7 @@ def ipos():
         r = sub["filings"]["recent"]
         fs = sorted(zip(r["filingDate"], r["form"], r["accessionNumber"]))  # oldest first
         # Commodity and crypto trusts (no industry code, or 6221) register shares the same way but aren't companies.
-        if (sub.get("sic") or "") in ("", "6221"):
+        if (sub.get("sic") or "") in ("", "6221") or re.search(r"\bETF\b", sub["name"]):
             continue
         # The registration this IPO runs on: the first S-1 or F-1 after any earlier offering was priced or withdrawn.
         base, closed = None, False
@@ -787,7 +791,8 @@ def ipos():
         first = lambda forms: next((f for f in after if f[1] in forms), None)
         amend = [f for f in after if f[1] in ("S-1/A", "F-1/A")]
         effect, priced, rw = first({"EFFECT"}), first({"424B4", "424B1"}), first({"RW"})
-        if rw and not priced:
+        # Without a final price, but filing quarterly or yearly reports since: it went public some other way.
+        if not priced and (rw or any(f[1] in PERIODIC for f in after)):
             continue
         last = max(f[0] for f in [base, *amend[-1:], *([effect] if effect else [])])
         if (priced and priced[0] < start) or (not priced and last < start):
@@ -797,7 +802,7 @@ def ipos():
                     "ind": sub.get("sicDescription") or "", "spac": sub.get("sic") == "6770",
                     "loc": ", ".join(x for x in [(addr.get("city") or "").title(), addr.get("stateOrCountryDescription") or addr.get("stateOrCountry") or ""] if x),
                     "form": base[1], "filed": base[0], "filed_url": link(cik, base[2]),
-                    "amended": amend[-1][0] if amend else "",
+                    "amended": amend[-1][0] if amend else "", "amended_url": link(cik, amend[-1][2]) if amend else "",
                     "effect": effect[0] if effect else "", "effect_url": link(cik, effect[2]) if effect else "",
                     "priced": priced[0] if priced else "", "priced_url": link(cik, priced[2]) if priced else ""})
     return sorted(out, key=lambda x: x["priced"] or x["effect"] or x["amended"] or x["filed"], reverse=True)
@@ -1501,11 +1506,14 @@ def main():
     # that file any more, and it is removed so it can't come back.
     if os.path.exists(os.path.join(CACHE, "calendar.json")):
         os.remove(os.path.join(CACHE, "calendar.json"))
+    # A list of IPOs saved before the links to the amendments were added is fetched again right away.
+    saved = os.path.join(CACHE, "ipos.json")
+    ipo_age = 6 if os.path.exists(saved) and '"amended_url"' in open(saved).read() else 0
     data = {"built": dt.datetime.now(SOFIA).isoformat(timespec="minutes"), "at": {},
             "calendar_src": {**CALENDAR_SRC, "sources": {**calendar_sources.SOURCES, **holiday_sources.SOURCES, **NEWS_SOURCES}}}
     for name, fn, *age in [("economic", economic), ("fx", ecb), ("fred", fred, 5), ("yields", yields, 5), ("crypto", crypto),
                            ("holidays", lambda: holiday_sources.build(get), 12), ("profiles", companies),
-                           ("earnings", earnings, 5), ("ipos", ipos, 6), ("news", news)]:
+                           ("earnings", earnings, 5), ("ipos", ipos, ipo_age), ("news", news)]:
         r = section(name, fn, *age)
         data["at"][name] = r["at"]
         if name == "crypto":
