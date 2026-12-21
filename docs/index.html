@@ -72,7 +72,7 @@ main{padding:24px 0 40px}
 /* cards and controls */
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .bhead{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
-.bhead h1,.bhead h2{font-size:22px;margin-right:4px}.coh{margin-bottom:14px}.coh .bhead{border-bottom:0}.coh .note{margin:0}
+.bhead h1,.bhead h2{font-size:22px;margin-right:4px}.coh{margin-bottom:14px}.coh .bhead{border-bottom:0}
 .view{display:none}.view.on{display:block}
 .note{color:var(--mute);font-size:13px;margin:12px 2px 0}
 .tbtn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;white-space:nowrap;color:var(--mute);font-size:13px}
@@ -245,7 +245,7 @@ footer .abl:hover,footer .abl:focus-visible{color:var(--at);border-color:var(--a
 @media(max-width:400px){.smh h3{font-size:16px}.sma{font-size:12.5px}.sma th,.sma td{padding:8px 2px}.smt4 small{display:block;margin-top:2px}.sma td.num small{white-space:normal}}
 @media(max-width:345px){.smh h3{font-size:14px}.sma{font-size:11px}.sma td small,.sma td.num small{font-size:10px;white-space:normal}.sma .qd{gap:4px}.sma .rep i{width:20px;height:22px}.norep{width:20px}.sma th,.sma td{padding:8px 1.5px}.sma th:first-child,.sma td:first-child{padding-left:0}.sma th{font-size:11px}.smb:not(.k)>span{visibility:hidden}}
 /* IPOs: the dates of one offering as four steps, and the switch for blank-check companies */
-.leg .ip,.ecc.ip{--c:var(--amber)}.ecc>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cSpac{margin:-7px 0 -7px auto}#cSpac[aria-pressed=true]{color:var(--on)}
+.leg .ip,.ecc.ip{--c:var(--amber)}.ecc>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cSpac{margin:-7px 0 -7px auto}#cSpac[aria-pressed=true]{color:var(--on)}@media(max-width:370px){.coh h1{order:-2}#cSpac{order:-1}}
 .smt4.ipf b{display:block;margin:3px 0 0;font:500 14px/1.4 Inter,sans-serif;overflow-wrap:anywhere}
 .ips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:20px 16px 18px;list-style:none}.ips li{position:relative;padding:22px 12px 0 0;font-size:13px;color:var(--mute)}.ips li::before{content:"";position:absolute;z-index:1;left:0;top:0;width:12px;height:12px;box-sizing:border-box;border:2px solid var(--line);border-radius:50%;background:var(--panel)}
 .ips li::after{content:"";position:absolute;left:12px;right:0;top:5px;height:2px;background:var(--line)}.ips li:last-child::after{display:none}.ips li.y::before{border-color:var(--amber);background:var(--amber)}.ips li.y:has(~li.y)::after{background:var(--amber)}
@@ -521,7 +521,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
 
   <!-- COMPANIES: quarterly earnings of US companies, yearly reports of companies from elsewhere, or companies going public in the US -->
   <section class="view" id="v-companies">
-    <div class="box coh"><div class="bhead"><h1>Companies</h1><div class="pill sm" id="cTabs" role="group" aria-label="Show"></div><span class="note" id="cSub"></span><button type="button" class="tbtn" id="cSpac" title="Blank-check companies: shells that raise money first, to buy a business later" hidden>SPACs</button></div></div>
+    <div class="box coh"><div class="bhead"><h1>Companies</h1><div class="pill sm" id="cTabs" role="group" aria-label="Show"></div><button type="button" class="tbtn" id="cSpac" title="Blank-check companies: shells that raise money first, to buy a business later" hidden>SPACs</button></div></div>
     <div class="box ecal">
       <div class="shd"><div class="ti"><div class="tt"><h2 id="ecH">Earnings calendar</h2></div><div class="leg" id="ecLeg"></div></div>
         <div class="range"><button class="tbtn" id="ecP" aria-label="Earlier month">‹</button><span id="ecT" aria-live="polite"></span><button class="tbtn" id="ecN" aria-label="Later month">›</button></div><button class="tbtn" id="ecNow">This month</button></div>
@@ -1518,9 +1518,8 @@ const moreReps = () => moreReps.p ||= getJson('reports.json').then(v => {
 }).catch(() => { moreReps.p = null; moreReps.off = true; });
 // The switch at the top, and the words that go with it.
 function cMode() {
-  const y = Y(), ip = IP(), n = Object.keys(CO()).length.toLocaleString('en-US');
+  const y = Y(), ip = IP();
   $('cTabs').innerHTML = [['q', 'Earnings'], ['y', 'Reports'], ['i', 'IPOs']].map(([k, l]) => `<button type="button" data-m="${k}" aria-pressed="${ST.cm === k}">${l}</button>`).join('');
-  $('cSub').textContent = ip ? 'Going public in the US, from SEC filings' : y ? `Once a year, ${D.reports ? n + ' ' : ''}companies outside the US` : `Every quarter, ${MORE.on ? n + ' ' : ''}US companies`;
   const w = ip ? 'IPO' : y ? 'Reports' : 'Earnings'; $('ecH').textContent = `${w} calendar`; $('sH').textContent = `${w} summary`; $('eH').textContent = ip ? 'IPOs' : w;
   $('sSub').textContent = ip ? 'How far one company has come' : 'All the reports of one company in one place'; $('cSpac').hidden = !ip; $('cSpac').setAttribute('aria-pressed', !!ST.sp);
   $('eList').setAttribute('aria-label', ip ? 'Companies going public' : y ? 'Yearly reports' : 'Company earnings');
