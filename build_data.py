@@ -1142,8 +1142,9 @@ def news():
 
 # What hedge funds and prop trading firms publish themselves: market notes, memos and blog posts. As with the news, only the
 # headline, its date and its link are kept. Firms with a feed that scripts may read are read from it. The others are read from
-# the public page that lists their posts: Oaktree, AQR, Man Group (its weekly Views From the Floor, as the rest have no day)
-# and Topstep have no feed, and the robots.txt of Earn2Trade and City Traders Imperium keeps scripts off theirs.
+# the public page that lists their posts: Oaktree, AQR and Topstep have no feed, and the
+# robots.txt of Earn2Trade and City Traders Imperium keeps scripts off theirs. Man Group is left out: GitHub's servers get
+# its insights page without the posts.
 # Short name, name, hedge fund or prop firm, address people get, and what is read, with how a page marks up its posts.
 MDY = r"(?P<date>[A-Z][a-z]{2,8} \d{1,2}, 20\d\d)"
 FIRMS = {
@@ -1152,8 +1153,6 @@ FIRMS = {
             r'datetime=">?(?P<date>20\d\d-\d\d-\d\d)[^>]*>[^<]*</time> ?<a class="oc-title-link" href="(?P<link>/insights/memo/[^"]+)">(?P<title>.*?)</a>'),
     "aqr": ("AQR", "AQR Capital Management", "fund", "https://www.aqr.com/Insights/Research", "https://www.aqr.com/Insights/Research",
             r'href="(?P<link>/Insights/Research/[^"]+)"[^>]*>(?P<title>[^<]+)</a> ?</h2> ?<p class="article__date[^>]*> ?' + MDY),
-    "man": ("MAN", "Man Group", "fund", "https://www.man.com/insights", "https://www.man.com/insights",
-            r'href="(?P<link>/insights/views-from-the-floor-(?P<y>20\d\d)-(?P<d>\d+)-(?P<m>[A-Z][a-z]{2}))[^"]*"(?:(?!</a>).)*?<h\d[^>]*>(?P<title>.*?)</h\d>'),
     "ts": ("2S", "Two Sigma", "fund", "https://www.twosigma.com/articles/", "https://www.twosigma.com/articles/feed/", None),
     "cres": ("CRES", "Crescat Capital", "fund", "https://www.crescat.net/", "https://www.crescat.net/feed/", None),
     "ftmo": ("FTMO", "FTMO", "prop", "https://ftmo.com/en/blog/", "https://ftmo.com/en/blog/feed/", None),
@@ -1178,10 +1177,9 @@ def firm_posts(url, pattern):
     page, out = re.sub(r"\s+", " ", re.sub(r"<(script|style)\b.*?</\1>", "", get(url, tries=2).decode("utf-8", "replace"), flags=re.S)), []
     for m in re.finditer(pattern, page):
         g = m.groupdict()
-        when = f"{g['m']} {g['d']}, {g['y']}" if "y" in g else g["date"]
         for form in ("%Y-%m-%d", "%b %d, %Y", "%B %d, %Y"):
             try:
-                day = dt.datetime.strptime(when, form).date()
+                day = dt.datetime.strptime(g["date"], form).date()
             except ValueError:
                 continue
             out.append((re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", g["title"]))).strip(), urllib.parse.urljoin(url, g["link"]), day))
