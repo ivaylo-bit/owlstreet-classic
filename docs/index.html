@@ -296,6 +296,13 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .sfx{display:flex;flex-direction:column;height:var(--T)}
 /* the page stays long enough for the calendar's buttons to keep their place on the screen on a day with no events */
 #v-calendar{min-height:calc(100vh + 460px)}
+/* traders registered: beside the calendar on wide screens, under it on the others */
+.tgd{margin-top:14px}.tgd[hidden]{display:none}.tgh{padding:14px 16px 0}.tgh h2{margin:0;font:600 17px/1.2 "Space Grotesk",sans-serif}.tgh p{display:flex;align-items:baseline;gap:8px;margin:8px 0 0;font-size:13px;color:var(--mute)}.tgh p b{font:600 28px/1 "Space Grotesk",sans-serif;color:var(--ink)}
+#trMap{display:block;width:100%;height:auto;aspect-ratio:1600/705}#trMap path{fill:color-mix(in srgb,var(--amber) var(--s,0%),color-mix(in srgb,var(--ink) 13%,var(--panel)));stroke:var(--panel);stroke-width:2.5;stroke-linejoin:round}#trMap circle{fill:var(--amber);stroke:var(--panel);stroke-width:4}
+#trMap [data-tip]:hover{stroke:var(--amber);stroke-width:4}.tgm{padding:12px 12px 4px}
+.tgl{list-style:none;margin:0;padding:4px 16px 14px;font-size:13px}.tgl li{display:grid;grid-template-columns:minmax(0,1fr) 72px 44px;align-items:center;gap:10px;padding:6px 0}.tgl li+li{border-top:1px solid var(--line)}.tgl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tgl i{height:4px;border-radius:2px;background:linear-gradient(var(--amber),var(--amber)) 0/var(--s) 100% no-repeat var(--chip)}.tgl b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.tgl .m{display:block;color:var(--mute)}
+@media(min-width:1180px){.calw.m{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;align-items:start}.calw.m .tgd{margin:0;position:sticky;top:84px}}
+@media(min-width:700px) and (max-width:1179px){.tgd:not([hidden]){display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto 1fr;column-gap:10px}.tgd::before{grid-column:1/-1}.tgm{grid-row:2/4}.tgl{padding-top:10px}}
 .sess .sm{display:none}
 .shd{display:flex;align-items:center;gap:10px 14px;padding:14px 16px 10px}
 .shd .ti{flex:none;display:grid;gap:4px;margin-right:auto}
@@ -490,7 +497,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
       <div class="shd"><div class="ti"><div class="tt"><h2>Market clock</h2><div class="seg" id="sesSet" role="group" aria-label="Sessions to show"><button type="button" data-k="fx">Forex</button><button type="button" data-k="nq">US stocks</button></div></div><div class="sub"><span id="sesPer"></span><span class="leg" id="sesLeg"></span></div></div><div class="spl" id="sesNow"></div><button class="ftog" id="sesTog" type="button" aria-expanded="true" aria-controls="sesBody">Hide<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
       <div class="sfx"><div class="sx" id="sesBody"></div><div class="sevl" id="sesEv"></div></div>
     </div>
-    <div class="box">
+    <div class="calw" id="calw"><div class="box">
       <div class="bhead">
         <h1>Calendar</h1>
         <div class="range"><button class="tbtn" id="prev" aria-label="Earlier">‹</button><span id="rangeT"></span><button class="tbtn" id="next" aria-label="Later">›</button></div>
@@ -506,6 +513,11 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
       </div>
       <div class="cal" id="cal"></div>
     </div>
+    <aside class="box tgd" id="trd" aria-labelledby="trT" hidden>
+      <div class="tgh"><h2 id="trT">Traders registered</h2><p id="trN"></p></div>
+      <div class="tgm"><svg id="trMap" viewBox="0 20 1600 705" aria-hidden="true"></svg></div>
+      <ul class="tgl" id="trL"></ul>
+    </aside></div>
   </section>
 
   <!-- NEWS -->
@@ -598,8 +610,9 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
           <li id="abWd">Company names in the search come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>.</li></ul></section>
         <section id="abMe" hidden><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>Accounts and privacy</h2><ul>
           <li>Signing in is optional. Every page works without an account.</li>
-          <li><b>What is kept:</b> your name, email address and picture from your Google account, when you signed in, the name and picture colours you choose here, and your colours, time zone and clock.</li>
-          <li><b>What it is for:</b> only to bring your settings back on your other devices. It is not used for ads and not passed on to anyone else.</li>
+          <li><b>What is kept:</b> your name, email address and picture from your Google account, when you signed in, the name and picture colours you choose here, your colours, time zone and clock, and the country you are counted in on the Traders registered map.</li>
+          <li><b>What it is for:</b> only to bring your settings back on your other devices, and to count you once on that map. It is not used for ads and not passed on to anyone else.</li>
+          <li><b>Traders registered:</b> the map on the Calendar page counts each signed-in account once, in the country its device's time zone and language point to. Everyone sees the totals, and other visitors cannot see who is in them. Deleting your account takes it off the count.</li>
           <li><b>Where:</b> with Google Firebase. Your settings are stored in the European Union. The sign-in itself is handled in the United States, where Google also keeps the internet address of sign-ins for a few weeks.</li>
           <li><b>Deleting it:</b> sign in, then <button class="lnk" id="abDel">delete your account</button>. Your settings and sign-in are removed right away, and from Google's backups within 180 days.</li>
           <li>Without an account, your settings stay in your own browser and are not sent anywhere.</li></ul>
@@ -1253,10 +1266,10 @@ document.addEventListener('pointerdown', e => {
 }, {passive:true});
 // ---------- account ----------
 // Optional. Signing in with Google (Firebase Authentication) keeps the style, time zone and clock in a record of the visitor's own
-// (Firestore), so they come back on any device. Nothing is asked from Google until someone opens the Sign in window or has signed in before.
+// (Firestore), so they come back on any device. None of Google's sign-in code is loaded until someone opens the Sign in window or has signed in before.
 const FB = {apiKey:'AIzaSyDDxf9d2hmVM802ID8Vo6-GNv1OyqNel6Q', authDomain:'owlstreet-8d328.firebaseapp.com', projectId:'owlstreet-8d328', appId:'1:697253505611:web:8a94022601103fb176bbce'};  // the Firebase project's public web settings, not a secret: firebase/firestore.rules decides who can read what
 const FBJS = 'https://www.gstatic.com/firebasejs/13.5.1/firebase-';
-const ME = 'owlc.me';  // in this browser: n, Google's name; nm, the name they chose; pc, their picture's colour (one of ACCENTS); at, when the copy we have was saved; v, what it says
+const ME = 'owlc.me';  // in this browser: n, Google's name; nm, the name they chose; pc, their picture's colour (one of ACCENTS); at, when the copy we have was saved; v, what it says; ct, 1 once the account is on the Traders registered map
 const readMe = () => { try { return FB && JSON.parse(localStorage.getItem(ME)) || null; } catch { return null; } };
 const PERSON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>', GLOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 let me = readMe(), mail = '', fbOn = null, fbUp = null, keepT = 0, pullAt = 0, sure = false, ed = false;
@@ -1270,7 +1283,7 @@ const fb = () => fbUp ||= (async () => {
   const [app, au, fs] = await Promise.all(['app', 'auth', 'firestore-lite'].map(x => import(`${FBJS}${x}.js`)));
   const a = app.initializeApp(FB), auth = au.getAuth(a), db = fs.getFirestore(a);
   await auth.authStateReady();
-  return fbOn = {au, fs, auth, rec:() => fs.doc(db, 'users', auth.currentUser.uid)};
+  return fbOn = {au, fs, auth, db, rec:() => fs.doc(db, 'users', auth.currentUser.uid)};
 })().catch(e => { fbUp = null; throw e; });
 // Saves the settings a moment after the last change. What doesn't get through (no connection) goes up the next time.
 function keepS() { if (me) { clearTimeout(keepT); drawMe(); keepT = setTimeout(push, 700); } }
@@ -1287,7 +1300,7 @@ async function pull() {
   pullAt = Date.now();
   try {
     const {fs, auth, rec} = await fb(), u = auth.currentUser; if (!u) return setMe(null);
-    mail = u.email || '';
+    mail = u.email || ''; countMe();
     const d = (await fs.getDoc(rec())).data(); if (!me) return;
     if (!d || me.v && !kept()) return push();
     if (d.at !== me.at) {
@@ -1321,7 +1334,7 @@ async function erase(b) {
   b.disabled = true; clearTimeout(keepT);
   try {
     const {au, fs, auth, rec} = await fb(), u = auth.currentUser;
-    if (u) { if (Date.now() - Date.parse(u.metadata.lastSignInTime) > 18e4) await au.reauthenticateWithPopup(u, gWin(au)); await fs.deleteDoc(rec()); await au.deleteUser(u); }
+    if (u) { if (Date.now() - Date.parse(u.metadata.lastSignInTime) > 18e4) await au.reauthenticateWithPopup(u, gWin(au)); await uncount(u); await fs.deleteDoc(rec()); await au.deleteUser(u); }
     mail = ''; sure = false; setMe(null); $('acMsg').textContent = 'Your account and its saved settings are deleted. Your colours stay in this browser.';
   } catch (e) { oops(e); b.disabled = false; }
 }
@@ -1371,6 +1384,56 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && me
 addEventListener('storage', e => { if (e.key === ME) { me = readMe(); drawMe(); } });
 // A style picked in another tab shows here too.
 addEventListener('storage', e => { if (e.key === 'owlc.set') { try { S = {...DEF, ...JSON.parse(e.newValue || '{}')}; } catch {} applyTheme(); TZ = pickTz(); route(); } });
+
+// ---------- traders registered ----------
+// How many accounts there are in each country. Each account is counted once: counted/<its id> holds its country and only it can read
+// that, and counts/world holds the totals, which everyone can read. firebase/firestore.rules lets the two change only together, by one.
+// The country is the one of the device's time zone, not an address lookup. world.json: the map (Natural Earth, public domain), dots for
+// places too small for it, and each country's time zones.
+const CNT = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/counts/world`;
+let trNow = D.traders || null, WORLD = null;
+const world = () => world.p ||= fetch('world.json').then(r => r.ok ? r.json() : Promise.reject()).then(w => WORLD = w).catch(e => { world.p = null; throw e; });
+const ccOf = (w, z) => Object.keys(w.z).find(c => w.z[c].split(' ').includes(z)) || 'ZZ';  // ZZ: unknown
+const landN = (() => { let n; try { n = new Intl.DisplayNames('en', {type:'region'}); } catch {} const own = {ZZ:'Unknown', HK:'Hong Kong', MO:'Macao', PS:'Palestine', MM:'Myanmar'}; return c => own[c] || n?.of(c) || c; })();
+async function countMe() {
+  if (!me || me.ct) return;
+  try {
+    const {fs, auth, db} = await fb(), id = auth.currentUser?.uid; if (!id) return;
+    const mark = fs.doc(db, 'counted', id);
+    if (!(await fs.getDoc(mark)).exists()) {
+      const cc = ccOf(await world(), AUTO), b = fs.writeBatch(db);
+      b.set(mark, {cc}); b.set(fs.doc(db, 'counts', 'world'), {n:{[cc]:fs.increment(1)}}, {merge:true}); await b.commit();
+    }
+    if (me && auth.currentUser?.uid === id) setMe({...me, ct:1});
+    traders();
+  } catch {}  // tried again on the next visit
+}
+async function uncount(u) {
+  const {fs, db} = await fb(), mark = fs.doc(db, 'counted', u.uid), cc = (await fs.getDoc(mark)).data()?.cc; if (!cc) return;
+  const b = fs.writeBatch(db); b.delete(mark); b.set(fs.doc(db, 'counts', 'world'), {n:{[cc]:fs.increment(-1)}}, {merge:true}); await b.commit();
+  if (me) me.ct = 0; traders();
+}
+async function traders() {
+  try {
+    const r = await fetch(CNT, {cache:'no-store'}); if (!r.ok && r.status !== 404) return;
+    const n = r.ok ? (await r.json()).fields?.n?.mapValue?.fields || {} : {};
+    trNow = Object.fromEntries(Object.entries(n).map(([c, v]) => [c, +v.integerValue || 0])); drawTr();
+  } catch {}
+}
+function drawTr() {
+  if (!trNow) return;
+  const all = Object.entries(trNow).filter(x => x[1] > 0).sort((a, b) => (a[0] === 'ZZ') - (b[0] === 'ZZ') || b[1] - a[1] || landN(a[0]).localeCompare(landN(b[0]))), sum = all.reduce((s, x) => s + x[1], 0), top = Math.max(1, ...all.map(x => x[1]));
+  const f = n => n.toLocaleString('en-US'), many = (n, one, more) => n === 1 ? one : more, more = all.length - 6, tip = c => esc(`${landN(c)}: ${trNow[c] > 0 ? f(trNow[c]) + many(trNow[c], ' trader', ' traders') : 'nobody yet'}`);
+  const lands = all.filter(x => x[0] !== 'ZZ').length;
+  $('trN').innerHTML = `<b>${f(sum)}</b>${many(sum, 'trader', 'traders')}${lands ? ` in ${f(lands)} ${many(lands, 'country', 'countries')}` : ''}`;
+  $('trL').innerHTML = all.slice(0, 6).map(([c, n]) => `<li><span>${esc(landN(c))}</span><i style="--s:${n / top * 100}%"></i><b>${f(n)}</b></li>`).join('') + (more > 0 ? `<li class="m">and ${f(more)} more</li>` : '');
+  $('trd').hidden = false; $('calw').classList.add('m');
+  if (!WORLD) return world().then(drawTr, () => {});
+  const s = c => trNow[c] > 0 ? ` style="--s:${Math.round(35 + 65 * Math.log1p(trNow[c]) / Math.log1p(top))}%"` : '', dot = (c, x, y) => trNow[c] > 0 ? `<circle cx="${x}" cy="${y}" r="13" data-tip="${tip(c)}"/>` : '';
+  $('trMap').innerHTML = WORLD.m.map(([c, d]) => `<path d="${d}"${c ? s(c) + ` data-tip="${tip(c)}"` : ''}/>`).join('') + WORLD.m.map(([c, , x, y]) => x ? dot(c, x, y) : '').join('') + Object.entries(WORLD.d).map(([c, [x, y]]) => dot(c, x, y)).join('');
+}
+$('trMap').addEventListener('click', e => { const t = e.target.closest('[data-tip]'); if (t) showTip(t, esc(t.dataset.tip), true); });  // a tap, where there is no mouse
+drawTr(); traders();
 
 // ---------- news ----------
 const ITEMS = {'2.02':'Earnings results','5.07':'Shareholder vote results','5.02':'Executive or board change','1.01':'Major agreement signed','7.01':'Investor update','8.01':'Company announcement','2.03':'New debt issued','5.03':'Bylaw changes','2.05':'Restructuring costs','1.02':'Agreement ended','3.02':'Share sale'};

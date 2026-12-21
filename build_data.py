@@ -1537,6 +1537,13 @@ def brief(r):
 CACHE = os.path.join(HERE, "cache")
 
 
+def traders():
+    """Accounts per country, from the totals the site keeps for its Traders registered map. Everyone can read them, without a key."""
+    url = "https://firestore.googleapis.com/v1/projects/owlstreet-8d328/databases/(default)/documents/counts/world"
+    n = json.loads(get(url, tries=1)).get("fields", {}).get("n", {}).get("mapValue", {}).get("fields", {})
+    return {c: int(v.get("integerValue", 0)) for c, v in n.items()}
+
+
 def section(name, fn, max_age_h=0):
     """Run one fetch; on failure fall back to the last good copy in cache/.
     With max_age_h, a good copy younger than that is used without fetching again."""
@@ -1590,7 +1597,7 @@ def main():
             "calendar_src": {**CALENDAR_SRC, "sources": {**calendar_sources.SOURCES, **holiday_sources.SOURCES, **NEWS_SOURCES}}}
     for name, fn, *age in [("economic", economic), ("fx", ecb), ("fred", fred, 5), ("yields", yields, 5), ("crypto", crypto),
                            ("holidays", lambda: holiday_sources.build(get), 12), ("profiles", companies),
-                           ("earnings", earnings, 5), ("ipos", ipos, ipo_age), ("news", news), ("firms", firms, 3)]:
+                           ("earnings", earnings, 5), ("ipos", ipos, ipo_age), ("news", news), ("firms", firms, 3), ("traders", traders)]:
         r = section(name, fn, *age)
         data["at"][name] = r["at"]
         if name == "crypto":

@@ -1,0 +1,28 @@
+# Tests who can read and write what in the accounts and the Traders registered counts, in a pretend database. Nothing is published from here.
+name: Test the database rules
+
+on:
+  push:
+    paths: ["firebase/**", ".github/workflows/rules.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+      - working-directory: firebase
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts firebase@13 @firebase/rules-unit-testing@6
+          npx -y firebase-tools@16.0.1 emulators:exec --only firestore --project demo-owl "node --test --test-concurrency=1 rules.test.mjs"
