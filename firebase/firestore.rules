@@ -15,5 +15,30 @@ service cloud.firestore {
         && request.resource.data.get('name', '') is string && request.resource.data.get('name', '').size() < 80
         && request.resource.data.get('pic', '') is string && request.resource.data.get('pic', '').size() < 30;
     }
+    // The Traders registered map. counts/world holds how many accounts each country has, for everyone to read. counted/<their id> holds
+    // the country an account is counted in, and only that account can read it. The two change together and by exactly one: once up, when
+    // the account is counted, and once down, when it is deleted.
+    function me() { return request.auth != null; }
+    function mark() { return /databases/$(database)/documents/counted/$(request.auth.uid); }
+    function was() { return exists(mark()); }
+    function is_() { return existsAfter(mark()); }
+    function step(old, new, cc, by) { return new.diff(old).affectedKeys().hasOnly([cc]) && new[cc] == old.get(cc, 0) + by; }
+    match /counts/world {
+      allow get: if true;
+      allow create: if me() && !was() && is_() && request.resource.data.keys().hasOnly(['n'])
+        && step({}, request.resource.data.n, getAfter(mark()).data.cc, 1);
+      allow update: if me() && request.resource.data.keys().hasOnly(['n'])
+        && ((!was() && is_() && step(resource.data.n, request.resource.data.n, getAfter(mark()).data.cc, 1))
+          || (was() && !is_() && step(resource.data.n, request.resource.data.n, get(mark()).data.cc, -1)));
+    }
+    function world() { return /databases/$(database)/documents/counts/world; }
+    function old(cc) { return exists(world()) ? get(world()).data.n.get(cc, 0) : 0; }
+    match /counted/{uid} {
+      allow get: if me() && request.auth.uid == uid;
+      allow create: if me() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['cc'])
+        && request.resource.data.cc is string && request.resource.data.cc.matches('^[A-Z]{2}$')
+        && getAfter(world()).data.n[request.resource.data.cc] == old(request.resource.data.cc) + 1;
+      allow delete: if me() && request.auth.uid == uid && getAfter(world()).data.n[resource.data.cc] == old(resource.data.cc) - 1;
+    }
   }
 }
