@@ -302,7 +302,9 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 #trMap [data-tip]:hover{stroke:var(--amber);stroke-width:4}.tgm{padding:12px 12px 4px}
 .tgl{list-style:none;margin:0;min-height:115px;padding:4px 16px 14px;font-size:13px}.tgl li{display:grid;grid-template-columns:minmax(0,1fr) 72px 44px;align-items:center;gap:10px;padding:6px 0}.tgl li+li{border-top:1px solid var(--line)}.tgl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tgl i{height:4px;border-radius:2px;background:linear-gradient(var(--amber),var(--amber)) 0/var(--s) 100% no-repeat var(--chip)}.tgl b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 /* in the empty margin left of the page where it is wide enough (small below 1820px), else at the end of the page: it never moves anything */
-@media(min-width:1530px){#v-calendar{position:relative}.tgd{position:absolute;top:0;right:calc(100% + 10px);width:calc(50vw - 626px);margin:0}}@media(min-width:1820px){.tgd{right:calc(100% + 14px);width:min(290px,calc(50vw - 634px))}}
+@media(min-width:1530px){#v-calendar{position:relative}.tgd{position:absolute;top:0;right:calc(100% + 10px);width:calc(50vw - 626px);margin:0}
+  /* as tall as the Market clock beside it (--sh, set below), the map taking what is left; with the clock folded, only the total */
+  .tgd:not([hidden]){display:flex;flex-direction:column;height:var(--sh,auto)}.tgm{flex:1 1 0;min-height:0}#trMap{height:100%;aspect-ratio:auto}.tgd.fold .tgm,.tgd.fold .tgl{display:none}}@media(min-width:1820px){.tgd{right:calc(100% + 14px);width:min(290px,calc(50vw - 634px))}}
 @media(min-width:1530px) and (max-width:1819px){.tgh{padding:12px 10px 0}.tgh h2{font-size:13px;white-space:nowrap}.tgh p{display:block;margin-top:8px;font-size:11px;white-space:nowrap}.tgh p b{display:block;margin-bottom:3px;font-size:24px}.tgm{padding:8px 6px 2px}.tgl{min-height:99px;padding:2px 10px 10px;font-size:12px}.tgl li{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:5px 0}.tgl i{display:none}}
 @media(min-width:700px) and (max-width:1529px){.tgd:not([hidden]){display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto 1fr;column-gap:10px}.tgd::before{grid-column:1/-1}.tgm{grid-row:2/4}.tgl{padding-top:10px}}
 .sess .sm{display:none}
@@ -1144,7 +1146,7 @@ $('sess').onmouseleave = () => $('sess').querySelectorAll('.hot').forEach(x => x
 NARROW.onchange = sessions;
 addEventListener('resize', fitBars); document.fonts?.ready.then(fitBars);
 $('sesSet').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { ST.sk = b.dataset.k; save(); sessions(); } };
-$('sesTog').onclick = () => { ST.ses = !ST.ses; save(); sessions(); $('sesTog').focus({preventScroll:true}); };
+$('sesTog').onclick = () => { ST.ses = !ST.ses; save(); sessions(); fitTr(); $('sesTog').focus({preventScroll:true}); };
 // A countdown: the second hand below keeps every one right, in seconds for the last minute.
 const until = (pre, t, now) => `<time class="cdn" data-until="${t}" data-pre="${pre}">${pre}${cd(t - now)}</time>`;
 function tick() {
@@ -1434,6 +1436,9 @@ function drawTr() {
   const s = c => trNow[c] > 0 ? ` style="--s:${Math.round(35 + 65 * Math.log1p(trNow[c]) / Math.log1p(top))}%"` : '', dot = (c, x, y) => trNow[c] > 0 ? `<circle cx="${x}" cy="${y}" r="13" data-tip="${tip(c)}"/>` : '';
   $('trMap').innerHTML = WORLD.m.map(([c, d]) => `<path d="${d}"${c ? s(c) + ` data-tip="${tip(c)}"` : ''}/>`).join('') + WORLD.m.map(([c, , x, y]) => x ? dot(c, x, y) : '').join('') + Object.entries(WORLD.d).map(([c, [x, y]]) => dot(c, x, y)).join('');
 }
+// The card beside the Market clock is as tall as it, also when the clock is folded or changes height.
+const fitTr = () => { $('trd').style.setProperty('--sh', $('sess').offsetHeight + 'px'); $('trd').classList.toggle('fold', $('sess').classList.contains('fold')); };
+new ResizeObserver(fitTr).observe($('sess')); fitTr();
 $('trMap').addEventListener('click', e => { const t = e.target.closest('[data-tip]'); if (t) showTip(t, esc(t.dataset.tip), true); });  // a tap, where there is no mouse
 drawTr(); traders();
 
