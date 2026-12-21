@@ -599,12 +599,11 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
         <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-9m-6 0h6v6"/></svg>Market</h2><ul>
           <li>Daily closing prices from free official and open sources, not live quotes.</li>
           <li><b>Currencies:</b> ECB reference rates. Their last price, 1 day change and 1D line come from CoinGecko every 5 minutes, worked out from its Bitcoin price in each currency (within about 0.1% of traded rates).</li>
-          <li><b>Oil, gas and uranium:</b> FRED (Federal Reserve Bank of St. Louis).</li>
           <li><b>US Treasury yields:</b> the US Treasury's own daily tables. They change in percentage points.</li>
           <li><b>Crypto, gold and silver:</b> CoinGecko, updated about hourly. Gold and silver are the prices of tokens that each stand for 1 oz of the metal (PAX Gold and Kinesis Silver).</li>
           <li><b>1 day:</b> the last price against the trading day before it, or the last 24 hours for crypto. Prices published monthly have none.</li>
           <li><b>Trend:</b> the period picked in its header, in the colour of that period's change, with a dotted line where it started. Crypto, gold, silver and currencies have a price every 5 minutes for 1D, and crypto, gold and silver one every hour for 1W. The other sources publish one price a day, so their 1D line runs straight from the day before to the last price. Prices published monthly have no 1D or 1W line.</li></ul>
-          <h3>Prices</h3><div class="src"><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a><a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener">US Treasury</a><a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a></div></section>
+          <h3>Prices</h3><div class="src"><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener">US Treasury</a><a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a></div></section>
         <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v3m0 8v4M17 5v4m0 6v4"/><rect x="4.5" y="7" width="5" height="8" rx="1"/><rect x="14.5" y="9" width="5" height="6" rx="1"/></svg>Charts and search</h2><ul>
           <li>The charts on the Market page are our own. Drag a chart to move it, and use the wheel or two fingers to zoom.</li>
           <li>The Market search finds everything on its list except the US Treasury yields.</li>
@@ -1948,7 +1947,7 @@ $('eDay').onclick = () => { pickDay(''); $('eQ').focus({preventScroll:true}); };
 addEventListener('resize', () => { if ($('v-companies').classList.contains('on') && ecCols() !== earnCal.cols) earnCal(); });
 
 // ---------- market ----------
-// Daily prices: currencies from the ECB's reference rates (1 EUR = x), energy from FRED, yields from the US Treasury, coins, gold and silver from CoinGecko.
+// Daily prices: currencies from the ECB's reference rates (1 EUR = x), yields from the US Treasury, coins, gold and silver from CoinGecko.
 // Currencies' last 24 hours, every 5 minutes, worked out from CoinGecko's Bitcoin price in each currency (fx_1d); the ECB's rate is daily.
 const FX1 = D.fx_1d || {};
 const FX = D.fx || {}, usdM = new Map((FX.USD || []).map(([d, v]) => [d, v]));
@@ -1960,7 +1959,6 @@ const COIN8 = (D.coins || []).filter(c => !STABLE.test(c.sym)).slice(0, 8);
 const MK = [
   ['Forex', [['EUR/USD', FX.USD, 4], ['GBP/USD', pairOf('GBP', true), 4], ['USD/JPY', pairOf('JPY'), 2], ['USD/CHF', pairOf('CHF'), 4], ['AUD/USD', pairOf('AUD', true), 4], ['NZD/USD', pairOf('NZD', true), 4], ['USD/CAD', pairOf('CAD'), 4],
     ['EUR/GBP', FX.GBP, 4], ['EUR/JPY', FX.JPY, 2], ['EUR/CHF', FX.CHF, 4]].map(([n, s, dp]) => ({n, s, dp, h1:FX1[n], at:D.at?.crypto, by:FX1[n] ? 'CoinGecko (last 24 h), ECB reference rate' : 'ECB reference rate'}))],
-  ['Energy', FRED.filter(v => v.group === 'Energy')],
   ['Metals', [{n:'Gold (XAU/USD)', s:CH['pax-gold'], day:'pax-gold', by:'CoinGecko, PAX Gold token (1 oz of gold)'}, {n:'Silver (XAG/USD)', s:CH['kinesis-silver'], day:'kinesis-silver', by:'CoinGecko, Kinesis Silver token (1 oz of silver)'}]],
   ['US Treasury yields', FRED.filter(v => v.group === 'Rates')],
 ].map(([g, xs]) => [g, xs.map(x => x.n ? x : {n:x.name, s:x.s, by:x.own ? x.src : `${x.src ? x.src + ' via ' : ''}FRED`, unit:x.unit, rate:x.group === 'Rates', mo:String(x.unit || '').includes('monthly')})]);
@@ -1970,7 +1968,7 @@ const cls = v => v > 0 ? 'up' : v < 0 ? 'down' : '';
 const num = (v, dp) => v.toLocaleString('en-US', dp != null ? {minimumFractionDigits:dp, maximumFractionDigits:dp} : {maximumFractionDigits: v >= 1000 ? 0 : v >= 10 ? 2 : 4});
 // Trend: the period picked in the Trend header (1D, 1W, 1M or 1Y), in the colour of that period's change (the matching
 // column), with a dotted line where the period started. Crypto, gold and silver have a price every 5 minutes for the
-// last 24 hours (coin_1d) and every hour for the last 7 days (coin_7d), both from CoinGecko; the ECB and FRED publish
+// last 24 hours (coin_1d) and every hour for the last 7 days (coin_7d), both from CoinGecko; the ECB and the US Treasury publish
 // one price a day, or a month, so those have no 1D line.
 const H7 = D.coin_7d || {}, D1 = D.coin_1d || {};
 const TRS = [['d', '1D', '1 day'], ['w', '1W', '1 week'], ['m', '1M', '1 month'], ['y', '1Y', '1 year']];
@@ -2109,8 +2107,8 @@ if (SWR) {
 
 // ---------- our own chart ----------
 // Every market we have prices for gets our own chart, like on the main site: coins, gold and silver from CoinGecko,
-// currencies from CoinGecko's exchange rates (up to 3 months) and the ECB (longer), the rest from FRED's daily or
-// monthly prices. Drawn by owlChart below.
+// currencies from CoinGecko's exchange rates (up to 3 months) and the ECB (longer), the US Treasury
+// yields from its daily tables. Drawn by owlChart below.
 // o, on a market in the search: cg: its CoinGecko id, or fx: its two currencies, or d: its prices [[day, price]], with
 // mo for one price a month and rate for yields, which change in points; by and unit say whose prices they are.
 const RG = {'1D':1, '1W':7, '1M':30, '3M':91, '6M':182, '1Y':365, '3Y':1096, 'All':1e5};
@@ -2320,8 +2318,7 @@ setInterval(() => { if (!document.hidden && own.tok && (OC?.net || !$('oMsg').hi
 // for the small line beside it.
 const FXN = {EUR:'Euro', GBP:'British pound', AUD:'Australian dollar', NZD:'New Zealand dollar', USD:'US dollar', CAD:'Canadian dollar', CHF:'Swiss franc', JPY:'Japanese yen'};
 // Our table's markets under shorter names: [code, name, other words]
-const SHORT = {'Gold (XAU/USD)':['XAU/USD', 'Gold', 'gold xau'], 'Silver (XAG/USD)':['XAG/USD', 'Silver', 'silver xag'], 'WTI crude oil':['WTI', 'Crude oil, US', 'oil usoil cl'], 'Brent crude oil':['Brent', 'Crude oil, Europe', 'oil ukoil'],
-  'Natural gas (Henry Hub)':['Natural gas', 'Henry Hub, US', 'natgas gas ng']};
+const SHORT = {'Gold (XAU/USD)':['XAU/USD', 'Gold', 'gold xau'], 'Silver (XAG/USD)':['XAG/USD', 'Silver', 'silver xag']};
 // The addresses of the list's markets.
 const keyOf = n => { const k = /^[A-Z]{3}\/[A-Z]{3}$/.test(n) ? n.replace('/', '') : SHORT[n]?.[0].includes('/') ? SHORT[n][0].replace('/', '') : n.replace(/\(.*?\)/g, '').trim().toUpperCase().replace(/[^A-Z0-9]+/g, '-'); return k.length < 6 ? k + '-PRICE' : k; };
 const OURS = MK.slice(1).flatMap(([g, xs]) => xs.filter(x => x.s?.length > 1).map(x => {

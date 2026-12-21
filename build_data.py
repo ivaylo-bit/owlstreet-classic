@@ -163,17 +163,8 @@ def keep_coins(coins, hist, hourly7, five, fx):
     return coins, hist, hourly7, five, fx, read
 
 
-# FRED (St. Louis Fed) public CSVs, no key. id: (name, group, unit, source). The source is named next to each
-# chart, as FRED asks for series marked "Copyrighted: Citation Required". Series marked "Copyrighted:
-# Pre-Approval Required" are left out: the S&P 500, Nasdaq and Dow Jones indexes need their owners' written
-# permission first (S&P Dow Jones Indices, Nasdaq). Checked on each series page on 18 Dec 2026.
-FRED = {
-    "DCOILWTICO": ("WTI crude oil", "Energy", "$/barrel", "EIA"), "DCOILBRENTEU": ("Brent crude oil", "Energy", "$/barrel", "EIA"),
-    "DHHNGSP": ("Natural gas (Henry Hub)", "Energy", "$/MMBtu", "EIA"), "PURANUSDM": ("Uranium", "Energy", "$/lb, monthly", "IMF"),
-}
-
-
-# US Treasury yields, from the Treasury's own daily tables (public, no key): the same figures as FRED's, a day earlier.
+# US Treasury yields, from the Treasury's own daily tables (public, no key). Kept in data.js under "fred", where the
+# daily prices from FRED used to be; nothing is read from FRED any more (oil, gas and uranium were taken off on 21 Dec 2026).
 YIELDS = {"DTB3": "US 3-month bill yield", "DGS2": "US 2-year yield", "DGS10": "US 10-year yield", "DGS30": "US 30-year yield",
           "T10Y2Y": "US 10Y minus 2Y spread"}
 
@@ -198,35 +189,6 @@ def yields():
             for sid, name in YIELDS.items()}
 
 
-def fred():
-    """A series that can't be read keeps the copy of the last run."""
-    path = os.path.join(CACHE, "fred.json")
-    out, got, lost = ((json.load(open(path)).get("v") or {}) if os.path.exists(path) else {}), 0, 0
-    for sid, (name, group, unit, src) in FRED.items():
-        if lost == 3:  # it turns this computer away: don't go on asking
-            break
-        try:
-            # FRED drops urllib connections; plain curl works.
-            text = subprocess.run(["curl", "-sf", "-m", "60", "--retry", "2", f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"],
-                                  capture_output=True, check=True, text=True).stdout
-        except Exception as e:
-            print("  skip", sid, e, file=sys.stderr)
-            lost += 1
-            continue
-        lost = 0
-        monthly = "monthly" in unit
-        cutoff = (dt.date.today() - dt.timedelta(days=(10 if monthly else 3) * 365)).isoformat()
-        rows = []
-        for line in text.splitlines()[1:]:
-            d, _, v = line.partition(",")
-            if d >= cutoff and v not in ("", "."):
-                rows.append([d, round(float(v), 4)])
-        if rows:
-            out[sid] = {"name": name, "group": group, "unit": unit, "src": src, "s": rows}
-            got += 1
-    if not got:
-        raise RuntimeError("no series could be read")
-    return {sid: out[sid] for sid in FRED if sid in out}
 
 
 
@@ -1563,15 +1525,12 @@ def seed():
            "crypto": [d.get(k) for k in ("coins", "coin_hist", "coin_7d", "coin_1d", "fx_1d")],
            "yields": {k: v for k, v in (d.get("fred") or {}).items() if k in YIELDS},
            "firms": [n for n in d.get("news") or [] if n["kind"] in FIRM_KINDS],
-           **{k: d.get(k) for k in ("fx", "fred", "holidays", "earnings", "ipos", "news")}}
+           **{k: d.get(k) for k in ("fx", "holidays", "earnings", "ipos", "news")}}
     os.makedirs(CACHE, exist_ok=True)
     for name, v in had.items():
-        path, at = os.path.join(CACHE, name + ".json"), d["at"].get({"profiles": "companies", "yields": "fred"}.get(name, name))
+        path, at = os.path.join(CACHE, name + ".json"), d["at"].get({"profiles": "companies", "yields": "yields" if "yields" in d["at"] else "fred"}.get(name, name))
         if v and at and not os.path.exists(path):
             json.dump({"at": at, "v": v}, open(path, "w"))
-        elif v and name == "fred":  # series that an earlier run lost
-            now = json.load(open(path))
-            json.dump({**now, "v": {**v, **(now["v"] or {})}}, open(path, "w"))
 
 
 def main():
@@ -1585,7 +1544,7 @@ def main():
     ipo_age = 6 if os.path.exists(saved) and '"amended_url"' in open(saved).read() else 0
     data = {"built": dt.datetime.now(SOFIA).isoformat(timespec="minutes"), "at": {},
             "calendar_src": {**CALENDAR_SRC, "sources": {**calendar_sources.SOURCES, **holiday_sources.SOURCES, **NEWS_SOURCES}}}
-    for name, fn, *age in [("economic", economic), ("fx", ecb), ("fred", fred, 5), ("yields", yields, 5), ("crypto", crypto),
+    for name, fn, *age in [("economic", economic), ("fx", ecb), ("yields", yields, 5), ("crypto", crypto),
                            ("holidays", lambda: holiday_sources.build(get), 12), ("profiles", companies),
                            ("earnings", earnings, 5), ("ipos", ipos, ipo_age), ("news", news), ("firms", firms, 3), ("traders", traders)]:
         r = section(name, fn, *age)
@@ -1596,7 +1555,7 @@ def main():
             data["coin_7d"], data["coin_1d"] = (v[2] if len(v) > 2 else {}), (v[3] if len(v) > 3 else {})
             data["fx_1d"] = v[4] if len(v) > 4 else {}
         elif name == "yields":  # shown with the other daily prices
-            data["fred"] = {**(data["fred"] or {}), **(r["v"] or {})}
+            data["fred"] = r["v"] or {}
         elif name == "profiles":  # company pages, kept as "companies" in data.js
             data["companies"], data["at"]["companies"] = r["v"], r["at"]
             del data["at"]["profiles"]
