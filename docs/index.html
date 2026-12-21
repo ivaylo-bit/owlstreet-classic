@@ -599,7 +599,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
         <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-9m-6 0h6v6"/></svg>Market</h2><ul>
           <li>Daily closing prices from free official and open sources, not live quotes.</li>
           <li><b>Currencies:</b> ECB reference rates. Their last price, 1 day change and 1D line come from CoinGecko every 5 minutes, worked out from its Bitcoin price in each currency (within about 0.1% of traded rates).</li>
-          <li><b>Oil, gas, other metals and indexes:</b> FRED (Federal Reserve Bank of St. Louis).</li>
+          <li><b>Oil, gas and uranium:</b> FRED (Federal Reserve Bank of St. Louis).</li>
           <li><b>US Treasury yields:</b> the US Treasury's own daily tables. They change in percentage points.</li>
           <li><b>Crypto, gold and silver:</b> CoinGecko, updated about hourly. Gold and silver are the prices of tokens that each stand for 1 oz of the metal (PAX Gold and Kinesis Silver).</li>
           <li><b>1 day:</b> the last price against the trading day before it, or the last 24 hours for crypto. Prices published monthly have none.</li>
@@ -1951,7 +1951,7 @@ $('eDay').onclick = () => { pickDay(''); $('eQ').focus({preventScroll:true}); };
 addEventListener('resize', () => { if ($('v-companies').classList.contains('on') && ecCols() !== earnCal.cols) earnCal(); });
 
 // ---------- market ----------
-// Daily prices: currencies from the ECB's reference rates (1 EUR = x), metals, energy, indexes and yields from FRED, coins from CoinGecko.
+// Daily prices: currencies from the ECB's reference rates (1 EUR = x), energy from FRED, yields from the US Treasury, coins, gold and silver from CoinGecko.
 // Currencies' last 24 hours, every 5 minutes, worked out from CoinGecko's Bitcoin price in each currency (fx_1d); the ECB's rate is daily.
 const FX1 = D.fx_1d || {};
 const FX = D.fx || {}, usdM = new Map((FX.USD || []).map(([d, v]) => [d, v]));
@@ -1963,8 +1963,7 @@ const MK = [
   ['Forex', [['EUR/USD', FX.USD, 4], ['GBP/USD', pairOf('GBP', true), 4], ['USD/JPY', pairOf('JPY'), 2], ['USD/CHF', pairOf('CHF'), 4], ['AUD/USD', pairOf('AUD', true), 4], ['NZD/USD', pairOf('NZD', true), 4], ['USD/CAD', pairOf('CAD'), 4],
     ['EUR/GBP', FX.GBP, 4], ['EUR/JPY', FX.JPY, 2], ['EUR/CHF', FX.CHF, 4]].map(([n, s, dp]) => ({n, s, dp, h1:FX1[n], at:D.at?.crypto, by:FX1[n] ? 'CoinGecko (last 24 h), ECB reference rate' : 'ECB reference rate'}))],
   ['Energy', FRED.filter(v => v.group === 'Energy')],
-  ['Metals', [{n:'Gold (XAU/USD)', s:CH['pax-gold'], day:'pax-gold', by:'CoinGecko, PAX Gold token (1 oz of gold)'}, {n:'Silver (XAG/USD)', s:CH['kinesis-silver'], day:'kinesis-silver', by:'CoinGecko, Kinesis Silver token (1 oz of silver)'}, ...FRED.filter(v => v.group === 'Metals')]],
-  ['Indexes and volatility', FRED.filter(v => v.group === 'Indexes' || v.group === 'Volatility')],
+  ['Metals', [{n:'Gold (XAU/USD)', s:CH['pax-gold'], day:'pax-gold', by:'CoinGecko, PAX Gold token (1 oz of gold)'}, {n:'Silver (XAG/USD)', s:CH['kinesis-silver'], day:'kinesis-silver', by:'CoinGecko, Kinesis Silver token (1 oz of silver)'}]],
   ['US Treasury yields', FRED.filter(v => v.group === 'Rates')],
 ].map(([g, xs]) => [g, xs.map(x => x.n ? x : {n:x.name, s:x.s, by:x.own ? x.src : `${x.src ? x.src + ' via ' : ''}FRED`, unit:x.unit, rate:x.group === 'Rates', mo:String(x.unit || '').includes('monthly')})]);
 const pct = v => v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(2) + '%';
@@ -2282,8 +2281,7 @@ const TVI = [['FOREXCOM:SPXUSD', 'S&P 500', 'US 500', 'spx sp sp500 us500 spx500
   ['OANDA:HK33HKD', 'Hang Seng', 'Hong Kong', 'hk33 hsi hk50'], ['FOREXCOM:CHN50', 'China A50', 'China', 'cn50 china50'], ['FOREXCOM:AUS200', 'ASX 200', 'Australia 200', 'aus200 asx'], ['OANDA:SG30SGD', 'Singapore 30', 'Singapore', 'sg30 sti']];
 // Our table's markets under shorter names: [code, name, other words]
 const SHORT = {'Gold (XAU/USD)':['XAU/USD', 'Gold', 'gold xau'], 'Silver (XAG/USD)':['XAG/USD', 'Silver', 'silver xag'], 'WTI crude oil':['WTI', 'Crude oil, US', 'oil usoil cl'], 'Brent crude oil':['Brent', 'Crude oil, Europe', 'oil ukoil'],
-  'Natural gas (Henry Hub)':['Natural gas', 'Henry Hub, US', 'natgas gas ng'], 'Copper':['Copper', 'Metal', 'xcu'], 'Aluminium':['Aluminium', 'Metal', 'aluminum'], 'Corn':['Corn', 'Crop', 'maize'],
-  'Nikkei 225':['Nikkei 225', 'Japan', 'jp225 nikkei'], 'VIX (S&P 500 volatility)':['VIX', 'S&P 500 volatility', 'fear index']};
+  'Natural gas (Henry Hub)':['Natural gas', 'Henry Hub, US', 'natgas gas ng'], 'Corn':['Corn', 'Crop', 'maize']};
 const COINS = [['BTC', 'Bitcoin', 'bitcoin'], ['ETH', 'Ethereum', 'ethereum'], ['SOL', 'Solana', 'solana'], ['BNB', 'Binance Coin', 'binancecoin'], ['XRP', 'Ripple', 'ripple'], ['DOGE', 'Dogecoin', 'dogecoin'], ['ADA', 'Cardano', 'cardano'], ['TRX', 'TRON', 'tron'],
   ['HYPE', 'Hyperliquid', 'hyperliquid'], ['AVAX', 'Avalanche', 'avalanche-2'], ['LINK', 'Chainlink', 'chainlink'], ['DOT', 'Polkadot', 'polkadot'], ['LTC', 'Litecoin', 'litecoin'], ['BCH', 'Bitcoin Cash', 'bitcoin-cash'], ['SHIB', 'Shiba Inu', 'shiba-inu'],
   ['SUI', 'Sui', 'sui'], ['PEPE', 'Pepe', 'pepe'], ['XLM', 'Stellar', 'stellar'], ['HBAR', 'Hedera', 'hedera-hashgraph'], ['ZEC', 'Zcash', 'zcash'], ['XMR', 'Monero', 'monero']];
@@ -2292,7 +2290,7 @@ for (const c of D.coins || []) if (!STABLE.test(c.sym) && !COINS.some(x => x[2] 
 const keyOf = n => { const k = /^[A-Z]{3}\/[A-Z]{3}$/.test(n) ? n.replace('/', '') : SHORT[n]?.[0].includes('/') ? SHORT[n][0].replace('/', '') : n.replace(/\(.*?\)/g, '').trim().toUpperCase().replace(/[^A-Z0-9]+/g, '-'); return k.length < 6 ? k + '-PRICE' : k; };
 const OURS = [...MK.slice(1), ['Crops', Object.values(D.fred || {}).filter(v => v.group === 'Agriculture').map(v => ({n:v.name, s:v.s, unit:v.unit, by:`${v.src} via FRED`, mo:true}))]].flatMap(([g, xs]) => xs.filter(x => x.s?.length > 1).map(x => {
   const [c, n, a] = SHORT[x.n] || [x.n, x.rate ? 'US Treasury market' : g === 'Crops' ? 'Crop' : g === 'Metals' ? 'Metal' : x.by, x.rate ? 'bond treasury yield' : ''];
-  return {s:keyOf(x.n), c, n, a, k:x.rate ? 'Yield' : g === 'Indexes and volatility' ? 'Index' : 'Commodity', o:x.day ? {cg:x.day, by:x.by} : {d:x.s, mo:x.mo, rate:x.rate, by:x.by, unit:x.rate ? '' : x.unit}}; }));
+  return {s:keyOf(x.n), c, n, a, k:x.rate ? 'Yield' : 'Commodity', o:x.day ? {cg:x.day, by:x.by} : {d:x.s, mo:x.mo, rate:x.rate, by:x.by, unit:x.rate ? '' : x.unit}}; }));
 const KNOWN = [
   ...TVI.map(([s, c, n, a]) => ({s, c, n, k:'Index', a})),
   ...PAIRS.map(([a, b]) => ({s:a + b, c:`${a}/${b}`, n:`${FXN[a]} / ${FXN[b]}`, k:'Forex', a:'', o:{fx:[a, b]}})),

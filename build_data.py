@@ -168,15 +168,8 @@ def keep_coins(coins, hist, hourly7, five, fx):
 # Pre-Approval Required" are left out: the S&P 500, Nasdaq and Dow Jones indexes need their owners' written
 # permission first (S&P Dow Jones Indices, Nasdaq). Checked on each series page on 18 Dec 2026.
 FRED = {
-    "NIKKEI225": ("Nikkei 225", "Indexes", "", "Nikkei"), "DTWEXBGS": ("US dollar index (broad)", "Indexes", "", "Federal Reserve"),
-    "VIXCLS": ("VIX (S&P 500 volatility)", "Volatility", "", "Cboe"), "GVZCLS": ("Gold volatility (GVZ)", "Volatility", "", "Cboe"),
-    "OVXCLS": ("Oil volatility (OVX)", "Volatility", "", "Cboe"),
     "DCOILWTICO": ("WTI crude oil", "Energy", "$/barrel", "EIA"), "DCOILBRENTEU": ("Brent crude oil", "Energy", "$/barrel", "EIA"),
     "DHHNGSP": ("Natural gas (Henry Hub)", "Energy", "$/MMBtu", "EIA"), "PURANUSDM": ("Uranium", "Energy", "$/lb, monthly", "IMF"),
-    "PCOPPUSDM": ("Copper", "Metals", "$/tonne, monthly", "IMF"), "PALUMUSDM": ("Aluminium", "Metals", "$/tonne, monthly", "IMF"),
-    "PNICKUSDM": ("Nickel", "Metals", "$/tonne, monthly", "IMF"), "PZINCUSDM": ("Zinc", "Metals", "$/tonne, monthly", "IMF"),
-    "PLEADUSDM": ("Lead", "Metals", "$/tonne, monthly", "IMF"), "PTINUSDM": ("Tin", "Metals", "$/tonne, monthly", "IMF"),
-    "PIORECRUSDM": ("Iron ore", "Metals", "$/tonne, monthly", "IMF"),
     "PWHEAMTUSDM": ("Wheat", "Agriculture", "$/tonne, monthly", "IMF"), "PMAIZMTUSDM": ("Corn", "Agriculture", "$/tonne, monthly", "IMF"),
     "PCOFFOTMUSDM": ("Coffee", "Agriculture", "cents/lb, monthly", "IMF"), "PSUGAISAUSDM": ("Sugar", "Agriculture", "cents/lb, monthly", "IMF"),
     "PCOCOUSDM": ("Cocoa", "Agriculture", "$/tonne, monthly", "IMF"),
