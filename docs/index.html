@@ -1433,8 +1433,9 @@ function drawTr() {
   $('trMap').innerHTML = WORLD.m.map(([c, d]) => `<path d="${d}"${c ? s(c) + ` data-tip="${tip(c)}"` : ''}/>`).join('') + WORLD.m.map(([c, , x, y]) => x ? dot(c, x, y) : '').join('') + Object.entries(WORLD.d).map(([c, [x, y]]) => dot(c, x, y)).join('');
 }
 // The card beside the Market clock is as tall as it, also when the clock is folded or changes height.
-const fitTr = () => { $('trd').style.setProperty('--sh', $('sess').offsetHeight + 'px'); $('trd').classList.toggle('fold', $('sess').classList.contains('fold')); };
-new ResizeObserver(fitTr).observe($('sess')); fitTr();
+// Measured only while the page is shown (a hidden one measures 0), and again whenever the clock or the page changes.
+const fitTr = () => { const h = $('sess').offsetHeight; if (!h) return; $('trd').style.setProperty('--sh', h + 'px'); $('trd').classList.toggle('fold', $('sess').classList.contains('fold')); };
+new ResizeObserver(fitTr).observe($('sess')); fitTr(); addEventListener('hashchange', () => requestAnimationFrame(fitTr)); addEventListener('load', fitTr);
 $('trMap').addEventListener('click', e => { const t = e.target.closest('[data-tip]'); if (t) showTip(t, esc(t.dataset.tip), true); });  // a tap, where there is no mouse
 drawTr(); traders();
 
