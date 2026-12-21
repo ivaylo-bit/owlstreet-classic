@@ -161,7 +161,7 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .nf .m{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
 .kind{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--mute)}
 .kind::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--kc,var(--mute))}
-.k-bank{--kc:var(--amber)}.k-stats{--kc:var(--up)}.k-co{--kc:var(--md)}.k-talk{--kc:#A78BFA}.k-gov{--kc:#4FA3E8}
+.k-bank{--kc:var(--amber)}.k-stats{--kc:var(--up)}.k-co{--kc:var(--md)}.k-fund{--kc:var(--amber)}.k-prop{--kc:var(--md)}#nSub{padding:12px 16px;border-bottom:1px solid var(--line)}.k-talk{--kc:#A78BFA}.k-gov{--kc:#4FA3E8}
 .ccy{font:500 11px "JetBrains Mono",monospace;padding:1px 6px;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
 .nday{display:flex;align-items:baseline;gap:10px;padding:16px 16px 8px;font:500 15px "Space Grotesk",sans-serif;color:var(--ink)}
 .nday span{font:400 12px Inter,sans-serif;color:var(--mute)}
@@ -174,8 +174,8 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .ni .m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:4px;font-size:12px;color:var(--mute)}
 .ni .go{display:grid;place-items:center;width:36px;height:34px;border:1px solid color-mix(in srgb,var(--amber) 40%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--amber) 9%,transparent);color:var(--at);transition:box-shadow .15s,border-color .15s}.ni:hover .go,.ni:focus-visible .go{border-color:var(--amber);box-shadow:0 0 14px color-mix(in srgb,var(--amber) 45%,transparent)}
 .nmore{display:block;width:100%;padding:12px;border:0;border-top:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}.nmore:hover{color:var(--ink)}
-#v-news .srch input{width:200px}
-#nTabs button[aria-pressed=true] .mute{color:inherit;opacity:.65}
+#v-news .srch input{width:140px}
+#nTabs button[aria-pressed=true] .mute,#nSub button[aria-pressed=true] .mute{color:inherit;opacity:.65}
 /* market */
 .mk{width:100%;border-collapse:collapse}
 .mk th{background:var(--chip);font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.5px;text-align:right;padding:8px 10px;white-space:nowrap}.mk th:first-child{text-align:left;padding-left:16px}
@@ -408,7 +408,7 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
   .tools{margin-left:0}
   .ni{grid-template-columns:72px minmax(0,1fr);gap:12px;padding:10px 12px}.ni .go{display:none}.av{width:72px;height:48px}
   .nfeat{padding:12px}.nfg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory}.nf{scroll-snap-align:start;min-height:140px}
-  .nday{padding:14px 12px 6px}#v-news .srch input{width:100%}
+    #nSub{padding:12px}.nday{padding:14px 12px 6px}#v-news .srch input{width:100%}
   .filt{gap:10px;padding:12px;flex-direction:column;align-items:stretch}.fbar{justify-content:flex-end}.filt.fold{flex-direction:row;padding:8px 12px}.tools,.srch{width:100%}.srch input{width:100%}
 }
 @media(max-width:840px){#me:not(.in){width:44px;padding:0;justify-content:center}#me:not(.in) span{display:none}#me svg{display:block}}
@@ -504,6 +504,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
       <div class="bhead"><h1>News</h1><div class="pill sm" id="nTabs" role="group" aria-label="Show"></div>
         <div class="tools"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="nQ" placeholder="Search headlines" aria-label="Search headlines"></label></div></div>
       <div id="nFeat"></div>
+      <div id="nSub" hidden><div class="pill sm" role="group" aria-label="Whose posts"></div></div>
       <div id="nList"></div>
     </div>
   </section>
@@ -570,6 +571,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
           <h3>Filings and logos</h3><div class="src"><a href="https://www.sec.gov/" target="_blank" rel="noopener">SEC EDGAR</a><a href="https://filings.xbrl.org/" target="_blank" rel="noopener">filings.xbrl.org</a><a href="https://www.allinvestview.com/tools/ticker-logos/" target="_blank" rel="noopener">Logos by AllInvestView</a></div></section>
         <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5m-5 4h5"/></svg>News</h2><ul>
           <li>Headlines from the last 30 days, each linking to its source's own site: speeches, governments (US, UK and EU), central banks and statistics agencies, and the 8-K, 10-Q and 10-K filings of 159 of the best-known companies on the earnings calendar.</li>
+          <li>Hedge funds and prop firms: what these firms post on their own sites, from the last 60 days. Owlstreet is not connected to any of them. They write to promote themselves too, and nothing here is a recommendation of a firm or advice to trade.</li>
           <li>UK government headlines are public sector information under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>.</li></ul>
           <h3>Headlines</h3><div class="src" id="abNews"></div></section>
         <section><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-9m-6 0h6v6"/></svg>Market</h2><ul>
@@ -1352,7 +1354,7 @@ addEventListener('storage', e => { if (e.key === 'owlc.set') { try { S = {...DEF
 const ITEMS = {'2.02':'Earnings results','5.07':'Shareholder vote results','5.02':'Executive or board change','1.01':'Major agreement signed','7.01':'Investor update','8.01':'Company announcement','2.03':'New debt issued','5.03':'Bylaw changes','2.05':'Restructuring costs','1.02':'Agreement ended','3.02':'Share sale'};
 const filLabel = f => { const it = String(f.items || '').split(',').map(i => ITEMS[i.trim()]).filter(Boolean);
   return f.form === '8-K' ? (it[0] || 'Company event') : f.form === '10-Q' ? 'Quarterly report' : f.form === '10-K' ? 'Annual report' : (f.desc || f.form); };
-const since30 = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+const since30 = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), since60 = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
 // Each source's currency, shown as a tag (the statistics agencies' country).
 const CCY = {fed:'USD', bea:'USD', census:'USD', bls:'USD', wh:'USD', ust:'USD', ustr:'USD', ecb:'EUR', eu:'EUR', boe:'GBP', ons:'GBP', hmt:'GBP', no10:'GBP', boj:'JPY', boc:'CAD', snb:'CHF', rbnz:'NZD', rba:'AUD'};
 // Most feeds give a time ("t"), some only a day; filings have a day. The day is counted in the chosen time zone.
@@ -1360,19 +1362,23 @@ const NEWS0 = [...(D.news || []).map(n => ({d:n.t ? new Date(n.t) : null, day0:n
   ...Object.entries(D.companies || {}).flatMap(([tk, c]) => (c.filings || []).filter(f => ['8-K','10-Q','10-K'].includes(f.form) && f.date >= since30)
     .map(f => ({d:null, day0:f.date, title:`${c.short || c.name}: ${filLabel(f)}`, url:f.url, chip:tk, who:`SEC form ${f.form}`, src:tk, kind:'co', ccy:'USD'})))];
 let NEWS = [];
-const newsItems = () => NEWS = NEWS0.map(n => ({...n, day:n.d ? dayKey(n.d) : n.day0})).filter(n => n.day >= since30)
+const newsItems = () => NEWS = NEWS0.map(n => ({...n, day:n.d ? dayKey(n.d) : n.day0})).filter(n => n.day >= (FIRM[n.kind] ? since60 : since30))
   .sort((a, b) => b.day.localeCompare(a.day) || (b.d ? +b.d : 0) - (a.d ? +a.d : 0));
-const NTABS = {all:'All', talk:'Speeches', gov:'Governments', bank:'Central banks', stats:'Statistics', co:'Companies'};
-const KIND = {talk:'Speech', gov:'Government', bank:'Central bank', stats:'Statistics', co:'Company filing'};
+const NTABS = {all:'All', talk:'Speeches', gov:'Governments', bank:'Central banks', stats:'Statistics', co:'Companies', firm:'Funds and prop firms'};
+// Hedge funds and prop firms post rarely, so their tab goes back 60 days. All has the last 30 of everything.
+const FIRM = {fund:'Hedge funds', prop:'Prop firms'}, inTab = (n, k) => k === 'all' ? n.day >= since30 : k === 'firm' ? !!FIRM[n.kind] : n.kind === k;
+const KIND = {fund:'Hedge fund', prop:'Prop firm', talk:'Speech', gov:'Government', bank:'Central bank', stats:'Statistics', co:'Company filing'};
 const NTOP = {all:'Latest', talk:'Latest speeches', gov:'Latest from governments', bank:'Latest from central banks'};
-let nTab = 'all', nShow = 60;
+let nTab = 'all', nWho = 'all', nShow = 60;
 const nDay = (d, long) => { const t0 = today(); return d === t0 ? 'Today' : d === addDays(t0, -1) ? 'Yesterday' : kFmt(d, long ? {weekday:'long', month:'long', day:'numeric'} : {month:'short', day:'numeric'}); };
 const ARROW = '<span class="go" title="Open at the source" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>';
 function news() {
   newsItems();
   const q = $('nQ').value.trim().toLowerCase();
-  const n0 = k => NEWS.filter(n => k === 'all' || n.kind === k).length;
+  const n0 = k => NEWS.filter(n => inTab(n, k)).length;
   $('nTabs').innerHTML = Object.entries(NTABS).map(([k, l]) => `<button data-t="${k}" aria-pressed="${nTab === k}">${l} <span class="mute">${n0(k)}</span></button>`).join('');
+  $('nSub').hidden = nTab !== 'firm';
+  $('nSub').firstChild.innerHTML = Object.entries({all:'All', ...FIRM}).map(([k, l]) => `<button data-w="${k}" aria-pressed="${nWho === k}">${l} <span class="mute">${NEWS.filter(n => k === 'all' ? FIRM[n.kind] : n.kind === k).length}</span></button>`).join('');
   // Three cards when nothing is searched: the president's newest speech, a government's and a central bank's news, or in
   // one of those tabs the newest from three sources, the president still first among the speeches.
   const pres = NEWS.find(n => n.src === 'wh' && n.kind === 'talk'), one = k => NEWS.find(n => n.kind === k);
@@ -1380,7 +1386,7 @@ function news() {
     .filter(Boolean).filter((n, i, a) => nTab === 'all' || a.findIndex(x => x.src === n.src) === i).slice(0, 3);
   $('nFeat').innerHTML = feat.length ? `<div class="nfeat"><h2>${NTOP[nTab]}</h2><div class="nfg">${feat.map(n => `<a class="nf" href="${esc(n.url)}" target="_blank" rel="noopener">${n.img ? `<img src="pics/${esc(n.img)}.jpg" width="640" height="360" alt="" onerror="this.remove()">` : ''}
       <span class="kind k-${n.kind}">${esc(n.who)}</span><b>${esc(n.title)}</b><span class="m">${n.ccy ? `<span class="ccy">${esc(n.ccy)}</span>` : ''}${esc(nDay(n.day))}${n.d ? ', ' + esc(tFmt(n.d)) : ''}</span></a>`).join('')}</div></div>` : '';
-  const all = NEWS.filter(n => (nTab === 'all' || n.kind === nTab) && (!q || `${n.title} ${n.who} ${n.chip} ${n.ccy}`.toLowerCase().includes(q)));
+  const all = NEWS.filter(n => inTab(n, nTab) && (nTab !== 'firm' || nWho === 'all' || n.kind === nWho) && (!q || `${n.title} ${n.who} ${n.chip} ${n.ccy} ${FIRM[n.kind] || ''}`.toLowerCase().includes(q)));
   const list = all.slice(0, nShow), per = {};
   all.forEach(n => per[n.day] = (per[n.day] || 0) + 1);
   let html = '', last = '';
@@ -1391,9 +1397,10 @@ function news() {
     last = n.day;
   }
   if (all.length > list.length) html += `<button class="nmore" id="nMore">Show more (${all.length - list.length} older)</button>`;
-  $('nList').innerHTML = html || `<div class="empty">${q ? 'No headline in the last 30 days matches.' : 'No headlines yet.'}</div>`;
+  $('nList').innerHTML = html || `<div class="empty">${q ? `No headline in the last ${nTab === 'firm' ? 60 : 30} days matches.` : 'No headlines yet.'}</div>`;
 }
 $('nTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { nTab = b.dataset.t; nShow = 60; news(); $('nTabs').querySelector(`[data-t="${nTab}"]`)?.focus({preventScroll:true}); } };
+$('nSub').onclick = e => { const b = e.target.closest('[data-w]'); if (b) { nWho = b.dataset.w; nShow = 60; news(); $('nSub').querySelector(`[data-w="${nWho}"]`)?.focus({preventScroll:true}); } };
 $('nQ').oninput = () => { nShow = 60; news(); };
 $('nList').addEventListener('click', e => { if (e.target.closest('#nMore')) { nShow += 60; news(); } });
 

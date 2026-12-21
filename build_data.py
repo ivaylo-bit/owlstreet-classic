@@ -1140,6 +1140,84 @@ def news():
     return sorted(out, key=lambda x: x.get("t") or x["day"] + "T23:59", reverse=True)
 
 
+# What hedge funds and prop trading firms publish themselves: market notes, memos and blog posts. As with the news, only the
+# headline, its date and its link are kept. Firms with a feed that scripts may read are read from it. The others are read from
+# the public page that lists their posts: Oaktree, AQR, Man Group (its weekly Views From the Floor, as the rest have no day)
+# and Topstep have no feed, and the robots.txt of Earn2Trade and City Traders Imperium keeps scripts off theirs.
+# Short name, name, hedge fund or prop firm, address people get, and what is read, with how a page marks up its posts.
+MDY = r"(?P<date>[A-Z][a-z]{2,8} \d{1,2}, 20\d\d)"
+FIRMS = {
+    "bw": ("BW", "Bridgewater Associates", "fund", "https://www.bridgewater.com/research-and-insights", "https://www.bridgewater.com/research-and-insights.rss", None),
+    "oak": ("OAK", "Oaktree Capital", "fund", "https://www.oaktreecapital.com/insights/memos", "https://www.oaktreecapital.com/insights/memos",
+            r'datetime=">?(?P<date>20\d\d-\d\d-\d\d)[^>]*>[^<]*</time> ?<a class="oc-title-link" href="(?P<link>/insights/memo/[^"]+)">(?P<title>.*?)</a>'),
+    "aqr": ("AQR", "AQR Capital Management", "fund", "https://www.aqr.com/Insights/Research", "https://www.aqr.com/Insights/Research",
+            r'href="(?P<link>/Insights/Research/[^"]+)"[^>]*>(?P<title>[^<]+)</a> ?</h2> ?<p class="article__date[^>]*> ?' + MDY),
+    "man": ("MAN", "Man Group", "fund", "https://www.man.com/insights", "https://www.man.com/insights",
+            r'href="(?P<link>/insights/views-from-the-floor-(?P<y>20\d\d)-(?P<d>\d+)-(?P<m>[A-Z][a-z]{2}))[^"]*"(?:(?!</a>).)*?<h\d[^>]*>(?P<title>.*?)</h\d>'),
+    "ts": ("2S", "Two Sigma", "fund", "https://www.twosigma.com/articles/", "https://www.twosigma.com/articles/feed/", None),
+    "cres": ("CRES", "Crescat Capital", "fund", "https://www.crescat.net/", "https://www.crescat.net/feed/", None),
+    "ftmo": ("FTMO", "FTMO", "prop", "https://ftmo.com/en/blog/", "https://ftmo.com/en/blog/feed/", None),
+    "tops": ("TOP", "Topstep", "prop", "https://www.topstep.com/blog/", "https://www.topstep.com/blog/",
+             r'href="(?P<link>/blog/[^"]+)"[^>]*><h5>(?P<title>.*?)</h5>(?:(?!<h5>).)*?class="plain-text"> ?' + MDY),
+    "e2t": ("E2T", "Earn2Trade", "prop", "https://www.earn2trade.com/blog/", "https://www.earn2trade.com/blog/",
+            r'<a href="(?P<link>https://www\.earn2trade\.com/blog/[^"]+)"(?:(?!</a>).)*?-title">(?P<title>.*?)</h\d>(?:(?!</a>).)*?<time[^>]*>' + MDY),
+    "cti": ("CTI", "City Traders Imperium", "prop", "https://citytradersimperium.com/blog/", "https://citytradersimperium.com/category/market-news/",
+            r'class="blog-card-meta">' + MDY + r'(?:(?!</h2>).)*?<a href="(?P<link>https://citytradersimperium\.com/[^"]+)">(?P<title>.*?)</a>'),
+}
+FIRM_DAYS = 60  # some post only once a month
+FIRM_KINDS = ("fund", "prop")
+NEWS_SOURCES.update({k: {"short": f[0], "name": f[1], "url": f[3]} for k, f in FIRMS.items()})
+# Not market news: Two Sigma's puzzles and staff portraits, and advertising for discounts.
+FIRM_SKIP = re.compile(r"^(?:Puzzle|Meet the PhD|Over Coffee)\b|\brefer(?:ral)?\b|\bdiscount|\bpromo\b|giveaway|\bblack friday\b|\d% off", re.I)
+
+
+def firm_posts(url, pattern):
+    """The (title, link, day or time) of a firm's posts."""
+    if not pattern:
+        return [(title, link, email.utils.parsedate_to_datetime(stamp)) for title, link, stamp, _ in feed_items(url) if stamp]
+    page, out = re.sub(r"\s+", " ", re.sub(r"<(script|style)\b.*?</\1>", "", get(url, tries=2).decode("utf-8", "replace"), flags=re.S)), []
+    for m in re.finditer(pattern, page):
+        g = m.groupdict()
+        when = f"{g['m']} {g['d']}, {g['y']}" if "y" in g else g["date"]
+        for form in ("%Y-%m-%d", "%b %d, %Y", "%B %d, %Y"):
+            try:
+                day = dt.datetime.strptime(when, form).date()
+            except ValueError:
+                continue
+            out.append((re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", g["title"]))).strip(), urllib.parse.urljoin(url, g["link"]), day))
+            break
+    return out
+
+
+def firms():
+    """The posts of the last 60 days. A firm whose site doesn't answer, or has changed, keeps the ones found last time."""
+    now = dt.datetime.now(dt.timezone.utc)
+    since, path, had, out, ok = (now - dt.timedelta(days=FIRM_DAYS)).date().isoformat(), os.path.join(CACHE, "firms.json"), [], [], 0
+    if os.path.exists(path):
+        had = json.load(open(path))["v"] or []
+    for src, (_, name, kind, _, url, pattern) in FIRMS.items():
+        got = {}
+        try:
+            posts = firm_posts(url, pattern)
+            if not posts:
+                raise RuntimeError("no posts found on the page")
+            for title, link, when in posts:
+                if not title or not link.startswith("https://") or link in got or FIRM_SKIP.search(title):
+                    continue
+                at = {"t": when.astimezone(dt.timezone.utc).isoformat(timespec="minutes")} if isinstance(when, dt.datetime) else {"day": when.isoformat()}
+                got[link] = {"src": src, "kind": kind, "title": calm(title)[:300], "url": link, **at}
+            ok += 1
+        except Exception as e:
+            print("  firm skip", name, e, "- keeping its last posts", file=sys.stderr)
+            got = {n["url"]: n for n in had if n["src"] == src}
+        new = [n for n in got.values() if since <= (n.get("t") or n["day"])[:10] <= now.date().isoformat()]
+        print(f"  {name}: {len(new)}", file=sys.stderr)
+        out += new
+    if not ok:
+        raise RuntimeError("no firm's site answered")
+    return out
+
+
 # The stocks the Market page's search finds by name: companies on Nasdaq and the New York exchanges, from Wikidata
 # (public domain, CC0), best known first, and the funds people look up most. Any other ticker can still be typed in.
 WIKIDATA = "https://query.wikidata.org/sparql?"
@@ -1489,6 +1567,7 @@ def seed():
     had = {"economic": {"events": d.get("calendar") or []}, "profiles": d.get("companies"),
            "crypto": [d.get(k) for k in ("coins", "coin_hist", "coin_7d", "coin_1d", "fx_1d")],
            "yields": {k: v for k, v in (d.get("fred") or {}).items() if k in YIELDS},
+           "firms": [n for n in d.get("news") or [] if n["kind"] in FIRM_KINDS],
            **{k: d.get(k) for k in ("fx", "fred", "holidays", "earnings", "ipos", "news")}}
     os.makedirs(CACHE, exist_ok=True)
     for name, v in had.items():
@@ -1513,7 +1592,7 @@ def main():
             "calendar_src": {**CALENDAR_SRC, "sources": {**calendar_sources.SOURCES, **holiday_sources.SOURCES, **NEWS_SOURCES}}}
     for name, fn, *age in [("economic", economic), ("fx", ecb), ("fred", fred, 5), ("yields", yields, 5), ("crypto", crypto),
                            ("holidays", lambda: holiday_sources.build(get), 12), ("profiles", companies),
-                           ("earnings", earnings, 5), ("ipos", ipos, ipo_age), ("news", news)]:
+                           ("earnings", earnings, 5), ("ipos", ipos, ipo_age), ("news", news), ("firms", firms, 3)]:
         r = section(name, fn, *age)
         data["at"][name] = r["at"]
         if name == "crypto":
@@ -1530,7 +1609,9 @@ def main():
             data["calendar"], data["at"]["calendar"] = (r["v"] or {}).get("events", []), r["at"]
         else:
             data[name] = r["v"]
+    data["news"] = [n for n in data["news"] or [] if n["kind"] not in FIRM_KINDS]
     place_pics(data["news"])
+    data["news"] = sorted(data["news"] + (data.pop("firms") or []), key=lambda x: x.get("t") or x["day"] + "T23:59", reverse=True)
     data["pics"] = list(PICS.values())
     with open(OUT, "w") as f:
         f.write("window.OWL=" + json.dumps(data, separators=(",", ":")) + ";\n")
