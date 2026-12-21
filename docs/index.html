@@ -278,7 +278,9 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .pill button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;color:var(--mute)}
 .pill button[aria-pressed=true]{background:var(--silver);color:var(--on);border-color:var(--amber);-webkit-text-stroke:.35px}
 .tl{font-size:13px;color:var(--mute);margin:10px 0 6px}
-#sTheme h4{margin:18px 0 0;font:600 15px Inter,sans-serif}
+#sTheme h4{margin:0;font:600 15px Inter,sans-serif}
+/* a colour list's title with its button to show more or fewer; it stays in view while a long list scrolls */
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px -4px 4px;padding:8px 4px 4px;position:sticky;top:65px;z-index:1;background:var(--panel)}.ch .tbtn{min-width:112px}.ch+.tl{margin-top:0}
 .tn{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.tn svg{width:38px;height:38px;flex:none}
 .tb,.ta{display:flex;flex-wrap:wrap;gap:6px}
 .tb button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
@@ -1175,6 +1177,10 @@ $('fCur').onclick = e => { const b = e.target.closest('button'); if (!b) return;
 $('fQ').oninput = () => { ST.q = $('fQ').value.trim(); save(); calendar(); };
 // Settings: the same time zone, clock and style choices as the main site's Settings.
 const dlg = $('setDlg');
+// The colours shown until 'Show all' is pressed, best first: one row of backgrounds and two of logo colours, as many as fit.
+const FEW = {b:'black white navy charcoal cream forest plum ice wine mint espresso blush pureblack lavender slate sand'.split(' '),
+  t:'silver gold sapphire ruby emerald violet sunset rosegold ocean pink aurora orange turquoise holo platinum copper crimson lime galaxy sky fire amethyst teal bronze navy cobalt scarlet magenta grape jade'.split(' ')};
+let more = {b:false, t:false};  // which lists show everything; both are short again each time Settings opens
 function drawSettings() {
   $('sTz').innerHTML = `<option value="">Local · ${esc(zName(AUTO))} (${esc(zOff(AUTO))})</option>` + ZONES.filter(z => okTz(z) && !isLocal(z)).map(z => `<option value="${esc(z)}">${esc(zName(z))} (${esc(zOff(z))})</option>`).join('');
   $('sTz').value = S.tz;
@@ -1184,14 +1190,21 @@ function drawSettings() {
   const sets = (list, id, G, btn) => { let h = '', open = false, t = '';  // a title before the first one shown of each group
     for (const x of list) { if (G[x.g]) t = G[x.g]; if (!x.on) continue; if (t) { h += `${open ? '</div>' : ''}<div class="tl">${t}</div><div class="${id}">`; open = true; t = ''; } h += btn(x.v); }
     return h + (open ? '</div>' : ''); };
+  // A list with its title. Short, it has no group titles, and the colour in use takes the last place if it isn't among the picks.
+  const part = (k, title, all, id, G, btn, now, size, rows) => {
+    const can = all.filter(x => x.on), n = rows * Math.max(5, Math.floor((($('sTheme').clientWidth || 320) + 6) / (size + 6)));
+    const pick = [...new Set([...FEW[k], ...can.map(x => x.g)])].filter(g => can.some(x => x.g === g)).slice(0, n);
+    if (!pick.includes(now)) pick[pick.length - 1] = now;
+    return `<section><div class="ch"><h4>${title}</h4><button class="tbtn" type="button" data-more="${k}" aria-expanded="${more[k]}">${more[k] ? 'Show fewer' : `Show all ${can.length}`}</button></div>${more[k] ? sets(all, id, G, btn) : `<div class="${id}">${can.filter(x => pick.includes(x.g)).map(x => btn(x.v)).join('')}</div>`}</section>`; };
   $('sTheme').innerHTML = `<div class="tn"><svg viewBox="0 0 1024 1024" aria-hidden="true">${owlSw('now', ct[9]).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg><b>${esc(ct[1])}</b></div>
-    <h4>Background</h4>${sets(BASES.map(b => ({g:b[0], on:true, v:b})), 'tb', BGROUPS, ([bid, bn, bg,, line]) => `<button data-b="${bid}" aria-pressed="${ct[11] === bid}" title="${esc(bn)}" aria-label="${esc(bn)} background" style="background:linear-gradient(135deg,${bg} 50%,${line} 50%)"></button>`)}
-    <h4>Logo colour</h4>${sets(ACCENTS.map(a => { const t = THEMES.find(t => t[0] === `${a[0]}-${ct[11]}`); return {g:a[0], on:!!t, v:t}; }), 'ta', AGROUPS, t => `<button data-t="${t[0]}" aria-pressed="${ct[0] === t[0]}" title="${esc(t[12])}" aria-label="${esc(t[12])}" style="background:${t[2]}">${owlSw(t[0], t[9])}</button>`)}`;
+    ${part('b', 'Background', BASES.map(b => ({g:b[0], on:true, v:b})), 'tb', BGROUPS, ([bid, bn, bg,, line]) => `<button data-b="${bid}" aria-pressed="${ct[11] === bid}" title="${esc(bn)}" aria-label="${esc(bn)} background" style="background:linear-gradient(135deg,${bg} 50%,${line} 50%)"></button>`, ct[11], 36, 1)}
+    ${part('t', 'Logo colour', ACCENTS.map(a => { const t = THEMES.find(t => t[0] === `${a[0]}-${ct[11]}`); return {g:a[0], on:!!t, v:t}; }), 'ta', AGROUPS, t => `<button data-t="${t[0]}" aria-pressed="${ct[0] === t[0]}" title="${esc(t[12])}" aria-label="${esc(t[12])}" style="background:${t[2]}">${owlSw(t[0], t[9])}</button>`, ct[0].split('-')[0], 44, 2)}`;
   $('sCount').textContent = `${THEMES.length.toLocaleString('en-US')} styles`;
   drawApp();
 }
 function changed() { TZ = pickTz(); saveS(); applyTheme(); drawSettings(); route(); keepS(); }
-const openSet = () => { drawSettings(); dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); };
+const openSet = () => { more = {b:false, t:false}; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); drawSettings(); };  // open first: the colours are counted to fit its width
+{ let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w && dlg.open) drawSettings(); w = innerWidth; }); }
 const closeDlg = () => dlg.close ? dlg.close() : dlg.removeAttribute('open');
 $('gear').onclick = openSet; $('clock').onclick = openSet;
 $('sDone').onclick = closeDlg;
@@ -1199,6 +1212,7 @@ dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
 $('sTz').onchange = e => { S.tz = e.target.value; changed(); };
 $('sClock').onclick = e => { const b = e.target.closest('button'); if (b) { S.h12 = b.dataset.v === 'true'; changed(); } };
 $('sTheme').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.more) { const k = b.dataset.more; more[k] = !more[k]; drawSettings(); const n = $('sTheme').querySelector(`[data-more="${k}"]`); n.focus({preventScroll:true}); if (!more[k]) n.closest('section').scrollIntoView({block:'nearest'}); return; }
   if (b.dataset.t) S.theme = b.dataset.t;
   else { const c = THEMES.find(t => t[0] === (OLD[S.theme] || S.theme)) || THEMES[0], acc = c[0].split('-')[0];
     S.theme = (THEMES.find(t => t[0] === `${acc}-${b.dataset.b}`) || THEMES.find(t => t[11] === b.dataset.b))[0]; }
@@ -1213,7 +1227,7 @@ document.addEventListener('pointerdown', e => {
   let b = e.button === 0 && e.target.closest?.(FILLS);
   if (!b || !b.animate || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const r = b.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, R = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y));
-  const box = b.closest('dialog'), bar = b.closest('header,.dh,.df'), f = document.createElement('div'), c = document.createElement('i');
+  const box = b.closest('dialog'), bar = b.closest('header,.dh,.df,.ch'), f = document.createElement('div'), c = document.createElement('i');
   f.className = 'fill'; f.setAttribute('aria-hidden', 'true'); f.style.zIndex = box ? (bar ? 2 : 0) : bar ? 6 : 4;
   c.style.cssText = `left:${x - R}px;top:${y - R}px;width:${2 * R}px;height:${2 * R}px`;
   f.append(c);
