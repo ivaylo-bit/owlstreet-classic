@@ -254,6 +254,9 @@ footer .abl:hover,footer .abl:focus-visible{color:var(--at);border-color:var(--a
 @media(max-width:820px){.abg{columns:1}}
 /* settings, as on the main site */
 dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:min(580px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0}
+/* the fill that spreads over a pressed button: it lies on top, so the button itself never changes size */
+.fill{position:fixed;overflow:hidden;pointer-events:none;color:color-mix(in srgb,var(--amber) 32%,transparent)}.fill.on{color:color-mix(in srgb,var(--on) 20%,transparent)}
+.fill i{position:absolute;border-radius:50%;background:currentColor;transition:background-color .12s}
 dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
 .dh h2{font-size:22px}
@@ -1183,6 +1186,36 @@ $('sTheme').onclick = e => { const b = e.target.closest('button'); if (!b) retur
     S.theme = (THEMES.find(t => t[0] === `${acc}-${b.dataset.b}`) || THEMES.find(t => t[11] === b.dataset.b))[0]; }
   changed(); };
 $('sReset').onclick = () => { S = {...S, ...DEF}; changed(); };
+// ---------- the fill on a pressed button ----------
+// A circle in the theme's colour grows from the pressed point until it covers the button, then fades. Many buttons are drawn again when
+// they are pressed, so the fill is not inside the button: it lies over it, follows it, and moves on to the new button in the same place.
+const FILLS = 'button:not(:disabled):not(.lnk),nav a,a.cbtn,a.det,a.abl,a.tbtn,[role="button"]';
+const isFull = b => { const s = getComputedStyle(b), p = getComputedStyle(b, '::before'); return s.backgroundImage !== 'none' || p.content !== 'none' && p.backgroundImage !== 'none' && +p.opacity > .5; };
+document.addEventListener('pointerdown', e => {
+  let b = e.button === 0 && e.target.closest?.(FILLS);
+  if (!b || !b.animate || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const r = b.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, R = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y));
+  const box = b.closest('dialog'), bar = b.closest('header,.dh,.df'), f = document.createElement('div'), c = document.createElement('i');
+  f.className = 'fill'; f.setAttribute('aria-hidden', 'true'); f.style.zIndex = box ? (bar ? 2 : 0) : bar ? 6 : 4;
+  c.style.cssText = `left:${x - R}px;top:${y - R}px;width:${2 * R}px;height:${2 * R}px`;
+  f.append(c);
+  const end = () => { f.remove(); removeEventListener('pointercancel', end); };
+  const follow = () => {
+    if (!b.isConnected) b = document.elementFromPoint(e.clientX, e.clientY)?.closest(FILLS);
+    const n = b?.getBoundingClientRect();
+    if (!n || Math.abs(n.width - r.width) > 2 || Math.abs(n.height - r.height) > 2) return end();
+    f.style.left = n.left + 'px'; f.style.top = n.top + 'px'; f.style.width = n.width + 'px'; f.style.height = n.height + 'px';
+    f.style.borderRadius = getComputedStyle(b).borderRadius; f.classList.toggle('on', isFull(b));
+    return true;
+  };
+  if (!follow()) return;
+  (box || document.body).append(f);
+  const step = () => { if (f.isConnected && follow()) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+  addEventListener('pointercancel', end);  // the finger was scrolling, not pressing
+  c.animate({transform:['scale(0)', 'scale(1)']}, {duration:430, easing:'ease-out', fill:'forwards'}).onfinish = () => {
+    f.animate({opacity:[1, 0]}, {duration:220, easing:'ease-out', fill:'forwards'}).onfinish = end; };
+}, {passive:true});
 // ---------- account ----------
 // Optional. Signing in with Google (Firebase Authentication) keeps the style, time zone and clock in a record of the visitor's own
 // (Firestore), so they come back on any device. Nothing is asked from Google until someone opens the Sign in window or has signed in before.
