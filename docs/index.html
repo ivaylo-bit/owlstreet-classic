@@ -2627,8 +2627,8 @@ $('pLoadR').onclick = () => route();
 // Visits, counted with GoatCounter (goatcounter.com): no cookies, nothing personal kept. The first page and every page switch
 // count once each, as /#calendar, /#companies, /#news, /#market or /#about. Nothing is counted on a test copy, and the
 // site works the same if the counter is blocked.
-const GC = 'CODE';  // the site's code at GoatCounter
-if (GC !== 'CODE' && /^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\]|.*\.localhost$)/.test(location.hostname)) {
+const GC = 'ivaylo';  // the site's code at GoatCounter
+if (GC && /^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\]|.*\.localhost$)/.test(location.hostname)) {
   window.goatcounter = {no_onload:true};
   let last = '';
   const count = () => {
