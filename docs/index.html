@@ -845,7 +845,7 @@ const dayKey = d => new Intl.DateTimeFormat('en-CA', {timeZone:TZ}).format(d);  
 const kDate = k => new Date(k + 'T12:00:00Z');
 const kFmt = (k, o) => new Intl.DateTimeFormat('en-US', {timeZone:'UTC', ...o}).format(kDate(k));
 const addDays = (k, n) => new Date(Date.parse(k + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
-const sunOf = k => addDays(k, -kDate(k).getUTCDay());                                     // weeks run Sunday to Saturday
+const monOf = k => addDays(k, -((kDate(k).getUTCDay() + 6) % 7));                       // weeks run Monday to Sunday
 const tFmt = (d, z = TZ) => { const s = new Intl.DateTimeFormat('en-US', {timeZone:z, hour:'numeric', minute:'2-digit', hourCycle: S.h12 ? 'h12' : 'h23'}).format(d);
   return S.h12 ? s.replace(' AM', 'am').replace(' PM', 'pm') : s; };
 const zName = z => z.replace(/_/g, ' ').split('/').pop();
@@ -861,15 +861,15 @@ const pass = e => ST.imp.includes(e.impact) && (!ST.cur.length || ST.cur.include
 const ago = iso => { if (!iso) return 'not yet'; const m = Math.round((Date.now() - Date.parse(iso)) / 6e4); return m < 60 ? `${Math.max(m, 1)} min ago` : m < 2880 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
 
 // ---------- calendar ----------
-// What's shown: one day, one week (Sunday to Saturday) or one month; the arrows step by that much.
+// What's shown: one day, one week (Monday to Sunday) or one month; the arrows step by that much.
 const today = () => dayKey(new Date());
-let V = {u:'week', k:sunOf(today())};
+let V = {u:'week', k:monOf(today())};
 const span = () => V.u === 'day' ? [V.k, V.k] : V.u === 'week' ? [V.k, addDays(V.k, 6)]
   : [V.k, addDays(new Date(Date.UTC(+V.k.slice(0, 4), +V.k.slice(5, 7), 1)).toISOString().slice(0, 10), -1)];
 const step = n => { if (V.u === 'day') V.k = addDays(V.k, n); else if (V.u === 'week') V.k = addDays(V.k, 7 * n);
   else { const d = new Date(Date.UTC(+V.k.slice(0, 4), +V.k.slice(5, 7) - 1 + n, 1)); V.k = d.toISOString().slice(0, 10); } calendar(); };
 const QUICK = [['Yesterday', () => ({u:'day', k:addDays(today(), -1)})], ['Today', () => ({u:'day', k:today()})], ['Tomorrow', () => ({u:'day', k:addDays(today(), 1)})],
-  ['This week', () => ({u:'week', k:sunOf(today())})], ['Next week', () => ({u:'week', k:addDays(sunOf(today()), 7)})], ['This month', () => ({u:'month', k:today().slice(0, 8) + '01'})]];
+  ['This week', () => ({u:'week', k:monOf(today())})], ['Next week', () => ({u:'week', k:addDays(monOf(today()), 7)})], ['This month', () => ({u:'month', k:today().slice(0, 8) + '01'})]];
 const open = new Set();
 const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 function calendar() {
@@ -2427,7 +2427,7 @@ if (/^#(companies|earnings)/.test(location.hash)) moreIn(); else addEventListene
 document.querySelector('.brand').onclick = e => {
   if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
-  V = {u:'week', k:sunOf(today())}; open.clear(); sessions.key = ''; ST.q = ''; save(); filters();
+  V = {u:'week', k:monOf(today())}; open.clear(); sessions.key = ''; ST.q = ''; save(); filters();
   if (location.hash === '#calendar') calendar(); else location.hash = '#calendar';
   scrollTo(0, 0);
 };
