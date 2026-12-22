@@ -299,7 +299,7 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
 #v-calendar{min-height:calc(100vh + 460px)}
 /* traders registered: beside the calendar on wide screens, under it on the others */
 .tgd{margin-top:14px}.tgd[hidden]{display:none}.tgh{padding:14px 16px 0}.tgh h2{margin:0;font:600 17px/1.2 "Space Grotesk",sans-serif}.tgh p{display:flex;align-items:baseline;gap:8px;margin:8px 0 0;font-size:13px;color:var(--mute)}.tgh p b{font:600 28px/1 "Space Grotesk",sans-serif;color:var(--ink)}
-#trMap{display:block;width:100%;height:auto;aspect-ratio:1600/705}#trMap path{fill:color-mix(in srgb,var(--amber) var(--s,0%),color-mix(in srgb,var(--ink) 13%,var(--panel)));stroke:var(--panel);stroke-width:2.5;stroke-linejoin:round}#trMap circle{fill:var(--amber);stroke:var(--panel);stroke-width:4}
+#trMap{display:block;width:100%;height:auto;aspect-ratio:1600/705}#trMap path{fill:color-mix(in srgb,var(--amber) var(--s,0%),color-mix(in srgb,var(--ink) 13%,var(--panel)));stroke:var(--panel);stroke-width:2.5;stroke-linejoin:round}#trMap circle{fill:var(--amber);stroke:var(--panel);stroke-width:2}
 #trMap [data-tip]:hover{stroke:var(--amber);stroke-width:4}.tgm{padding:10px 8px 8px}
 /* in the empty margin left of the page where it is wide enough (small below 1820px), else at the end of the page: it never moves anything */
 @media(min-width:1530px){#v-calendar{position:relative}.tgd{position:absolute;top:0;right:calc(100% + 10px);width:calc(50vw - 626px);margin:0}
@@ -1431,9 +1431,12 @@ function drawTr() {
   $('trN').innerHTML = `<b>${f(sum)}</b>${many(sum, 'trader', 'traders')}${lands ? ` in ${f(lands)} ${many(lands, 'country', 'countries')}` : ''}`;
   $('trd').hidden = false;
   if (!WORLD) return world().then(drawTr, () => {});
-  const s = c => trNow[c] > 0 ? ` style="--s:${Math.round(35 + 65 * Math.log1p(trNow[c]) / Math.log1p(top))}%"` : '', dot = (c, x, y) => trNow[c] > 0 ? `<circle cx="${x}" cy="${y}" r="13" data-tip="${tip(c)}"/>` : '';
+  const s = c => trNow[c] > 0 ? ` style="--s:${Math.round(35 + 65 * Math.log1p(trNow[c]) / Math.log1p(top))}%"` : '', dot = (c, x, y) => trNow[c] > 0 ? `<circle cx="${x}" cy="${y}" r="7" data-tip="${tip(c)}"/>` : '';
   $('trMap').innerHTML = WORLD.m.map(([c, d]) => `<path d="${d}"${c ? s(c) + ` data-tip="${tip(c)}"` : ''}/>`).join('') + WORLD.m.map(([c, , x, y]) => x ? dot(c, x, y) : '').join('') + Object.entries(WORLD.d).map(([c, [x, y]]) => dot(c, x, y)).join('');
 }
+// The dots: about 2.5 px across on a wide card, never under 2 px where the map is small (radius in map units = 1 px on screen).
+const dotR = () => { const w = $('trMap').clientWidth; if (!w) return; const r = Math.max(7, 1600 / w); $('trMap').querySelectorAll('circle').forEach(c => { c.setAttribute('r', r.toFixed(1)); c.style.strokeWidth = (r * .3).toFixed(1); }); };
+new ResizeObserver(dotR).observe($('trMap')); new MutationObserver(dotR).observe($('trMap'), {childList:true});
 $('trMap').addEventListener('click', e => { const t = e.target.closest('[data-tip]'); if (t) showTip(t, esc(t.dataset.tip), true); });  // a tap, where there is no mouse
 drawTr(); traders();
 
