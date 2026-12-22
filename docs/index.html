@@ -186,12 +186,14 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .mk .nm a{display:block;font-weight:500;font-size:14px;color:inherit}.mk .go{cursor:pointer}.mk .go:hover .nm a{text-decoration:underline;text-underline-offset:3px}.mk .nm span{font-size:12px;color:var(--mute)}
 .mk svg{display:block;margin-left:auto}
 .mk th.on{color:var(--at)}.mkp.pill{display:none}.mkm{display:none}
-@media(max-width:760px){.mk th.pk{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer;touch-action:manipulation}.mk th.pk .ar{display:inline-block;margin-left:4px;vertical-align:-1px}
-  .mkm{position:fixed;z-index:60;display:flex;flex-direction:column;gap:2px;padding:5px;min-width:128px;background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 32px rgba(0,0,0,.35);transform-origin:bottom right;animation:mkm .16s ease-out}
-  .mkm[hidden]{display:none}.mkm.dn{transform-origin:top right}
-  .mkm button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:9px 18px;border-radius:999px;text-align:left;white-space:nowrap;-webkit-user-select:none;user-select:none}
+@media(max-width:760px){.mk th.pk{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer;touch-action:manipulation;padding-top:4px;padding-bottom:4px;outline:0}
+  .mkpl,.mkm button{display:inline-flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;height:28px;width:58px;border-radius:14px;font:600 12px Inter,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap}
+  .mkpl svg{margin:0!important;flex:none}.mkpl{border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:var(--panel);color:var(--ink)}.mk th.pk:focus-visible .mkpl{outline:2px solid var(--at);outline-offset:2px}
+  .mkm{position:fixed;z-index:60;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;box-sizing:border-box;width:58px;height:28px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:14px;background:var(--panel);box-shadow:0 10px 28px rgba(0,0,0,.35);transition:height .2s ease-out}
+  .mkm[hidden]{display:none}.mkm.dn{justify-content:flex-start}
+  .mkm button{flex:none;height:26px;width:100%;border:0;border-radius:13px;background:transparent;color:var(--ink);padding:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .mkm button[aria-selected=true]{background:var(--silver);color:var(--on)}}
-@keyframes mkm{from{opacity:0;transform:scale(.85)}}@media(prefers-reduced-motion:reduce){.mkm{animation:none}}
+@media(prefers-reduced-motion:reduce){.mkm{transition:none}}
 @media(max-width:760px){.mk{width:100%}.mk th:first-child,.mk td:first-child{width:100%;max-width:0}.mk .cd,.mk .cw,.mk .cm,.mk .cy{display:none}.mk .tr,.mk .asof{display:none}
   .mk.t-d .cd,.mk.t-w .cw,.mk.t-m .cm,.mk.t-y .cy{display:table-cell}.mk td:first-child{overflow:hidden}.mk tr.g td{max-width:none}.mk .nm span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mk .nm a{overflow:hidden;text-overflow:ellipsis}}
 .trh{display:inline-flex;align-items:center;gap:8px}
@@ -2027,9 +2029,9 @@ function market() {
   $('mk').className = `mk t-${T}`;
   $('mkP').innerHTML = TRS.map(([k, a, n]) => `<button type="button" data-tr="${k}" aria-pressed="${k === T}" aria-label="Change over ${n}">${a}</button>`).join('');
   // On a phone the change column's heading is the switch: tap it, or hold it, and a list pops up (#mkM).
-  const pk = NARROW.matches ? ` pk" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false" title="Change over…` : '';
-  const AR = '<svg class="ar" viewBox="0 0 10 14" width="8" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 3-3 3 3M2 9l3 3 3-3"/></svg>';
-  let html = `<thead><tr><th>Market</th><th>Last</th>${TRS.map(([k, , n]) => `<th class="c${k}${k === T ? ' on' : ''}${k === T ? pk : ''}">${n}${k === T && pk ? AR : ''}</th>`).join('')}`
+  const pk = NARROW.matches ? ` pk" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-label="Change over ${TRS.find(t => t[0] === T)[2]}, pick another` : '';
+  const CHV = '<svg viewBox="0 0 10 6" width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 5 4-4 4 4"/></svg>';
+  let html = `<thead><tr><th>Market</th><th>Last</th>${TRS.map(([k, a, n]) => `<th class="c${k}${k === T ? ' on' : ''}${k === T ? pk : ''}">${k === T && pk ? `<span class="mkpl">${a}${CHV}</span>` : n}</th>`).join('')}`
     + `<th class="tr"><span class="trh">Trend<span class="seg" role="group" aria-label="Trend period">${TRS.map(([k, a, n]) => `<button type="button" data-tr="${k}" aria-pressed="${k === T}" aria-label="${n} trend" title="${n}">${a}</button>`).join('')}</span></span></th><th class="asof">As of</th></tr></thead><tbody>`;
   const group = ([g, xs]) => {
     const ok = xs.filter(x => x.s?.length > 1); if (!ok.length) return;
@@ -2065,16 +2067,23 @@ function market() {
   $('mk').innerHTML = html + '</tbody>';
   $('mkAt').textContent = `Updated ${ago(D.built || D.at?.fx)}`;
 }
-// The phone's list of changes: it opens upwards from the heading (downwards when there's no room above), over the page.
+// The phone's change switch: the pill in the heading stretches upwards into a taller capsule with the four choices,
+// the current one at the bottom where the pill was (downwards, current on top, when there's no room above). It lies over the page.
 const mkM = document.createElement('div'); mkM.className = 'mkm'; mkM.id = 'mkM'; mkM.role = 'listbox'; mkM.hidden = true; mkM.setAttribute('aria-label', 'Change over'); document.body.append(mkM);
-const mkClose = () => { if (mkM.hidden) return; mkM.hidden = true; $('mk').querySelector('th.pk')?.setAttribute('aria-expanded', 'false'); };
+let mkT = 0;
+const mkClose = () => {
+  if (mkM.hidden || mkM.dataset.closing) return; mkM.dataset.closing = 1; $('mk').querySelector('th.pk')?.setAttribute('aria-expanded', 'false');
+  mkM.style.height = '28px'; clearTimeout(mkT); mkT = setTimeout(() => { mkM.hidden = true; delete mkM.dataset.closing; }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 200);
+};
 function mkOpen(th) {
-  const T = TRS.some(t => t[0] === ST.tr) ? ST.tr : 'd';
-  mkM.innerHTML = TRS.map(([k, , n]) => `<button type="button" role="option" data-tr="${k}" aria-selected="${k === T}">${n}</button>`).join('');
-  mkM.hidden = false; th.setAttribute('aria-expanded', 'true');
-  const r = th.getBoundingClientRect(), h = mkM.offsetHeight, up = r.top - h - 6 > 4;
-  mkM.classList.toggle('dn', !up); mkM.style.right = Math.max(8, innerWidth - r.right) + 'px';
-  mkM.style.top = (up ? r.top - h - 6 : r.bottom + 6) + 'px';
+  const T = TRS.some(t => t[0] === ST.tr) ? ST.tr : 'd', pl = th.querySelector('.mkpl'), r = pl.getBoundingClientRect(), full = 4 * 26 + 3 * 2 + 2, up = r.bottom - full > 4;
+  const opts = TRS.filter(t => t[0] !== T), cur = TRS.find(t => t[0] === T), list = up ? [...opts, cur] : [cur, ...opts];
+  mkM.innerHTML = list.map(([k, a, n]) => `<button type="button" role="option" data-tr="${k}" aria-selected="${k === T}" aria-label="${n}">${a}</button>`).join('');
+  clearTimeout(mkT); delete mkM.dataset.closing;
+  mkM.classList.toggle('dn', !up); mkM.style.left = r.left + 'px';
+  mkM.style.top = up ? '' : r.top + 'px'; mkM.style.bottom = up ? innerHeight - r.bottom + 'px' : '';
+  mkM.style.height = '28px'; mkM.hidden = false; mkM.offsetHeight; mkM.style.height = full + 'px';
+  th.setAttribute('aria-expanded', 'true');
   mkM.querySelector('[aria-selected=true]')?.focus({preventScroll:true});
 }
 { let hold = 0, held = false;
@@ -2082,7 +2091,7 @@ function mkOpen(th) {
   $('mk').addEventListener('pointerdown', e => { const t = th(e); if (!t) return; held = false; clearTimeout(hold); hold = setTimeout(() => { held = true; mkOpen(t); }, 400); });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(k => $('mk').addEventListener(k, () => clearTimeout(hold)));
   $('mk').addEventListener('contextmenu', e => { if (th(e)) e.preventDefault(); });
-  $('mk').addEventListener('click', e => { const t = th(e); if (!t) return; e.stopPropagation(); if (held) { held = false; return; } mkM.hidden ? mkOpen(t) : mkClose(); }, true);
+  $('mk').addEventListener('click', e => { const t = th(e); if (!t) return; e.stopPropagation(); if (held) { held = false; return; } mkM.hidden || mkM.dataset.closing ? mkOpen(t) : mkClose(); }, true);
   $('mk').addEventListener('keydown', e => { const t = th(e); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); mkOpen(t); } });
 }
 mkM.onclick = e => { const b = e.target.closest('[data-tr]'); if (!b) return; ST.tr = b.dataset.tr; save(); mkClose(); market(); $('mk').querySelector('th.pk')?.focus({preventScroll:true}); };
