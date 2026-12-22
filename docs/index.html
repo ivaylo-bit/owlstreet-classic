@@ -674,6 +674,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
           <li><b>Where:</b> with Google Firebase. Your settings are stored in the European Union. The sign-in itself is handled in the United States, where Google also keeps the internet address of sign-ins for a few weeks.</li>
           <li><b>Deleting it:</b> sign in, then <button class="lnk" id="abDel">delete your account</button>. Your settings and sign-in are removed right away, and from Google's backups within 180 days.</li>
           <li>Without an account, your settings stay in your own browser and are not sent anywhere.</li>
+          <li><b>Visits:</b> visits are counted with <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>, without cookies and without storing personal data. It records the page, the country, the browser and the screen size.</li>
           <li><b>Who runs it:</b> Ivaylo Kirov. Write to <span class="mlo"></span> about your data or anything else.</li></ul>
           <h3>More</h3><div class="src"><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase's privacy information</a><a href="https://github.com/ivaylo-bit/owlstreet-classic/issues" target="_blank" rel="noopener">Ask a question</a></div></section>
         <section id="abPics"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-4 3 2 4-4 5 5"/></svg>Picture credits</h2><p id="nCred"></p></section>
@@ -2623,6 +2624,20 @@ async function fresh() {
 }
 try { const v = JSON.parse(sessionStorage.getItem('owlc.v')); sessionStorage.removeItem('owlc.v'); if (v && ['day', 'week', 'month'].includes(v.u) && /^\d{4}-\d\d-\d\d$/.test(v.k)) V = v; } catch {}
 $('pLoadR').onclick = () => route();
+// Visits, counted with GoatCounter (goatcounter.com): no cookies, nothing personal kept. The first page and every page switch
+// count once each, as /#calendar, /#companies, /#news, /#market or /#about. Nothing is counted on a test copy, and the
+// site works the same if the counter is blocked.
+const GC = 'CODE';  // the site's code at GoatCounter
+if (GC !== 'CODE' && /^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\]|.*\.localhost$)/.test(location.hostname)) {
+  window.goatcounter = {no_onload:true};
+  let last = '';
+  const count = () => {
+    const h = location.hash.slice(1), v = /^(earnings|reports|ipos)/.test(h) ? 'companies' : ['calendar', 'companies', 'news', 'market', 'about'].find(x => h.startsWith(x)) || 'calendar', p = location.pathname + '#' + v;
+    if (p === last) return; last = p; try { window.goatcounter?.count?.({path:p}); } catch {}
+  };
+  const s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.dataset.goatcounter = `https://${GC}.goatcounter.com/count`;
+  s.onload = count; document.head.append(s); addEventListener('hashchange', count);
+}
 // A star: on the Market list the watchlist at the top is drawn again, and the page is kept where it was under the finger;
 // companies are only marked, so nothing moves.
 document.addEventListener('click', e => {
