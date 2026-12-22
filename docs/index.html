@@ -224,6 +224,10 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .up{color:var(--up)}.down{color:var(--down)}
 .scroll{overflow-x:auto}
 #foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:12.5px;padding-top:16px;padding-bottom:30px}footer a{color:inherit}
+.pld{min-height:70vh;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:24px;color:var(--mute);font-size:14px;text-align:center}
+.spn{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--amber);animation:spn .8s linear infinite;flex:none}
+@keyframes spn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spn{animation:none}}
 #foot .disc{flex:1 0 100%;margin:4px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12px;line-height:1.5}
 #foot .run{white-space:nowrap}footer a:hover{color:var(--ink)}
 footer .abl{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 11px;border:1px solid color-mix(in srgb,var(--amber) 40%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--amber) 9%,transparent);color:var(--at);font-size:13px;font-weight:500;text-decoration:none;transition:border-color .15s,box-shadow .15s}
@@ -523,6 +527,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
 </header>
 
 <main class="wrap">
+  <section class="view" id="v-load" aria-live="polite"><div class="box pld"><span class="spn" aria-hidden="true"></span><span id="pLoadT">Loading…</span><button class="tbtn" id="pLoadR" hidden>Try again</button></div></section>
   <!-- CALENDAR -->
   <section class="view" id="v-calendar">
     <div class="box sess" id="sess">
@@ -690,6 +695,15 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
 {
 // ---------- data and settings ----------
 const D = window.OWL || {};
+// Each page's own data (write_site() in build_data.py): data.js has what the calendar needs. Companies, News and Market each
+// have a file of their own, loaded when the page is opened, or quietly once the first page is up.
+const NEED = {companies:'co', news:'news', market:'mkt'}, HAVE = {}, PARTP = {};
+const getPart = k => PARTP[k] ||= new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = `data-${k}.js?v=${encodeURIComponent(D.built || '')}`;
+  s.onload = () => { const v = window.OWLP?.[k]; if (!v) { PARTP[k] = null; return no(new Error(k)); } Object.assign(D, v); HAVE[k] = true; partIn(k); ok(); };
+  s.onerror = () => { s.remove(); PARTP[k] = null; no(new Error(k)); };
+  document.head.append(s);
+});
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Settings: the style, time zone and clock ('owlc.set'); the calendar filters and trend period are in 'owl.classic'.
@@ -1497,9 +1511,11 @@ const since30 = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), si
 // Each source's currency, shown as a tag (the statistics agencies' country).
 const CCY = {fed:'USD', bea:'USD', census:'USD', bls:'USD', wh:'USD', ust:'USD', ustr:'USD', ecb:'EUR', eu:'EUR', boe:'GBP', ons:'GBP', hmt:'GBP', no10:'GBP', boj:'JPY', boc:'CAD', snb:'CHF', rbnz:'NZD', rba:'AUD'};
 // Most feeds give a time ("t"), some only a day; filings have a day. The day is counted in the chosen time zone.
-const NEWS0 = [...(D.news || []).map(n => ({d:n.t ? new Date(n.t) : null, day0:n.day, title:n.title, url:n.url, img:n.img, chip:srcOf(n).short || n.src, who:srcOf(n).name || n.src, src:n.src, kind:n.kind, ccy:CCY[n.src] || ''})),
-  ...Object.entries(D.companies || {}).flatMap(([tk, c]) => (c.filings || []).filter(f => ['8-K','10-Q','10-K'].includes(f.form) && f.date >= since30)
+let NEWS0 = [];
+const newsInit = () => NEWS0 = [...(D.news || []).map(n => ({d:n.t ? new Date(n.t) : null, day0:n.day, title:n.title, url:n.url, img:n.img, chip:srcOf(n).short || n.src, who:srcOf(n).name || n.src, src:n.src, kind:n.kind, ccy:CCY[n.src] || ''})),
+  ...Object.entries(D.news_co || D.companies || {}).flatMap(([tk, c]) => (c.filings || []).filter(f => ['8-K','10-Q','10-K'].includes(f.form) && f.date >= since30)
     .map(f => ({d:null, day0:f.date, title:`${c.short || c.name}: ${filLabel(f)}`, url:f.url, chip:tk, who:`SEC form ${f.form}`, src:tk, kind:'co', ccy:'USD'})))];
+newsInit();
 let NEWS = [];
 const newsItems = () => NEWS = NEWS0.map(n => ({...n, day:n.d ? dayKey(n.d) : n.day0})).filter(n => n.day >= (FIRM[n.kind] ? since60 : since30))
   .sort((a, b) => b.day.localeCompare(a.day) || (b.d ? +b.d : 0) - (a.d ? +a.d : 0));
@@ -1561,7 +1577,7 @@ const qEnd = (c, end) => { const t = Date.parse(end), ya = c.past.find(x => Math
 const openDay = c => { if (c.next) while (NQ_SHUT[c.next.date] || !workday(c.next.date)) c.next.date = addDays(c.next.date, -1); return c; };
 const ernOf = (tk, c) => [...c.past.map(r => ({...r, done:true})), ...(c.next ? [{...c.next, end:qEnd(c, c.next.end)}] : [])]
   .map(r => ({rev:r.done ? revAt(tk, r.end) : null, rev_ya:(r.done && yaAt(tk, r.end)) ?? revAt(tk, r.end, 364), ...r, tk, name:c.name, id:tk + r.end}));
-let ERN = Object.entries(D.earnings || {}).flatMap(([tk, c]) => ernOf(tk, openDay(c)));  // all reports, the largest companies first
+let ERN = Object.entries(D.earnings || {}).flatMap(([tk, c]) => ernOf(tk, openDay(c)));  // all reports, the largest companies first; again once data-co.js is in (coInit)
 // The other companies of the 1,000 are in earnings.json, loaded once the page is up (at once on the Earnings page), and what only
 // shows when one is opened, its quarters and the links to its reports, is in a file of its own, co/TICKER.json.
 const MORE = {on:false, co:new Set(), got:{}}, getJson = f => fetch(`${f}?v=${encodeURIComponent(D.built || '')}`).then(r => r.ok ? r.json() : Promise.reject(r.status));
@@ -1724,10 +1740,11 @@ $('eList').addEventListener('click', e => {
 // (the last time), cleared by the SEC, and priced. The calendar has the priced ones, and on the day they were cleared the ones without a price.
 const IPO = {}, CAPS = /^(?:the|and|of|for|co|inc|ltd|corp|bio|plc|new|one)$/i;
 const ipoName = n => { n = n.replace(/\s*\/[A-Z]{2,3}\/?$/, ''); return n !== n.toUpperCase() ? n : n.replace(/[A-Z]+(?:'[A-Z]+)?/g, w => w.length > 3 || CAPS.test(w) ? w[0] + w.slice(1).toLowerCase() : w); };
-for (const x of D.ipos || []) {
+const ipoInit = () => { for (const x of D.ipos || []) {
   const k = x.tk && !IPO[x.tk] ? x.tk : String(+x.cik), st = x.priced ? 'done' : x.effect ? 'up' : 'new';
   IPO[k] = {...x, tk:k, sym:x.tk, id:'i' + k, name:ipoName(x.name), ind:(x.ind || '').replace(/^Services-/, ''), st, done:st === 'done', date:x.priced || x.effect, k:x.priced || x.effect || x.amended || x.filed};
-}
+} };
+ipoInit();
 const ipoList = () => Object.values(IPO).filter(r => ST.sp || !r.spac);
 const badge = r => { const l = esc((/[a-z0-9]/i.exec(r.name)?.[0] || '?').toUpperCase()); return OWN.has(r.cik) ? ownLogo(r.cik, l) : `<span class="lo" aria-hidden="true">${l}</span>`; }, pic = k => IP() ? badge(IPO[k]) : logo(k);
 const IPT = {done:'Priced', up:'Cleared', new:'Filed'}, ipoSoon = r => apart(r.effect, nyDay()) < 8;  // a price usually follows within days
@@ -1883,7 +1900,7 @@ function sumBars(q, k) {
   return `<div class="smy" aria-hidden="true">${ticks.map(x => `<span style="bottom:${at(x)}%">${tf(x)}</span>`).join('')}</div><div class="smp">${ticks.map(x => `<u class="${x === 0 ? 'z' : ''}" style="bottom:${at(x)}%"></u>`).join('')}${rows.map((r, i) => { const x = v[i], R = r.end.slice(0, 4), nw = y || R !== yr && (i || rows[1]?.end.slice(0, 4) === R); yr = R;
     return `<div class="smb${i === end ? ' on' : ''}${y || i % 2 === turn ? ' k' : ''}" data-q="${esc(r.end)}">${x == null ? '' : `<b class="${x < 0 ? 'n' : ''}" style="bottom:${at(Math.min(x, 0))}%;height:${Math.max(at(Math.max(x, 0)) - at(Math.min(x, 0)), .6)}%"></b>${i === end ? `<em style="bottom:${at(Math.max(x, 0))}%">${f(x)}</em>` : ''}`}<span>${eDate(r.end, {month:'short'})}${nw ? `<small>${R}</small>` : ''}</span></div>`; }).join('')}</div>`;
 }
-let sumK = 'rev', sumS = null; const HOT8 = Object.keys(D.earnings || {}).slice(0, 8), HOT8Y = ['TM', 'TSM', 'AIR.PA', 'SHEL', 'SAP', 'NVO', 'BABA', 'SPOT'];
+let sumK = 'rev', sumS = null; let HOT8 = Object.keys(D.earnings || {}).slice(0, 8); const HOT8Y = ['TM', 'TSM', 'AIR.PA', 'SHEL', 'SAP', 'NVO', 'BABA', 'SPOT'];
 function sumDraw() {
   if (IP()) return ipoSum();
   const y = Y(), box = $('sOut'), P = CO(), k0 = ST[SM()], on = y ? D.reports : MORE.on, wait = (y || k0 && !P[k0]) && !on && !(y ? moreReps.off : MORE.off), tk = P[k0] || wait ? k0 : ''; sumS = null;
@@ -2008,19 +2025,24 @@ addEventListener('resize', () => { if ($('v-companies').classList.contains('on')
 // ---------- market ----------
 // Daily prices: currencies from the ECB's reference rates (1 EUR = x), yields from the US Treasury, coins, gold and silver from CoinGecko.
 // Currencies' last 24 hours, every 5 minutes, worked out from CoinGecko's Bitcoin price in each currency (fx_1d); the ECB's rate is daily.
-const FX1 = D.fx_1d || {};
-const FX = D.fx || {}, usdM = new Map((FX.USD || []).map(([d, v]) => [d, v]));
+let FX1, FX, usdM, FRED, CH, COIN8, MK, H7, D1;  // set by mkData(), at once and again once data-mkt.js is in
 const pairOf = (c, inv) => (FX[c] || []).map(([d, v]) => { const u = usdM.get(d); return u ? [d, inv ? u / v : v / u] : null; }).filter(Boolean);
-const FRED = Object.entries(D.fred || {}).map(([id, v]) => ({...v, id}));
-const CH = D.coin_hist || {};  // gold and silver: tokens backed by one ounce each, as on the main site
 const STABLE = /^(USDT|USDC|USDS|USDE|DAI|FDUSD|PYUSD|USD1|BUIDL|LEO|WBTC|STETH|WSTETH|WEETH|WBETH|FIGR_HELOC|BSC-USD|USDT0|SUSDE|CBBTC)$/;  // coins that only follow a currency or another coin
-const COIN8 = (D.coins || []).filter(c => !STABLE.test(c.sym)).slice(0, 8);
-const MK = [
+function mkData() {
+FX1 = D.fx_1d || {};
+FX = D.fx || {}; usdM = new Map((FX.USD || []).map(([d, v]) => [d, v]));
+FRED = Object.entries(D.fred || {}).map(([id, v]) => ({...v, id}));
+CH = D.coin_hist || {};  // gold and silver: tokens backed by one ounce each, as on the main site
+COIN8 = (D.coins || []).filter(c => !STABLE.test(c.sym)).slice(0, 8);
+MK = [
   ['Forex', [['EUR/USD', FX.USD, 4], ['GBP/USD', pairOf('GBP', true), 4], ['USD/JPY', pairOf('JPY'), 2], ['USD/CHF', pairOf('CHF'), 4], ['AUD/USD', pairOf('AUD', true), 4], ['NZD/USD', pairOf('NZD', true), 4], ['USD/CAD', pairOf('CAD'), 4],
     ['EUR/GBP', FX.GBP, 4], ['EUR/JPY', FX.JPY, 2], ['EUR/CHF', FX.CHF, 4]].map(([n, s, dp]) => ({n, s, dp, h1:FX1[n], at:D.at?.crypto, by:FX1[n] ? 'CoinGecko (last 24 h), ECB reference rate' : 'ECB reference rate'}))],
   ['Metals', [{n:'Gold (XAU/USD)', s:CH['pax-gold'], day:'pax-gold', by:'CoinGecko, PAX Gold token (1 oz of gold)'}, {n:'Silver (XAG/USD)', s:CH['kinesis-silver'], day:'kinesis-silver', by:'CoinGecko, Kinesis Silver token (1 oz of silver)'}]],
   ['US Treasury yields', FRED.filter(v => v.group === 'Rates')],
 ].map(([g, xs]) => [g, xs.map(x => x.n ? x : {n:x.name, id:x.id, s:x.s, by:x.own ? x.src : `${x.src ? x.src + ' via ' : ''}FRED`, unit:x.unit, rate:x.group === 'Rates', mo:String(x.unit || '').includes('monthly')})]);
+H7 = D.coin_7d || {}; D1 = D.coin_1d || {};
+}
+mkData();
 const pct = v => v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(2) + '%';
 const pts = v => v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(2);
 const cls = v => v > 0 ? 'up' : v < 0 ? 'down' : '';
@@ -2029,7 +2051,6 @@ const num = (v, dp) => v.toLocaleString('en-US', dp != null ? {minimumFractionDi
 // column), with a dotted line where the period started. Crypto, gold and silver have a price every 5 minutes for the
 // last 24 hours (coin_1d) and every hour for the last 7 days (coin_7d), both from CoinGecko; the ECB and the US Treasury publish
 // one price a day, or a month, so those have no 1D line.
-const H7 = D.coin_7d || {}, D1 = D.coin_1d || {};
 const TRS = [['d', '1D', '1 day'], ['w', '1W', '1 week'], ['m', '1M', '1 month'], ['y', '1Y', '1 year']];
 function line(v, r) {
   if (!v || v.length < 3) return '–';  // two prices would only make a straight line
@@ -2202,7 +2223,7 @@ if (SWR) {
   SWR.register('sw.js').catch(() => {});
   SWR.addEventListener('message', e => { if (e.data === 'calendar') location.hash = '#calendar'; });
   // On the first visit the data was loaded before the app part was ready to keep it, so hand it over now.
-  if (first) SWR.addEventListener('controllerchange', () => { for (const x of document.querySelectorAll('script[src^="data.js"],link[rel=stylesheet]')) fetch(x.src || x.href).catch(() => {}); }, {once:true});
+  if (first) SWR.addEventListener('controllerchange', () => { for (const x of document.querySelectorAll('script[src^="data"],link[rel=stylesheet]')) fetch(x.src || x.href).catch(() => {}); }, {once:true});
 }
 
 // ---------- our own chart ----------
@@ -2432,16 +2453,20 @@ const FXN = {EUR:'Euro', GBP:'British pound', AUD:'Australian dollar', NZD:'New 
 const SHORT = {'Gold (XAU/USD)':['XAU/USD', 'Gold', 'gold xau'], 'Silver (XAG/USD)':['XAG/USD', 'Silver', 'silver xag']};
 // The addresses of the list's markets.
 const keyOf = n => { const k = /^[A-Z]{3}\/[A-Z]{3}$/.test(n) ? n.replace('/', '') : SHORT[n]?.[0].includes('/') ? SHORT[n][0].replace('/', '') : n.replace(/\(.*?\)/g, '').trim().toUpperCase().replace(/[^A-Z0-9]+/g, '-'); return k.length < 6 ? k + '-PRICE' : k; };
-const OURS = MK.slice(1).flatMap(([g, xs]) => xs.filter(x => x.s?.length > 1).map(x => {
+const nrm = s => String(s).toLowerCase().replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(), sqz = s => nrm(s).replace(/ /g, '');
+let OURS, KNOWN;
+function knownData() {
+OURS = MK.slice(1).flatMap(([g, xs]) => xs.filter(x => x.s?.length > 1).map(x => {
   const [c, n, a] = SHORT[x.n] || [x.n, x.rate ? 'US Treasury market' : g === 'Metals' ? 'Metal' : x.by, x.rate ? 'bond treasury yield' : ''];
   return {s:keyOf(x.n), c, n, a, v:x.s.slice(x.mo ? -13 : -31).map(y => y[1]), k:x.rate ? 'Yield' : 'Commodity', o:x.day ? {cg:x.day, by:x.by} : {d:x.s, id:x.id, mo:x.mo, rate:x.rate, by:x.by, unit:x.rate ? '' : x.unit}}; }));
-const KNOWN = [
+KNOWN = [
   ...MK[0][1].filter(x => x.s?.length > 1).map(x => { const [a, b] = x.n.split('/'); return {s:a + b, c:x.n, n:`${FXN[a]} / ${FXN[b]}`, k:'Forex', a:'', v:x.s.slice(-31).map(y => y[1]), o:{fx:[a, b]}}; }),
   ...OURS,
   ...COIN8.map(c => ({s:c.sym + 'USD', c:c.sym, n:c.name, k:'Crypto', a:`${c.sym}usd ${c.sym}usdt`, v:CH[c.id]?.length ? CH[c.id].slice(-31).map(y => y[1]) : (H7[c.id] || D1[c.id] || []).filter((_, i) => i % 6 === 0), o:{cg:c.id}})),
 ];
-const nrm = s => String(s).toLowerCase().replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(), sqz = s => nrm(s).replace(/ /g, '');
 for (const x of KNOWN) { x.q = sqz(x.c); x.f = nrm(x.n); x.al = nrm(x.a).split(' '); x.w = `${nrm(x.c)} ${x.f} ${nrm(x.a)}`.split(' '); }
+}
+knownData();
 // Everything on the list except the yields, which only open from the list.
 function find(text) {
   const all = KNOWN.filter(x => x.k !== 'Yield'), t = nrm(text), q = sqz(text), ws = t.split(' ');
@@ -2496,15 +2521,34 @@ function route() {
   const cm = {earnings:'q', reports:'y', ipos:'i'}[sub]; if (cm && ST.cm !== cm) { ST.cm = cm; save(); }
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   document.querySelectorAll('nav a[href^="#"]').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  // A page opened before its data is in: a loading box until it is, then the page.
+  const need = NEED[v];
+  if (need && !HAVE[need]) {
+    document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-load')); $('foot').dataset.on = v;
+    $('pLoadT').textContent = 'Loading…'; $('pLoadR').hidden = true;
+    if (location.hash !== route.wait) { route.wait = location.hash; scrollTo(0, 0); }
+    getPart(need).then(() => route(), () => { $('pLoadT').textContent = 'This page didn\u2019t load. Check your connection and try again.'; $('pLoadR').hidden = false; });
+    return;
+  }
   ({calendar, companies: () => { cMode(); if (Y() && !D.reports) repIn(); earn(); earnCal(); const k = earn.lk?.toUpperCase(); if (k && (CO()[k] || !IP() && !(Y() ? D.reports : MORE.on)) && location.hash !== route.last) ST[SM()] = k; sumDraw(); }, news, market, about})[v](); tick();
   $('foot').dataset.on = v;
   if (location.hash !== route.last) { route.last = location.hash; scrollTo(0, 0); if (v === 'companies' && earn.lk && ST[SM()]) pickSum(ST[SM()], 'now'); const at = {'#about=pictures':'abPics', '#about=account':'abMe'}[location.hash]; if (at) $(at).scrollIntoView({block:'center'}); }
 }
 addEventListener('hashchange', route);
 // The rest of the companies: right away for the Companies page, else when the page has settled. Then what shows them is drawn again.
-const moreIn = () => moreCos().then(() => { if (MORE.on && !$('sRes').hidden) { const y = $('sRes').scrollTop; sFind(); $('sRes').scrollTop = y; } if (!MORE.on || ST.cm !== 'q' || !$('v-companies').classList.contains('on')) return; cMode(); earn(); earnCal(); });
+const moreIn = () => getPart('co').then(moreCos).then(() => { if (MORE.on && !$('sRes').hidden) { const y = $('sRes').scrollTop; sFind(); $('sRes').scrollTop = y; } if (!MORE.on || ST.cm !== 'q' || !$('v-companies').classList.contains('on')) return; cMode(); earn(); earnCal(); });
 const repIn = () => moreReps().then(() => { if (!Y() || !$('v-companies').classList.contains('on')) return; cMode(); if (!$('sRes').hidden) sFind(); earn(); earnCal(); });
-if (/^#(companies|earnings)/.test(location.hash)) moreIn(); else addEventListener('load', () => (window.requestIdleCallback || setTimeout)(moreIn));
+// Once the first page is up, the other pages' data, one file at a time, when the browser is idle; then the rest of the companies.
+const idle = f => (window.requestIdleCallback || setTimeout)(f);
+const later = () => ['news', 'mkt', 'co'].reduce((p, k) => p.then(() => new Promise(f => idle(f))).then(() => getPart(k)).catch(() => {}), Promise.resolve()).then(() => idle(moreIn));
+if (/^#(companies|earnings)/.test(location.hash)) moreIn();
+addEventListener('load', () => idle(later));
+// What each file brings: the lists made from it, then the page again if it is open.
+function partIn(k) {
+  if (k === 'co') { ERN = Object.entries(D.earnings || {}).flatMap(([tk, c]) => ernOf(tk, openDay(c))); HOT8 = Object.keys(D.earnings || {}).slice(0, 8); ipoInit(); }
+  if (k === 'news') { newsInit(); abSrc(); }
+  if (k === 'mkt') { mkData(); knownData(); }
+}
 // The logo and the name go home: the calendar on this week, from the top, with nothing searched or opened. The filters stay as picked.
 document.querySelector('.brand').onclick = e => {
   if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -2523,8 +2567,9 @@ function about() {
   $('abTz').textContent = `Times are ${zName(TZ)} time (${zOff(TZ)})${isLocal(TZ) ? ', your local time' : ''}. You can change that in Settings.`;
   $('abAt').textContent = `Data built ${ago(D.built)}`;
 }
-for (const [id, list, name] of [['abCal', EV, 'short'], ['abHol', HOL, 'short'], ['abNews', D.news || [], 'name']])
-  $(id).innerHTML = [...new Set(list.map(e => e.src))].map(k => SRC[k]).filter(Boolean).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.credit || s.name)}">${esc(s[name])}</a>`).join('');
+const abSrc = () => { for (const [id, list, name] of [['abCal', EV, 'short'], ['abHol', HOL, 'short'], ['abNews', D.news || [], 'name']])
+  $(id).innerHTML = [...new Set(list.map(e => e.src))].map(k => SRC[k]).filter(Boolean).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.credit || s.name)}">${esc(s[name])}</a>`).join(''); };
+abSrc();
 $('nCred').innerHTML = `Pictures of the president are from the White House's own videos, and UK ministers' portraits from GOV.UK (Open Government Licence v3.0). The others are cropped from Wikimedia Commons: ${(D.pics || [])
   .map(([what, by, lic, url, page]) => `<a href="${esc(page)}" target="_blank" rel="noopener">${esc(what)}</a> by ${esc(by)} (${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(lic)}</a>` : esc(lic.toLowerCase())})`).join(', ')}.`;
 // Browsers keep a copy of this page for ten minutes, so a visitor could still be looking at an old one after a change.
@@ -2541,6 +2586,7 @@ async function fresh() {
   } catch {}
 }
 try { const v = JSON.parse(sessionStorage.getItem('owlc.v')); sessionStorage.removeItem('owlc.v'); if (v && ['day', 'week', 'month'].includes(v.u) && /^\d{4}-\d\d-\d\d$/.test(v.k)) V = v; } catch {}
+$('pLoadR').onclick = () => route();
 filters(); route(); drawApp(); online(); alerts(); fresh();
 addEventListener('focus', fresh); document.addEventListener('visibilitychange', fresh);
 }

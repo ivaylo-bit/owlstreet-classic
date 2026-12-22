@@ -50,7 +50,7 @@ addEventListener('fetch', e => {
   if (u.origin !== location.origin || !u.pathname.startsWith(ROOT)) return;
   const f = u.pathname.slice(ROOT.length);
   if (r.mode === 'navigate') { if (!f || f === 'index.html') e.respondWith(page(e)); }
-  else if (/^(data\.js|earnings\.json|reports\.json|co\/[A-Z-]+\.json)$/.test(f)) e.respondWith(data(e, f));
+  else if (/^(data(-co|-news|-mkt)?\.js|earnings\.json|reports\.json|co\/[A-Z-]+\.json)$/.test(f)) e.respondWith(data(e, f));
   else if (/^(pics|app|logos|fonts)\/|^(logo\.svg|manifest\.webmanifest|world\.json)$/.test(f)) e.respondWith(rest(e));
 });
 

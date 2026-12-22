@@ -1563,12 +1563,45 @@ def section(name, fn, max_age_h=0):
     return val
 
 
+# The site's data is split by page, so a phone opening the calendar only downloads what the calendar needs: data.js has
+# the calendar, holidays, market clock and traders map, and each other page has a file of its own, loaded when it is
+# opened or, quietly, once the first page is up. news_co: the company filings the News page lists (the last 60 days).
+PARTS = {"co": ("companies", "earnings", "ipos"), "news": ("news", "news_co"),
+         "mkt": ("fx", "fx_1d", "coins", "coin_hist", "coin_7d", "coin_1d", "fred")}
+
+
+def write_site(data):
+    since = (dt.date.today() - dt.timedelta(days=60)).isoformat()
+    news_co = {}
+    for tk, c in (data.get("companies") or {}).items():
+        fs = [f for f in c.get("filings") or [] if f.get("form") in ("8-K", "10-Q", "10-K") and (f.get("date") or "") >= since]
+        if fs:
+            news_co[tk] = {"name": c.get("name"), "short": c.get("short"), "filings": fs}
+    full = {**data, "news_co": news_co}
+    inpart = {k for ks in PARTS.values() for k in ks}
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write("window.OWL=" + json.dumps({k: v for k, v in full.items() if k not in inpart}, separators=(",", ":")) + ";\n")
+    for p, ks in PARTS.items():
+        with open(os.path.join(HERE, "docs", f"data-{p}.js"), "w", encoding="utf-8") as f:
+            f.write(f"(window.OWLP||(window.OWLP={{}})).{p}=" + json.dumps({k: full.get(k) for k in ks}, separators=(",", ":")) + ";\n")
+
+
+def snapshot():
+    """The data the site has now: data.js and its page files."""
+    d = {}
+    for name in ["data.js"] + [f"data-{p}.js" for p in PARTS]:
+        path = os.path.join(HERE, "docs", name)
+        if os.path.exists(path):
+            text = open(path, encoding="utf-8").read()
+            d.update(json.loads(text[text.index('{"'):].rstrip().rstrip(";")))
+    return d
+
+
 def seed():
     """Without a cache (a first run, or one that GitHub has cleared) the snapshot that came with the site's files stands in for it."""
     if not os.path.exists(OUT):
         return
-    text = open(OUT, encoding="utf-8").read()
-    d = json.loads(text[text.index("=") + 1:].rstrip().rstrip(";"))
+    d = snapshot()
     had = {"economic": {"events": d.get("calendar") or []}, "profiles": d.get("companies"),
            "crypto": [d.get(k) for k in ("coins", "coin_hist", "coin_7d", "coin_1d", "fx_1d")],
            "yields": {k: v for k, v in (d.get("fred") or {}).items() if k in YIELDS},
@@ -1615,8 +1648,7 @@ def main():
     place_pics(data["news"])
     data["news"] = sorted(data["news"] + (data.pop("firms") or []), key=lambda x: x.get("t") or x["day"] + "T23:59", reverse=True)
     data["pics"] = list(PICS.values())
-    with open(OUT, "w") as f:
-        f.write("window.OWL=" + json.dumps(data, separators=(",", ":")) + ";\n")
+    write_site(data)
     # The sitemap for search engines: the site is one page, renewed with every build.
     with open(os.path.join(HERE, "docs", "sitemap.xml"), "w", newline="\n") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
