@@ -1617,6 +1617,10 @@ def main():
     data["pics"] = list(PICS.values())
     with open(OUT, "w") as f:
         f.write("window.OWL=" + json.dumps(data, separators=(",", ":")) + ";\n")
+    # The sitemap for search engines: the site is one page, renewed with every build.
+    with open(os.path.join(HERE, "docs", "sitemap.xml"), "w", newline="\n") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                f'  <url><loc>https://owlstreet.net/</loc><lastmod>{dt.date.today().isoformat()}</lastmod><changefreq>hourly</changefreq></url>\n</urlset>\n')
     try:
         history(data)
     except Exception as e:
