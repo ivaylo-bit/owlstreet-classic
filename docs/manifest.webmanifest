@@ -4,6 +4,7 @@
   "short_name": "Owlstreet",
   "description": "Economic calendar for forex traders, with news and market prices from official sources.",
   "lang": "en",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
