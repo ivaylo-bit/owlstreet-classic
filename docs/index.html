@@ -224,6 +224,13 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .up{color:var(--up)}.down{color:var(--down)}
 .scroll{overflow-x:auto}
 #foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:12.5px;padding-top:16px;padding-bottom:30px}footer a{color:inherit}
+.star{border:0;background:none;padding:0;margin:0 6px 0 0;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;vertical-align:-4px;color:var(--mute);cursor:pointer;flex:none;border-radius:6px}
+.star:hover,.star:focus-visible{color:var(--ink)}
+.star[aria-pressed=true]{color:var(--amber)}
+.star[aria-pressed=true] svg{fill:currentColor}
+.mk td.nm{position:relative;padding-left:32px!important}
+.mk .nm .star{position:absolute;left:6px;top:50%;margin:-10px 0 0}
+.ecc.wst{box-shadow:0 0 0 2px var(--amber)}
 .pld{min-height:70vh;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:24px;color:var(--mute);font-size:14px;text-align:center}
 .spn{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--amber);animation:spn .8s linear infinite;flex:none}
 @keyframes spn{to{transform:rotate(360deg)}}
@@ -731,6 +738,11 @@ let S = {...DEF};
 const FIRST = (() => { try { return !localStorage.getItem('owlc.set') && !localStorage.getItem('owl.classic'); } catch { return false; } })();
 try { Object.assign(S, JSON.parse(localStorage.getItem('owlc.set') || '{}')); } catch {}
 const saveS = () => { try { const o = JSON.parse(localStorage.getItem('owlc.set') || '{}'); localStorage.setItem('owlc.set', JSON.stringify({...o, theme:S.theme, tz:S.tz, h12:S.h12, al:S.al})); } catch {} };
+// The watchlist: the markets (m, their keys) and companies (c, their tickers) starred, kept in this browser under 'owlc.set'.
+const WATCH = (() => { try { const w = JSON.parse(localStorage.getItem('owlc.set') || '{}').watch || {}; return {m:new Set(w.m || []), c:new Set(w.c || [])}; } catch { return {m:new Set(), c:new Set()}; } })();
+const saveW = () => { try { const o = JSON.parse(localStorage.getItem('owlc.set') || '{}'); localStorage.setItem('owlc.set', JSON.stringify({...o, watch:{m:[...WATCH.m], c:[...WATCH.c]}})); } catch {} };
+const STAR = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.2 2.7 5.5 6 .9-4.35 4.25 1.03 6L12 17l-5.38 2.85 1.03-6L3.3 9.6l6-.9z"/></svg>';
+const starB = (k, key, name) => { const on = WATCH[k].has(key); return `<button type="button" class="star" data-star="${k}" data-key="${esc(key)}" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${esc(name)} ${on ? 'from' : 'to'} your watchlist" title="${on ? 'In your watchlist' : 'Add to your watchlist'}">${STAR}</button>`; };
 // Backgrounds and logo colours in the groups that Settings shows.
 const BASES = [
   // Dark
@@ -1713,7 +1725,7 @@ function earn() {
     last = r.k;
     const op = eOpen.has(r.id);
     html += `<div class="r er ev ${op ? 'open' : ''}" data-id="${esc(r.id)}" role="row"><div class="c-cur">${logo(r.tk)}<span class="cc">${esc(sy(r.tk))}</span></div>
-      <div class="c-ev"><b>${esc(r.name)}</b><small>${y ? `${esc(r.country)} · year to ${eDate(r.end, {month:'short', year:'numeric'})}` : `${up ? `Expected ${WHEN[r.when][0]}` : cap(WHEN[r.when][0])} · quarter to ${eDate(r.end, {month:'short', day:'numeric'})}`}</small></div>
+      <div class="c-ev"><b>${starB('c', r.tk, r.name)}${esc(r.name)}</b><small>${y ? `${esc(r.country)} · year to ${eDate(r.end, {month:'short', year:'numeric'})}` : `${up ? `Expected ${WHEN[r.when][0]}` : cap(WHEN[r.when][0])} · quarter to ${eDate(r.end, {month:'short', day:'numeric'})}`}</small></div>
       <div class="c-act num">${up ? fa(r)(r[A + '_ya']) : fa(r)(r[A]) + yoy(r[A], r[A + '_ya'], fa(r))}</div><div class="c-prev num">${up ? fb(r)(r.rev_ya) : fb(r)(r.rev) + yoy(r.rev, r.rev_ya, fb(r))}</div>
       <div class="c-det"><button class="det" aria-expanded="${op}" aria-label="Details: ${esc(r.name)}" title="Details">${ICON}</button></div></div>`;
     if (op) html += y ? rDetail(r, t0) : eDetail(r, t0);
@@ -2013,7 +2025,7 @@ function earnCal() {
   $('ecG').innerHTML = days.map((k, i) => {
     const g = by[k] || [], n = g.length, end = i % 7 > 4, fit = end ? 3 : cols * 3, show = n > fit ? g.slice(0, fit - 1) : g, rest = g.slice(show.length), hol = !y && NQ_SHUT[k];
     return `<div class="ecd${k.slice(0, 7) !== EC ? ' out' : ''}${k === t0 ? ' td' : ''}${hol || end ? ' we' : ''}${n ? ' has' : ''}${k === EN.day ? ' sel' : ''}" data-day="${k}"><div class="ech">${n ? `<button type="button" class="dn" aria-pressed="${k === EN.day}" aria-label="${eDate(k, {weekday:'long', month:'long', day:'numeric'})}: ${n} ${n === 1 ? 'company' : 'companies'}">${+k.slice(8)}</button>` : `<span class="dn">${+k.slice(8)}</span>`}${hol ? `<small>${esc(hol)}</small>` : ''}</div>
-      <div class="ecs">${show.map(r => `<button type="button" class="ecc ${r.when || ''} ${!r.done ? 'ex' : IP() ? 'ip' : r[A] == null || r[A + '_ya'] == null || r[A] === r[A + '_ya'] ? '' : r[A] > r[A + '_ya'] ? 'up' : 'dn'}" data-id="${esc(r.id)}" aria-label="${esc(r.name)}, ${IP() ? ipoSays(r).toLowerCase() : y ? r.done ? 'published' : 'expected' : `${r.done ? 'reported' : 'expected'} ${WHEN[r.when][0]}`}">${y || IP() ? '' : '<i></i>'}${pic(r.tk)}<span>${esc(sy(r.tk) || r.name)}</span></button>`).join('')}${rest.length ? `<button type="button" class="ecc more" title="${esc(rest.map(r => r.name).join(', '))}">+${rest.length}</button>` : ''}</div></div>`;
+      <div class="ecs">${show.map(r => `<button type="button" class="ecc ${WATCH.c.has(r.tk) ? 'wst ' : ''}${r.when || ''} ${!r.done ? 'ex' : IP() ? 'ip' : r[A] == null || r[A + '_ya'] == null || r[A] === r[A + '_ya'] ? '' : r[A] > r[A + '_ya'] ? 'up' : 'dn'}" data-id="${esc(r.id)}" data-tk="${esc(r.tk)}" aria-label="${esc(r.name)}${WATCH.c.has(r.tk) ? ' (in your watchlist)' : ''}, ${IP() ? ipoSays(r).toLowerCase() : y ? r.done ? 'published' : 'expected' : `${r.done ? 'reported' : 'expected'} ${WHEN[r.when][0]}`}">${y || IP() ? '' : '<i></i>'}${pic(r.tk)}<span>${esc(sy(r.tk) || r.name)}</span></button>`).join('')}${rest.length ? `<button type="button" class="ecc more" title="${esc(rest.map(r => r.name).join(', '))}">+${rest.length}</button>` : ''}</div></div>`;
   }).join('');
 }
 // a company in the calendar: its figures, or last year's while it is only expected
@@ -2097,9 +2109,10 @@ function market() {
   const CHV = '<svg viewBox="0 0 10 6" width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 5 4-4 4 4"/></svg>';
   let html = `<thead><tr><th>Market</th><th>Last</th>${TRS.map(([k, a, n]) => `<th class="c${k}${k === T ? ' on' : ''}${k === T ? pk : ''}">${k === T && pk ? `<span class="mkpl">${a}${CHV}</span>` : n}</th>`).join('')}`
     + `<th class="tr"><span class="trh">Trend<span class="seg" role="group" aria-label="Trend period">${TRS.map(([k, a, n]) => `<button type="button" data-tr="${k}" aria-pressed="${k === T}" aria-label="${n} trend" title="${n}">${a}</button>`).join('')}</span></span></th><th class="asof">As of</th></tr></thead><tbody>`;
+  const rowOf = {};  // each market's row, for the watchlist at the top
   const group = ([g, xs]) => {
     const ok = xs.filter(x => x.s?.length > 1); if (!ok.length) return;
-    html += `<tr class="g"><td colspan="8">${esc(g)}</td></tr>`;
+    html += `<tr class="g mg"><td colspan="8">${esc(g)}</td></tr>`;
     for (const x of ok) {
       // 1 day: the last price against the one before it, if that is at most 4 days earlier (a weekend in between is fine).
       // Gold and silver count 1 day and 1 week from their hourly prices.
@@ -2110,24 +2123,26 @@ function market() {
       const wv = hw || (x.mo ? null : since(s, 7)), wk = hw ? hc(hw) : x.mo ? null : ch(7), m = ch(30), y = ch(365);
       const [tv, tr] = {d:[dv, d], w:[wv, wk], m:[since(s, 30), m], y:[since(s, 365), y]}[T];
       const f = v => x.rate ? pts(v) : pct(v);
-      html += `<tr class="go" data-s="${esc(keyOf(x.n))}"><td class="nm"><a href="#market=${esc(keyOf(x.n))}" title="Open the chart">${esc(x.n)}</a><span>${esc(x.by)}${x.unit && !x.rate ? ', ' + esc(x.unit) : ''}</span></td><td><b>${esc(num((h1 || hh)?.at(-1) ?? l[1], x.dp))}${x.rate ? '%' : ''}</b></td>
+      html += rowOf[keyOf(x.n)] = `<tr class="go" data-s="${esc(keyOf(x.n))}"><td class="nm">${starB('m', keyOf(x.n), x.n)}<a href="#market=${esc(keyOf(x.n))}" title="Open the chart">${esc(x.n)}</a><span>${esc(x.by)}${x.unit && !x.rate ? ', ' + esc(x.unit) : ''}</span></td><td><b>${esc(num((h1 || hh)?.at(-1) ?? l[1], x.dp))}${x.rate ? '%' : ''}</b></td>
         <td class="cd ${cls(d)}">${f(d)}</td><td class="cw ${cls(wk)}">${f(wk)}</td><td class="cm ${cls(m)}">${f(m)}</td><td class="cy ${cls(y)}">${f(y)}</td>
         <td class="tr">${line(tv, tr)}</td><td class="asof" style="color:var(--mute)">${h1 || hh ? esc(ago(x.at || D.at?.crypto)) : esc(kFmt(l[0], {month:'short', day:'numeric'}))}</td></tr>`;
     }
   };
   MK.slice(0, -1).forEach(group);
   if (COIN8.length) {
-    html += '<tr class="g"><td colspan="8">Crypto</td></tr>';
+    html += '<tr class="g mg"><td colspan="8">Crypto</td></tr>';
     for (const c of COIN8) {
       // 1 month and 1 year where the year's daily prices are kept (Bitcoin, Ether, Solana), ending with the latest price.
       const hh = H7[c.id], hs = CH[c.id]?.length ? [...CH[c.id], [CH[c.id].at(-1)[0], c.price]] : null;
       const cm = days => { const b = hs && back(hs, days); return b ? (c.price / b - 1) * 100 : null; }, m = cm(30), y = cm(365);
       const [tv, tr] = {d:[D1[c.id] || hh?.slice(-25), c.ch24], w:[hh?.length > 150 ? hh : hs && since(hs, 7), c.ch7], m:[hs && since(hs, 30), m], y:[hs && since(hs, 365), y]}[T];
-      html += `<tr class="go" data-s="${esc(c.sym)}USD"><td class="nm"><a href="#market=${esc(c.sym)}USD" title="Open the chart">${esc(c.name)} (${esc(c.sym)})</a><span>CoinGecko, US dollars</span></td><td><b>$${esc(num(c.price))}</b></td><td class="cd ${cls(c.ch24)}">${pct(c.ch24)}</td>
+      html += rowOf[c.sym + 'USD'] = `<tr class="go" data-s="${esc(c.sym)}USD"><td class="nm">${starB('m', c.sym + 'USD', c.name)}<a href="#market=${esc(c.sym)}USD" title="Open the chart">${esc(c.name)} (${esc(c.sym)})</a><span>CoinGecko, US dollars</span></td><td><b>$${esc(num(c.price))}</b></td><td class="cd ${cls(c.ch24)}">${pct(c.ch24)}</td>
       <td class="cw ${cls(c.ch7)}">${pct(c.ch7)}</td><td class="cm ${cls(m)}">${pct(m)}</td><td class="cy ${cls(y)}">${pct(y)}</td><td class="tr">${line(tv, tr)}</td><td class="asof" style="color:var(--mute)">${esc(ago(D.at?.crypto))}</td></tr>`;
     }
   }
   group(MK.at(-1));  // the yields are last, under the coins
+  const ws = [...WATCH.m].map(k => rowOf[k]).filter(Boolean);
+  if (ws.length) { const at = html.indexOf('<tbody>') + 7; html = html.slice(0, at) + '<tr class="g wg"><td colspan="8">Watchlist</td></tr>' + ws.map(h => h.replace('<tr class="go"', '<tr class="go wr"')).join('') + html.slice(at); }
   $('mk').innerHTML = html + '</tbody>';
   $('mkAt').textContent = `Updated ${ago(D.built || D.at?.fx)}`;
 }
@@ -2608,6 +2623,22 @@ async function fresh() {
 }
 try { const v = JSON.parse(sessionStorage.getItem('owlc.v')); sessionStorage.removeItem('owlc.v'); if (v && ['day', 'week', 'month'].includes(v.u) && /^\d{4}-\d\d-\d\d$/.test(v.k)) V = v; } catch {}
 $('pLoadR').onclick = () => route();
+// A star: on the Market list the watchlist at the top is drawn again, and the page is kept where it was under the finger;
+// companies are only marked, so nothing moves.
+document.addEventListener('click', e => {
+  const b = e.target.closest('.star'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const k = b.dataset.star, key = b.dataset.key, on = !WATCH[k].has(key); on ? WATCH[k].add(key) : WATCH[k].delete(key); saveW();
+  if (k === 'm') {
+    const row = b.closest('tr'), wr = row.classList.contains('wr'), pick = () => wr ? $('mk').querySelector('tr.mg') : [...$('mk').querySelectorAll('tr.go:not(.wr)')].find(t => t.dataset.s === key);
+    const y0 = pick()?.getBoundingClientRect().top; market(); const a = pick();
+    if (a && y0 != null) scrollBy({top:a.getBoundingClientRect().top - y0, behavior:'instant'});
+    ($('mk').querySelector(`tr.go${wr ? '.wr' : ':not(.wr)'}[data-s="${CSS.escape(key)}"] .star`) || a?.querySelector('.star'))?.focus({preventScroll:true});
+  } else {
+    for (const s of document.querySelectorAll(`.star[data-star="c"][data-key="${CSS.escape(key)}"]`)) { s.setAttribute('aria-pressed', on); s.title = on ? 'In your watchlist' : 'Add to your watchlist'; s.setAttribute('aria-label', s.getAttribute('aria-label').replace(on ? /^Add (.*) to/ : /^Remove (.*) from/, on ? 'Remove $1 from' : 'Add $1 to')); }
+    for (const c of document.querySelectorAll(`.ecc[data-tk="${CSS.escape(key)}"]`)) c.classList.toggle('wst', on);
+  }
+}, true);
 filters(); route(); drawApp(); online(); alerts(); fresh();
 // ---------- welcome for first-time visitors ----------
 // Four short steps, each with a ring around the real thing on the page. Shown once, on the Calendar; Skip, Done, Escape or a tap
