@@ -58,7 +58,7 @@ nav a[aria-current]{color:var(--ink);background:var(--chip)}
 .who{display:flex;align-items:center;gap:12px;margin-bottom:14px}.who div{min-width:0}.who .avt{display:flex;font-size:17px;color:var(--on)}.who b{display:block;font-size:16px;overflow-wrap:anywhere}.who div span{display:block;font-size:13px;color:var(--mute);overflow-wrap:anywhere}
 #acEd{margin-left:auto;flex:none;display:flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:13.5px;cursor:pointer}#acEd:hover{border-color:var(--amber)}#acEd svg{width:15px;height:15px}
 .who label{flex:1;min-width:0;font-size:13px;color:var(--mute)}#acNm{display:block;width:100%;min-height:44px;margin-top:4px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}#acNm:focus-visible{outline:0;border-color:var(--amber)}
-.pch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px;font-size:13px;color:var(--mute)}.pch button{min-height:34px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:13px;cursor:pointer}
+.pch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px;font-size:13px;color:var(--mute)}.pcb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.pch button{min-height:34px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:13px;cursor:pointer}
 .pcs{display:grid;grid-template-columns:repeat(auto-fill,30px);justify-content:space-between;gap:9px 8px}.pcs button{width:30px;height:30px;padding:0;border:0;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(128,128,128,.4)}
 .pch button[aria-pressed=true]{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}.pcs button[aria-pressed=true],.pcs button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 #acF{position:sticky;bottom:0;background:var(--panel)}
@@ -185,7 +185,9 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .mk tbody tr:not(.g):hover td{background:color-mix(in srgb,var(--chip) 70%,transparent)}
 .mk .nm a{display:block;font-weight:500;font-size:14px;color:inherit}.mk .go{cursor:pointer}.mk .go:hover .nm a{text-decoration:underline;text-underline-offset:3px}.mk .nm span{font-size:12px;color:var(--mute)}
 .mk svg{display:block;margin-left:auto}
-.mk th.on{color:var(--at)}
+.mk th.on{color:var(--at)}.mkp.pill{display:none}
+@media(max-width:760px){.mkp.pill{display:inline-flex;width:max-content;margin:0 0 10px 12px}.mk{width:100%}.mk th:first-child,.mk td:first-child{width:100%;max-width:0}.mk .cd,.mk .cw,.mk .cm,.mk .cy{display:none}.mk .tr,.mk .asof{display:none}
+  .mk.t-d .cd,.mk.t-w .cw,.mk.t-m .cm,.mk.t-y .cy{display:table-cell}.mk td:first-child{overflow:hidden}.mk tr.g td{max-width:none}.mk .nm span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mk .nm a{overflow:hidden;text-overflow:ellipsis}}
 .trh{display:inline-flex;align-items:center;gap:8px}
 .seg{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
 .seg button{position:relative;isolation:isolate;border:1px solid transparent;background:transparent;color:var(--mute);font-family:inherit;font-size:10.5px;font-weight:600;line-height:1;letter-spacing:.3px;padding:4px 7px;border-radius:999px;cursor:pointer;transition:color .15s,border-color .15s,box-shadow .15s}
@@ -411,6 +413,7 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
   .sx{--ev:34px;--bh:25px;padding:0 12px 12px}.sx.month{--ev:88px}.week .strk{min-width:900px}.week.nq .strk{min-width:1100px}.week .sscr,.month .sscr{padding-bottom:8px}
   .sax span.o3{display:none}.sess .lg{display:none}.sess .sm{display:inline}.lb{gap:6px}.sbar{font-size:10px}
   .sevl{padding:0 12px 12px;grid-template-columns:1fr;gap:6px}
+  .spk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 8px}.spk button{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:5px 0 4px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--mute);font:inherit;font-size:11px;line-height:13px;cursor:pointer}.spk b{font-size:14px;line-height:17px;color:var(--ink)}.spk i{width:5px;height:5px;margin-top:2px;border-radius:50%;background:var(--c,transparent)}.spk .td{border-color:color-mix(in srgb,var(--amber) 60%,var(--line))}.spk button[aria-pressed=true]{background:var(--silver);color:var(--on);border-color:var(--amber)}.spk button[aria-pressed=true] b{color:var(--on)}
   .bar{gap:0 10px;min-height:0;padding-top:6px}
   .clock{order:2;margin-left:auto}#gear,#get,#me{order:2}
   nav{order:3;flex:1 0 100%;margin:2px -10px 0;flex-wrap:nowrap;overflow-x:auto}
@@ -419,7 +422,7 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
   .bhead{padding:12px}
   .r{grid-template-columns:48px 46px 24px minmax(0,1fr) 34px;grid-template-areas:"t c i e d" ". . . f f";margin:0 4px}
   .r>div{padding:5px 4px}
-  .c-time{grid-area:t;font-size:12px}.c-cur{grid-area:c}.c-imp{grid-area:i}.c-ev{grid-area:e}.c-det{grid-area:d}
+  .c-time{grid-area:t;font-size:12px;line-height:14px;white-space:normal;overflow-wrap:anywhere}.c-cur{grid-area:c}.c-imp{grid-area:i}.c-ev{grid-area:e}.c-det{grid-area:d}
   .c-act,.c-prev{grid-area:f;text-align:left;font-size:12px;padding-top:0!important}
   .c-act{justify-self:start}.c-prev{justify-self:end}
   .c-act:not(:empty)::before{content:"Actual ";color:var(--mute);font:400 12px Inter,sans-serif}.c-prev:not(:empty)::before{content:"Previous ";font-family:Inter,sans-serif}
@@ -559,7 +562,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
         <div class="tools find"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="mQ" placeholder="Pair, metal, coin…" aria-label="Find a market" role="combobox" aria-expanded="false" aria-controls="mRes" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false"></label><ul class="fres" id="mRes" role="listbox" aria-label="Markets found" hidden></ul></div></div>
       <div id="mOne" hidden><div class="oh"><h2 id="mNm"></h2><span id="mSub"></span><button class="tbtn" id="mX">Close chart</button></div><div id="mOwn"><div id="oSt"></div><div class="obar"><div class="pill sm" id="oR" role="group" aria-label="Period"></div><div class="pill sm" id="oS" role="group" aria-label="Chart style"></div></div>
         <div class="obox"><div id="oCh"></div><div id="oLg" class="num"></div><div id="oMsg" hidden></div></div><p id="oNote"></p></div></div>
-      <div class="scroll"><table class="mk" id="mk"></table></div>
+      <div class="mkp pill sm" id="mkP" role="group" aria-label="Change over"></div><div class="scroll"><table class="mk" id="mk"></table></div>
     </div>
   </section>
 
@@ -1039,7 +1042,10 @@ function sessions() {
   $('sess').classList.toggle('fold', !ST.ses);
   $('sesTog').setAttribute('aria-expanded', !!ST.ses);
   $('sesTog').firstChild.textContent = ST.ses ? 'Hide' : 'Show';
-  const now = Date.now(), u = V.u, [a, b] = span(), days = [], wday = k => new Date(k + 'T12:00:00Z').getUTCDay();
+  // On a phone a week would need sideways scrolling, so it shows one day at a time with the week's days as buttons above it.
+  const wk = NARROW.matches && V.u === 'week' ? span() : null, t00 = today();
+  if (wk && !(sessions.pick >= wk[0] && sessions.pick <= wk[1])) sessions.pick = t00 >= wk[0] && t00 <= wk[1] ? t00 : wk[0];
+  const now = Date.now(), u = wk ? 'day' : V.u, [a, b] = wk ? [sessions.pick, sessions.pick] : span(), days = [], wday = k => new Date(k + 'T12:00:00Z').getUTCDay();
   for (let x = a; x <= b; x = addDays(x, 1)) days.push(x);
   const edge = [...days, addDays(b, 1)].map(x => atIn(x, 0, TZ)), d0 = edge[0], d1 = edge.at(-1);
   for (const x of $('sesSet').children) x.setAttribute('aria-pressed', x.dataset.k === (isNq() ? 'nq' : 'fx'));
@@ -1110,7 +1116,13 @@ function sessions() {
 
   const key = ST.sk + u + a, same = sessions.key === key, old = $('sesBody').querySelector('.sscr'), sx = old && same ? old.scrollLeft : null, sy = same && $('sesBody').querySelector('.swk')?.scrollTop || 0, had = document.activeElement?.closest?.('#sess [data-ev]')?.dataset.ev;
   $('sesBody').className = `sx ${u} ${ST.sk}${words ? ' ag' : ''}`; $('sesBody').style.setProperty('--n', R.length);
-  $('sesBody').innerHTML = `<div class="sscr"><div class="strk"><div class="sbg" aria-hidden="true">${grid}</div>${lines}<div class="sax" aria-hidden="true">${axis}</div><div class="sevt" aria-hidden="true">${marks}</div><div class="stl" aria-hidden="true">${line}</div>${week}`
+  let pick = '';
+  if (wk) { const wd = []; for (let x = wk[0]; x <= wk[1]; x = addDays(x, 1)) wd.push(x);
+    pick = `<div class="spk" role="group" aria-label="Day of the week">${wd.map(k => {
+      const e0 = atIn(k, 0, TZ), e1 = atIn(addDays(k, 1), 0, TZ), ev = EV.filter(e => +e.d >= e0 && +e.d < e1 && pass(e)), h = HOL.some(x => x.d === k && pass(x));
+      const top = ev.length ? RANK[Math.min(...ev.map(e => RANK.indexOf(e.impact)))] : h ? 'Holiday' : '';
+      return `<button type="button" data-pick="${k}" aria-pressed="${k === a}" class="${k === t00 ? 'td' : ''}" title="${esc(kFmt(k, {weekday:'long', month:'long', day:'numeric'}))}">${esc(kFmt(k, {weekday:'short'}))}<b>${+k.slice(8)}</b><i${top ? ` style="--c:${VAR[top]}"` : ''}></i></button>`; }).join('')}</div>`; }
+  $('sesBody').innerHTML = pick + `<div class="sscr"><div class="strk"><div class="sbg" aria-hidden="true">${grid}</div>${lines}<div class="sax" aria-hidden="true">${axis}</div><div class="sevt" aria-hidden="true">${marks}</div><div class="stl" aria-hidden="true">${line}</div>${week}`
     + `${now >= d0 && now < d1 ? `<div class="snow" style="left:${pos(now)}"></div>` : ''}</div></div>`;
   fitBars();
   // on a phone a week or a month scrolls sideways: start at now, then stay where the visitor left it
@@ -1133,7 +1145,8 @@ function sessions() {
   if (had) $('sess').querySelector(`[data-ev="${had}"]`)?.focus({preventScroll:true});
   if (tipFor && !tipFor.isConnected) hideTip();
 }
-$('sess').addEventListener('click', e => { const d = e.target.closest('[data-day]'), b = e.target.closest('[data-ev]'), m = e.target.closest('.sev[data-ids]');
+$('sess').addEventListener('click', e => { const p = e.target.closest('[data-pick]'); if (p) { sessions.pick = p.dataset.pick; sessions(); return $('sess').querySelector(`[data-pick="${p.dataset.pick}"]`)?.focus({preventScroll:true}); }
+  const d = e.target.closest('[data-day]'), b = e.target.closest('[data-ev]'), m = e.target.closest('.sev[data-ids]');
   if (d) { V = {u:'day', k:d.dataset.day}; calendar(); } else if (b) showEvent(b.dataset.ev); else if (m) showEvent(m.dataset.ids.split(' ')[0]); });
 // Pointing at a marker lights up its events in the list, and the other way round.
 $('sess').onmouseover = e => { const m = e.target.closest('.sev[data-ids]'), b = e.target.closest('[data-ev]'), ids = m ? m.dataset.ids.split(' ') : b ? [b.dataset.ev] : [];
@@ -1212,7 +1225,7 @@ function drawSettings() {
     const can = all.filter(x => x.on), n = rows * Math.max(5, Math.floor((($('sTheme').clientWidth || 320) + 6) / (size + 6)));
     const pick = [...new Set([...FEW[k], ...can.map(x => x.g)])].filter(g => can.some(x => x.g === g)).slice(0, n);
     if (!pick.includes(now)) pick[pick.length - 1] = now;
-    return `<section><div class="ch"><h4>${title}</h4><button class="tbtn" type="button" data-more="${k}" aria-expanded="${more[k]}">${more[k] ? 'Show fewer' : `Show all ${can.length}`}</button></div>${more[k] ? sets(all, id, G, btn) : `<div class="${id}">${can.filter(x => pick.includes(x.g)).map(x => btn(x.v)).join('')}</div>`}</section>`; };
+    return `<section><div class="ch"><h4>${title}</h4><button class="tbtn" type="button" data-more="${k}" aria-expanded="${more[k]}">${more[k] ? 'Show less' : 'Show more'}</button></div>${more[k] ? sets(all, id, G, btn) : `<div class="${id}">${can.filter(x => pick.includes(x.g)).map(x => btn(x.v)).join('')}</div>`}</section>`; };
   $('sTheme').innerHTML = `<div class="tn"><svg viewBox="0 0 1024 1024" aria-hidden="true">${owlSw('now', ct[9]).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg><b>${esc(ct[1])}</b></div>
     ${part('b', 'Background', BASES.map(b => ({g:b[0], on:true, v:b})), 'tb', BGROUPS, ([bid, bn, bg,, line]) => `<button data-b="${bid}" aria-pressed="${ct[11] === bid}" title="${esc(bn)}" aria-label="${esc(bn)} background" style="background:linear-gradient(135deg,${bg} 50%,${line} 50%)"></button>`, ct[11], 36, 1)}
     ${part('t', 'Logo colour', ACCENTS.map(a => { const t = THEMES.find(t => t[0] === `${a[0]}-${ct[11]}`); return {g:a[0], on:!!t, v:t}; }), 'ta', AGROUPS, t => `<button data-t="${t[0]}" aria-pressed="${ct[0] === t[0]}" title="${esc(t[12])}" aria-label="${esc(t[12])}" style="background:${t[2]}">${owlSw(t[0], t[9])}</button>`, ct[0].split('-')[0], 44, 2)}`;
@@ -1354,8 +1367,8 @@ function drawMe() {
       <button class="gbtn" id="acG">${GLOGO}<span>Continue with Google</span></button><p class="fine">Owlstreet gets your name, email address and picture from Google. <a href="#about=account">What is kept, and how to delete it</a></p>`
     : sure ? '<p>This deletes your account and the settings saved in it, for good. Your colours stay in this browser, and you can sign in again at any time.</p>'
     : ed ? `<div class="who"><span class="avt" style="${look}" aria-hidden="true">${l}</span><label>Name<input id="acNm" maxlength="30" autocomplete="off" spellcheck="false" placeholder="${esc(me.n)}" value="${esc(me.nm || '')}"></label></div>
-      <div class="pch"><span>Picture colours</span><button data-p="" aria-pressed="${!a}">Same as the site</button></div>
-      <div class="pcs">${ACCENTS.map(x => `<button data-p="${x[0]}" aria-pressed="${x === a}" title="${esc(x[1])}" aria-label="${esc(x[1])}" style="background:${picBg(x[3])}"></button>`).join('')}</div>`
+      <div class="pch"><span>Picture colours</span><span class="pcb"><button data-p="" aria-pressed="${!a}">Same as the site</button><button type="button" id="pcMore" aria-expanded="${pcMore}">${pcMore ? 'Show less' : 'Show more'}</button></span></div>
+      <div class="pcs">${pcList(a)}</div>`
     : `<div class="who"><span class="avt" style="${look}" aria-hidden="true">${l}</span><div><b>${esc(nm)}</b><span>${esc(mail)}</span></div><button id="acEd" aria-label="Change your name and picture" title="Change your name and picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span>Edit</span></button></div>
       <p class="kept${ok ? '' : ' no'}">${ok ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'}<span>${ok ? 'Your name, colours, time zone and clock are saved to your account.' : navigator.onLine ? 'Saving your settings…' : 'Not saved yet. They will be when you’re back online.'}</span></p>
       <p class="fine"><button class="lnk" id="acSet">Change colours</button> · <a href="#about=account">What is kept, and how to delete it</a></p>
@@ -1363,7 +1376,12 @@ function drawMe() {
   $('acF').hidden = !me;
   $('acF').innerHTML = !me ? '' : ed ? '<button id="acRe">Reset</button><button class="pri" id="acDn">Done</button>' : sure ? '<button id="acNo">Cancel</button><button class="pri" id="acYes">Delete for good</button>' : '<button id="acOut">Sign out</button><button class="pri" id="acGo">Continue</button>';
 }
-const openMe = del => { sure = del; ed = false; $('acMsg').textContent = ''; drawMe(); closeDlg(); $('acDlg').showModal(); fb().then(() => { if (me) pull(); }, () => {}); };
+// The picture colours: the best 14 first (two rows on a phone), all of them after Show more; the one in use is always shown.
+let pcMore = false;
+const pcList = a => { let l = pcMore ? ACCENTS : [...FEW.t.map(g => ACCENTS.find(x => x[0] === g)).filter(Boolean), ...ACCENTS.filter(x => !FEW.t.includes(x[0]))].slice(0, 14);
+  if (!pcMore && a && !l.includes(a)) l[l.length - 1] = a;
+  return l.map(x => `<button data-p="${x[0]}" aria-pressed="${x === a}" title="${esc(x[1])}" aria-label="${esc(x[1])}" style="background:${picBg(x[3])}"></button>`).join(''); };
+const openMe = del => { sure = del; ed = false; pcMore = false; $('acMsg').textContent = ''; drawMe(); closeDlg(); $('acDlg').showModal(); fb().then(() => { if (me) pull(); }, () => {}); };
 $('me').onclick = () => openMe(false);
 $('abDel').onclick = () => openMe(!!me);  // signed out: the sign-in window, to show whose account it is
 $('acX').onclick = () => $('acDlg').close();
@@ -1374,6 +1392,7 @@ $('acDlg').addEventListener('click', e => {
   else if (is === 'acG') signIn(b); else if (is === 'acOut') signOut(); else if (is === 'acYes') erase(b);
   else if (is === 'acEd' || is === 'acDn') { ed = is === 'acEd'; drawMe(); $(!ed ? 'acGo' : matchMedia('(pointer:fine)').matches ? 'acNm' : 'acDn').focus({preventScroll:true}); $('acDlg').scrollTop = 0; }
   else if (is === 'acRe') { $('acNm').value = ''; setMe({...me, nm:'', pc:''}); keepS(); }
+  else if (is === 'pcMore') { pcMore = !pcMore; $('acB').querySelector('.pcs').innerHTML = pcList(ACCENTS.find(x => x[0] === me.pc)); b.textContent = pcMore ? 'Show less' : 'Show more'; b.setAttribute('aria-expanded', pcMore); }
   else if (b?.dataset.p !== undefined) { setMe({...me, pc:b.dataset.p}); keepS(); }
   else if (is === 'acSet') { $('acDlg').close(); openSet(); }
 });
@@ -1994,8 +2013,11 @@ const hc = v => v?.length > 1 ? (v.at(-1) / v[0] - 1) * 100 : null;
 function market() {
   one();
   const T = TRS.some(t => t[0] === ST.tr) ? ST.tr : 'd';
-  let html = `<thead><tr><th>Market</th><th>Last</th>${TRS.map(([k, , n]) => `<th${k === T ? ' class="on"' : ''}>${n}</th>`).join('')}`
-    + `<th><span class="trh">Trend<span class="seg" role="group" aria-label="Trend period">${TRS.map(([k, a, n]) => `<button type="button" data-tr="${k}" aria-pressed="${k === T}" aria-label="${n} trend" title="${n}">${a}</button>`).join('')}</span></span></th><th>As of</th></tr></thead><tbody>`;
+  // On a phone the table shows one change at a time, picked with the buttons above it (#mkP); the trend and date columns are left out.
+  $('mk').className = `mk t-${T}`;
+  $('mkP').innerHTML = TRS.map(([k, a, n]) => `<button type="button" data-tr="${k}" aria-pressed="${k === T}" aria-label="Change over ${n}">${a}</button>`).join('');
+  let html = `<thead><tr><th>Market</th><th>Last</th>${TRS.map(([k, , n]) => `<th class="c${k}${k === T ? ' on' : ''}">${n}</th>`).join('')}`
+    + `<th class="tr"><span class="trh">Trend<span class="seg" role="group" aria-label="Trend period">${TRS.map(([k, a, n]) => `<button type="button" data-tr="${k}" aria-pressed="${k === T}" aria-label="${n} trend" title="${n}">${a}</button>`).join('')}</span></span></th><th class="asof">As of</th></tr></thead><tbody>`;
   const group = ([g, xs]) => {
     const ok = xs.filter(x => x.s?.length > 1); if (!ok.length) return;
     html += `<tr class="g"><td colspan="8">${esc(g)}</td></tr>`;
@@ -2010,8 +2032,8 @@ function market() {
       const [tv, tr] = {d:[dv, d], w:[wv, wk], m:[since(s, 30), m], y:[since(s, 365), y]}[T];
       const f = v => x.rate ? pts(v) : pct(v);
       html += `<tr class="go" data-s="${esc(keyOf(x.n))}"><td class="nm"><a href="#market=${esc(keyOf(x.n))}" title="Open the chart">${esc(x.n)}</a><span>${esc(x.by)}${x.unit && !x.rate ? ', ' + esc(x.unit) : ''}</span></td><td><b>${esc(num((h1 || hh)?.at(-1) ?? l[1], x.dp))}${x.rate ? '%' : ''}</b></td>
-        <td class="${cls(d)}">${f(d)}</td><td class="${cls(wk)}">${f(wk)}</td><td class="${cls(m)}">${f(m)}</td><td class="${cls(y)}">${f(y)}</td>
-        <td>${line(tv, tr)}</td><td style="color:var(--mute)">${h1 || hh ? esc(ago(x.at || D.at?.crypto)) : esc(kFmt(l[0], {month:'short', day:'numeric'}))}</td></tr>`;
+        <td class="cd ${cls(d)}">${f(d)}</td><td class="cw ${cls(wk)}">${f(wk)}</td><td class="cm ${cls(m)}">${f(m)}</td><td class="cy ${cls(y)}">${f(y)}</td>
+        <td class="tr">${line(tv, tr)}</td><td class="asof" style="color:var(--mute)">${h1 || hh ? esc(ago(x.at || D.at?.crypto)) : esc(kFmt(l[0], {month:'short', day:'numeric'}))}</td></tr>`;
     }
   };
   MK.slice(0, -1).forEach(group);
@@ -2022,14 +2044,15 @@ function market() {
       const hh = H7[c.id], hs = CH[c.id]?.length ? [...CH[c.id], [CH[c.id].at(-1)[0], c.price]] : null;
       const cm = days => { const b = hs && back(hs, days); return b ? (c.price / b - 1) * 100 : null; }, m = cm(30), y = cm(365);
       const [tv, tr] = {d:[D1[c.id] || hh?.slice(-25), c.ch24], w:[hh?.length > 150 ? hh : hs && since(hs, 7), c.ch7], m:[hs && since(hs, 30), m], y:[hs && since(hs, 365), y]}[T];
-      html += `<tr class="go" data-s="${esc(c.sym)}USD"><td class="nm"><a href="#market=${esc(c.sym)}USD" title="Open the chart">${esc(c.name)} (${esc(c.sym)})</a><span>CoinGecko, US dollars</span></td><td><b>$${esc(num(c.price))}</b></td><td class="${cls(c.ch24)}">${pct(c.ch24)}</td>
-      <td class="${cls(c.ch7)}">${pct(c.ch7)}</td><td class="${cls(m)}">${pct(m)}</td><td class="${cls(y)}">${pct(y)}</td><td>${line(tv, tr)}</td><td style="color:var(--mute)">${esc(ago(D.at?.crypto))}</td></tr>`;
+      html += `<tr class="go" data-s="${esc(c.sym)}USD"><td class="nm"><a href="#market=${esc(c.sym)}USD" title="Open the chart">${esc(c.name)} (${esc(c.sym)})</a><span>CoinGecko, US dollars</span></td><td><b>$${esc(num(c.price))}</b></td><td class="cd ${cls(c.ch24)}">${pct(c.ch24)}</td>
+      <td class="cw ${cls(c.ch7)}">${pct(c.ch7)}</td><td class="cm ${cls(m)}">${pct(m)}</td><td class="cy ${cls(y)}">${pct(y)}</td><td class="tr">${line(tv, tr)}</td><td class="asof" style="color:var(--mute)">${esc(ago(D.at?.crypto))}</td></tr>`;
     }
   }
   group(MK.at(-1));  // the yields are last, under the coins
   $('mk').innerHTML = html + '</tbody>';
   $('mkAt').textContent = `Updated ${ago(D.built || D.at?.fx)}`;
 }
+$('mkP').onclick = e => { const b = e.target.closest('[data-tr]'); if (!b) return; ST.tr = b.dataset.tr; save(); market(); $('mkP').querySelector(`[data-tr="${ST.tr}"]`)?.focus({preventScroll:true}); };
 $('mk').addEventListener('click', e => { const g = e.target.closest('tr.go'); if (g && !e.target.closest('a') && !getSelection().toString()) location.hash = '#market=' + g.dataset.s; const b = e.target.closest('[data-tr]'); if (!b) return; ST.tr = b.dataset.tr; save(); market(); $('mk').querySelector(`[data-tr="${ST.tr}"]`)?.focus({preventScroll:true}); });
 
 // ---------- app and alerts ----------
