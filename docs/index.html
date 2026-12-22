@@ -73,7 +73,7 @@ main{padding:24px 0 40px}
 /* cards and controls */
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .bhead{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
-.bhead h1,.bhead h2{font-size:22px;margin-right:4px}.coh{margin-bottom:14px}.coh .bhead{border-bottom:0}
+.bhead h1,.bhead h2{font-size:22px;margin-right:4px}.coh{margin-bottom:0;border-bottom:0;border-radius:14px 14px 0 0}.coh+.box{border-top-left-radius:0;border-top-right-radius:0;margin-top:0}.coh+.box::before{display:none}.coh .bhead{border-bottom:0}
 .view{display:none}.view.on{display:block}
 .note{color:var(--mute);font-size:13px;margin:12px 2px 0}
 .tbtn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;white-space:nowrap;color:var(--mute);font-size:13px}
