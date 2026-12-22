@@ -527,7 +527,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
   <!-- NEWS -->
   <section class="view" id="v-news">
     <div class="box">
-      <div class="bhead"><h1>News</h1><div class="pill sm" id="nTabs" role="group" aria-label="Show"></div>
+      <div class="bhead"><h1>News</h1><span class="note" style="margin:0" id="nAt"></span><div class="pill sm" id="nTabs" role="group" aria-label="Show"></div>
         <div class="tools"><label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="nQ" placeholder="Search headlines" aria-label="Search headlines"></label></div></div>
       <div id="nFeat"></div>
       <div id="nSub" hidden><div class="pill sm" role="group" aria-label="Whose posts"></div></div>
@@ -1482,17 +1482,21 @@ let nTab = 'all', nWho = 'all', nShow = 60;
 const nDay = (d, long) => { const t0 = today(); return d === t0 ? 'Today' : d === addDays(t0, -1) ? 'Yesterday' : kFmt(d, long ? {weekday:'long', month:'long', day:'numeric'} : {month:'short', day:'numeric'}); };
 const ARROW = '<span class="go" title="Open at the source" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>';
 function news() {
-  newsItems();
+  newsItems(); $('nAt').textContent = `Updated ${ago(D.at?.news || D.built)}`;
   const q = $('nQ').value.trim().toLowerCase();
   const n0 = k => NEWS.filter(n => inTab(n, k)).length;
   $('nTabs').innerHTML = Object.entries(NTABS).map(([k, l]) => `<button data-t="${k}" aria-pressed="${nTab === k}">${l} <span class="mute">${n0(k)}</span></button>`).join('');
   $('nSub').hidden = nTab !== 'firm';
   $('nSub').firstChild.innerHTML = Object.entries({all:'All', ...FIRM}).map(([k, l]) => `<button data-w="${k}" aria-pressed="${nWho === k}">${l} <span class="mute">${NEWS.filter(n => k === 'all' ? FIRM[n.kind] : n.kind === k).length}</span></button>`).join('');
-  // Three cards when nothing is searched: the president's newest speech, a government's and a central bank's news, or in
-  // one of those tabs the newest from three sources, the president still first among the speeches.
-  const pres = NEWS.find(n => n.src === 'wh' && n.kind === 'talk'), one = k => NEWS.find(n => n.kind === k);
-  const feat = q || !NTOP[nTab] ? [] : (nTab === 'all' ? [pres || one('talk'), one('gov'), one('bank')] : [nTab === 'talk' && pres, ...NEWS.filter(n => n.kind === nTab)])
-    .filter(Boolean).filter((n, i, a) => nTab === 'all' || a.findIndex(x => x.src === n.src) === i).slice(0, 3);
+  // Three cards when nothing is searched: the newest from three sources, newest first. The last 3 days with a picture
+  // come first, then the last 3 days without one, then older news only if there still aren't three.
+  const feat = [];
+  if (!q && NTOP[nTab]) {
+    const pool = NEWS.filter(n => nTab === 'all' ? ['talk', 'gov', 'bank', 'stats'].includes(n.kind) : n.kind === nTab), win = addDays(today(), -2);
+    const add = l => l.forEach(n => feat.length < 3 && !feat.some(x => x === n || x.src === n.src) && feat.push(n));
+    add(pool.filter(n => n.day >= win && n.img)); add(pool.filter(n => n.day >= win)); add(pool);
+    feat.sort((a, b) => b.day.localeCompare(a.day) || (b.d ? +b.d : 0) - (a.d ? +a.d : 0));
+  }
   $('nFeat').innerHTML = feat.length ? `<div class="nfeat"><h2>${NTOP[nTab]}</h2><div class="nfg">${feat.map(n => `<a class="nf" href="${esc(n.url)}" target="_blank" rel="noopener">${n.img ? `<img src="pics/${esc(n.img)}.jpg" width="640" height="360" alt="" onerror="this.remove()">` : ''}
       <span class="kind k-${n.kind}">${esc(n.who)}</span><b>${esc(n.title)}</b><span class="m">${n.ccy ? `<span class="ccy">${esc(n.ccy)}</span>` : ''}${esc(nDay(n.day))}${n.d ? ', ' + esc(tFmt(n.d)) : ''}</span></a>`).join('')}</div></div>` : '';
   const all = NEWS.filter(n => inTab(n, nTab) && (nTab !== 'firm' || nWho === 'all' || n.kind === nWho) && (!q || `${n.title} ${n.who} ${n.chip} ${n.ccy} ${FIRM[n.kind] || ''}`.toLowerCase().includes(q)));
