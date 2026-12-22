@@ -53,22 +53,25 @@ def economic():
     return calendar_sources.build(get, old)
 
 
+HIST_FX = ("USD", "JPY", "GBP", "CHF", "AUD", "NZD", "CAD")
+
+
 def ecb():
     z = zipfile.ZipFile(io.BytesIO(get("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip")))
     text = z.read(z.namelist()[0]).decode()
     rd = list(csv.DictReader(io.StringIO(text)))
     keep = [k.strip() for k in rd[0].keys() if k.strip() and k.strip() != "Date"]
-    cutoff = (dt.date.today() - dt.timedelta(days=3 * 365)).isoformat()
     series = {k: [] for k in keep}
     for r in rd:
         d = r["Date"].strip()
-        if d < cutoff:
-            continue
         for k in keep:
             v = (r.get(k) or r.get(" " + k) or "").strip()
             if v and v != "N/A":
                 series[k].append([d, float(v)])
-    return {k: sorted(v) for k, v in series.items() if len(v) > 100}
+    # Every day since 1999 for the currencies the Market page lists, for its charts' All time (hist.json); data.js keeps 3 years.
+    json.dump({k: sorted(series[k]) for k in HIST_FX if series.get(k)}, open(os.path.join(CACHE, "fx_full.json"), "w"))
+    cutoff = (dt.date.today() - dt.timedelta(days=3 * 365)).isoformat()
+    return {k: sorted(x for x in v if x[0] >= cutoff) for k, v in series.items() if len(v) > 100}
 
 
 def crypto():
@@ -191,6 +194,51 @@ def yields():
 
 
 
+
+
+def history(data):
+    """docs/hist.json, which the Market page loads only for a chart's All time: every ECB reference rate since 1999,
+    the Treasury's daily yields since 1990 (3-month bills since 2002) and the coins' and the gold and silver tokens'
+    daily prices. CoinGecko's free feed only goes back 365 days, so those are kept from run to run and grow by a day
+    each day. Each part keeps its last copy when its source doesn't answer."""
+    load = lambda n: json.load(open(os.path.join(CACHE, n))) if os.path.exists(os.path.join(CACHE, n)) else {}
+    fx = load("fx_full.json")
+    ys = {k: dict(v) for k, v in load("yields_full.json").items()}
+    for sid, v in (data.get("fred") or {}).items():
+        ys.setdefault(sid, {}).update(dict(v["s"]))
+    # The years still missing, newest first: about 60 small tables the first time, then none.
+    years = sorted({int(d[:4]) for d in ys.get("DGS10", {})})
+    first = years[0] if years else dt.date.today().year
+    for y in range(first - 1, 1989, -1):
+        try:
+            for kind, cols in [("yield_curve", {"DGS2": "2 Yr", "DGS10": "10 Yr", "DGS30": "30 Yr"}), ("bill_rates", {"DTB3": "13 WEEKS BANK DISCOUNT"})]:
+                if kind == "bill_rates" and y < 2002:
+                    continue  # the Treasury's daily bill rates start in 2002
+                time.sleep(1)
+                text = get(f"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{y}/all?type=daily_treasury_{kind}&field_tdr_date_value={y}&page&_format=csv", tries=2).decode()
+                for row in csv.DictReader(io.StringIO(text)):
+                    m, d, yy = row["Date"].split("/")
+                    for sid, col in cols.items():
+                        if row.get(col):
+                            ys.setdefault(sid, {})[f"{yy}-{m}-{d}"] = float(row[col])
+                    if kind == "yield_curve" and row.get("2 Yr") and row.get("10 Yr"):
+                        ys.setdefault("T10Y2Y", {})[f"{yy}-{m}-{d}"] = round(float(row["10 Yr"]) - float(row["2 Yr"]), 2)
+        except Exception as e:
+            print("  history skip yields", y, e, file=sys.stderr)
+            break
+    json.dump({k: sorted(v.items()) for k, v in ys.items()}, open(os.path.join(CACHE, "yields_full.json"), "w"))
+    coins = {k: dict(v) for k, v in load("coins_full.json").items()}
+    for cid, v in (data.get("coin_hist") or {}).items():
+        coins.setdefault(cid, {}).update(dict(v))
+    json.dump({k: sorted(v.items()) for k, v in coins.items()}, open(os.path.join(CACHE, "coins_full.json"), "w"))
+    # Compact: one list of days per part, and per market its value on each of those days (null where there is none).
+    def pack(series):
+        days = sorted({d for s in series.values() for d in s})
+        return {"days": days, "v": {k: [s.get(d) for d in days] for k, s in series.items()}}
+    out = {"fx": pack({k: dict(v) for k, v in fx.items()}), "y": pack(ys), "c": pack(coins)}
+    with open(os.path.join(HERE, "docs", "hist.json"), "w") as f:
+        json.dump(out, f, separators=(",", ":"))
+    print("history", {k: v["days"][0] if v["days"] else None for k, v in out.items()}, file=sys.stderr)
 
 
 def after_split(rows):
@@ -1569,6 +1617,10 @@ def main():
     data["pics"] = list(PICS.values())
     with open(OUT, "w") as f:
         f.write("window.OWL=" + json.dumps(data, separators=(",", ":")) + ";\n")
+    try:
+        history(data)
+    except Exception as e:
+        print("  FAILED history", e, file=sys.stderr)
     names = section("stocks", stocks, 24 * 7)["v"]
     if names:  # the names more_companies() uses
         with open(os.path.join(HERE, "docs", "stocks.json"), "w", encoding="utf-8") as f:

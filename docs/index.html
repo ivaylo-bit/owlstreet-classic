@@ -185,8 +185,14 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .mk tbody tr:not(.g):hover td{background:color-mix(in srgb,var(--chip) 70%,transparent)}
 .mk .nm a{display:block;font-weight:500;font-size:14px;color:inherit}.mk .go{cursor:pointer}.mk .go:hover .nm a{text-decoration:underline;text-underline-offset:3px}.mk .nm span{font-size:12px;color:var(--mute)}
 .mk svg{display:block;margin-left:auto}
-.mk th.on{color:var(--at)}.mkp.pill{display:none}
-@media(max-width:760px){.mkp.pill{display:inline-flex;width:max-content;margin:0 0 10px 12px}.mk{width:100%}.mk th:first-child,.mk td:first-child{width:100%;max-width:0}.mk .cd,.mk .cw,.mk .cm,.mk .cy{display:none}.mk .tr,.mk .asof{display:none}
+.mk th.on{color:var(--at)}.mkp.pill{display:none}.mkm{display:none}
+@media(max-width:760px){.mk th.pk{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer;touch-action:manipulation}.mk th.pk .ar{display:inline-block;margin-left:4px;vertical-align:-1px}
+  .mkm{position:fixed;z-index:60;display:flex;flex-direction:column;gap:2px;padding:5px;min-width:128px;background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 32px rgba(0,0,0,.35);transform-origin:bottom right;animation:mkm .16s ease-out}
+  .mkm[hidden]{display:none}.mkm.dn{transform-origin:top right}
+  .mkm button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:9px 18px;border-radius:999px;text-align:left;white-space:nowrap;-webkit-user-select:none;user-select:none}
+  .mkm button[aria-selected=true]{background:var(--silver);color:var(--on)}}
+@keyframes mkm{from{opacity:0;transform:scale(.85)}}@media(prefers-reduced-motion:reduce){.mkm{animation:none}}
+@media(max-width:760px){.mk{width:100%}.mk th:first-child,.mk td:first-child{width:100%;max-width:0}.mk .cd,.mk .cw,.mk .cm,.mk .cy{display:none}.mk .tr,.mk .asof{display:none}
   .mk.t-d .cd,.mk.t-w .cw,.mk.t-m .cm,.mk.t-y .cy{display:table-cell}.mk td:first-child{overflow:hidden}.mk tr.g td{max-width:none}.mk .nm span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mk .nm a{overflow:hidden;text-overflow:ellipsis}}
 .trh{display:inline-flex;align-items:center;gap:8px}
 .seg{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
@@ -463,7 +469,7 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
 #off{padding:6px 18px;text-align:center;font-size:13px;background:var(--chip);color:var(--ink);border-top:1px solid var(--line)}
 .sr.al{flex-wrap:wrap}#appB p{font-size:14px;color:var(--ink)}#appB ol{margin:0;padding-left:22px}#appB li{padding:5px 0;font-size:15px}#appB li::marker{color:var(--amber);font-weight:600}#appB svg{width:18px;height:18px;vertical-align:-3px}#appB .mute{margin:12px 0 0;font-size:13px;color:var(--mute)}
 @media(max-width:760px){.r.er{grid-template-columns:66px minmax(0,1fr) auto 34px;grid-template-areas:"c e f d" "c e g d"}.er .c-cur{flex-direction:column;align-items:flex-start;gap:5px;padding-left:8px}.er .c-act{grid-area:f;align-self:end;padding-bottom:0}.er .c-prev{grid-area:g;align-self:start;padding-top:2px!important}.er .c-act,.er .c-prev{text-align:right;justify-self:end}.er .c-act::before,.er .c-prev::before{content:none!important}.er .c-act small,.er .c-prev small{display:inline;margin-left:5px}
-  .find{margin:0}.find .srch input{width:100%}.fres{left:0;right:0;width:auto}.fres li{grid-template-columns:88px minmax(0,1fr) auto}#mOne{padding:12px}#oSt{grid-template-columns:1fr 1fr;justify-content:stretch;gap:10px 16px}#oSt b{font-size:15px}.obar .pill{gap:4px}#oR button{padding:4px 9px}#oCh{height:330px}}
+  .find{margin:0}.find .srch input{width:100%}.fres{left:0;right:0;width:auto}.fres li{grid-template-columns:88px minmax(0,1fr) auto}#mOne{padding:12px}#oSt{grid-template-columns:1fr 1fr;justify-content:stretch;gap:10px 16px}#oSt b{font-size:15px}.obar .pill{gap:4px}#oR{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}#oR button{padding:4px 6px;white-space:nowrap}#oCh{height:330px}}
 /* A few accents in the logo's colour. --amber is the logo's main colour and --silver its gradient, both from the chosen style;
    --at is that colour nudged toward the text colour, so text in it stays easy to read on light and dark styles. */
 :root{--at:color-mix(in srgb,var(--amber) 78%,var(--ink))}
@@ -1981,7 +1987,7 @@ addEventListener('resize', () => { if ($('v-companies').classList.contains('on')
 const FX1 = D.fx_1d || {};
 const FX = D.fx || {}, usdM = new Map((FX.USD || []).map(([d, v]) => [d, v]));
 const pairOf = (c, inv) => (FX[c] || []).map(([d, v]) => { const u = usdM.get(d); return u ? [d, inv ? u / v : v / u] : null; }).filter(Boolean);
-const FRED = Object.values(D.fred || {});
+const FRED = Object.entries(D.fred || {}).map(([id, v]) => ({...v, id}));
 const CH = D.coin_hist || {};  // gold and silver: tokens backed by one ounce each, as on the main site
 const STABLE = /^(USDT|USDC|USDS|USDE|DAI|FDUSD|PYUSD|USD1|BUIDL|LEO|WBTC|STETH|WSTETH|WEETH|WBETH|FIGR_HELOC|BSC-USD|USDT0|SUSDE|CBBTC)$/;  // coins that only follow a currency or another coin
 const COIN8 = (D.coins || []).filter(c => !STABLE.test(c.sym)).slice(0, 8);
@@ -1990,7 +1996,7 @@ const MK = [
     ['EUR/GBP', FX.GBP, 4], ['EUR/JPY', FX.JPY, 2], ['EUR/CHF', FX.CHF, 4]].map(([n, s, dp]) => ({n, s, dp, h1:FX1[n], at:D.at?.crypto, by:FX1[n] ? 'CoinGecko (last 24 h), ECB reference rate' : 'ECB reference rate'}))],
   ['Metals', [{n:'Gold (XAU/USD)', s:CH['pax-gold'], day:'pax-gold', by:'CoinGecko, PAX Gold token (1 oz of gold)'}, {n:'Silver (XAG/USD)', s:CH['kinesis-silver'], day:'kinesis-silver', by:'CoinGecko, Kinesis Silver token (1 oz of silver)'}]],
   ['US Treasury yields', FRED.filter(v => v.group === 'Rates')],
-].map(([g, xs]) => [g, xs.map(x => x.n ? x : {n:x.name, s:x.s, by:x.own ? x.src : `${x.src ? x.src + ' via ' : ''}FRED`, unit:x.unit, rate:x.group === 'Rates', mo:String(x.unit || '').includes('monthly')})]);
+].map(([g, xs]) => [g, xs.map(x => x.n ? x : {n:x.name, id:x.id, s:x.s, by:x.own ? x.src : `${x.src ? x.src + ' via ' : ''}FRED`, unit:x.unit, rate:x.group === 'Rates', mo:String(x.unit || '').includes('monthly')})]);
 const pct = v => v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(2) + '%';
 const pts = v => v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(2);
 const cls = v => v > 0 ? 'up' : v < 0 ? 'down' : '';
@@ -2020,7 +2026,10 @@ function market() {
   // On a phone the table shows one change at a time, picked with the buttons above it (#mkP); the trend and date columns are left out.
   $('mk').className = `mk t-${T}`;
   $('mkP').innerHTML = TRS.map(([k, a, n]) => `<button type="button" data-tr="${k}" aria-pressed="${k === T}" aria-label="Change over ${n}">${a}</button>`).join('');
-  let html = `<thead><tr><th>Market</th><th>Last</th>${TRS.map(([k, , n]) => `<th class="c${k}${k === T ? ' on' : ''}">${n}</th>`).join('')}`
+  // On a phone the change column's heading is the switch: tap it, or hold it, and a list pops up (#mkM).
+  const pk = NARROW.matches ? ` pk" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false" title="Change over…` : '';
+  const AR = '<svg class="ar" viewBox="0 0 10 14" width="8" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 3-3 3 3M2 9l3 3 3-3"/></svg>';
+  let html = `<thead><tr><th>Market</th><th>Last</th>${TRS.map(([k, , n]) => `<th class="c${k}${k === T ? ' on' : ''}${k === T ? pk : ''}">${n}${k === T && pk ? AR : ''}</th>`).join('')}`
     + `<th class="tr"><span class="trh">Trend<span class="seg" role="group" aria-label="Trend period">${TRS.map(([k, a, n]) => `<button type="button" data-tr="${k}" aria-pressed="${k === T}" aria-label="${n} trend" title="${n}">${a}</button>`).join('')}</span></span></th><th class="asof">As of</th></tr></thead><tbody>`;
   const group = ([g, xs]) => {
     const ok = xs.filter(x => x.s?.length > 1); if (!ok.length) return;
@@ -2056,6 +2065,33 @@ function market() {
   $('mk').innerHTML = html + '</tbody>';
   $('mkAt').textContent = `Updated ${ago(D.built || D.at?.fx)}`;
 }
+// The phone's list of changes: it opens upwards from the heading (downwards when there's no room above), over the page.
+const mkM = document.createElement('div'); mkM.className = 'mkm'; mkM.id = 'mkM'; mkM.role = 'listbox'; mkM.hidden = true; mkM.setAttribute('aria-label', 'Change over'); document.body.append(mkM);
+const mkClose = () => { if (mkM.hidden) return; mkM.hidden = true; $('mk').querySelector('th.pk')?.setAttribute('aria-expanded', 'false'); };
+function mkOpen(th) {
+  const T = TRS.some(t => t[0] === ST.tr) ? ST.tr : 'd';
+  mkM.innerHTML = TRS.map(([k, , n]) => `<button type="button" role="option" data-tr="${k}" aria-selected="${k === T}">${n}</button>`).join('');
+  mkM.hidden = false; th.setAttribute('aria-expanded', 'true');
+  const r = th.getBoundingClientRect(), h = mkM.offsetHeight, up = r.top - h - 6 > 4;
+  mkM.classList.toggle('dn', !up); mkM.style.right = Math.max(8, innerWidth - r.right) + 'px';
+  mkM.style.top = (up ? r.top - h - 6 : r.bottom + 6) + 'px';
+  mkM.querySelector('[aria-selected=true]')?.focus({preventScroll:true});
+}
+{ let hold = 0, held = false;
+  const th = e => e.target.closest?.('th.pk');
+  $('mk').addEventListener('pointerdown', e => { const t = th(e); if (!t) return; held = false; clearTimeout(hold); hold = setTimeout(() => { held = true; mkOpen(t); }, 400); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(k => $('mk').addEventListener(k, () => clearTimeout(hold)));
+  $('mk').addEventListener('contextmenu', e => { if (th(e)) e.preventDefault(); });
+  $('mk').addEventListener('click', e => { const t = th(e); if (!t) return; e.stopPropagation(); if (held) { held = false; return; } mkM.hidden ? mkOpen(t) : mkClose(); }, true);
+  $('mk').addEventListener('keydown', e => { const t = th(e); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); mkOpen(t); } });
+}
+mkM.onclick = e => { const b = e.target.closest('[data-tr]'); if (!b) return; ST.tr = b.dataset.tr; save(); mkClose(); market(); $('mk').querySelector('th.pk')?.focus({preventScroll:true}); };
+mkM.onkeydown = e => { const l = [...mkM.querySelectorAll('button')], i = l.indexOf(document.activeElement);
+  if (e.key === 'Escape') { mkClose(); $('mk').querySelector('th.pk')?.focus({preventScroll:true}); }
+  else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); l[(i + (e.key === 'ArrowDown' ? 1 : l.length - 1)) % l.length]?.focus(); } };
+document.addEventListener('pointerdown', e => { if (!mkM.hidden && !mkM.contains(e.target) && !e.target.closest?.('th.pk')) mkClose(); });
+addEventListener('scroll', mkClose, {passive:true}); addEventListener('resize', mkClose); addEventListener('hashchange', mkClose);
+NARROW.addEventListener('change', () => { mkClose(); market(); });
 $('mkP').onclick = e => { const b = e.target.closest('[data-tr]'); if (!b) return; ST.tr = b.dataset.tr; save(); market(); $('mkP').querySelector(`[data-tr="${ST.tr}"]`)?.focus({preventScroll:true}); };
 $('mk').addEventListener('click', e => { const g = e.target.closest('tr.go'); if (g && !e.target.closest('a') && !getSelection().toString()) location.hash = '#market=' + g.dataset.s; const b = e.target.closest('[data-tr]'); if (!b) return; ST.tr = b.dataset.tr; save(); market(); $('mk').querySelector(`[data-tr="${ST.tr}"]`)?.focus({preventScroll:true}); });
 
@@ -2145,7 +2181,17 @@ if (SWR) {
 // o, on a market in the search: cg: its CoinGecko id, or fx: its two currencies, or d: its prices [[day, price]], with
 // mo for one price a month and rate for yields, which change in points; by and unit say whose prices they are.
 const RG = {'1D':1, '1W':7, '1M':30, '3M':91, '6M':182, '1Y':365, '3Y':1096, 'All':1e5};
-const oRanges = o => o.cg ? ['1D', '1W', '1M', '3M', '6M', '1Y'] : o.fx ? ['1D', '1W', '1M', '3M', '6M', '1Y', '3Y'] : o.mo ? ['1Y', '3Y', 'All'] : ['1M', '3M', '6M', '1Y', '3Y'];
+const RL = {'1D':'Daily', '1W':'Weekly', '1M':'Monthly', '3M':'Quarterly', '6M':'Half-yearly', '1Y':'Yearly', 'All':'All time'};
+const oRanges = o => o.cg || o.fx ? ['1D', '1W', '1M', '3M', '6M', '1Y', 'All'] : o.mo ? ['1Y', 'All'] : ['1M', '3M', '6M', '1Y', 'All'];
+// All time: hist.json, every day the sources give (built each hour, loaded only when a chart asks for it).
+let HIST = null;
+const hist = () => HIST ||= fetch('hist.json?v=' + encodeURIComponent(D.built || '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { HIST = null; throw e; });
+const hSer = (p, k) => p?.v?.[k] ? p.days.map((d, i) => [d, p.v[k][i]]).filter(x => x[1] != null) : null;
+async function oAll(o) {
+  const h = await hist().catch(() => null); if (!h) return null;
+  const s = o.fx ? fxDay(...o.fx, Object.fromEntries(Object.keys(h.fx?.v || {}).map(k => [k, hSer(h.fx, k)]))) : o.cg ? hSer(h.c, o.cg) : o.id ? hSer(h.y, o.id) : null;
+  return s?.length > 30 ? {d:s, all:true, ecb:!!o.fx, coin:!!o.cg, rate:o.rate, by:o.by, unit:o.unit} : null;
+}
 const cgLink = '<a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a>';
 // CoinGecko's free feed allows a few requests a minute, so each answer is kept for almost 2 minutes.
 // market_chart gives [time, price]; ohlc gives [end of the candle, open, high, low, close]. Times in seconds.
@@ -2170,7 +2216,7 @@ async function fxPts(a, b, days) {
   for (const [t, v] of y) { const k = Math.round(t / step); if (m.has(k) && !fxShut(k * step)) out.set(k * step, v / m.get(k)); }
   return [...out];
 }
-const fxDay = (a, b) => { const A = a === 'EUR' ? null : new Map(FX[a] || []); return b === 'EUR' ? [...A].map(([d, v]) => [d, 1 / v]) : (FX[b] || []).filter(([d]) => !A || A.has(d)).map(([d, v]) => [d, A ? v / A.get(d) : v]); };
+const fxDay = (a, b, F = FX) => { const A = a === 'EUR' ? null : new Map(F[a] || []); return b === 'EUR' ? [...A].map(([d, v]) => [d, 1 / v]) : (F[b] || []).filter(([d]) => !A || A.has(d)).map(([d, v]) => [d, A ? v / A.get(d) : v]); };
 // Candles from single prices: each opens at the last price before it and closes at its own last price, and its wicks
 // reach the highest and lowest price inside it. So a candle needs several prices: with one a day, the shortest is a week.
 const weekOf = d => { const t = new Date(d + 'T00:00Z'); t.setUTCDate(t.getUTCDate() - (t.getUTCDay() + 6) % 7); return t.toISOString().slice(0, 10); };
@@ -2187,9 +2233,10 @@ function candles(all, from, key) {
 // or the one before, to count the short change from; per: what one candle or price covers.
 async function oPrices(o, r, can) {
   const span = RG[r] * 864e2;
+  if (r === 'All' && !o.all) { const a = await oAll(o); if (a) return oPrices(a, r, can); }
   if (o.cg && can && r !== '3M') {
     // CoinGecko's own candles, with each period's true high and low, and the one still forming put together from shorter ones.
-    const dn = {'1D':1, '1W':7, '1M':30, '6M':180, '1Y':365}[r], size = dn === 1 ? 1800 : dn <= 30 ? 14400 : 345600;
+    const dn = {'1D':1, '1W':7, '1M':30, '6M':180, '1Y':365, 'All':365}[r], size = dn === 1 ? 1800 : dn <= 30 ? 14400 : 345600;
     const [big, small] = await Promise.all([cg('ohlc', o.cg, 'usd', dn), dn === 1 ? null : cg('ohlc', o.cg, 'usd', dn <= 30 ? 1 : 30)]);
     const end = big.at(-1)[0], rest = (small || []).filter(x => x[0] > end), rows = big.map(([t, open, high, low, close]) => ({time:t - size, open, high, low, close}));
     if (rest.length) rows.push({time:end, open:rest[0][1], high:Math.max(...rest.map(x => x[2])), low:Math.min(...rest.map(x => x[3])), close:rest.at(-1)[4]});
@@ -2205,8 +2252,8 @@ async function oPrices(o, r, can) {
     const d = {in:!(can && size === 864e2) && !far, ago:r === '1D' || far ? null : all.find(([t]) => t >= end - 864e2)?.[1], short:'24 h', at:end};
     return can ? {...d, rows:candles(all, pts[0][0], t => t - t % size), per:{1800:'30 minutes', 7200:'2 hours', 14400:'4 hours', 86400:'1 day'}[size]} : {...d, pts, per:five ? '5 minutes' : far ? 'day' : 'hour'};
   }
-  const s = o.fx ? fxDay(...o.fx) : o.d, k0 = addDays(s.at(-1)[0], -Math.min(RG[r], 36500)), from = s.find(x => x[0] >= k0)[0], per = o.mo ? 'quarter' : RG[r] > 365 ? 'month' : 'week';
-  const d = {day:s.at(-1)[0], ago:s.at(-2)?.[1], short:o.mo ? 'Month' : 'Day'};
+  const s = o.fx ? fxDay(...o.fx) : o.d, k0 = addDays(s.at(-1)[0], -Math.min(RG[r], 36500)), from = s.find(x => x[0] >= k0)[0], per = o.mo ? 'quarter' : RG[r] > 365 && s.at(-1)[0] > addDays(from, 1500) ? 'month' : 'week';
+  const d = {day:s.at(-1)[0], since:from, ecb:o.ecb, coin:o.coin, ago:s.at(-2)?.[1], short:o.mo ? 'Month' : 'Day'};
   return can ? {...d, per, rows:candles(s, from, per === 'week' ? weekOf : k => per === 'month' ? k.slice(0, 8) + '01' : k.slice(0, 5) + String(Math.floor((+k.slice(5, 7) - 1) / 3) * 3 + 1).padStart(2, '0') + '-01')}
     : {...d, per:o.mo ? 'month' : 'day', pts:s.filter(x => x[0] >= from)};
 }
@@ -2303,7 +2350,7 @@ async function own(x, again) {
   own.x = x;
   if (!again && OC?.key === key) return;
   const pills = (el, list, on) => { if (el.dataset.k !== list.join() + on) { el.dataset.k = list.join() + on; el.innerHTML = list.map(([k, l]) => `<button type="button" data-v="${k}" aria-pressed="${k === on}">${l}</button>`).join(''); } };
-  pills($('oR'), rs.map(k => [k, k]), r); pills($('oS'), [['candles', 'Candles'], ['area', 'Area'], ['line', 'Line']], ST.os);
+  pills($('oR'), rs.map(k => [k, RL[k]]), r); pills($('oS'), [['candles', 'Candles'], ['area', 'Area'], ['line', 'Line']], ST.os);
   const say = (m, b) => { $('oMsg').hidden = !m; $('oMsg').innerHTML = m ? `<p>${m}</p>${b ? '<button class="tbtn" id="oTry">Try again</button>' : ''}` : ''; };
   if (OC?.key !== key) { OC?.c.remove(); OC = null; $('oLg').innerHTML = ''; if ($('oSt').dataset.s !== x.s) $('oSt').innerHTML = ''; say('Loading prices…'); }
   const net = o.cg || (o.fx && RG[r] <= 91); let d;
@@ -2311,8 +2358,8 @@ async function own(x, again) {
     d = await oPrices(o, r, can).catch(e => { if (o.cg && RG[r] > 91 && CH[o.cg]?.length > 1) return oPrices({d:CH[o.cg]}, r, can); throw e; });
   } catch (e) {
     if (own.tok !== tok || again) return;
-    const days = o.fx ? ', or pick 6M or longer' : '';
-    say(!navigator.onLine ? `These prices need a connection${days && '. 6M or longer works without one'}.` : net ? `CoinGecko's free price feed didn't answer. It only takes a few requests a minute, so wait a moment and try again${days}.` : 'The chart could not be loaded.', true);
+    const days = o.fx ? ', or pick Half-yearly or longer' : '';
+    say(!navigator.onLine ? `These prices need a connection${days && '. Half-yearly or longer works without one'}.` : net ? `CoinGecko's free price feed didn't answer. It only takes a few requests a minute, so wait a moment and try again${days}.` : 'The chart could not be loaded.', true);
     $('oTry').onclick = () => own(x); $('oSt').innerHTML = ''; $('oNote').innerHTML = net ? cgLink + '.' : '';
     return;
   }
@@ -2322,7 +2369,7 @@ async function own(x, again) {
   const dp = oDp(last, o), f = n => n.toLocaleString('en-US', {minimumFractionDigits:dp, maximumFractionDigits:dp}) + (o.rate ? '%' : ''), cash = o.cg ? '$' : '';
   const ch = from => { const c = o.rate ? last - from : (last / from - 1) * 100; return `<b class="${cls(c)}">${o.rate ? pts(c) + ' points' : pct(c)}</b>`; };
   $('oSt').dataset.s = x.s;
-  $('oSt').innerHTML = [['Last', `<b>${cash}${f(last)}</b>`], d.ago ? [d.short + ' change', ch(d.ago)] : null, [(r === '1D' ? '24 h' : r === 'All' ? 'Whole period' : r) + ' change', ch(first)], [(r === '1D' ? '24 h' : r === 'All' ? 'Whole period' : r) + ' low and high', `<b>${f(lo)} – ${f(hi)}</b>`]]
+  $('oSt').innerHTML = [['Last', `<b>${cash}${f(last)}</b>`], d.ago ? [d.short + ' change', ch(d.ago)] : null, [(r === '1D' ? '24 h' : RL[r]) + ' change', ch(first)], [(r === '1D' ? '24 h' : RL[r]) + ' low and high', `<b>${f(lo)} – ${f(hi)}</b>`]]
     .filter(Boolean).map(([l, h]) => `<div><span>${l}</span>${h}</div>`).join('');
   let data = R || d.pts.map(([time, value]) => ({time, value}));
   if (d.in) data = zoned(data);
@@ -2335,7 +2382,7 @@ async function own(x, again) {
   if (!again) OC.c.fit();
   const at = d.at && new Date(d.at * 1000), when = at && esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, month:'short', day:'numeric'}).format(at) + ', ' + tFmt(at));
   $('oNote').innerHTML = [
-    !d.at ? `${o.mo ? 'Monthly' : 'Daily'} prices: ${o.fx ? "the ECB's reference rates" : esc(o.by || 'CoinGecko')}, latest ${esc(kFmt(d.day, o.mo ? {month:'long', year:'numeric'} : {month:'short', day:'numeric'}))}.${o.fx ? ' Pick 3M or shorter for prices through the day.' : ` ${o.mo ? 'Once a month' : 'Once a day'} is the finest this free source gives.`}`
+    !d.at ? `${o.mo ? 'Monthly' : 'Daily'} prices: ${o.fx || d.ecb ? "the ECB's reference rates" : esc(o.by || 'CoinGecko')}, ${r === 'All' ? `${esc(kFmt(d.since, {month:'short', day:'numeric', year:'numeric'}))} to ` : 'latest '}${esc(kFmt(d.day, o.mo ? {month:'long', year:'numeric'} : r === 'All' ? {month:'short', day:'numeric', year:'numeric'} : {month:'short', day:'numeric'}))}.${d.coin ? " CoinGecko's free feed only goes back a year, so Owlstreet keeps every day from then on." : o.fx || d.ecb ? ' Pick Quarterly or shorter for prices through the day.' : ` ${o.mo ? 'Once a month' : 'Once a day'} is the finest this free source gives.`}`
       : o.fx ? `Worked out from CoinGecko's exchange rates, within about 0.1% of traded rates, up to ${when}.` : `${o.by ? esc(o.by) + ', u' : 'CoinGecko, u'}p to ${when}.`,
     can ? `One candle covers ${/^\d/.test(d.per) ? d.per : 'a ' + d.per}. Filled candles rose, hollow candles fell.` : d.at ? `One price every ${d.per}.` : '',
     d.in ? `Times are ${esc(zName(TZ))} time.` : '', d.at ? cgLink + '.' : ''].filter(Boolean).join(' ');
@@ -2356,7 +2403,7 @@ const SHORT = {'Gold (XAU/USD)':['XAU/USD', 'Gold', 'gold xau'], 'Silver (XAG/US
 const keyOf = n => { const k = /^[A-Z]{3}\/[A-Z]{3}$/.test(n) ? n.replace('/', '') : SHORT[n]?.[0].includes('/') ? SHORT[n][0].replace('/', '') : n.replace(/\(.*?\)/g, '').trim().toUpperCase().replace(/[^A-Z0-9]+/g, '-'); return k.length < 6 ? k + '-PRICE' : k; };
 const OURS = MK.slice(1).flatMap(([g, xs]) => xs.filter(x => x.s?.length > 1).map(x => {
   const [c, n, a] = SHORT[x.n] || [x.n, x.rate ? 'US Treasury market' : g === 'Metals' ? 'Metal' : x.by, x.rate ? 'bond treasury yield' : ''];
-  return {s:keyOf(x.n), c, n, a, v:x.s.slice(x.mo ? -13 : -31).map(y => y[1]), k:x.rate ? 'Yield' : 'Commodity', o:x.day ? {cg:x.day, by:x.by} : {d:x.s, mo:x.mo, rate:x.rate, by:x.by, unit:x.rate ? '' : x.unit}}; }));
+  return {s:keyOf(x.n), c, n, a, v:x.s.slice(x.mo ? -13 : -31).map(y => y[1]), k:x.rate ? 'Yield' : 'Commodity', o:x.day ? {cg:x.day, by:x.by} : {d:x.s, id:x.id, mo:x.mo, rate:x.rate, by:x.by, unit:x.rate ? '' : x.unit}}; }));
 const KNOWN = [
   ...MK[0][1].filter(x => x.s?.length > 1).map(x => { const [a, b] = x.n.split('/'); return {s:a + b, c:x.n, n:`${FXN[a]} / ${FXN[b]}`, k:'Forex', a:'', v:x.s.slice(-31).map(y => y[1]), o:{fx:[a, b]}}; }),
   ...OURS,
