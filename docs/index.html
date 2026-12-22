@@ -13,9 +13,21 @@
 <link rel="canonical" href="https://owlstreet.net/"><link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="app/apple-180.png">
 <meta name="theme-color" content="#0A0A0B"><meta name="apple-mobile-web-app-title" content="Owlstreet">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* The fonts are served from this site (SIL Open Font License, see fonts/OFL-*.txt): Inter, Space Grotesk and JetBrains Mono. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/space-grotesk-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/space-grotesk-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* Owlstreet: the classic forex calendar layout (one dense table) in Owlstreet's own look.
    The colours come from the visitor's style (Settings, "Logo and colours"). */
 :root{color-scheme:dark;--bg:#0A0A0B;--panel:#141416;--line:#26272B;--ink:#ECEEF1;--mute:#8D929A;--amber:#C9CED6;--up:#2FBF71;--down:#F0524F;--hi:#F0524F;--md:#E0A030;--lo:#D8D06A;--chip:#1E1F23;--silver:linear-gradient(135deg,#F4F6F8 0%,#B9BFC8 45%,#DDE1E6 55%,#8A9099 100%);--on:#0A0A0B;--l1:#F4F6F8;--l2:#B9BFC8;--l3:#DDE1E6;--l4:#8A9099}
@@ -211,7 +223,9 @@ input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;margin:0}
 .seg button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
 .up{color:var(--up)}.down{color:var(--down)}
 .scroll{overflow-x:auto}
-#foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:12.5px;padding-top:16px;padding-bottom:30px}footer a{color:inherit}footer a:hover{color:var(--ink)}
+#foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:12.5px;padding-top:16px;padding-bottom:30px}footer a{color:inherit}
+#foot .disc{flex:1 0 100%;margin:4px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12px;line-height:1.5}
+#foot .run{white-space:nowrap}footer a:hover{color:var(--ink)}
 footer .abl{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 11px;border:1px solid color-mix(in srgb,var(--amber) 40%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--amber) 9%,transparent);color:var(--at);font-size:13px;font-weight:500;text-decoration:none;transition:border-color .15s,box-shadow .15s}
 footer .abl:hover,footer .abl:focus-visible{color:var(--at);border-color:var(--amber);box-shadow:0 0 14px color-mix(in srgb,var(--amber) 45%,transparent)}footer[data-on=about] .abl,footer:not([data-on=news]) #fPic{display:none}
 /* earnings calendar: six weeks in one frame, like the trading sessions */
@@ -633,7 +647,8 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
           <li><b>Traders registered:</b> the map on the Calendar page counts each signed-in account once, in the country its device's time zone and language point to. Everyone sees the totals, and other visitors cannot see who is in them. Deleting your account takes it off the count.</li>
           <li><b>Where:</b> with Google Firebase. Your settings are stored in the European Union. The sign-in itself is handled in the United States, where Google also keeps the internet address of sign-ins for a few weeks.</li>
           <li><b>Deleting it:</b> sign in, then <button class="lnk" id="abDel">delete your account</button>. Your settings and sign-in are removed right away, and from Google's backups within 180 days.</li>
-          <li>Without an account, your settings stay in your own browser and are not sent anywhere.</li></ul>
+          <li>Without an account, your settings stay in your own browser and are not sent anywhere.</li>
+          <li><b>Who runs it:</b> Ivaylo Kirov. Write to <span class="mlo"></span> about your data or anything else.</li></ul>
           <h3>More</h3><div class="src"><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase's privacy information</a><a href="https://github.com/ivaylo-bit/owlstreet-classic/issues" target="_blank" rel="noopener">Ask a question</a></div></section>
         <section id="abPics"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-4 3 2 4-4 5 5"/></svg>Picture credits</h2><p id="nCred"></p></section>
         <section id="abMail"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</h2><ul><li>Questions, mistakes in the data or ideas: write to us.</li></ul>
@@ -642,7 +657,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
     </div>
   </section>
 </main>
-<footer class="wrap" id="foot"><a class="abl" href="#about"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.1"/></svg>About and sources</a><a href="#about=pictures" id="fPic">Picture credits</a><span><a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a></span><span><a href="https://www.allinvestview.com/tools/ticker-logos/" target="_blank" rel="noopener">Logos by AllInvestView</a></span></footer>
+<footer class="wrap" id="foot"><a class="abl" href="#about"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.1"/></svg>About and sources</a><a href="#about=pictures" id="fPic">Picture credits</a><span><a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a></span><span><a href="https://www.allinvestview.com/tools/ticker-logos/" target="_blank" rel="noopener">Logos by AllInvestView</a></span><p class="disc">Owlstreet is for information only and is not investment advice. Data can be late or wrong, so check the official source before you trade. <span class="run">Run by Ivaylo Kirov · <span class="mlo"></span></span></p></footer>
 
 <dialog id="setDlg" aria-labelledby="setT">
   <div class="dh"><h2 id="setT">Settings</h2></div>
@@ -2501,7 +2516,9 @@ document.querySelector('.brand').onclick = e => {
 // The texts about the data and its sources have a page of their own, opened from the foot of every page.
 // The contact addresses are put together here, not written out in the page, so fewer spam robots find them.
 { const box = ['i.kirov', 'owlstreet.net', 'ivo.kirov1304', 'gm' + 'ail.com'];
-  $('abMails').innerHTML = [[box[0], box[1]], [box[2], box[3]]].map(([u, d]) => { const a = u + String.fromCharCode(64) + d; return `<a href="${'mail' + 'to:' + a}">${esc(a)}</a>`; }).join(''); }
+  const ml = (u, d) => { const a = u + String.fromCharCode(64) + d; return `<a href="${'mail' + 'to:' + a}">${esc(a)}</a>`; };
+  $('abMails').innerHTML = ml(box[0], box[1]) + ml(box[2], box[3]);
+  for (const s of document.querySelectorAll('.mlo')) s.innerHTML = ml(box[0], box[1]); }
 function about() {
   $('abTz').textContent = `Times are ${zName(TZ)} time (${zOff(TZ)})${isLocal(TZ) ? ', your local time' : ''}. You can change that in Settings.`;
   $('abAt').textContent = `Data built ${ago(D.built)}`;

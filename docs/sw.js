@@ -1,7 +1,6 @@
 // Owlstreet as an app: keeps a copy of the site so it opens without a connection, and handles clicks on its alerts.
 // The newest version always comes first. The saved copy is only used when there is no connection, or a very slow one.
 const C = 'owl-1', ROOT = new URL('./', location).pathname, HOME = new URL('./', location).href;
-const FONTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 addEventListener('install', e => {
   skipWaiting();
@@ -48,12 +47,11 @@ async function rest(e) {
 addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET') return;
-  if (FONTS.includes(u.hostname)) return e.respondWith(rest(e));
   if (u.origin !== location.origin || !u.pathname.startsWith(ROOT)) return;
   const f = u.pathname.slice(ROOT.length);
   if (r.mode === 'navigate') { if (!f || f === 'index.html') e.respondWith(page(e)); }
   else if (/^(data\.js|earnings\.json|reports\.json|co\/[A-Z-]+\.json)$/.test(f)) e.respondWith(data(e, f));
-  else if (/^(pics|app|logos)\/|^(logo\.svg|manifest\.webmanifest|world\.json)$/.test(f)) e.respondWith(rest(e));
+  else if (/^(pics|app|logos|fonts)\/|^(logo\.svg|manifest\.webmanifest|world\.json)$/.test(f)) e.respondWith(rest(e));
 });
 
 // A click on an alert opens the calendar, in the window that is already open if there is one.
