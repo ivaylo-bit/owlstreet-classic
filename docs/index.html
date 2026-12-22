@@ -632,6 +632,8 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
           <li>Without an account, your settings stay in your own browser and are not sent anywhere.</li></ul>
           <h3>More</h3><div class="src"><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase's privacy information</a><a href="https://github.com/ivaylo-bit/owlstreet-classic/issues" target="_blank" rel="noopener">Ask a question</a></div></section>
         <section id="abPics"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-4 3 2 4-4 5 5"/></svg>Picture credits</h2><p id="nCred"></p></section>
+        <section id="abMail"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</h2><ul><li>Questions, mistakes in the data or ideas: write to us.</li></ul>
+          <h3>Email</h3><div class="src" id="abMails"></div></section>
       </div>
     </div>
   </section>
@@ -2493,6 +2495,9 @@ document.querySelector('.brand').onclick = e => {
   scrollTo(0, 0);
 };
 // The texts about the data and its sources have a page of their own, opened from the foot of every page.
+// The contact addresses are put together here, not written out in the page, so fewer spam robots find them.
+{ const box = ['i.kirov', 'owlstreet.net', 'ivo.kirov1304', 'gm' + 'ail.com'];
+  $('abMails').innerHTML = [[box[0], box[1]], [box[2], box[3]]].map(([u, d]) => { const a = u + String.fromCharCode(64) + d; return `<a href="${'mail' + 'to:' + a}">${esc(a)}</a>`; }).join(''); }
 function about() {
   $('abTz').textContent = `Times are ${zName(TZ)} time (${zOff(TZ)})${isLocal(TZ) ? ', your local time' : ''}. You can change that in Settings.`;
   $('abAt').textContent = `Data built ${ago(D.built)}`;
