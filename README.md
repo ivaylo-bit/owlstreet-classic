@@ -1,7 +1,7 @@
 # Owlstreet
 
 A plain, table-first economic calendar with news and market prices, in Owlstreet's own look.
-Live at https://ivaylo-bit.github.io/owlstreet-classic/
+Live at https://owlstreet.net/ (the old address, ivaylo-bit.github.io/owlstreet-classic/, sends visitors there)
 
 - `docs/index.html` is the whole site (one page: Calendar, Companies, News, Market and Settings).
 - `docs/data.js` is the data snapshot, rebuilt by `build_data.py` (with `calendar_sources.py`).

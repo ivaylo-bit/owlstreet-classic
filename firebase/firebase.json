@@ -5,7 +5,7 @@
       "googleSignIn": {
         "oAuthBrandDisplayName": "Owlstreet",
         "supportEmail": "",
-        "authorizedRedirectUris": ["https://ivaylo-bit.github.io"]
+        "authorizedRedirectUris": ["https://owlstreet.net", "https://www.owlstreet.net", "https://ivaylo-bit.github.io"]
       }
     }
   },
