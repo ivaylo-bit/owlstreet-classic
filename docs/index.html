@@ -2309,6 +2309,23 @@ async function oAll(o) {
 const cgLink = '<a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a>';
 // CoinGecko's free feed allows a few requests a minute, so each answer is kept for almost 2 minutes.
 // market_chart gives [time, price]; ohlc gives [end of the candle, open, high, low, close]. Times in seconds.
+// Gold and silver are thinly traded tokens, and CoinGecko now and then shows a wrong price for an hour or so (silver at 67
+// instead of 42 on 23 Dec 2026). steady() leaves those out, like in build_data.py: the prices are cut where one jumps more than
+// lim from the one before, and only the parts in line with the longest one stay. v: the prices; gives which ones to keep.
+function steady(v, lim) {
+  const off = (a, b) => Math.max(a / b, b / a) > 1 + lim, parts = [], ok = v.map(() => false);
+  v.forEach((x, i) => i && !off(x, v[i - 1]) ? parts.at(-1)[1] = i : parts.push([i, i]));
+  const m = parts.reduce((b, p, i) => p[1] - p[0] > parts[b][1] - parts[b][0] ? i : b, 0), keep = p => ok.fill(true, p[0], p[1] + 1);
+  keep(parts[m]);
+  for (let i = m + 1, l = v[parts[m][1]]; i < parts.length; i++) if (!off(v[parts[i][0]], l)) { keep(parts[i]); l = v[parts[i][1]]; }
+  for (let i = m - 1, l = v[parts[m][0]]; i >= 0; i--) if (!off(v[parts[i][1]], l)) { keep(parts[i]); l = v[parts[i][0]]; }
+  return ok;
+}
+// The same for rows of [time, price] or [time, open, high, low, close]: a candle keeps the prices in it that are right.
+function steadyRows(rows, days) {
+  const n = rows[0].length - 1, ok = steady(rows.flatMap(r => r.slice(1)), days === 1 ? .12 : days <= 90 ? .2 : n > 1 ? .45 : .35);
+  return rows.map(([t, ...v], i) => { const g = v.filter((_, j) => ok[i * n + j]); return !g.length ? null : n > 1 ? [t, g[0], Math.max(...g), Math.min(...g), g.at(-1)] : [t, g[0]]; }).filter(Boolean);
+}
 const cgC = {};
 function cg(kind, id, cur, days) {
   const k = [kind, id, cur, days].join(), c = cgC[k];
@@ -2316,7 +2333,8 @@ function cg(kind, id, cur, days) {
   const p = fetch(`https://api.coingecko.com/api/v3/coins/${id}/${kind}?vs_currency=${cur}&days=${days}`).then(async r => {
     if (!r.ok) throw new Error(r.status);
     const j = await r.json(), rows = kind === 'ohlc' ? j : j.prices; if (!rows?.length) throw new Error('empty');
-    return rows.map(([t, ...v]) => [Math.floor(t / 1000), ...v]);
+    const out = rows.map(([t, ...v]) => [Math.floor(t / 1000), ...v]);
+    return id === 'pax-gold' || id === 'kinesis-silver' ? steadyRows(out, days) : out;
   });
   cgC[k] = {at:Date.now(), p}; p.catch(() => { if (cgC[k]?.p === p) delete cgC[k]; });
   return p;

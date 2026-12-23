@@ -148,6 +148,45 @@ def crypto():
     return keep_coins(coins, hist, hourly7, five, fx)
 
 
+def steady(v, lim):
+    """Which of these prices to keep. Gold and silver are thinly traded tokens, and CoinGecko now and then shows a wrong
+    price for an hour or so (silver at 67 instead of 42 on 23 Dec 2026). The prices are cut where one jumps more than lim
+    from the one before, and only the parts in line with the longest one stay. The same as steady() in docs/index.html."""
+    off = lambda a, b: max(a / b, b / a) > 1 + lim
+    parts = []
+    for i, x in enumerate(v):
+        if i and not off(x, v[i - 1]):
+            parts[-1][1] = i
+        else:
+            parts.append([i, i])
+    ok = [False] * len(v)
+    if not parts:
+        return ok
+    m = max(range(len(parts)), key=lambda i: parts[i][1] - parts[i][0])
+    for way, near, far in ((parts[m:], 0, 1), (parts[m::-1], 1, 0)):
+        last = v[parts[m][near]]
+        for p in way:
+            if not off(v[p[near]], last):
+                ok[p[0]:p[1] + 1] = [True] * (p[1] - p[0] + 1)
+                last = v[p[far]]
+    return ok
+
+
+def steady_metals(hist, hourly7, five):
+    """Takes the wrong prices out of gold and silver: every 5 minutes, every hour and every day. Today's price of the day
+    is the newest right one."""
+    for cid in ("pax-gold", "kinesis-silver"):
+        for part, lim in ((five, .12), (hourly7, .2)):
+            if part.get(cid):
+                part[cid] = [x for x, k in zip(part[cid], steady(part[cid], lim)) if k]
+        if hist.get(cid):
+            days = [list(x) for x in hist[cid]]
+            ok = steady([p for _, p in days], .35)
+            if not ok[-1] and five.get(cid):
+                days[-1][1], ok[-1] = five[cid][-1], True
+            hist[cid] = [x for x, k in zip(days, ok) if k]
+
+
 def keep_coins(coins, hist, hourly7, five, fx):
     """Fills what CoinGecko refused this time from earlier runs: the year of daily prices, and lines of the day that are under 3 hours old."""
     path, now = os.path.join(CACHE, "crypto.json"), dt.datetime.now(SOFIA)
@@ -163,6 +202,7 @@ def keep_coins(coins, hist, hourly7, five, fx):
             for k, v in had.items():
                 if k not in new and (k in shown or "/" in k) and age(k) < dt.timedelta(hours=3):
                     new[k], read[k] = v, was.get(k, old["at"])
+    steady_metals(hist, hourly7, five)
     return coins, hist, hourly7, five, fx, read
 
 
@@ -230,6 +270,9 @@ def history(data):
     coins = {k: dict(v) for k, v in load("coins_full.json").items()}
     for cid, v in (data.get("coin_hist") or {}).items():
         coins.setdefault(cid, {}).update(dict(v))
+        if cid in ("pax-gold", "kinesis-silver"):
+            days = sorted(coins[cid].items())
+            coins[cid] = dict(x for x, k in zip(days, steady([p for _, p in days], .35)) if k)
     json.dump({k: sorted(v.items()) for k, v in coins.items()}, open(os.path.join(CACHE, "coins_full.json"), "w"))
     # Compact: one list of days per part, and per market its value on each of those days (null where there is none).
     def pack(series):
