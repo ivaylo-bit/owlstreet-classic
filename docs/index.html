@@ -1695,15 +1695,16 @@ for (const ev of ['load', 'error']) document.addEventListener(ev, e => { const i
   // Five in a row: either the service has no logo for these, or it has had enough of us. One that it surely has tells which.
   const d = [...LOGO.values()].slice(0, 100).find(d => !LOGO_OK.has(d) && !LG.bad.has(d)), t = new Image(); if (!d) return;
   LG.sent.push(Date.now()); t.onload = () => { LG.no = 0; LOGO_OK.add(d); }; t.onerror = () => { LG.bad.add(d); try { localStorage.setItem('owl.nologo', Date.now() + 18e5); } catch {} }; t.src = LG.at + d; }, true);
-// The logos at the top of the company search are fetched when the Companies page opens, before anyone clicks the box: the 40 largest companies
-// of the section, three at a time. Only the first 12, which show at once, may take the last places in the 90. Only
+// The logos at the top of the company search are fetched when the Companies page opens, before anyone clicks the box: the 200 largest companies
+// of the section, three at a time, largest first (40 on a slow connection), for as long as the page is open. Only the first 12, which show at once, may take the last places in the 90. Only
 // these few, as the service doesn't want bulk downloads. The browser keeps them for a year. Not on a very slow connection or with data saving on.
 LG.warm = () => {
+  const run = LG.run = {};
   const c = navigator.connection; if (c?.saveData || /2g/.test(c?.effectiveType)) return;
-  const L = Object.keys(CO()).slice(0, 40).map(k => IP() ? IPO[k].cik : k).map(k => OWN.has(k) ? ['logos/' + k + '.webp', k] : LOGO.has(k) && !IP() ? [LG.at + LOGO.get(k), LOGO.get(k), 1] : 0).filter(x => x && !LOGO_OK.has(x[1]) && !LG.bad.has(x[1]) && !LG.asked.has(x[1]));
+  const L = Object.keys(CO()).slice(0, c?.effectiveType === '3g' ? 40 : 200).map(k => IP() ? IPO[k].cik : k).map(k => OWN.has(k) ? ['logos/' + k + '.webp', k] : LOGO.has(k) && !IP() ? [LG.at + LOGO.get(k), LOGO.get(k), 1] : 0).filter(x => x && !LOGO_OK.has(x[1]) && !LG.bad.has(x[1]) && !LG.asked.has(x[1]));
   const top = new Set(L.slice(0, 12)); let miss = 0;
   const next = () => {
-    if (miss > 2 || !L.length) return;
+    if (miss > 2 || !L.length || LG.run !== run || !$('v-companies').classList.contains('on')) return;
     if (L[0][2]) { if (LG.off()) return; LG.sent = LG.sent.filter(t => Date.now() - t < 1e4); if (LG.sent.length >= (top.has(L[0]) ? 90 : 60)) return setTimeout(next, 1000); }
     const [u, d, far] = L.shift(), t = new Image(); if (LOGO_OK.has(d) || LG.asked.has(d)) return next();
     LG.asked.add(d); if (far) LG.sent.push(Date.now());
