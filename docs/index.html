@@ -1383,11 +1383,16 @@ const mine = () => ({theme:S.theme, tz:S.tz, h12:S.h12, name:me?.nm || '', pic:m
 const kept = () => { try { const a = JSON.parse(me.v), b = mine(); return Object.keys(b).every(k => (a[k] ?? '') === b[k]); } catch { return false; } };  // is all of it in the account?
 const cleanN = v => [...String(v ?? '').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim()].slice(0, 30).join('');
 const picBg = g => `linear-gradient(135deg,${g[0]} 0%,${g[1]} 45%,${g[2]} 55%,${g[3]} 100%)`;
-const setMe = m => { me = m; try { m ? localStorage.setItem(ME, JSON.stringify(m)) : localStorage.removeItem(ME); } catch {} drawMe(); };
+// WAS: how many more visits look for a sign-in that wasn't found, because a browser sometimes can't read its own storage for a moment. 0: none to look for.
+const WAS = 'owlc.was', was = () => { try { return localStorage.getItem(WAS); } catch { return '0'; } }, setWas = n => { try { localStorage.setItem(WAS, n); } catch {} };
+const setMe = m => { me = m; setWas(0); try { m ? localStorage.setItem(ME, JSON.stringify(m)) : localStorage.removeItem(ME); } catch {} drawMe(); };
+const lostMe = () => { setMe(null); setWas(3); };  // the sign-in isn't there, though nobody pressed Sign out
 // Google's code, about 110 KB, fetched once when it is first needed.
 const fb = () => fbUp ||= (async () => {
   const [app, au, fs] = await Promise.all(['app', 'auth', 'firestore-lite'].map(x => import(`${FBJS}${x}.js`)));
-  const a = app.initializeApp(FB), auth = au.getAuth(a), db = fs.getFirestore(a);
+  const a = app.initializeApp(FB), db = fs.getFirestore(a);
+  // The sign-in is kept in localStorage, next to ME, so the two last equally long. One kept in IndexedDB, as before, is moved over.
+  const auth = au.initializeAuth(a, {persistence:[au.browserLocalPersistence, au.indexedDBLocalPersistence, au.browserSessionPersistence], popupRedirectResolver:au.browserPopupRedirectResolver});
   await auth.authStateReady();
   return fbOn = {au, fs, auth, db, rec:() => fs.doc(db, 'users', auth.currentUser.uid)};
 })().catch(e => { fbUp = null; throw e; });
@@ -1395,7 +1400,7 @@ const fb = () => fbUp ||= (async () => {
 function keepS() { if (me) { clearTimeout(keepT); drawMe(); keepT = setTimeout(push, 700); } }
 async function push() {
   try {
-    const {fs, auth, rec} = await fb(); if (!auth.currentUser) return setMe(null);
+    const {fs, auth, rec} = await fb(); if (!auth.currentUser) return lostMe();
     const v = says(), at = Date.now();
     await fs.setDoc(rec(), {...mine(), at});
     if (me) setMe({...me, at, v});
@@ -1406,7 +1411,7 @@ async function push() {
 async function pull(join = false) {
   pullAt = Date.now();
   try {
-    const {fs, auth, rec} = await fb(), u = auth.currentUser; if (!u) return setMe(null);
+    const {fs, auth, rec} = await fb(), u = auth.currentUser; if (!u) return lostMe();
     mail = u.email || ''; countMe();
     const d = (await fs.getDoc(rec())).data(); if (!me) return;
     if (!d || me.v && !kept()) return push();
@@ -1500,7 +1505,19 @@ $('acDlg').addEventListener('input', e => { if (me && e.target.id === 'acNm') { 
 $('acDlg').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'acNm' && !e.isComposing) { e.preventDefault(); $('acDn').click(); } });
 $('sKept').onclick = e => { if (e.target.id === 'sIn') $('me').click(); };
 drawMe();
-if (me) { if (document.readyState === 'complete') pull(); else addEventListener('load', () => setTimeout(pull, 300)); }
+// Not signed in here as far as we know, but there may be a sign-in that went missing: looks for it, and takes it up again.
+async function findMe() {
+  let n = was();
+  try {
+    if (n === null) n = (await indexedDB.databases()).some(d => d.name === 'firebaseLocalStorageDb') ? 3 : 0;  // from before WAS
+    if (!(n > 0)) return setWas(0);
+    const {auth} = await fb(), u = auth.currentUser; if (me) return;
+    if (!u) return setWas(n - 1);
+    setMe({n:u.displayName || u.email || 'Your account', at:0, v:''}); await pull(true);
+  } catch {}  // no connection: tried again on the next visit
+}
+const startMe = () => me ? pull() : findMe();
+if (FB) { if (document.readyState === 'complete') startMe(); else addEventListener('load', () => setTimeout(startMe, 300)); }
 addEventListener('online', () => { if (me) pull(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && me && Date.now() - pullAt > 6e5) pull(); });
 addEventListener('storage', e => { if (e.key === ME) { me = readMe(); drawMe(); } });
