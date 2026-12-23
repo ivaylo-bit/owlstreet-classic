@@ -1392,7 +1392,9 @@ const fb = () => fbUp ||= (async () => {
   const [app, au, fs] = await Promise.all(['app', 'auth', 'firestore-lite'].map(x => import(`${FBJS}${x}.js`)));
   const a = app.initializeApp(FB), db = fs.getFirestore(a);
   // The sign-in is kept in localStorage, next to ME, so the two last equally long. One kept in IndexedDB, as before, is moved over.
-  const auth = au.initializeAuth(a, {persistence:[au.browserLocalPersistence, au.indexedDBLocalPersistence, au.browserSessionPersistence], popupRedirectResolver:au.browserPopupRedirectResolver});
+  // IndexedDB is left alone when there is nothing to move: on iPhones it can fail, or never answer.
+  const old = (me || was() !== '0') && !localStorage.getItem(`firebase:authUser:${FB.apiKey}:[DEFAULT]`);
+  const auth = au.initializeAuth(a, {persistence:[au.browserLocalPersistence, ...(old ? [au.indexedDBLocalPersistence] : [])], popupRedirectResolver:au.browserPopupRedirectResolver});
   await auth.authStateReady();
   return fbOn = {au, fs, auth, db, rec:() => fs.doc(db, 'users', auth.currentUser.uid)};
 })().catch(e => { fbUp = null; throw e; });
