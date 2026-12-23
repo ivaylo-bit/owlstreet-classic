@@ -473,7 +473,7 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
   .ni{grid-template-columns:72px minmax(0,1fr);gap:12px;padding:10px 12px}.ni .go{display:none}.av{width:72px;height:48px}
   .nfeat{padding:12px}.nfg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory}.nf{scroll-snap-align:start;min-height:140px}
     #nSub{padding:12px}.nday{padding:14px 12px 6px}#v-news .srch input{width:100%}
-  .filt{gap:10px;padding:12px;flex-direction:column;align-items:stretch}.fbar{justify-content:flex-end}.filt.fold{flex-direction:row;padding:8px 12px}.tools,.srch{width:100%}.srch input{width:100%}
+  .filt{gap:10px;padding:8px 12px 12px;flex-direction:column;align-items:stretch}.fbar{order:-1;justify-content:flex-end}.filt.fold{padding:8px 12px;align-items:stretch}.fsum{padding:0;overflow:hidden;-webkit-mask-image:none;mask-image:none}.fc.on{border-color:color-mix(in srgb,var(--amber) 60%,var(--line))}.tools,.srch{width:100%}.srch input{width:100%}
 }
 @media(max-width:840px){#me:not(.in){width:44px;padding:0;justify-content:center}#me:not(.in) span{display:none}#me svg{display:block}}
 @media(min-width:761px) and (max-width:840px){nav a{padding:10px 8px}.clock span{display:none}}
@@ -482,7 +482,7 @@ button.nw:hover,button.nw:focus-visible,.nw.hot{background:var(--chip);box-shado
 @media(max-width:400px){nav a{padding:11px 7px;font-size:14px}}
 @media(max-width:374px){.bar{gap:0 6px}#gear,#get,#me,#me.in,#me:not(.in){width:40px;height:40px}}
 /* the app can also be installed from Settings; a 12-hour clock is wider */
-@media(max-width:345px){#get{display:none}.ap .clock b{font-size:13px}}
+@media(max-width:345px){.fsum .fc{padding:3px 7px}#get{display:none}.ap .clock b{font-size:13px}}
 @media(max-width:390px){.ap #get{display:none}}
 @media(max-width:370px){.dx dl{grid-template-columns:80px 1fr}.dx th,.dx td{padding:4px 3px}.dx .rep{gap:5px}.rep i{width:24px;height:24px}.dx table{font-size:12px}}
 /* earnings: the calendar's table with its own columns */
@@ -733,8 +733,9 @@ const getPart = k => PARTP[k] ||= new Promise((ok, no) => {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Settings: the style, time zone and clock ('owlc.set'); the calendar filters and trend period are in 'owl.classic'.
-const ST = {imp:['High','Medium','Low','Holiday'], cur:[], q:'', fold:false, tr:'d', ses:true, sk:'fx', or:'1M', os:'candles', sm:'', sy:'', cm:'q'};  // fold: the filter bar is folded away (open by default); tr: the Market page's trend period; ses: the sessions card is shown; sk: which sessions, fx for forex or nq for US stocks; or and os: our own chart's period and style
-try { const o = JSON.parse(localStorage.getItem('owl.classic') || '{}'); for (const k in ST) if (k in o) ST[k] = o[k]; ST.cur = ST.cur.filter(c => c !== '-'); if (!ST.imp.length) ST.imp = ['High']; } catch {}
+const ST = {imp:['High','Medium','Low','Holiday'], cur:[], q:'', fold:null, tr:'d', ses:true, sk:'fx', or:'1M', os:'candles', sm:'', sy:'', cm:'q'};  // fold: the filter bar as the visitor left it, 1 folded or 0 open; until they choose, folded on phones and open on wider screens; tr: the Market page's trend period; ses: the sessions card is shown; sk: which sessions, fx for forex or nq for US stocks; or and os: our own chart's period and style
+try { const o = JSON.parse(localStorage.getItem('owl.classic') || '{}'); for (const k in ST) if (k in o) ST[k] = o[k]; ST.cur = ST.cur.filter(c => c !== '-'); if (!ST.imp.length) ST.imp = ['High'];
+  if (typeof ST.fold === 'boolean') ST.fold = ST.fold ? 1 : null; } catch {}  // saved before phones started folded: false was the default then, not a choice
 const save = () => { try { localStorage.setItem('owl.classic', JSON.stringify(ST)); } catch {} };
 const DEF = {theme:'silver-black', tz:'', h12:false, al:0};  // al: alert this many minutes before a high-impact event, 0 for off
 let S = {...DEF};
@@ -1263,22 +1264,28 @@ $('cal').addEventListener('click', e => {
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
 $('quick').onclick = e => { const b = e.target.closest('[data-q]'); if (b) { V = QUICK[+b.dataset.q][1](); calendar(); } };
 // The filter bar: impact buttons (at least one stays on) and currency buttons ("All", or any you pick), as on the main site.
+const folded = () => ST.fold == null ? NARROW.matches : !!ST.fold;
 function filters() {
+  const fold = folded(), ph = NARROW.matches;
   $('fImp').innerHTML = Object.keys(IMP).map(k => `<button data-i="${k}" aria-pressed="${ST.imp.includes(k)}"><span class="imp ${k}"></span>${k === 'Holiday' ? 'Bank holidays' : k}</button>`).join('');
   $('fCur').innerHTML = `<button data-c="" aria-pressed="${!ST.cur.length}">All</button>` + CURS.map(c => `<button data-c="${esc(c)}" aria-pressed="${ST.cur.includes(c)}">${esc(c)}</button>`).join('');
   if ($('fQ').value.trim() !== ST.q) $('fQ').value = ST.q;
   // Folded or open, and when folded a one-line summary of what the filters show.
-  $('filt').classList.toggle('fold', !!ST.fold);
-  $('fTog').setAttribute('aria-expanded', !ST.fold);
-  $('fTog').firstChild.textContent = ST.fold ? 'Show filters' : 'Hide filters';
+  $('filt').classList.toggle('fold', fold);
+  $('fTog').setAttribute('aria-expanded', !fold);
+  $('fTog').firstChild.textContent = fold ? 'Show filters' : 'Hide filters';
   // Folded, the bar shows what the filters are set to as small chips; a click on them opens the filters.
+  // On a phone they are kept short enough to fit: one chip for the impacts, one for the currencies, or "All events".
   const imp = ST.imp.length === 4 ? ['<span class="fc">All impacts</span>'] : Object.keys(IMP).filter(k => ST.imp.includes(k)).map(k => `<span class="fc"><span class="imp ${k}"></span>${k === 'Holiday' ? 'Bank holidays' : k}</span>`);
   const cur = ST.cur.length ? ST.cur.map(c => `<span class="fc num">${esc(c)}</span>`) : ['<span class="fc">All currencies</span>'];
-  $('fSum').innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>${imp.join('')}<i class="fsep"></i>${cur.join('')}`;
+  const few = [ST.imp.length < 4 ? `<span class="fc on">${Object.keys(IMP).filter(k => ST.imp.includes(k)).map(k => `<span class="imp ${k}"></span>`).join('')}${ST.imp.length > 1 ? '' : ST.imp[0]}</span>` : '',
+    ST.cur.length ? `<span class="fc num on">${esc(ST.cur[0])}${ST.cur.length > 1 ? ` +${ST.cur.length - 1}` : ''}</span>` : ''].join('') || '<span class="fc">All events</span>';
+  $('fSum').innerHTML = ph ? few : `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>${imp.join('')}<i class="fsep"></i>${cur.join('')}`;
   $('fSum').setAttribute('aria-label', `Filters: ${ST.imp.length === 4 ? 'all impacts' : ST.imp.map(k => k === 'Holiday' ? 'bank holidays' : k).join(', ')}; ${ST.cur.length ? ST.cur.join(', ') : 'all currencies'}`);
 }
-$('fTog').onclick = () => { ST.fold = !ST.fold; save(); filters(); $('fTog').focus({preventScroll:true}); };
-$('fSum').onclick = () => { if (ST.fold) $('fTog').click(); };
+$('fTog').onclick = () => { ST.fold = folded() ? 0 : 1; save(); filters(); $('fTog').focus({preventScroll:true}); };
+$('fSum').onclick = () => { if (folded()) $('fTog').click(); };
+NARROW.addEventListener('change', filters);
 const fRedo = (id, sel) => { save(); filters(); calendar(); $(id).querySelector(sel)?.focus({preventScroll:true}); };
 $('fImp').onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = b.dataset.i;
   ST.imp = ST.imp.includes(i) ? ST.imp.filter(x => x !== i) : [...ST.imp, i]; if (!ST.imp.length) ST.imp = [i]; fRedo('fImp', `[data-i="${i}"]`); };
@@ -2677,7 +2684,7 @@ filters(); route(); drawApp(); online(); alerts(); fresh();
 // Four short steps, each with a ring around the real thing on the page. Shown once, on the Calendar; Skip, Done, Escape or a tap
 // outside end it for good ('wl' in 'owlc.set'). About has a link to see it again.
 const WL = [
-  {t:'Your calendar', p:'Official release dates and figures, shown in your time zone. Use the filters to keep only the impact and currencies you trade.', el:() => [$('v-calendar').querySelector('.bhead'), $('filt')]},
+  {t:'Your calendar', get p() { return `Official release dates and figures, shown in your time zone. ${folded() ? 'Press Show filters' : 'Use the filters'} to keep only the impact and currencies you trade.`; }, el:() => [$('v-calendar').querySelector('.bhead'), $('filt')]},
   {t:'Market clock', p:'See which markets are open right now and when the next one opens.', el:() => [$('sess')]},
   {t:'Alerts and the app', p:'In Settings you can get an alert before high-impact events, and install Owlstreet as an app.', el:() => [$('get').hidden ? $('gear') : $('get')]},
   {t:'Your colours', p:'Settings also has the colours: pick a background, then a logo colour. Owlstreet remembers your choice.', el:() => [$('gear')]},
