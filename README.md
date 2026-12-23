@@ -13,7 +13,8 @@ Live at https://owlstreet.net/ (the old address, ivaylo-bit.github.io/owlstreet-
 - `logos.txt` has the websites of those companies, which their logos are found by.
 - `docs/stocks.json` is a list of stocks and their names from Wikidata (CC0). `build_data.py` makes it and takes company names from it. The page doesn't load it.
 - The site installs as an app: `docs/manifest.webmanifest` (name, icons in `docs/app/`) and `docs/sw.js` (the saved copy
-  for opening without a connection, and clicks on alerts). Alerts come from the page, so only while it is open.
+  for opening without a connection, and clicks on alerts). Alerts come from the server in
+  `push/`, also when the site is closed; where that can't work, from the page while it is open.
 - `docs/pics/` has the news pictures: photos of the sources and speakers (credited on the page, list in `PICS` in
   `build_data.py`), and in `news/` the ones that came with a headline. Resizing those needs Pillow (`pip install pillow`).
 - Sources: central banks and statistics offices for the calendar; those and the US, UK and EU governments' own feeds

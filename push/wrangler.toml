@@ -1,0 +1,21 @@
+# The alert server: a Cloudflare Worker on the free plan. See README.md in this folder.
+name = "owlstreet-alerts"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+# Every 5 minutes: read the calendar again and make sure the next alert is planned.
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+SITE = "https://owlstreet.net"
+
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "Hub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Hub"]

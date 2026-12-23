@@ -676,7 +676,8 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
           <li><b>Traders registered:</b> the map on the Calendar page counts each signed-in account once, in the country its device's time zone and language point to. Everyone sees the totals, and other visitors cannot see who is in them. Deleting your account takes it off the count.</li>
           <li><b>Where:</b> with Google Firebase. Your settings are stored in the European Union. The sign-in itself is handled in the United States, where Google also keeps the internet address of sign-ins for a few weeks.</li>
           <li><b>Deleting it:</b> sign in, then <button class="lnk" id="abDel">delete your account</button>. Your settings and sign-in are removed right away, and from Google's backups within 180 days.</li>
-          <li>Without an account, your settings stay in your own browser and are not sent anywhere.</li>
+          <li>Without an account, your settings stay in your own browser and are not sent anywhere, apart from alerts if you turn them on.</li>
+          <li><b>Alerts:</b> if you turn on alerts, our alert server keeps the address your browser gives for messages and its keys, how many minutes before you want them, and the currencies you picked. They are not linked to your name or account, and are used only to send your alerts. They are stored in the European Union with <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a>, and the messages travel, encrypted, through your browser's maker (Google, Apple, Mozilla or Microsoft). Turning alerts off removes them.</li>
           <li><b>Visits:</b> visits are counted with <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>, without cookies and without storing personal data. It records the page, the country, the browser and the screen size.</li>
           <li><b>Who runs it:</b> Ivaylo Kirov. Write to <span class="mlo"></span> about your data or anything else.</li></ul>
           <h3>More</h3><div class="src"><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase's privacy information</a><a href="https://github.com/ivaylo-bit/owlstreet-classic/issues" target="_blank" rel="noopener">Ask a question</a></div></section>
@@ -1257,7 +1258,7 @@ setInterval(tick, 20000);
 // Every second: move the countdowns, and redraw the moment a session opens or closes or a release is due.
 setInterval(() => { countdowns(); mktNow(); const now = Date.now(); if ($('v-calendar').classList.contains('on') && [...document.querySelectorAll('#sesNow [data-until],#cal [data-cd]')].some(x => (x.dataset.until || x.dataset.cd) <= now)) tick(); }, 1000);
 $('cal').addEventListener('click', e => {
-  if (e.target.closest('#clr')) { ST.q = ''; ST.cur = []; ST.imp = ['High','Medium','Low','Holiday']; save(); filters(); return calendar(); }
+  if (e.target.closest('#clr')) { ST.q = ''; ST.cur = []; ST.imp = ['High','Medium','Low','Holiday']; save(); filters(); syncPush(); return calendar(); }
   const r = e.target.closest('.r.ev'); if (!r || e.target.closest('a')) return;
   open.has(r.dataset.id) ? open.delete(r.dataset.id) : open.add(r.dataset.id); calendar();
   document.querySelector(`.r.ev[data-id="${r.dataset.id}"] .det`)?.focus({preventScroll:true});
@@ -1292,7 +1293,7 @@ $('fImp').onclick = e => { const b = e.target.closest('button'); if (!b) return;
   ST.imp = ST.imp.includes(i) ? ST.imp.filter(x => x !== i) : [...ST.imp, i]; if (!ST.imp.length) ST.imp = [i]; fRedo('fImp', `[data-i="${i}"]`); };
 $('fCur').onclick = e => { const b = e.target.closest('button'); if (!b) return; const c = b.dataset.c;
   ST.cur = !c ? [] : ST.cur.includes(c) ? ST.cur.filter(x => x !== c) : [...ST.cur.filter(x => x !== '-'), c]; if (ST.cur.length === CURS.length) ST.cur = [];
-  fRedo('fCur', `[data-c="${CSS.escape(c)}"]`); };
+  fRedo('fCur', `[data-c="${CSS.escape(c)}"]`); syncPush(); };
 $('fQ').oninput = () => { ST.q = $('fQ').value.trim(); save(); calendar(); };
 // Settings: the same time zone, clock and style choices as the main site's Settings.
 const dlg = $('setDlg');
@@ -1321,7 +1322,7 @@ function drawSettings() {
   $('sCount').textContent = `${THEMES.length.toLocaleString('en-US')} styles`;
   drawApp();
 }
-function changed() { TZ = pickTz(); saveS(); applyTheme(); drawSettings(); route(); keepS(); }
+function changed() { TZ = pickTz(); saveS(); applyTheme(); drawSettings(); route(); keepS(); syncPush(); }
 const openSet = () => { more = {b:false, t:false}; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); drawSettings(); };  // open first: the colours are counted to fit its width
 { let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w && dlg.open) drawSettings(); w = innerWidth; }); }
 const closeDlg = () => dlg.close ? dlg.close() : dlg.removeAttribute('open');
@@ -2212,7 +2213,8 @@ $('mk').addEventListener('click', e => { const g = e.target.closest('tr.go'); if
 
 // ---------- app and alerts ----------
 // The site installs as an app (manifest.webmanifest, sw.js). Chrome and Edge can ask to install it from a button; the
-// other browsers have it in a menu, so those get the steps. Alerts come from the page itself, so only while it's open.
+// other browsers have it in a menu, so those get the steps. Alerts come from our alert server (push/ in the repository), also when
+// the site is closed. Where that can't work, they come from the page itself, so only while it's open.
 let ask = null;
 const SWR = 'serviceWorker' in navigator ? navigator.serviceWorker : null;
 const UA = navigator.userAgent, iOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), droid = /Android/.test(UA);
@@ -2238,6 +2240,40 @@ $('get').onclick = $('sApp').onclick = install;
 $('appX').onclick = () => $('appDlg').close();
 $('appDlg').addEventListener('click', e => { if (e.target === $('appDlg')) $('appDlg').close(); });
 
+// The alert server's address. Empty means there is none, and alerts only come from the page.
+const PUSH = 'https://owlstreet-alerts.owlstreet.workers.dev';
+const canPush = () => !!PUSH && canAlert() && 'PushManager' in window;
+let pushed = null;  // what the alert server has from this browser: {k: the choice, at: when it was sent}, kept under 'owlc.push'
+try { pushed = JSON.parse(localStorage.getItem('owlc.push') || 'null'); } catch {}
+const setPushed = v => { pushed = v; try { v ? localStorage.setItem('owlc.push', JSON.stringify(v)) : localStorage.removeItem('owlc.push'); } catch {} };
+const post = async (path, o) => { const r = await fetch(PUSH + path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(o)}); if (!r.ok) throw new Error(path + ' ' + r.status); };
+// Brings the alert server in line with the Settings: on, changed or off. Sent again once a week, in case something got lost.
+// hello: also ask for a first message, which shows that alerts arrive.
+let pushing = null, pushWait = 0;
+async function syncPush(hello) {
+  if (!canPush() || pushing) return pushing;
+  const want = S.al && Notification.permission === 'granted' ? JSON.stringify([S.al, [...ST.cur].sort(), TZ, S.h12]) : '';
+  if (!hello && (want ? pushed?.k === want && Date.now() - pushed.at < 6048e5 : !pushed)) return;
+  if (!hello && want && Date.now() < pushWait) return;  // it just failed: not again for 5 minutes
+  return pushing = (async () => {
+    let sub = null;
+    try {
+      const reg = await SWR.ready, box = await caches.open('owl-1'); sub = await reg.pushManager.getSubscription();
+      if (!want) {  // the address stops working at once, also if the server can't be told now
+        setPushed(null); await box.delete('al/set');
+        if (sub) { const endpoint = sub.endpoint; await sub.unsubscribe(); await post('/off', {endpoint}); }
+        return;
+      }
+      const {key} = await (await fetch(PUSH + '/key')).json(), has = sub?.options?.applicationServerKey;
+      if (has && btoa(String.fromCharCode(...new Uint8Array(has))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') !== key) { await sub.unsubscribe(); sub = null; }
+      sub ||= await Promise.race([reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:key}), new Promise((_, no) => setTimeout(no, 15000))]);  // some browsers never answer
+      // For sw.js, which writes the alert's text: the time zone and clock stay on this device.
+      await box.put('al/set', Response.json({url:PUSH, key, mins:S.al, cur:ST.cur, tz:TZ, h12:S.h12}));
+      await post('/on', {sub:sub.toJSON(), mins:S.al, cur:ST.cur, ...(hello ? {hello:true} : {})});
+      setPushed({k:want, at:Date.now()}); pushWait = 0;
+    } catch { pushWait = Date.now() + 3e5; if (want && !pushed) await sub?.unsubscribe().catch(() => {}); }
+  })().finally(() => { pushing = null; drawApp(); });
+}
 const canAlert = () => 'Notification' in window && !!SWR;
 const ahead = () => EV.filter(e => e.impact === 'High' && e.d > Date.now() && (!ST.cur.length || ST.cur.includes(e.cur)));
 function drawApp(msg) {
@@ -2247,8 +2283,8 @@ function drawApp(msg) {
   $('sAl').innerHTML = [[0, 'Off'], [5, '5 min'], [15, '15 min'], [30, '30 min']].map(([m, l]) => `<button type="button" data-m="${m}" aria-pressed="${S.al === m}">${l}</button>`).join('');
   const n = ahead()[0], cur = ST.cur.length ? ST.cur.join(', ') : 'all currencies';
   $('sAlT').textContent = typeof msg === 'string' ? msg
-    : S.al ? `On for ${cur}, as in the calendar's filter. ${n ? `Next: ${n.cur} ${n.title}, ${new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(n.d)}, ${tFmt(n.d)}. ` : ''}Alerts only come while Owlstreet is open${iOS || droid ? ' on the screen' : ', also in the background'}.`
-    : `A pop-up from this device for ${cur}, as in the calendar's filter, while Owlstreet is open.`;
+    : S.al ? `On for ${cur}, as in the calendar's filter. ${n ? `Next: ${n.cur} ${n.title}, ${new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(n.d)}, ${tFmt(n.d)}. ` : ''}${pushing ? 'Setting up…' : pushed ? 'Alerts also come when Owlstreet is closed.' : `Alerts only come while Owlstreet is open${iOS || droid ? ' on the screen' : ', also in the background'}.`}`
+    : `A pop-up on this device for ${cur}, as in the calendar's filter, ${canPush() || PUSH && iOS && !isApp() ? 'also when Owlstreet is closed' : 'while Owlstreet is open'}.${iOS && !isApp() ? ' On iPhone and iPad, add Owlstreet to your Home Screen first.' : ''}`;
 }
 async function notify(title, body, tag) {
   const o = {body, tag, icon:'app/icon-192.png', badge:'app/badge-96.png'};
@@ -2261,15 +2297,23 @@ $('sAl').onclick = async e => {
   if (m && await Notification.requestPermission() !== 'granted') return drawApp('Alerts are blocked for this site. Allow notifications for it in your browser\'s site settings, then pick a time again.');
   const was = S.al; S.al = m; saveS(); drawApp();
   $('sAl').querySelector(`[data-m="${m}"]`)?.focus({preventScroll:true});
-  if (m && !was) { const n = ahead()[0]; notify('Alerts are on', `${m} min before high-impact events.${n ? ` Next: ${n.cur} ${n.title}.` : ''}`, 'owl-on'); }
+  const p = syncPush(m && !was); drawApp(); $('sAl').querySelector(`[data-m="${m}"]`)?.focus({preventScroll:true});
+  await p;
+  if (m && !was && S.al && !pushed) { const n = ahead()[0]; notify('Alerts are on', `${m} min before high-impact events.${n ? ` Next: ${n.cur} ${n.title}.` : ''}`, 'owl-on'); }
   alerts();
 };
 // Events at the same moment share one alert. The moments already alerted are remembered, so other open tabs stay quiet.
-function alerts() {
+// With the alert server on, the page only steps in when a message is a minute and a half late: sw.js notes the ones that came.
+async function alerts() {
+  syncPush();
   if (!S.al || !canAlert() || Notification.permission !== 'granted') return;
   const now = Date.now(), by = new Map();
   for (const e of ahead()) if (e.d - now <= S.al * 6e4) by.set(+e.d, [...(by.get(+e.d) || []), e]);
   if (!by.size) return;
+  if (pushed) {
+    const c = await caches.open('owl-1').catch(() => null);
+    for (const t of [...by.keys()]) if (now < t - S.al * 6e4 + 9e4 || await c?.match('al/' + t)) by.delete(t);
+  }
   let done = []; try { done = JSON.parse(localStorage.getItem('owlc.al') || '[]'); } catch {}
   for (const [t, es] of by) {
     if (done.includes(t)) continue;
@@ -2705,7 +2749,7 @@ filters(); route(); drawApp(); online(); alerts(); fresh();
 const WL = [
   {t:'Your calendar', get p() { return `Official release dates and figures, shown in your time zone. ${folded() ? 'Press Show filters' : 'Use the filters'} to keep only the impact and currencies you trade.`; }, el:() => [$('v-calendar').querySelector('.bhead'), $('filt')]},
   {t:'Market clock', p:'See which markets are open right now and when the next one opens.', el:() => [$('sess')]},
-  {t:'Alerts and the app', p:'In Settings you can get an alert before high-impact events, and install Owlstreet as an app.', el:() => [$('get').hidden ? $('gear') : $('get')]},
+  {t:'Alerts and the app', p:'In Settings you can get an alert before high-impact events, even when the site is closed, and install Owlstreet as an app.', el:() => [$('get').hidden ? $('gear') : $('get')]},
   {t:'Your colours', p:'Settings also has the colours: pick a background, then a logo colour. Owlstreet remembers your choice.', el:() => [$('gear')]},
 ];
 let wlI = -1, wlFrom = null;

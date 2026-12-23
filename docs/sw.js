@@ -1,4 +1,4 @@
-// Owlstreet as an app: keeps a copy of the site so it opens without a connection, and handles clicks on its alerts.
+// Owlstreet as an app: keeps a copy of the site so it opens without a connection, and shows its alerts and handles clicks on them.
 // The newest version always comes first. The saved copy is only used when there is no connection, or a very slow one.
 const C = 'owl-1', ROOT = new URL('./', location).pathname, HOME = new URL('./', location).href;
 
@@ -53,6 +53,31 @@ addEventListener('fetch', e => {
   else if (/^(data(-co|-news|-mkt)?\.js|earnings\.json|reports\.json|co\/[A-Z-]+\.json)$/.test(f)) e.respondWith(data(e, f));
   else if (/^(pics|app|logos|fonts)\/|^(logo\.svg|manifest\.webmanifest|world\.json)$/.test(f)) e.respondWith(rest(e));
 });
+
+// An alert from our server (push/ in the repository), also when the site is closed: {t: the moment, e: [[currency, title], ...]}, or
+// {on: minutes, next: {t, e}} right after alerts were turned on. The text is written here, in the time zone and clock of Settings.
+const saved = async c => { try { return await (await c.match('al/set')).json(); } catch { return {}; } };
+async function alertIn(m) {
+  const c = await caches.open(C), {tz, h12} = await saved(c), now = Date.now();
+  const at = t => { const f = z => new Intl.DateTimeFormat('en-US', {timeZone:z, hour:'numeric', minute:'2-digit', hourCycle:h12 ? 'h12' : 'h23'}).format(t); try { return f(tz || undefined); } catch { return f(); } };
+  const show = (title, body, tag) => registration.showNotification(title, {body, tag, icon:'app/icon-192.png', badge:'app/badge-96.png'});
+  if (m?.on) return show('Alerts are on', `${m.on} min before high-impact events, also when Owlstreet is closed.${m.next ? ` Next: ${m.next.e[0].join(' ')}.` : ''}`, 'owl-on');
+  if (!m?.t || !m.e?.length) return show('Owlstreet', 'A high-impact event is coming up. Open the calendar to see it.', 'owl-x');
+  // Noted, so an open page doesn't send the same alert. Notes of past events are cleared.
+  for (const k of await c.keys()) { const x = k.url.startsWith(HOME + 'al/') && +k.url.slice(HOME.length + 3); if (x && x < now - 864e5) await c.delete(k); }
+  await c.put('al/' + m.t, new Response('1'));
+  const left = Math.round((m.t - now) / 6e4), when = left > 0 ? `${at(m.t)}, in ${left} min` : at(m.t);
+  return m.e.length === 1 ? show(m.e[0].join(' '), `High impact, at ${when}`, 'owl-' + m.t) : show(`${m.e.length} high-impact events at ${when}`, m.e.map(x => x.join(' ')).join('\n'), 'owl-' + m.t);
+}
+addEventListener('push', e => { let m = null; try { m = e.data.json(); } catch {} e.waitUntil(alertIn(m)); });
+// The browser gave this site a new push address: tell the server, with the same choices.
+addEventListener('pushsubscriptionchange', e => e.waitUntil((async () => {
+  const {url, key, mins, cur} = await saved(await caches.open(C)); if (!url) return;
+  const send = (p, o) => fetch(url + p, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(o)});
+  const sub = e.newSubscription || await registration.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:key});
+  await send('/on', {sub:sub.toJSON(), mins, cur});
+  if (e.oldSubscription && e.oldSubscription.endpoint !== sub.endpoint) await send('/off', {endpoint:e.oldSubscription.endpoint});
+})()));
 
 // A click on an alert opens the calendar, in the window that is already open if there is one.
 addEventListener('notificationclick', e => {
