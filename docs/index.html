@@ -997,6 +997,7 @@ function detail(e) {
       <dt>Released by</dt><dd>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(s.name || s.short)}</a>` : esc(s.name || '–')}</dd>
       <dt>When</dt><dd>${esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'long', month:'long', day:'numeric', year:'numeric'}).format(e.d))}, ${esc(tFmt(e.d))}</dd>
       ${e.per ? `<dt>Period</dt><dd>${esc(e.per)}</dd>` : ''}
+      ${e.fig ? `<dt>Figure</dt><dd>${esc(e.fig)}</dd>` : ''}
       <dt>Impact</dt><dd><span class="imp ${esc(e.impact)}"></span> ${IMP[e.impact]}: how much this release usually moves ${esc(e.cur)}</dd>
       ${nextR && nextR !== e ? `<dt>Next release</dt><dd>${esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, month:'short', day:'numeric', year:'numeric'}).format(nextR.d))}, ${esc(tFmt(nextR.d))}</dd>` : ''}</dl></div>
     <div><h4>History</h4>${hist.length ? `<table><tr><th>Released</th><th>Period</th><th>Actual</th><th>Previous</th></tr>${hist.map(x => `<tr><td>${esc(new Intl.DateTimeFormat('en-US', {timeZone:TZ, month:'short', day:'numeric', year:'numeric'}).format(x.d))}</td><td>${esc(x.per || '–')}</td><td><b>${esc(x.act || '–')}</b></td><td>${esc(x.prev || '–')}</td></tr>`).join('')}</table>`

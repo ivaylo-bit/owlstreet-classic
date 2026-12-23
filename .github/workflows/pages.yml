@@ -40,9 +40,10 @@ jobs:
           key: data-cache-${{ github.run_id }}
           restore-keys: data-cache-
 
-      # Makes the news pictures small. Without it the site still builds, with photos of the sources only.
-      - name: Install Pillow
-        run: pip install pillow
+      # Pillow makes the news pictures small; pypdf reads the Bank of Japan's rate statements. Without them the
+      # site still builds, with photos of the sources only and new Bank of Japan decisions without a rate.
+      - name: Install Pillow and pypdf
+        run: pip install pillow pypdf
 
       - name: Fetch market data
         run: python3 build_data.py
