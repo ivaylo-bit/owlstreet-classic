@@ -254,7 +254,7 @@ footer .abl:hover,footer .abl:focus-visible{color:var(--at);border-color:var(--a
 .ech{display:flex;align-items:center;gap:8px;height:20px;margin-bottom:4px}.ech small{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ech .dn{min-width:22px;height:20px;padding:0 5px;border:0;border-radius:999px;background:none;font:600 13px/20px "Space Grotesk",sans-serif;color:var(--mute);text-align:center}.ech button.dn{color:var(--ink);cursor:pointer}.ecd.td .ech .dn{background:var(--silver);color:var(--on)}
 /* a company's logo on a small tile; a letter in the theme's colour stands in for a missing one */
-.lo{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--amber) 16%,var(--panel));color:var(--at);font:600 14px/1 "Space Grotesk",sans-serif}.lo.w::before{content:attr(data-l)}.lo img:not([src]){display:none}.lo img{display:block;width:100%;height:100%;object-fit:contain;background:#fff}.lo [data-d="abbott.com"]{background:#101216}
+.lo{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--amber) 16%,var(--panel));color:var(--at);font:600 14px/1 "Space Grotesk",sans-serif}.lo[data-l]::before{content:attr(data-l);grid-area:1/1}.lo img:not([src]){display:none}.lo img{display:block;grid-area:1/1;position:relative;width:100%;height:100%;object-fit:contain;background:#fff;opacity:0;transition:opacity .22s ease-out}.lo img.in{opacity:1}@media(prefers-reduced-motion:reduce){.lo img{transition:none}}.lo [data-d="abbott.com"]{background:#101216}
 .ecc .lo{width:16px;height:16px;border-radius:4px;font-size:10px}.er .c-cur{display:flex;align-items:center;gap:10px}#tip h5 .nm{display:flex;align-items:center;gap:8px}#tip .lo{width:22px;height:22px;border-radius:6px;font-size:12px}
 .ecs{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:4px}
 .ecc{display:flex;align-items:center;justify-content:center;gap:4px;position:relative;min-width:0;height:22px;padding:0;font:600 10.5px/1 "JetBrains Mono",monospace;color:var(--ink);cursor:pointer;transition:border-color .15s,box-shadow .15s}
@@ -1668,28 +1668,47 @@ const yoy = (v, ya, f) => v == null || ya == null ? '' : `<small class="${v > ya
 // domain). Each website is one that the company's own SEC filings name. Any without either, or that don't load, show a letter.
 const LOGO = new Map('AAPL apple.com MSFT microsoft.com NVDA nvidia.com AMZN amazon.com GOOGL google.com META meta.com TSLA tesla.com AVGO broadcom.com BRK-B berkshirehathaway.com LLY lilly.com JPM jpmorganchase.com NFLX netflix.com MA mastercard.com V visa.com COST costco.com WMT corporate.walmart.com HD homedepot.com MU micron.com JNJ jnj.com BAC bankofamerica.com ORCL oracle.com PG pginvestor.com AMAT appliedmaterials.com ABBV abbvie.com KO coca-colacompany.com PLTR palantir.com CSCO cisco.com UNH unitedhealthgroup.com IBM ibm.com GE geaerospace.com WFC wellsfargo.com CVX chevron.com ABT abbott.com AXP americanexpress.com LIN linde.com MS morganstanley.com GS goldmansachs.com MCD mcdonalds.com T att.com MRK merck.com ISRG intuitive.com CRM salesforce.com TXN ti.com UBER uber.com BKNG bookingholdings.com VZ verizon.com CAT caterpillar.com PEP pepsico.com LRCX lamresearch.com NOW servicenow.com ADI analog.com DIS thewaltdisneycompany.com SPGI spglobal.com KLAC kla.com BLK blackrock.com BSX bostonscientific.com BA boeing.com SCHW schwab.com C citigroup.com PGR progressive.com DE deere.com TMO thermofisher.com AMGN amgen.com HON honeywell.com ADBE adobe.com SYK stryker.com GEV gevernova.com NEE nexteraenergy.com TJX tjx.com ETN eaton.com PFE pfizer.com UNP up.com INTU intuit.com QCOM qualcomm.com CMCSA corporate.comcast.com ACN accenture.com LOW lowes.com DHR danaher.com PANW paloaltonetworks.com MDT medtronic.com CB chubb.com VRTX vrtx.com TMUS t-mobile.com COP conocophillips.com CRWD crowdstrike.com BX blackstone.com LMT lockheedmartin.com ANET arista.com MSTR strategy.com GILD gilead.com APP applovin.com INTC intel.com SBUX starbucks.com MO altria.com BMY bms.com DASH doordash.com CVS cvshealth.com MMM 3m.com NKE nike.com COIN coinbase.com SNOW snowflake.com UPS ups.com PYPL paypal.com HOOD robinhood.com GD gd.com NOC northropgrumman.com FDX fedex.com MRVL marvell.com CMG chipotle.com MAR marriott.com ABNB airbnb.com FCX fcx.com NEM newmont.com USB usbank.com PNC pnc.com RBLX corp.roblox.com SHOP shopify.com AMD amd.com GM gm.com F ford.com TGT corporate.target.com DELL dell.com SMCI supermicro.com LULU lululemon.com DAL delta.com UAL united.com CCL carnivalcorp.com RIVN rivian.com GIS generalmills.com KHC kraftheinzcompany.com KR thekrogerco.com MRNA modernatx.com ROKU roku.com EBAY ebayinc.com DDOG datadoghq.com NET cloudflare.com SOFI sofi.com RDDT redditinc.com CVNA carvana.com GME gamestop.com HPQ hp.com CHTR corporate.charter.com HUM humana.com VLO valero.com OXY oxy.com SLB slb.com LEN lennar.com DHI drhorton.com DG dollargeneral.com BBY investors.bestbuy.com ULTA ulta.com YUM yum.com STZ cbrands.com HSY thehersheycompany.com XOM corporate.exxonmobil.com'.match(/\S+ \S+/g).map(x => x.split(' '))), LOGO_OK = new Set();
 const OWN = new Set('COF PM RTX ZM AMCR APLD CF CRBG ESAB HRI FTAI ICE HXL IRTC JHX LSTR JLL NEU OMF POR R RCL RBA SSNC STEP SUNB VG TTWO WHR 0002116411 0001871923 0001569744 0002131613 0002134106 0001490171 0002045151 0002070237 0002135148 0002049977 0002136246 0002075335 0001838003 0002101280 0002123920 0002048740 0002133037 0002145089 0002130357 0001907709 0002108686 0002125056 0002110365 0002134090 0002141583 0002113640 0001698506 0002114145 0002124080 0001834261 0001966126 0001070965 0001806540 0002131813 0002143850 0001997038 0002141616 0002112466 0002034588 0002113605 0002141406 0001802369 0002078149 0002124472 0002088082 0001851535 0002065821 0002125355 0002123232 0002028464 0002098395 0002132582 0001903784 0002109801 0002104296 0002083843 0002084227 0002056611 0001745648 0002058707 0002007691 0001853921 0002092287 0002086716 0002105398 0002102720 0002084026 0002017541'.split(' '));
-const ownLogo = (k, l) => `<span class="lo" aria-hidden="true"><img src="logos/${k}.webp" alt="" width="32" height="32" loading="lazy" data-l="${l}" data-o></span>`;
-const logo = tk => { const d = LOGO.get(tk), l = esc((D.reports?.[tk]?.name || tk)[0]); if (OWN.has(tk)) return ownLogo(tk, l); return `<span class="lo" data-l="${l}" aria-hidden="true">${!d || LG.bad.has(d) ? l : LOGO_OK.has(d) ? `<img src="${LG.at}${d}" alt="" width="32" height="32" decoding="sync" data-d="${d}" data-l="${l}">` : `<img alt="" width="32" height="32" data-d="${d}" data-l="${l}" data-w>`}</span>`; };
-// The service allows 150 pictures in 10 seconds. So only logos that are (nearly) on screen are asked for, at most 90 in 10 seconds, the rest
-// showing their letter until it's their turn. After five refusals in a row nothing more is asked for half an hour.
-const LG = {at:'https://cdn.tickerlogos.com/', bad:new Set(), q:new Set(), sent:[], no:0, off:() => { try { return +localStorage.getItem('owl.nologo') > Date.now(); } catch { return false; } }};
+// The letter is always there; the logo fades in over it. One that has been shown before is there at once.
+const ownLogo = (k, l) => `<span class="lo" data-l="${l}" aria-hidden="true"><img src="logos/${k}.webp" alt="" width="32" height="32" ${LOGO_OK.has(k) ? 'class="in" decoding="sync"' : 'loading="lazy"'} data-l="${l}" data-o="${k}"></span>`;
+const logo = tk => { const d = LOGO.get(tk), l = esc((D.reports?.[tk]?.name || D.earnings?.[tk]?.name || tk)[0].toUpperCase()); if (OWN.has(tk)) return ownLogo(tk, l); return `<span class="lo" data-l="${l}" aria-hidden="true">${!d || LG.bad.has(d) ? '' : LOGO_OK.has(d) ? `<img src="${LG.at}${d}" class="in" alt="" width="32" height="32" decoding="sync" data-d="${d}" data-l="${l}">` : `<img alt="" width="32" height="32" data-d="${d}" data-l="${l}" data-w>`}</span>`; };
+// The service allows 150 pictures in 10 seconds. So only logos that are (nearly) on screen are asked for, at most 90 in 10 seconds (120
+// with the ones in the company search, which go first), the rest showing their letter until it's their turn. One asked for
+// before doesn't count. After five refusals in a row nothing more is asked for half an hour.
+const LG = {at:'https://cdn.tickerlogos.com/', bad:new Set(), q:new Set(), sent:[], no:0, asked:new Set(), keep:[], off:() => { try { return +localStorage.getItem('owl.nologo') > Date.now(); } catch { return false; } }};
 LG.pump = () => {
   clearTimeout(LG.t); clearTimeout(LG.s); LG.s = 0; const now = Date.now(), off = LG.off(); LG.sent = LG.sent.filter(t => now - t < 1e4);
-  for (const i of LG.q) { const d = i.dataset.d, ok = LOGO_OK.has(d);
-    if (i.isConnected && !ok) { if (off || LG.sent.length >= 90) { i.parentNode.classList.add('w'); continue; } LG.sent.push(now); }
+  const inS = i => !!i.closest('#sRes');
+  for (const i of [...LG.q].sort((a, b) => inS(b) - inS(a))) { const d = i.dataset.d, ok = LOGO_OK.has(d) || LG.asked.has(d);
+    if (i.isConnected && !ok) { if (off || LG.sent.length >= (inS(i) ? 120 : 90)) continue; LG.sent.push(now); LG.asked.add(d); }
     LG.q.delete(i); if (i.isConnected) { lgSeen.unobserve(i.parentNode); i.src = LG.at + d; } }
   if (LG.q.size && !off) LG.t = setTimeout(LG.pump, LG.sent[0] + 1e4 - now + 50);
 };
 // A logo that has left the screen by the time it would be asked for is skipped, so scrolling through a long list asks for few.
-const lgSeen = new IntersectionObserver(es => { for (const e of es) { const i = e.target.querySelector('img'); if (i) LG.q[e.isIntersecting ? 'add' : 'delete'](i); } LG.s ||= setTimeout(LG.pump, 120); }, {rootMargin:'200px'});
+const lgSeen = new IntersectionObserver(es => { for (const e of es) { const i = e.target.querySelector('img'); if (i) LG.q[e.isIntersecting ? 'add' : 'delete'](i); } LG.s ||= setTimeout(LG.pump, 120); }, {rootMargin:'200px', scrollMargin:'200px'});
 new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) for (const i of n.matches('img[data-w]') ? [n] : n.querySelectorAll('img[data-w]')) lgSeen.observe(i.parentNode); }).observe(document.body, {childList:true, subtree:true});
 for (const ev of ['load', 'error']) document.addEventListener(ev, e => { const i = e.target; if (!i.dataset?.l) return;
-  if ('o' in i.dataset) { if (ev === 'error') i.parentNode.textContent = i.dataset.l; return; }
-  if (ev === 'load') { LOGO_OK.add(i.dataset.d); LG.no = 0; i.parentNode.classList.remove('w'); return; }
-  LG.bad.add(i.dataset.d); i.parentNode.textContent = i.dataset.l; if (++LG.no % 5) return;
+  if ('o' in i.dataset) { if (ev === 'load') { LOGO_OK.add(i.dataset.o); i.classList.add('in'); } else i.remove(); return; }
+  if (ev === 'load') { LOGO_OK.add(i.dataset.d); LG.no = 0; i.classList.add('in'); return; }
+  LG.bad.add(i.dataset.d); i.remove(); if (++LG.no % 5) return;
   // Five in a row: either the service has no logo for these, or it has had enough of us. One that it surely has tells which.
   const d = [...LOGO.values()].slice(0, 100).find(d => !LOGO_OK.has(d) && !LG.bad.has(d)), t = new Image(); if (!d) return;
   LG.sent.push(Date.now()); t.onload = () => { LG.no = 0; LOGO_OK.add(d); }; t.onerror = () => { LG.bad.add(d); try { localStorage.setItem('owl.nologo', Date.now() + 18e5); } catch {} }; t.src = LG.at + d; }, true);
+// The logos at the top of the company search are fetched when the Companies page opens, before anyone clicks the box: the 40 largest companies
+// of the section, three at a time. Only the first 12, which show at once, may take the last places in the 90. Only
+// these few, as the service doesn't want bulk downloads. The browser keeps them for a year. Not on a very slow connection or with data saving on.
+LG.warm = () => {
+  const c = navigator.connection; if (c?.saveData || /2g/.test(c?.effectiveType)) return;
+  const L = Object.keys(CO()).slice(0, 40).map(k => IP() ? IPO[k].cik : k).map(k => OWN.has(k) ? ['logos/' + k + '.webp', k] : LOGO.has(k) && !IP() ? [LG.at + LOGO.get(k), LOGO.get(k), 1] : 0).filter(x => x && !LOGO_OK.has(x[1]) && !LG.bad.has(x[1]) && !LG.asked.has(x[1]));
+  const top = new Set(L.slice(0, 12)); let miss = 0;
+  const next = () => {
+    if (miss > 2 || !L.length) return;
+    if (L[0][2]) { if (LG.off()) return; LG.sent = LG.sent.filter(t => Date.now() - t < 1e4); if (LG.sent.length >= (top.has(L[0]) ? 90 : 60)) return setTimeout(next, 1000); }
+    const [u, d, far] = L.shift(), t = new Image(); if (LOGO_OK.has(d) || LG.asked.has(d)) return next();
+    LG.asked.add(d); if (far) LG.sent.push(Date.now());
+    t.fetchPriority = 'low'; t.onload = () => { LOGO_OK.add(d); LG.keep.push(t); next(); }; t.onerror = () => { miss++; LG.asked.delete(d); next(); }; t.src = u;
+  };
+  setTimeout(() => { next(); next(); next(); }, 400);
+};
 
 // ---------- yearly reports ----------
 // Most large companies outside the US publish their figures once a year. Those are in reports.json (made by build_reports.py), which is
@@ -1720,6 +1739,7 @@ function cMode() {
   $('sSub').textContent = ip ? 'How far one company has come' : 'All the reports of one company in one place'; $('cSpac').hidden = !ip; $('cSpac').setAttribute('aria-pressed', !!ST.sp);
   $('eList').setAttribute('aria-label', ip ? 'Companies going public' : y ? 'Yearly reports' : 'Company earnings');
   if (cMode.on !== ST.cm) { if (cMode.on) { EN = {tab:'', q:'', n:60, day:''}; $('eQ').value = $('sQ').value = ''; EC = ''; eOpen.clear(); sumK = 'rev'; } cMode.on = ST.cm; }
+  LG.warm();
 }
 $('cTabs').onclick = e => { const b = e.target.closest('[data-m]'); if (!b || b.dataset.m === ST.cm) return; location.hash = {q:'#earnings', y:'#reports', i:'#ipos'}[b.dataset.m]; };
 $('cSpac').onclick = () => { ST.sp = !ST.sp; save(); if (EN.day && !LIST().some(r => r.date === EN.day)) EN.day = ''; cMode(); earn(); earnCal(); };
