@@ -1,19 +1,24 @@
 rules_version = '2';
 // Each signed-in visitor has one record, users/<their id>, that only they can read, change or delete.
-// It holds the colour style, time zone and clock, the name they chose and their picture's colour, and nothing else fits in it.
+// It holds the colour style, time zone and clock, the name they chose, their picture's colour and their watchlist, and nothing else fits in it.
+// The watchlist is two lists joined by commas: wm, the markets, and wc, the companies, each at most 200 names of 1 to 40 letters, digits, dots or dashes.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid} {
       allow get, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['theme', 'tz', 'h12', 'at', 'name', 'pic'])
+        && request.resource.data.keys().hasOnly(['theme', 'tz', 'h12', 'at', 'name', 'pic', 'wm', 'wc'])
         && request.resource.data.keys().hasAll(['theme', 'tz', 'h12', 'at'])
         && request.resource.data.theme is string && request.resource.data.theme.size() < 60
         && request.resource.data.tz is string && request.resource.data.tz.size() < 60
         && request.resource.data.h12 is bool
         && request.resource.data.at is number
         && request.resource.data.get('name', '') is string && request.resource.data.get('name', '').size() < 80
-        && request.resource.data.get('pic', '') is string && request.resource.data.get('pic', '').size() < 30;
+        && request.resource.data.get('pic', '') is string && request.resource.data.get('pic', '').size() < 30
+        && watch(request.resource.data.get('wm', '')) && watch(request.resource.data.get('wc', ''));
+    }
+    function watch(v) {
+      return v is string && v.size() <= 8200 && (v == '' || v.matches('^[A-Za-z0-9.-]{1,40}(,[A-Za-z0-9.-]{1,40}){0,199}$'));
     }
     // The Traders registered map. counts/world holds how many accounts each country has, for everyone to read. counted/<their id> holds
     // the country an account is counted in, and only that account can read it. The two change together and by exactly one: once up, when

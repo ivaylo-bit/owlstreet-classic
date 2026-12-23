@@ -40,3 +40,12 @@ test('whose country it is stays private, and deleting the account takes it off',
   await no(deleteDoc(doc(a, 'counted/ana'))); await no(off(b, 'ana', 'BG')); await no(off(a, 'ana', 'BG', -2)); await no(off(a, 'ana', 'BG', 1)); await no(off(a, 'ana', 'DE'));
   await yes(off(a, 'ana', 'BG')); assert.deepEqual(await total(), {BG:0}); await no(off(a, 'ana', 'BG'));
 });
+test('the watchlist: your own, short names, at most 200', async () => {
+  const mine = {theme:'gold-ink', tz:'', h12:false, at:1}, a = who('ana'), b = who('bo'), w = n => Array.from({length:n}, (_, i) => `K${i}`).join(',');
+  await yes(setDoc(doc(a, 'users/ana'), {...mine, wm:'XAUUSD,EURUSD,BTCUSD,US-10Y-PRICE', wc:'AAPL,BRK.B,BF-B'}));
+  await yes(setDoc(doc(a, 'users/ana'), {...mine, wm:'', wc:''})); await yes(setDoc(doc(a, 'users/ana'), {...mine, wm:w(200), wc:'A'.repeat(40)}));
+  await no(setDoc(doc(b, 'users/ana'), {...mine, wm:'XAUUSD'})); await no(setDoc(doc(a, 'users/ana'), {...mine, wm:w(201)}));
+  await no(setDoc(doc(a, 'users/ana'), {...mine, wc:'A'.repeat(41)})); await no(setDoc(doc(a, 'users/ana'), {...mine, wm:['XAUUSD']}));
+  for (const bad of ['XAU USD', 'A,,B', ',A', 'A,', '<b>', 'A;B']) await no(setDoc(doc(a, 'users/ana'), {...mine, wc:bad}));
+  await yes(deleteDoc(doc(a, 'users/ana'))); assert.equal((await getDoc(doc(a, 'users/ana'))).exists(), false);
+});
