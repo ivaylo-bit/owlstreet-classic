@@ -136,10 +136,10 @@ BEA_PICK = [(r"^(Gross Domestic Product|GDP).*Advance", "GDP, advance estimate",
             (r"^Personal Income and Outlays", "PCE price index and spending", "High", "us_pce"),
             (r"^U\.S\. International Trade in Goods and Services, (January|February|March|April|May|June|July|August|"
              r"September|October|November|December) \d{4}$", "Trade balance", "Low", "us_trade")]
-CENSUS_PICK = [(r"^Advance Monthly Sales for Retail", "Retail sales", "Medium", ""),
-               (r"^Advance Report on Durable Goods", "Durable goods orders", "Medium", ""),
-               (r"^New Residential Construction", "Housing starts and permits", "Low", ""),
-               (r"^New Residential Sales", "New home sales", "Low", "")]
+CENSUS_PICK = [(r"^Advance Monthly Sales for Retail", "Retail sales", "Medium", "us_retail"),
+               (r"^Advance Report on Durable Goods", "Durable goods orders", "Medium", "us_durable"),
+               (r"^New Residential Construction", "Housing starts and permits", "Low", "us_housing"),
+               (r"^New Residential Sales", "New home sales", "Low", "us_newhome")]
 ONS_PICK = [(r"^Consumer price inflation, UK: ", "CPI y/y", "High", "uk_cpi"),
             (r"^Labour market statistics time series: ", "Unemployment rate (3 months)", "High", "uk_unemp"),
             (r"^GDP monthly estimate, UK: ", "GDP, monthly estimate", "Medium", "gb_gdpm"),
@@ -158,17 +158,24 @@ EUROSTAT_PICK = [(r"^Flash estimate inflation euro area", "Inflation, flash esti
                  (r"^Flash estimate GDP and employment", "GDP, flash estimate", "Low", "eu_gdp"),
                  (r"^Retail trade$", "Retail trade", "Low", "eu_retail"),
                  (r"^Industrial production$", "Industrial production", "Low", "eu_ip")]
-ABS_PICK = [(r"^Consumer Price Index, Australia", "CPI", "High", ""),
-            (r"^Labour Force, Australia$", "Labour force", "High", ""),
-            (r"^Australian National Accounts: National Income, Expenditure and Product", "GDP", "High", ""),
-            (r"^Wage Price Index", "Wage price index", "Medium", ""),
-            (r"^Monthly Household Spending Indicator", "Household spending", "Medium", ""),
-            (r"^International Trade in Goods$", "Trade balance", "Low", "")]
+ABS_PICK = [(r"^Consumer Price Index, Australia", "CPI", "High", "au_cpi"),
+            (r"^Labour Force, Australia$", "Labour force", "High", "au_jobs"),
+            (r"^Australian National Accounts: National Income, Expenditure and Product", "GDP", "High", "au_gdp"),
+            (r"^Wage Price Index", "Wage price index", "Medium", "au_wpi"),
+            (r"^Monthly Household Spending Indicator", "Household spending", "Medium", "au_spend"),
+            (r"^International Trade in Goods$", "Trade balance", "Low", "au_trade")]
 
 # What the figure is, for the releases whose title doesn't say it. Shown in the event's details.
 FIGURES = {"us_gdp": "Real GDP, change from the quarter before at an annual rate",
            "us_pce": "PCE price index, change from a year earlier",
            "us_trade": "Goods and services, billions of US dollars",
+           "us_retail": "Shops and restaurants, sales in dollars, change from the month before",
+           "us_durable": "New orders in dollars, change from the month before",
+           "us_housing": "Housing starts, number at an annual rate",
+           "us_newhome": "Number sold, at an annual rate",
+           "au_cpi": "Change from a year earlier", "au_jobs": "Unemployment rate",
+           "au_gdp": "Real GDP, change from the quarter before", "au_wpi": "Change from the quarter before",
+           "au_spend": "In dollars, change from the month before", "au_trade": "Goods only, billions of Australian dollars",
            "eu_hicp": "Euro area consumer prices (HICP), change from a year earlier",
            "eu_unemp": "Euro area, share of the labour force",
            "eu_retail": "Euro area sales volume, change from the month before",
@@ -323,7 +330,7 @@ def census(get):
             link = re.search(r'href="([^"]+)"', row)
             url = link and ("https://www.census.gov" + link.group(1) if link.group(1).startswith("/") else link.group(1))
             out.append(ev(dt.datetime.strptime(stamp.group(1), "%Y%m%d%H%M").replace(tzinfo=NY), "USD", p[0], p[1],
-                          "census", url or SOURCES["census"]["url"], pk=month_key(cells[3]) or ""))
+                          "census", url or SOURCES["census"]["url"], p[2], pk=month_key(cells[3]) or ""))
     return out
 
 
@@ -412,7 +419,8 @@ def abs_(get):
                     seen.add((item[:20], p[0]))
                     per = re.search(r'reference-period-value">([^<]*)<', item)
                     out.append(ev(dt.datetime.fromisoformat(item[:20].replace("Z", "+00:00")), "AUD", p[0], p[1], "abs",
-                                  SOURCES["abs"]["url"], per=per.group(1).strip() if per else ""))
+                                  SOURCES["abs"]["url"], p[2], month_key(per.group(1)) or "" if per else "",
+                                  per.group(1).strip() if per else ""))
     return out
 
 
@@ -587,6 +595,33 @@ def v_statcan_activity(get):
             "can_trade": {k: money(v / 1000, "C$") for k, v in s["trade"].items()}}
 
 
+CENSUS = {"us_retail": ("MARTS", "44X72", "MPCSM", one), "us_durable": ("M3ADV", "MDM", "MPCNO", one),
+          "us_housing": ("RESCONST", "ASTARTS", "TOTAL", lambda v: f"{float(v) / 1000:.2f}M"),
+          "us_newhome": ("RESSALES", "ASOLD", "TOTAL", lambda v: f"{float(v):.0f}K")}
+
+
+def v_census(get):
+    """The Census Bureau's data files, one per report: tables of codes, then the data. Seasonally adjusted, whole US."""
+    out = {}
+    for key, (report, cat, kind, fmt) in CENSUS.items():
+        z = zipfile.ZipFile(io.BytesIO(get(f"https://www.census.gov/econ_getzippedfile/?programCode={report}", tries=2)))
+        text = z.read(next(n for n in z.namelist() if n.endswith(".csv"))).decode("utf-8", "replace").replace("\r", "")
+        part = {}
+        for block in re.split(r"\n\s*\n", text):
+            head, _, rows = block.strip().partition("\n")
+            part[head.strip()] = list(csv.DictReader(io.StringIO(rows)))
+        c = next(x["cat_idx"] for x in part["CATEGORIES"] if x["cat_code"] == cat)
+        d = next(x["dt_idx"] for x in part["DATA TYPES"] if x["dt_code"] == kind)
+        g = next(x["geo_idx"] for x in part["GEO LEVELS"] if x["geo_code"] == "US")
+        month = {x["per_idx"]: f"{dt.datetime.strptime(x['per_name'], '%b-%Y'):%Y-%m}" for x in part["TIME PERIODS"]}
+        out[key] = {month[x["per_idx"]]: fmt(x["val"]) for x in part["DATA"]
+                    if (x["cat_idx"], x["dt_idx"], x["geo_idx"], x["is_adj"]) == (c, d, g, "1")
+                    and month[x["per_idx"]] >= str(dt.date.today().year - 1) and re.fullmatch(r"-?[\d.]+", x["val"])}
+        if not out[key]:
+            raise ValueError(f"{key}: no figures")
+    return out
+
+
 EUROSTAT = {"eu_hicp": "prc_hicp_minr?coicop18=TOTAL&unit=RCH_A",
             "eu_unemp": "une_rt_m?s_adj=SA&age=TOTAL&sex=T&unit=PC_ACT",
             "eu_retail": "sts_trtu_m?indic_bt=VOL_SLS&nace_r2=G47&s_adj=SCA&unit=PCH_PRE",
@@ -668,6 +703,69 @@ def v_bea(get, old, events):
     return out
 
 
+ABS = {"au_cpi": "economy/price-indexes-and-inflation/consumer-price-index-australia",
+       "au_jobs": "labour/employment-and-unemployment/labour-force-australia",
+       "au_gdp": "economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product",
+       "au_wpi": "economy/price-indexes-and-inflation/wage-price-index-australia",
+       "au_spend": "economy/finance/monthly-household-spending-indicator",
+       "au_trade": "economy/international-trade/international-trade-goods"}
+
+
+def step(key):
+    return -3 if key in ("au_gdp", "au_wpi") else -1  # quarters are named by their last month
+
+
+def abs_figures(key, pk, text):
+    """[actual, previous] from the words of the ABS release for the month pk, or None."""
+    def name(k, form):  # "%b-%y": Nov-26
+        return dt.date(int(k[:4]), int(k[5:]), 1).strftime(form)
+
+    last, n = shift(pk, step(key)), r"(-?[\d,]+(?:\.\d+)?)"
+    if key == "au_cpi":
+        m = re.search(rf"12 months to {name(pk, '%B %Y')}: The Consumer Price Index \(CPI\) (rose|fell) {n}%"
+                      rf"(?:, (?:up|down) from {n}% in the 12 months to {name(last, '%B %Y')})?", text)
+        return m and [one(float(m[2]) * (1 if m[1] == "rose" else -1)), one(m[3]) if m[3] else ""]
+    if key == "au_jobs":
+        m = re.search(rf"Seasonally adjusted {name(last, '%b-%y')} {name(pk, '%b-%y')} .{{0,600}}?Unemployment rate {n}% {n}%", text)
+        return m and [one(m[2]), one(m[1])]
+    if key == "au_gdp":  # five quarters, then the year; "-" is nil or rounded to zero
+        m = re.search(rf"to {name(last, '%b %y')} {name(last, '%b %y')} to {name(pk, '%b %y')} Through the year.{{0,80}}?"
+                      r" GDP((?: -?\d+\.\d| -){6}) ", text)
+        v = m and ["0" if x == "-" else x for x in m[1].split()]
+        return m and [one(v[4]), one(v[3])]
+    if key in ("au_wpi", "au_spend"):
+        form = "%b-%y" if key == "au_wpi" else "%b-%Y"
+        start = "All sector WPI, quarterly" if key == "au_wpi" else "Household spending, current price, seasonally adjusted"
+        m = re.search(rf"{start}.{{0,6000}}? {name(last, form)} {n} {n} {name(pk, form)} {n} {n}", text)
+        return m and [one(m[3]), one(m[1])]
+    m = re.search(rf"seasonally adjusted \S+ \d\d \(\$m\) {name(last, '%b %y')} \(\$m\) {name(pk, '%b %y')} \(\$m\).{{0,80}}?"
+                  rf"Balance on goods {n} {n} {n} ", text)
+    return m and [money(float(m[i].replace(",", "")) / 1000, "A$") for i in (3, 2)]
+
+
+def v_abs(get, old, events):
+    """Read from the ABS releases, each at an address with its month. Each is read once, and the one before the next
+    release too, for its "previous"."""
+    out, now, todo = {k: dict(old.get(k) or {}) for k in ABS}, dt.datetime.now(UTC), []
+    for key in ABS:
+        mine = sorted((dt.datetime.fromisoformat(e["t"]), e["pk"]) for e in events if e["k"] == key and e["pk"])
+        todo += [(key, pk) for t, pk in mine if now - dt.timedelta(days=60) < t <= now]
+        todo += [(key, shift(pk, step(key))) for t, pk in mine if t > now][:1]
+    for key, pk in dict.fromkeys(todo):
+        if pk in out[key]:
+            continue
+        try:
+            slug = f"{MONTHS[int(pk[5:]) - 1][:3].lower()}-{pk[:4]}"
+            v = abs_figures(key, pk, words(get(f"https://www.abs.gov.au/statistics/{ABS[key]}/{slug}", tries=1)))
+            if v:
+                out[key][pk] = v
+            else:
+                print("  ABS", key, pk, "figure not found on the page", file=sys.stderr)
+        except Exception as x:
+            print("  ABS", key, pk, x, file=sys.stderr)
+    return out
+
+
 def v_boj(get, old, events):
     """The target for the overnight call rate, from the statement (PDF) of each meeting. Read once."""
     out = dict(old.get("boj") or {})
@@ -711,10 +809,11 @@ def v_bis(get, old, events):
 
 VALUES = [("bls", v_bls, ["us_cpi", "us_core", "us_nfp", "us_unemp", "us_ppi", "us_jolts"]), ("rates", v_rates, ["ecb", "boe", "boc", "snb"]), ("ons", v_ons, ["uk_"]),
           ("statcan", v_statcan, ["ca_"]), ("ons_activity", v_ons_activity, ["gb_"]),
-          ("statcan_activity", v_statcan_activity, ["can_"]), ("eurostat", v_eurostat, ["eu_"])]
+          ("statcan_activity", v_statcan_activity, ["can_"]), ("eurostat", v_eurostat, ["eu_"]),
+          ("census", v_census, list(CENSUS))]
 # Sources read release by release: each keeps what it has and looks only for what is missing, on every run.
-RELEASES = [("bea", v_bea), ("boj", v_boj), ("bis", v_bis)]
-FORMAT = 2  # raise it when the events get new fields, so calendars saved before are read again
+RELEASES = [("bea", v_bea), ("abs", v_abs), ("boj", v_boj), ("bis", v_bis)]
+FORMAT = 3  # raise it when the events get new fields, so calendars saved before are read again
 
 
 # ---- putting it together ------------------------------------------------------------------------------
@@ -738,6 +837,10 @@ def build(get, old):
                     evs.append(e)
             if not evs or not all(e["t"] and e["src"] and e["title"] for e in evs):
                 raise ValueError(f"{len(evs)} events, or one without a time, title or source")
+            if name in ("census", "abs"):  # their calendars list only what is still to come, so what has passed is kept
+                listed = {(e["title"], e["pk"]) for e in evs}
+                evs = [e for e in (g or {}).get("events") or [] if (e["title"], e["pk"]) not in listed
+                       and now - dt.timedelta(days=100) < dt.datetime.fromisoformat(e["t"]) <= now] + evs
             groups[name] = {"at": now.isoformat(timespec="minutes"), "format": FORMAT, "events": evs}
         except Exception as e:
             print("  calendar", name, "FAILED:", e, "- keeping the last good copy", file=sys.stderr)
@@ -750,8 +853,8 @@ def build(get, old):
         since = dt.datetime.fromisoformat(last["at"]) if last else None
         due = not since or now - since > dt.timedelta(hours=6) or any(
             since <= dt.datetime.fromisoformat(e["t"]) <= now for e in events if e["k"] and e["k"].startswith(tuple(prefixes)))
-        if not due and prefixes[0] in ("gb_", "can_", "eu_"):
-            due = any(e["k"].startswith(prefixes[0]) and now - dt.timedelta(days=2) < dt.datetime.fromisoformat(e["t"]) <= now
+        if not due and name in ("ons_activity", "statcan_activity", "eurostat", "census"):
+            due = any(e["k"].startswith(tuple(prefixes)) and now - dt.timedelta(days=2) < dt.datetime.fromisoformat(e["t"]) <= now
                       and (e["pk"] not in (last["v"].get(e["k"]) or {})
                            or dt.datetime.fromisoformat((last["v"].get("updated") or {}).get(e["k"], e["t"])) < dt.datetime.fromisoformat(e["t"]))
                       for e in events)
@@ -794,6 +897,8 @@ def build(get, old):
                 e["act"], e["prev"] = v.get(pk, ""), v.get(dates[i - 1], "") if i > 0 else ""
             elif isinstance(v.get(pk), list):
                 e["act"], e["prev"] = v[pk]
+            elif k in ABS:
+                e["prev"] = (v.get(shift(pk, step(k))) or [""])[0]
             elif k in ("us_gdp", "us_pce", "us_trade"):  # not out yet, or not read: the last figure of the period before
                 last = before(pk.split()[0])
                 e["prev"] = next((v[x][0] for x in (last, last + " third", last + " second", last + " advance") if x in v), "")
