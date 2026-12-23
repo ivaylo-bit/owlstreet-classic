@@ -2287,7 +2287,7 @@ async function syncPush(hello) {
       }
       const {key} = await (await fetch(PUSH + '/key')).json(), has = sub?.options?.applicationServerKey;
       if (has && btoa(String.fromCharCode(...new Uint8Array(has))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') !== key) { await sub.unsubscribe(); sub = null; }
-      sub ||= await Promise.race([reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:key}), new Promise((_, no) => setTimeout(no, 15000))]);  // some browsers never answer
+      sub ||= await Promise.race([reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:key}), new Promise((_, no) => setTimeout(no, 90000))]);  // the first time can take half a minute, and some browsers never answer
       // For sw.js, which writes the alert's text: the time zone and clock stay on this device.
       await box.put('al/set', Response.json({url:PUSH, key, mins:S.al, cur:ST.cur, tz:TZ, h12:S.h12}));
       await post('/on', {sub:sub.toJSON(), mins:S.al, cur:ST.cur, ...(hello ? {hello:true} : {})});
@@ -2304,7 +2304,7 @@ function drawApp(msg) {
   $('sAl').innerHTML = [[0, 'Off'], [5, '5 min'], [15, '15 min'], [30, '30 min']].map(([m, l]) => `<button type="button" data-m="${m}" aria-pressed="${S.al === m}">${l}</button>`).join('');
   const n = ahead()[0], cur = ST.cur.length ? ST.cur.join(', ') : 'all currencies';
   $('sAlT').textContent = typeof msg === 'string' ? msg
-    : S.al ? `On for ${cur}, as in the calendar's filter. ${n ? `Next: ${n.cur} ${n.title}, ${new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(n.d)}, ${tFmt(n.d)}. ` : ''}${pushing ? 'Setting up…' : pushed ? 'Alerts also come when Owlstreet is closed.' : `Alerts only come while Owlstreet is open${iOS || droid ? ' on the screen' : ', also in the background'}.`}`
+    : S.al ? `On for ${cur}, as in the calendar's filter. ${n ? `Next: ${n.cur} ${n.title}, ${new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(n.d)}, ${tFmt(n.d)}. ` : ''}${pushing ? 'Setting up, this can take up to a minute…' : pushed ? 'Alerts also come when Owlstreet is closed.' : `Alerts only come while Owlstreet is open${iOS || droid ? ' on the screen' : ', also in the background'}.`}`
     : `A pop-up on this device for ${cur}, as in the calendar's filter, ${canPush() || PUSH && iOS && !isApp() ? 'also when Owlstreet is closed' : 'while Owlstreet is open'}.${iOS && !isApp() ? ' On iPhone and iPad, add Owlstreet to your Home Screen first.' : ''}`;
 }
 async function notify(title, body, tag) {
