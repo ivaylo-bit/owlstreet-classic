@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "net.owlstreet.app",
+      "sha256_cert_fingerprints": [
+        "2F:53:29:3D:75:A1:70:40:76:C5:41:AF:C8:B5:51:DC:94:A0:39:EE:5F:7D:D1:DC:56:6D:E7:F7:8A:2F:B7:5A"
+      ]
+    }
+  }
+]
