@@ -349,6 +349,25 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
   /* only as tall as its content: the map sits right under the total */
   .tgm{padding:8px 16px 16px}}@media(min-width:1820px){.tgd{right:calc(100% + 14px);width:min(330px,calc(50vw - 634px))}}
 @media(min-width:1530px) and (max-width:1819px){.tgh{padding:12px 10px 0}.tgh h2{font-size:13px;white-space:nowrap}.tgh p{display:block;margin-top:8px;font-size:11px;white-space:nowrap}.tgh p b{display:block;margin-bottom:3px;font-size:24px}.tgm{padding:6px 10px 10px}}
+/* the countdown to the next high-impact event, above the Market clock. One height (--N) whatever it says, so nothing under it moves;
+   the map beside the page on wide screens keeps its top level with the Market clock. */
+.nev{--N:92px;display:flex;align-items:center;gap:12px 20px;position:relative;width:100%;height:var(--N);margin:0 0 14px;padding:2px 16px 0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.nev::before{position:absolute;inset:0 0 auto}
+.nev:hover,.nev:focus-visible{border-color:color-mix(in srgb,var(--amber) 60%,var(--line));box-shadow:0 0 12px color-mix(in srgb,var(--amber) 30%,transparent)}
+.nvt{flex:1;min-width:0;display:grid;gap:4px}.nvt>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 19px/1.2 "Space Grotesk",sans-serif}
+.nvl>span{flex:none}.nvl{display:flex;align-items:center;gap:8px;font-size:12.5px;line-height:18px;color:var(--mute);white-space:nowrap}.nvd{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;line-height:17px;color:var(--mute)}
+.nvc{flex:none;position:relative;display:grid;grid-template-columns:repeat(4,58px);gap:8px}
+.nvc>span{display:grid;justify-items:center;gap:3px;padding:8px 0 7px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--chip) 60%,transparent)}
+.nvc b{font:600 25px/1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}.nvc i{font:500 11px/1 Inter,sans-serif;color:var(--mute)}
+.nvc em{position:absolute;inset:0;display:none;place-items:center;border:1px solid var(--amber);border-radius:12px;background:var(--silver);color:var(--on);font:600 20px/1 "Space Grotesk",sans-serif}
+/* the last hour: the tiles take the logo's colour; at the release they make room for "Out now" */
+.nev.hot .nvc>span{background:var(--silver);border-color:var(--amber);color:var(--on)}.nev.hot .nvc i{color:inherit}
+.nev.out .nvc>span{visibility:hidden}.nev.out .nvc em{display:grid}
+.nev.none .nvc{display:none}
+@media(max-width:760px){.nev{--N:104px;gap:10px;padding:2px 12px 0}.nvc{grid-template-columns:repeat(4,36px);gap:4px}.nvc>span{padding:8px 0 6px;border-radius:9px}.nvc b{font-size:17px}.nvc i{font-size:10px}.nvc em{border-radius:9px;font-size:17px}
+  .nvt{gap:3px}.nvl{gap:6px;font-size:11.5px}.nvt>b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;font-size:15px;line-height:18px}.nvd{font-size:12px;line-height:16px}}
+@media(max-width:345px){.nvl{gap:4px;font-size:10px}.nvc{grid-template-columns:repeat(4,31px);gap:3px}.nvc b{font-size:15px}.nvc i{font-size:9.5px}}
+@media(min-width:1530px){#v-calendar .tgd{top:106px}}
 .sess .sm{display:none}
 .shd{display:flex;align-items:center;gap:10px 14px;padding:14px 16px 10px}
 .shd .ti{flex:none;display:grid;gap:4px;margin-right:auto}
@@ -551,6 +570,10 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--amber)}
   <section class="view" id="v-load" aria-live="polite"><div class="box pld"><span class="spn" aria-hidden="true"></span><span id="pLoadT">Loading…</span><button class="tbtn" id="pLoadR" hidden>Try again</button></div></section>
   <!-- CALENDAR -->
   <section class="view" id="v-calendar">
+    <button type="button" class="box nev" id="nev">
+      <span class="nvt"><span class="nvl"><span class="imp High" aria-hidden="true"></span><span class="cc" id="nvC"></span>Next big event</span><b id="nvT"></b><span class="nvd" id="nvD"></span></span>
+      <span class="nvc" id="nvN" role="timer"><span><b class="num"></b><i>days</i></span><span><b class="num"></b><i>hours</i></span><span><b class="num"></b><i>min</i></span><span><b class="num"></b><i>sec</i></span><em>Out now</em></span>
+    </button>
     <div class="box sess" id="sess">
       <div class="shd"><div class="ti"><div class="tt"><h2>Market clock</h2><div class="seg" id="sesSet" role="group" aria-label="Sessions to show"><button type="button" data-k="fx">Forex</button><button type="button" data-k="nq">US stocks</button></div></div><div class="sub"><span id="sesPer"></span><span class="leg" id="sesLeg"></span></div></div><div class="spl" id="sesNow"></div><button class="ftog" id="sesTog" type="button" aria-expanded="true" aria-controls="sesBody">Hide<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
       <div class="sfx"><div class="sx" id="sesBody"></div><div class="sevl" id="sesEv"></div></div>
@@ -1240,7 +1263,22 @@ function tick() {
   if ($('v-calendar').classList.contains('on')) sessions();
   const nx = document.querySelector('.r.nx'); if (nx && +nx.querySelector('[data-cd]')?.dataset.cd < Date.now() && $('v-calendar').classList.contains('on')) calendar();
 }
+// The countdown at the top of the Calendar: the next high-impact event in the currencies picked in the filter, as with the alerts.
+// Events at the same moment share it. For a minute after a release it says "Out now", then it moves on to the next one.
+function nextBig() {
+  const now = Date.now(), box = $('nev'), set = (x, t) => { if (x.textContent !== t) x.textContent = t; };
+  const big = EV.filter(e => e.impact === 'High' && +e.d > now - 6e4 && (!ST.cur.length || ST.cur.includes(e.cur))), e = big[0], n = e ? big.filter(x => +x.d === +e.d).length - 1 : 0;
+  const left = e ? Math.max(0, Math.ceil((e.d - now) / 1000)) : 0;
+  box.dataset.id = e?.id || ''; box.disabled = !e;
+  box.classList.toggle('none', !e); box.classList.toggle('out', !!e && !left); box.classList.toggle('hot', left > 0 && left <= 3600);
+  $('nvC').hidden = !e; set($('nvC'), e?.cur || '');
+  set($('nvT'), e ? e.title + (n ? ` +${n} more` : '') : 'Nothing scheduled yet');
+  set($('nvD'), e ? `${new Intl.DateTimeFormat('en-US', {timeZone:TZ, weekday:'short', month:'short', day:'numeric'}).format(e.d)}, ${tFmt(e.d)}` : `No high-impact events${ST.cur.length ? ` for ${ST.cur.join(', ')}` : ''}`);
+  [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60].forEach((v, i) => set($('nvN').children[i].firstChild, String(v).padStart(2, '0')));
+}
+$('nev').onclick = () => showEvent($('nev').dataset.id);
 function countdowns() {
+  nextBig();
   const now = Date.now(), set = (x, t) => { if (x.textContent !== t) x.textContent = t; };
   document.querySelectorAll('[data-cd]').forEach(x => set(x, `Up next · ${cd(x.dataset.cd - now)}`));
   document.querySelectorAll('[data-until]').forEach(x => set(x, x.dataset.pre + cd(x.dataset.until - now)));
