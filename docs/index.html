@@ -1529,11 +1529,12 @@ addEventListener('storage', e => { if (e.key === 'owlc.set') { try { S = {...DEF
 // ---------- traders registered ----------
 // How many accounts there are in each country. Each account is counted once: counted/<its id> holds its country and only it can read
 // that, and counts/world holds the totals, which everyone can read. firebase/firestore.rules lets the two change only together, by one.
-// The country is the one of the device's time zone, not an address lookup. world.json: the map (Natural Earth, public domain), dots for
-// places too small for it, and each country's time zones.
+// The country is the one of the device's time zone, not an address lookup. The map's only dot is on the visitor's own country, signed in
+// or not. world.json: the map (Natural Earth, public domain) with where the dot goes in each country, the same for places too small for
+// the map, and each country's time zones. Its address has a version, as sw.js would first show a saved older copy: raise it with the file.
 const CNT = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/counts/world`;
 let trNow = D.traders || null, WORLD = null;
-const world = () => world.p ||= fetch('world.json').then(r => r.ok ? r.json() : Promise.reject()).then(w => WORLD = w).catch(e => { world.p = null; throw e; });
+const world = () => world.p ||= fetch('world.json?v=2').then(r => r.ok ? r.json() : Promise.reject()).then(w => WORLD = w).catch(e => { world.p = null; throw e; });
 const ccOf = (w, z) => Object.keys(w.z).find(c => w.z[c].split(' ').includes(z)) || 'ZZ';  // ZZ: unknown
 const landN = (() => { let n; try { n = new Intl.DisplayNames('en', {type:'region'}); } catch {} const own = {ZZ:'Unknown', HK:'Hong Kong', MO:'Macao', PS:'Palestine', MM:'Myanmar'}; return c => own[c] || n?.of(c) || c; })();
 async function countMe() {
@@ -1569,10 +1570,10 @@ function drawTr() {
   $('trN').innerHTML = `<b>${f(sum)}</b>${many(sum, 'trader', 'traders')}${lands ? ` in ${f(lands)} ${many(lands, 'country', 'countries')}` : ''}`;
   $('trd').hidden = false;
   if (!WORLD) return world().then(drawTr, () => {});
-  const s = c => trNow[c] > 0 ? ` style="--s:${Math.round(35 + 65 * Math.log1p(trNow[c]) / Math.log1p(top))}%"` : '', dot = (c, x, y) => trNow[c] > 0 ? `<circle cx="${x}" cy="${y}" r="7" data-tip="${tip(c)}"/>` : '';
-  $('trMap').innerHTML = WORLD.m.map(([c, d]) => `<path d="${d}"${c ? s(c) + ` data-tip="${tip(c)}"` : ''}/>`).join('') + WORLD.m.map(([c, , x, y]) => x ? dot(c, x, y) : '').join('') + Object.entries(WORLD.d).map(([c, [x, y]]) => dot(c, x, y)).join('');
+  const s = c => trNow[c] > 0 ? ` style="--s:${Math.round(35 + 65 * Math.log1p(trNow[c]) / Math.log1p(top))}%"` : '', my = ccOf(WORLD, AUTO), at = WORLD.m.find(m => m[0] === my)?.slice(2) || WORLD.d[my];
+  $('trMap').innerHTML = WORLD.m.map(([c, d]) => `<path d="${d}"${c ? s(c) + ` data-tip="${tip(c)}"` : ''}/>`).join('') + (at ? `<circle cx="${at[0]}" cy="${at[1]}" r="7" data-tip="${tip(my)}"/>` : '');
 }
-// The dots: about 2.5 px across on a wide card, never under 2 px where the map is small (radius in map units = 1 px on screen).
+// The dot: about 2.5 px across on a wide card, never under 2 px where the map is small (radius in map units = 1 px on screen).
 const dotR = () => { const w = $('trMap').clientWidth; if (!w) return; const r = Math.max(7, 1600 / w); $('trMap').querySelectorAll('circle').forEach(c => { c.setAttribute('r', r.toFixed(1)); c.style.strokeWidth = (r * .3).toFixed(1); }); };
 new ResizeObserver(dotR).observe($('trMap')); new MutationObserver(dotR).observe($('trMap'), {childList:true});
 $('trMap').addEventListener('click', e => { const t = e.target.closest('[data-tip]'); if (t) showTip(t, esc(t.dataset.tip), true); });  // a tap, where there is no mouse
