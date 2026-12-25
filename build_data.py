@@ -626,8 +626,9 @@ def companies():
     path = os.path.join(CACHE, "profiles.json")
     prev = (json.load(open(path)).get("v") or {}) if os.path.exists(path) else {}
     now = dt.datetime.now(SOFIA)
-    due = lambda tk: not prev.get(tk, {}).get("at") or now - dt.datetime.fromisoformat(prev[tk]["at"]) > dt.timedelta(hours=PROFILE_AGE_H)
-    todo = sorted((r for r in earnings_list() if due(r[0])), key=lambda r: prev.get(r[0], {}).get("at") or "")[:PROFILES_PER_RUN]
+    stale = lambda tk: not prev.get(tk, {}).get("at") or prev[tk].get("v", 1) < FIGURES  # these go first, the largest companies ahead
+    due = lambda tk: stale(tk) or now - dt.datetime.fromisoformat(prev[tk]["at"]) > dt.timedelta(hours=PROFILE_AGE_H)
+    todo = sorted((r for r in earnings_list() if due(r[0])), key=lambda r: "" if stale(r[0]) else prev[r[0]]["at"])[:PROFILES_PER_RUN]
     keep = {r[0] for r in earnings_list()}
     out, failed = {tk: v for tk, v in prev.items() if tk in keep}, 0
     for tk, ciks, short in todo:
@@ -671,7 +672,7 @@ def companies():
             "ya": {"rev": rev[2], "ni": ni[2], "eps": eps[2]},  # the same quarters a year earlier
             "redone": redone,
             "rev_tag": best, "filings": filings, "ins": [len(ins), ins[-1], ins[0]] if ins else None,
-            "at": now.isoformat(timespec="minutes"),
+            "at": now.isoformat(timespec="minutes"), "v": FIGURES,
         }
         print("  sec", tk, len(out[tk]["rev_q"]), "quarters", best, file=sys.stderr)
     return out
@@ -816,7 +817,7 @@ def earnings():
                 eps = periods(facts_of(tag, concept(ciks, tag, "USD/shares"), "USD/shares"), [tag], "USD/shares", fourth_eps(ciks))[0]
                 if eps and eps[-1][0] > (today - dt.timedelta(days=270)).isoformat():
                     break
-            out[tk] = {"name": name, **reports(ciks, subs, eps, today)}
+            out[tk] = {"name": name, "v": FIGURES, **reports(ciks, subs, eps, today)}
         except Exception as e:
             print("  skip", tk, e, file=sys.stderr)
             failed += 1
@@ -1709,11 +1710,14 @@ def main():
     # A list of IPOs saved before the links to the amendments were added is fetched again right away.
     saved = os.path.join(CACHE, "ipos.json")
     ipo_age = 6 if os.path.exists(saved) and '"amended_url"' in open(saved).read() else 0
+    # So are earnings worked out in an older way (see FIGURES).
+    saved = os.path.join(CACHE, "earnings.json")
+    eps_age = 5 if os.path.exists(saved) and f'"v": {FIGURES},' in open(saved).read() else 0
     data = {"built": dt.datetime.now(SOFIA).isoformat(timespec="minutes"), "at": {},
             "calendar_src": {**CALENDAR_SRC, "sources": {**calendar_sources.SOURCES, **holiday_sources.SOURCES, **NEWS_SOURCES}}}
     for name, fn, *age in [("economic", economic), ("fx", ecb), ("yields", yields, 5), ("crypto", crypto),
                            ("holidays", lambda: holiday_sources.build(get), 12), ("profiles", companies),
-                           ("earnings", earnings, 5), ("ipos", ipos, ipo_age), ("news", news), ("firms", firms, 3), ("traders", traders)]:
+                           ("earnings", earnings, eps_age), ("ipos", ipos, ipo_age), ("news", news), ("firms", firms, 3), ("traders", traders)]:
         r = section(name, fn, *age)
         data["at"][name] = r["at"]
         if name == "crypto":
